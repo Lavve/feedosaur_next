@@ -41,6 +41,6 @@
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds
 - [x] Logo and icon
-- [ ] Polish the logo
+- [x] Polish the logo
 - [x] Docker image
 - [ ] Before the repo goes public: check the history for private data
