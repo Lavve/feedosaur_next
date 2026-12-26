@@ -15,6 +15,12 @@ export const SESSION_TOUCH_INTERVAL_MS = 60 * MINUTE_MS
 export const PASSWORD_MIN_LENGTH = 10
 export const PASSWORD_MAX_LENGTH = 200
 
+export const USER_ROLES = ['user', 'admin'] as const
+
+/** Links where a user chooses a password. */
+export const PASSWORD_LINK_DAYS = 7
+export const PASSWORD_LINK_LIFETIME_MS = PASSWORD_LINK_DAYS * DAY_MS
+
 export const LOGIN_WINDOW_MS = 15 * MINUTE_MS
 export const LOGIN_WAIT_MINUTES = LOGIN_WINDOW_MS / MINUTE_MS
 /** Failed attempts per window, from one address to one account. */

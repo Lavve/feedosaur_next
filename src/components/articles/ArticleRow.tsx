@@ -42,10 +42,12 @@ const ArticleRow = ({
         display: 'block',
         backgroundColor: isOpen ? 'background.paper' : undefined,
         transition: theme => theme.transitions.create('background-color'),
-        '&:hover': {
-          backgroundColor: isOpen
-            ? undefined
-            : 'color-mix(in srgb, var(--mui-palette-primary-main) 6%, transparent)',
+        '@media (hover: hover)': {
+          '&:hover': {
+            backgroundColor: isOpen
+              ? undefined
+              : 'color-mix(in srgb, var(--mui-palette-primary-main) 6%, transparent)',
+          },
         },
       }}
     >

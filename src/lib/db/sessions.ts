@@ -1,21 +1,16 @@
-import { createHash, randomBytes } from 'node:crypto'
 import {
   SESSION_LIFETIME_MS,
   SESSION_TOUCH_INTERVAL_MS,
 } from '@/constants/auth'
+import { createToken, hashToken } from '@/lib/auth/token'
 import { getDb } from '@/lib/db/client'
 import type { Device, User, UserRole } from '@/types/auth'
-
-const TOKEN_LENGTH = 32
-
-const hashToken = (token: string) =>
-  createHash('sha256').update(token).digest('hex')
 
 /** Returns the token for the cookie. Only its hash is stored. */
 export const createSession = (userId: number, deviceName: string | null) => {
   const db = getDb()
   const now = Date.now()
-  const token = randomBytes(TOKEN_LENGTH).toString('base64url')
+  const token = createToken()
   db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(now)
   db.prepare(
     `INSERT INTO sessions
@@ -99,4 +94,8 @@ export const deleteOtherSessions = (userId: number, currentToken: string) => {
   getDb()
     .prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?')
     .run(userId, hashToken(currentToken))
+}
+
+export const deleteAllSessions = (userId: number) => {
+  getDb().prepare('DELETE FROM sessions WHERE user_id = ?').run(userId)
 }

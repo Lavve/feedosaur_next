@@ -36,6 +36,12 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "createAccount": "Create account",
+    "inviteTitle": "Choose a password",
+    "welcome": "Welcome, {name}",
+    "choosePassword": "Choose a password to sign in with.",
+    "saveAndSignIn": "Save and sign in",
+    "linkUsedTitle": "The link does not work",
+    "linkUsedText": "It has been used, or it is too old. Ask your administrator for a new one.",
     "errors": {
       "nameMissing": "Enter your name",
       "nameTooLong": "The name is too long",
@@ -43,6 +49,7 @@
       "passwordMissing": "Enter your password",
       "passwordTooShort": "Use at least {min, number} characters",
       "passwordTooLong": "The password is too long",
+      "linkUsed": "The link has been used, or it is too old. Ask your administrator for a new one.",
       "wrongPassword": "Wrong password",
       "emailTaken": "Someone else has this email",
       "wrongCredentials": "Wrong email or password",
@@ -321,6 +328,42 @@
     "signOutOthers": "Sign out all other devices",
     "deviceSignedOut": "The device is signed out",
     "othersSignedOut": "All other devices are signed out"
+  },
+  "users": {
+    "title": "Users",
+    "help": "Everyone has their own feeds, categories, filters and saved articles.",
+    "manage": "Manage users",
+    "add": "Add",
+    "newTitle": "Add user",
+    "editTitle": "Edit user",
+    "emailHelp": "To sign in with. No email is sent.",
+    "role": "Role",
+    "roles": {
+      "user": "User",
+      "admin": "Administrator"
+    },
+    "roleHelp": "Administrators manage users and the settings of the server.",
+    "disabled": "Disabled",
+    "invited": "Invited",
+    "canSignIn": "Can sign in",
+    "save": "Save",
+    "done": "Done",
+    "password": "Password",
+    "invitedHelp": "The user has not chosen a password yet. Create a new link if the first one is lost.",
+    "forgottenHelp": "For a forgotten password. The old password works until a new one is chosen.",
+    "createLink": "Create link",
+    "link": "Link",
+    "linkHelp": "Send this link to {name}, who chooses a password there. It works once, within {days, plural, one {# day} other {# days}}, and is not shown again.",
+    "copyLink": "Copy the link",
+    "linkCopied": "Link copied",
+    "delete": "Delete user",
+    "deleteTitle": "Delete {name}?",
+    "deleteText": "The feeds, categories, filters and saved articles of the user are deleted too. This cannot be undone.",
+    "errors": {
+      "notAdmin": "Only administrators can do this",
+      "self": "You cannot change yourself here",
+      "notFound": "The user does not exist"
+    }
   },
   "settings": {
     "title": "Settings",

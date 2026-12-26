@@ -1,5 +1,9 @@
+import type { SQLOutputValue } from 'node:sqlite'
+import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { getDb } from '@/lib/db/client'
+import { deleteAllSessions } from '@/lib/db/sessions'
 import type { User, UserRole } from '@/types/auth'
+import type { ManagedUser, UserChanges, UserDraft } from '@/types/users'
 
 type Credentials = { id: number; passwordHash: string }
 
@@ -51,4 +55,60 @@ export const changePasswordHash = (id: number, passwordHash: string) => {
   getDb()
     .prepare('UPDATE users SET password_hash = ? WHERE id = ?')
     .run(passwordHash, id)
+}
+
+const toManagedUser = (row: Record<string, SQLOutputValue>): ManagedUser => ({
+  id: Number(row.id),
+  name: String(row.name),
+  email: String(row.email),
+  role: row.role as UserRole,
+  isDisabled: row.disabled_at !== null,
+  hasPassword: row.password_hash !== '',
+})
+
+export const getManagedUsers = () =>
+  getDb()
+    .prepare('SELECT * FROM users ORDER BY name COLLATE NOCASE, id')
+    .all()
+    .map(toManagedUser)
+
+export const getManagedUser = (id: number) => {
+  const row = getDb().prepare('SELECT * FROM users WHERE id = ?').get(id)
+  return row ? toManagedUser(row) : null
+}
+
+/** Without a password. Returns null when someone else has the email. */
+export const addUser = ({ name, email, role }: UserDraft) => {
+  const row = getDb()
+    .prepare(
+      `INSERT OR IGNORE INTO users
+         (email, name, password_hash, role, created_at)
+       VALUES (?, ?, '', ?, ?)
+       RETURNING id`
+    )
+    .get(email, name, role, Date.now())
+  return row ? Number(row.id) : null
+}
+
+/** Must run in a transaction. */
+export const changeUserAccess = (
+  id: number,
+  { role, isDisabled }: UserChanges
+) => {
+  getDb()
+    .prepare(
+      `UPDATE users SET role = ?,
+         disabled_at = CASE WHEN ? THEN COALESCE(disabled_at, ?) END
+       WHERE id = ?`
+    )
+    .run(role, isDisabled ? 1 : 0, Date.now(), id)
+  if (isDisabled) {
+    deleteAllSessions(id)
+  }
+}
+
+/** Must run in a transaction. */
+export const deleteUser = (id: number) => {
+  getDb().prepare('DELETE FROM users WHERE id = ?').run(id)
+  removeAbandonedFeeds()
 }

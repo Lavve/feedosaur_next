@@ -7,7 +7,7 @@ import type {
   Counts,
 } from '@/types/articles'
 import type { Attachment } from '@/types/attachments'
-import type { Device, User } from '@/types/auth'
+import type { Device, User, UserRole } from '@/types/auth'
 import type {
   Category,
   CategoryDraft,
@@ -35,6 +35,7 @@ import type {
   ThemeMode,
 } from '@/types/theme'
 import type { UserSettings } from '@/types/userSettings'
+import type { ManagedUser } from '@/types/users'
 
 export type ChildrenProps = {
   children: ReactNode
@@ -54,6 +55,33 @@ export type PasswordFieldProps = {
   autoComplete: 'current-password' | 'new-password'
   error?: string
   helperText?: string
+}
+
+export type ChoosePasswordFormProps = {
+  token: string
+  email: string
+}
+
+export type InvitePageProps = {
+  params: Promise<{ token: string }>
+}
+
+export type ManagedUserProps = {
+  user: ManagedUser
+}
+
+export type UserRowProps = ManagedUserProps & {
+  isSelf: boolean
+}
+
+export type RoleFieldProps = {
+  value: UserRole
+  onChange: (role: UserRole) => void
+}
+
+export type PasswordLinkProps = {
+  token: string
+  name: string
 }
 
 export type ProfileFormProps = {

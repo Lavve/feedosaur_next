@@ -1,0 +1,47 @@
+'use server'
+
+import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
+import { ROUTES } from '@/constants/routes'
+import { hashPassword } from '@/lib/auth/password'
+import { endSession, startSession } from '@/lib/auth/session'
+import { transaction } from '@/lib/db/client'
+import { getPasswordLinkUser, takePasswordLink } from '@/lib/db/passwordLinks'
+import { deleteAllSessions } from '@/lib/db/sessions'
+import { changePasswordHash } from '@/lib/db/users'
+import type { AuthFormState } from '@/types/auth'
+import { getNewPasswordError } from '@/utils/authValidation'
+import { getText } from '@/utils/formData'
+
+export const choosePassword = async (
+  token: string,
+  _previous: AuthFormState,
+  formData: FormData
+): Promise<AuthFormState> => {
+  const t = await getTranslations('auth.errors')
+  // Checked first, so that only those with a link can make the server hash
+  if (!getPasswordLinkUser(String(token))) {
+    return { error: t('linkUsed') }
+  }
+  const password = getText(formData, 'password')
+  const passwordError = getNewPasswordError(t, password)
+  if (passwordError) {
+    return { fieldErrors: { password: passwordError } }
+  }
+  const passwordHash = await hashPassword(password)
+  const user = transaction(() => {
+    const taken = takePasswordLink(String(token))
+    if (taken) {
+      changePasswordHash(taken.id, passwordHash)
+      deleteAllSessions(taken.id)
+    }
+    return taken
+  })
+  if (!user) {
+    return { error: t('linkUsed') }
+  }
+  // Someone else may be signed in on this device
+  await endSession()
+  await startSession(user.id)
+  redirect(ROUTES.home)
+}

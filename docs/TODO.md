@@ -17,6 +17,7 @@
 - [x] Attachments: video, sound, images and other files
 - [x] Filters
 - [x] Settings and profile
+- [x] Users: add, disable and delete, and links for a new password
 - [x] PWA: installable, share a site to find its feed
 - [ ] Article search, as the first bundled plugin
 

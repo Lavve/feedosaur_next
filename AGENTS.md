@@ -36,7 +36,8 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - Installation and updates: `deploy/`. The server runs a copy of the build in `/opt/feedosaur/current`, so the app may only read files that are in the standalone build.
 - Everything from other sites is fetched with `requestUrl()` in `src/lib/feeds/request.ts`. It keeps the server away from private addresses.
 - Always remove articles with `removeOldArticles()` in `src/lib/db/cleanup.ts`. It remembers them, or they would come back as new while the feed still lists them. The exception is a feed without subscribers, see `src/lib/db/abandonedFeeds.ts`.
-- Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route, not only in the page.
+- Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route or action too, not only in the page (`requireAdmin()`).
+- A user without a password has an empty `password_hash`, and chooses one with a link from an administrator (`password_links`).
 - User settings are JSON with defaults in code. Text size belongs to the device and is kept in a cookie, so that the server renders the right size at once.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.
 

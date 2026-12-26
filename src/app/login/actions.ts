@@ -41,13 +41,14 @@ export const signIn = async (
   }
 
   const credentials = getCredentials(email)
-  // Checks a made-up hash for unknown users, so the time does not reveal them
+  // Checks a made-up hash for unknown users and those without a password, so
+  // that the time does not reveal them
   unknownUserHash ??= hashPassword('unknown user')
   const isValid =
     password.length <= PASSWORD_MAX_LENGTH &&
     (await verifyPassword(
       password,
-      credentials?.passwordHash ?? (await unknownUserHash)
+      credentials?.passwordHash || (await unknownUserHash)
     ))
   if (!credentials || !isValid) {
     return { error: t('wrongCredentials') }

@@ -30,6 +30,15 @@ export const requireUser = async () => {
   return user
 }
 
+/** For pages that only administrators may see. */
+export const requireAdmin = async () => {
+  const user = await requireUser()
+  if (user.role !== 'admin') {
+    redirect(ROUTES.settings)
+  }
+  return user
+}
+
 export const startSession = async (userId: number) => {
   const requestHeaders = await headers()
   const token = createSession(

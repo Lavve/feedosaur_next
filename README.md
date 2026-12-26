@@ -72,7 +72,9 @@ In development, put these in `.env.local`. On a server they are in `/etc/feedosa
 
 ## Forgotten password
 
-Run this on the server. It asks for a new password and signs the user out everywhere.
+An administrator can create a link for a new password under **Settings → Users**.
+
+If the administrator has forgotten it, run this on the server. It asks for a new password and signs the user out everywhere.
 
 ```sh
 cd /opt/feedosaur/app

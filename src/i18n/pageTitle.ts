@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 type TitleKey =
   | 'auth.signInTitle'
   | 'auth.setupPageTitle'
+  | 'auth.inviteTitle'
   | 'feeds.title'
   | 'feeds.addFeed'
   | 'feeds.editFeed'
@@ -17,6 +18,9 @@ type TitleKey =
   | 'nav.saved'
   | 'profile.title'
   | 'settings.title'
+  | 'users.title'
+  | 'users.newTitle'
+  | 'users.editTitle'
 
 /** Use as: export const generateMetadata = createPageTitle('feeds.title') */
 export const createPageTitle =

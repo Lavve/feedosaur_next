@@ -7,6 +7,7 @@ import EditProfileButton from '@/components/profile/EditProfileButton'
 import AppearanceSettings from '@/components/settings/AppearanceSettings'
 import CleanupSettings from '@/components/settings/CleanupSettings'
 import ReadingSettings from '@/components/settings/ReadingSettings'
+import UsersSection from '@/components/settings/UsersSection'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getCleanupSettings } from '@/lib/db/cleanup'
@@ -39,6 +40,8 @@ const SettingsPage = async () => {
       <ReadingSettings settings={settings} />
       {user.role === 'admin' && (
         <>
+          <Divider sx={{ my: 2 }} />
+          <UsersSection />
           <Divider sx={{ my: 2 }} />
           <CleanupSettings settings={getCleanupSettings()} />
         </>
