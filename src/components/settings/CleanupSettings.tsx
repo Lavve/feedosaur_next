@@ -16,11 +16,8 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
     sendCleanupSettings
   )
   return (
-    <Box component='section'>
-      <Typography component='h2' variant='h6'>
-        {t('cleanup')}
-      </Typography>
-      <Typography variant='body2' color='secondary' sx={{ mt: 0.5, mb: 2 }}>
+    <Box>
+      <Typography variant='body2' color='secondary' sx={{ mb: 2 }}>
         {t('cleanupHelp')}
       </Typography>
       <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ gap: 2 }}>

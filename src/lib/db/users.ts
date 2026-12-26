@@ -72,6 +72,9 @@ export const getManagedUsers = () =>
     .all()
     .map(toManagedUser)
 
+export const countUsers = () =>
+  Number(getDb().prepare('SELECT COUNT(*) AS count FROM users').get()?.count)
+
 export const getManagedUser = (id: number) => {
   const row = getDb().prepare('SELECT * FROM users WHERE id = ?').get(id)
   return row ? toManagedUser(row) : null

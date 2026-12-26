@@ -1,0 +1,90 @@
+import AutoDeleteOutlined from '@mui/icons-material/AutoDeleteOutlined'
+import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined'
+import PaletteOutlined from '@mui/icons-material/PaletteOutlined'
+import PeopleOutlined from '@mui/icons-material/PeopleOutlined'
+import PersonOutlined from '@mui/icons-material/PersonOutlined'
+import { Box } from '@mui/material'
+import { getTranslations } from 'next-intl/server'
+import SettingsNav from '@/components/settings/SettingsNav'
+import { ROUTES } from '@/constants/routes'
+import { FONTS } from '@/constants/theme'
+import { requireUser } from '@/lib/auth/session'
+import { getCleanupSettings } from '@/lib/db/cleanup'
+import { getUserSettings } from '@/lib/db/userSettings'
+import { countUsers } from '@/lib/db/users'
+import type { ChildrenProps } from '@/types/components'
+import type { SettingsGroup } from '@/types/settingsNav'
+
+/**
+ * On a phone, the list is a page of its own. On a wide screen, it stays to the
+ * left of every settings page.
+ */
+const SettingsLayout = async ({ children }: ChildrenProps) => {
+  const user = await requireUser()
+  const t = await getTranslations('settings')
+  const tUsers = await getTranslations('users')
+  const { themeMode, primaryColor, font, articleOrder } = getUserSettings(
+    user.id
+  )
+  const { readDays, unreadDays } = getCleanupSettings()
+  const getDaysText = (days: number | null) =>
+    days === null ? t('never') : t('days', { count: days })
+
+  const personal: SettingsGroup = {
+    title: null,
+    items: [
+      {
+        href: ROUTES.profile,
+        label: user.name,
+        text: t('profileSummary'),
+        icon: <PersonOutlined />,
+      },
+      {
+        href: ROUTES.appearance,
+        label: t('appearance'),
+        text: t('appearanceSummary', {
+          mode: themeMode,
+          color: t(`colors.${primaryColor}`),
+          font: FONTS[font].name,
+        }),
+        icon: <PaletteOutlined />,
+      },
+      {
+        href: ROUTES.reading,
+        label: t('reading'),
+        text: t(articleOrder === 'newest' ? 'newestFirst' : 'oldestFirst'),
+        icon: <MenuBookOutlined />,
+      },
+    ],
+  }
+  const server: SettingsGroup = {
+    title: t('server'),
+    items: [
+      {
+        href: ROUTES.users,
+        label: tUsers('title'),
+        text: tUsers('count', { count: countUsers() }),
+        icon: <PeopleOutlined />,
+      },
+      {
+        href: ROUTES.cleanup,
+        label: t('cleanup'),
+        text: t('cleanupSummary', {
+          read: getDaysText(readDays),
+          unread: getDaysText(unreadDays),
+        }),
+        icon: <AutoDeleteOutlined />,
+      },
+    ],
+  }
+  return (
+    <Box sx={{ display: { md: 'flex' } }}>
+      <SettingsNav
+        groups={user.role === 'admin' ? [personal, server] : [personal]}
+      />
+      <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
+    </Box>
+  )
+}
+
+export default SettingsLayout

@@ -27,6 +27,7 @@ import type {
   FilterDraft,
   FilterPlaces,
 } from '@/types/filters'
+import type { SettingsGroup, SettingsItem } from '@/types/settingsNav'
 import type {
   Appearance,
   Font,
@@ -104,9 +105,20 @@ export type DeviceRowProps = {
   onSignOut: (id: string) => void
 }
 
+export type SettingsNavProps = {
+  groups: SettingsGroup[]
+}
+
+export type SettingsNavItemProps = {
+  item: SettingsItem
+  isCurrent: boolean
+}
+
 export type PageHeaderProps = {
   title: string
   backHref?: string
+  /** For pages that have a list beside them on a wide screen. */
+  phoneBackHref?: string
   /** Buttons on the right. */
   children?: ReactNode
 }

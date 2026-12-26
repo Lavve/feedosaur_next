@@ -78,6 +78,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Comment only *why*, never *what*
 - Keep it simple
 - **Never write UI text in the code.** Put it in `messages/en.json` and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
+- Write `{appName}` for the name of the app. It is filled in when the messages are loaded, so nobody has to pass it. In code, use `APP_NAME`
 - Write whole sentences with values and plurals in the message (`{count, plural, …}`); never build a sentence from pieces
 - Messages: `useNotify()`, never notistack directly. Errors stay until the user closes them
 - Dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`

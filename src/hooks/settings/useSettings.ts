@@ -1,3 +1,4 @@
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { useSaveMessages } from '@/hooks/settings/useSaveMessages'
 
@@ -7,6 +8,7 @@ export const useSettings = <T extends object>(
   send: (changes: Partial<T>) => Promise<unknown>
 ) => {
   const { showSaved, showSaveFailed } = useSaveMessages()
+  const router = useRouter()
   const [settings, setSettings] = useState(initialSettings)
 
   const changeSettings = async (changes: Partial<T>) => {
@@ -15,6 +17,8 @@ export const useSettings = <T extends object>(
     try {
       await send(changes)
       showSaved()
+      // The list of settings shows what is chosen, and the server has the texts
+      router.refresh()
     } catch {
       setSettings(previous)
       showSaveFailed()

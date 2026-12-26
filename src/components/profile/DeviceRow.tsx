@@ -1,14 +1,9 @@
 import Computer from '@mui/icons-material/ComputerOutlined'
 import Smartphone from '@mui/icons-material/SmartphoneOutlined'
-import {
-  Button,
-  Chip,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-} from '@mui/material'
+import { Button, ListItem, ListItemIcon, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
+import SignOutButton from '@/components/auth/SignOutButton'
 import { SESSION_TOUCH_INTERVAL_MS } from '@/constants/auth'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { DeviceRowProps } from '@/types/components'
@@ -23,7 +18,7 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
 
   const getActivity = () => {
     if (device.isCurrent) {
-      return t('signedIn', { date })
+      return t('thisDevice', { date })
     }
     // Not saved more often than this
     return now - device.lastSeenAt < SESSION_TOUCH_INTERVAL_MS
@@ -38,7 +33,7 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
       </ListItemIcon>
       <ListItemText primary={name} secondary={getActivity()} />
       {device.isCurrent ? (
-        <Chip label={t('thisDevice')} color='primary' size='small' />
+        <SignOutButton />
       ) : (
         <Button
           color='error'

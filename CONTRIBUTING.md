@@ -35,6 +35,7 @@ Only translate what people read. Names and code stay as they are:
 | In the file | What to do |
 | --- | --- |
 | `"save": "Save"` | Translate the right side. Never change the left side. |
+| `{appName} is hungry` | Keep `{appName}`. It is replaced by the name of the app. |
 | `By {author}` | Keep `{author}`. It is replaced by a name, and you can move it. |
 | `{count, plural, one {# article} other {# articles}}` | Translate `article` and `articles`. Keep the rest, also `#`, which becomes the number. |
 
@@ -44,7 +45,7 @@ A few tips:
 
 - Keep buttons short, since they have to fit on a phone.
 - Buttons, settings and errors are plain. The jokes are on empty pages, and a joke that works in your language is better than an exact translation.
-- Feedosaur is a name and is not translated.
+- Write `{appName}` instead of Feedosaur.
 
 ## Code
 

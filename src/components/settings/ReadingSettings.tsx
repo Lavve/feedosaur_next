@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  Stack,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from '@mui/material'
+import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingRow from '@/components/settings/SettingRow'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
@@ -17,10 +12,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   return (
-    <Stack component='section' sx={{ gap: 2 }}>
-      <Typography component='h2' variant='h6'>
-        {t('reading')}
-      </Typography>
+    <Stack sx={{ gap: 2 }}>
       <SettingRow label={t('articleOrder')} labelId='article-order'>
         <ToggleButtonGroup
           exclusive

@@ -1,4 +1,17 @@
+import { APP_NAME } from '@/constants/app'
+
 type Messages = { [key: string]: string | Messages }
+
+/** In one place, so that a text can use {appName} without being given it. */
+export const addAppName = (messages: Messages): Messages =>
+  Object.fromEntries(
+    Object.entries(messages).map(([key, text]) => [
+      key,
+      typeof text === 'string'
+        ? text.replaceAll('{appName}', APP_NAME)
+        : addAppName(text),
+    ])
+  )
 
 /** Fills in texts that have not been translated yet. */
 export const mergeMessages = (

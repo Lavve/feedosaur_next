@@ -23,8 +23,8 @@
     "withFailing": "{label}, {count, number} failing"
   },
   "auth": {
-    "signInTitle": "Sign in to Feedosaur",
-    "setupPageTitle": "Set up Feedosaur",
+    "signInTitle": "Sign in to {appName}",
+    "setupPageTitle": "Set up {appName}",
     "setupTitle": "Create your account",
     "setupDescription": "The first account becomes the administrator.",
     "name": "Name",
@@ -79,9 +79,9 @@
     "empty": {
       "savedTitle": "Nothing in the nest",
       "savedText": "Articles that you save end up here.",
-      "noFeedsTitle": "Feedosaur is hungry",
+      "noFeedsTitle": "{appName} is hungry",
       "noFeedsText": "Add a feed to get something to read.",
-      "unreadTitle": "All eaten. Feedosaur is full.",
+      "unreadTitle": "All eaten. {appName} is full.",
       "unreadText": "New articles show up here.",
       "allTitle": "Nothing here yet",
       "allText": "The feeds have no articles."
@@ -122,7 +122,7 @@
     "waiting": "Waiting",
     "quietFor": "Quiet for {duration}",
     "unreadCount": "{count, number} unread",
-    "emptyTitle": "Feedosaur is hungry",
+    "emptyTitle": "{appName} is hungry",
     "emptyText": "Add a site, or bring your feeds from another reader.",
     "address": "Address of a site or a feed",
     "find": "Find feed",
@@ -175,7 +175,7 @@
     "too_large": "The feed is too large",
     "invalid_url": "The address is not valid",
     "blocked_address": "The address is on a private network. An administrator can allow it.",
-    "turned_away": "The site turns Feedosaur away",
+    "turned_away": "The site turns {appName} away",
     "no_feed": "No feed was found on this site",
     "not_a_feed": "The address is a web page, not a feed",
     "invalid_feed": "The feed is broken and cannot be read",
@@ -308,7 +308,6 @@
   },
   "profile": {
     "title": "Profile",
-    "edit": "Edit profile",
     "save": "Save",
     "saved": "Profile saved",
     "currentPassword": "Current password",
@@ -318,9 +317,8 @@
     "changePasswordHelp": "This also signs you out on all other devices.",
     "passwordChanged": "Password changed. Other devices are signed out.",
     "devices": "Signed in on",
-    "thisDevice": "This device",
+    "thisDevice": "This device. Signed in {date}.",
     "unknownDevice": "Unknown device",
-    "signedIn": "Signed in {date}",
     "usedRecently": "Used within the last hour. Signed in {date}.",
     "lastUsed": "Last used {time}. Signed in {date}.",
     "signOut": "Sign out",
@@ -331,8 +329,8 @@
   },
   "users": {
     "title": "Users",
+    "count": "{count, plural, one {# user} other {# users}}",
     "help": "Everyone has their own feeds, categories, filters and saved articles.",
-    "manage": "Manage users",
     "add": "Add",
     "newTitle": "Add user",
     "editTitle": "Edit user",
@@ -367,6 +365,10 @@
   },
   "settings": {
     "title": "Settings",
+    "server": "Server",
+    "profileSummary": "Profile, password and devices",
+    "appearanceSummary": "{mode, select, light {Light, } dark {Dark, } other {}}{color}, {font}",
+    "cleanupSummary": "Read: {read}. Unread: {unread}.",
     "appearance": "Appearance",
     "theme": "Theme",
     "themeModes": {

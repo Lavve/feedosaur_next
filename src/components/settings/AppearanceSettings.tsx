@@ -1,8 +1,6 @@
 'use client'
 
-import { Stack, Typography } from '@mui/material'
-import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { Stack } from '@mui/material'
 import FontSetting from '@/components/settings/FontSetting'
 import LanguageSetting from '@/components/settings/LanguageSetting'
 import PrimaryColorSetting from '@/components/settings/PrimaryColorSetting'
@@ -14,21 +12,13 @@ import { sendSettings } from '@/lib/api/client'
 import type { AppearanceSettingsProps } from '@/types/components'
 
 const AppearanceSettings = (props: AppearanceSettingsProps) => {
-  const t = useTranslations('settings')
-  const router = useRouter()
   const { appearance, changeAppearance } = useAppearanceSettings()
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   return (
-    <Stack component='section' sx={{ gap: 2 }}>
-      <Typography component='h2' variant='h6'>
-        {t('appearance')}
-      </Typography>
+    <Stack sx={{ gap: 2 }}>
       <LanguageSetting
         value={settings.language}
-        onChange={async language => {
-          await changeSettings({ language })
-          router.refresh()
-        }}
+        onChange={language => changeSettings({ language })}
       />
       <ThemeModeSetting
         value={appearance.themeMode}

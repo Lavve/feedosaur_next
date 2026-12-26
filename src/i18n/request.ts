@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { matchLocale } from '@/utils/matchLocale'
-import { mergeMessages } from '@/utils/messages'
+import { addAppName, mergeMessages } from '@/utils/messages'
 
 const loadMessages = async (locale: Locale) =>
   (await import(`../../messages/${locale}.json`)).default
@@ -21,10 +21,11 @@ export default getRequestConfig(async () => {
   const english = await loadMessages(DEFAULT_LOCALE)
   return {
     locale,
-    messages:
+    messages: addAppName(
       locale === DEFAULT_LOCALE
         ? english
-        : mergeMessages(english, await loadMessages(locale)),
+        : mergeMessages(english, await loadMessages(locale))
+    ),
     // The same on the server and in the browser
     timeZone: 'UTC',
   }

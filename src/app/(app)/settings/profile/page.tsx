@@ -16,7 +16,7 @@ const ProfilePage = async () => {
   const t = await getTranslations('profile')
   return (
     <PageContent>
-      <PageHeader title={t('title')} backHref={ROUTES.settings} />
+      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings} />
       <ProfileForm user={user} />
       <Divider />
       <PasswordForm email={user.email} />

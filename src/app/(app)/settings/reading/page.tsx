@@ -1,0 +1,23 @@
+import { getTranslations } from 'next-intl/server'
+import PageContent from '@/components/layout/PageContent'
+import PageHeader from '@/components/layout/PageHeader'
+import ReadingSettings from '@/components/settings/ReadingSettings'
+import { ROUTES } from '@/constants/routes'
+import { createPageTitle } from '@/i18n/pageTitle'
+import { requireUser } from '@/lib/auth/session'
+import { getUserSettings } from '@/lib/db/userSettings'
+
+export const generateMetadata = createPageTitle('settings.reading')
+
+const ReadingSettingsPage = async () => {
+  const user = await requireUser()
+  const t = await getTranslations('settings')
+  return (
+    <PageContent>
+      <PageHeader title={t('reading')} phoneBackHref={ROUTES.settings} />
+      <ReadingSettings settings={getUserSettings(user.id)} />
+    </PageContent>
+  )
+}
+
+export default ReadingSettingsPage

@@ -3,12 +3,23 @@ import { Box, IconButton, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { PageHeaderProps } from '@/types/components'
 
-const PageHeader = ({ title, backHref, children }: PageHeaderProps) => {
+const PageHeader = ({
+  title,
+  backHref,
+  phoneBackHref,
+  children,
+}: PageHeaderProps) => {
   const t = useTranslations('common')
+  const href = backHref ?? phoneBackHref
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 48 }}>
-      {backHref && (
-        <IconButton href={backHref} aria-label={t('back')} edge='start'>
+      {href && (
+        <IconButton
+          href={href}
+          aria-label={t('back')}
+          edge='start'
+          sx={{ display: backHref ? undefined : { md: 'none' } }}
+        >
           <ArrowBack />
         </IconButton>
       )}

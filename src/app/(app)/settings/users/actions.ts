@@ -68,7 +68,7 @@ export const submitUser = async (input: UserDraft): Promise<AddUserResult> => {
   if (token === null) {
     return { errors: { email: t('emailTaken') } }
   }
-  revalidatePath(ROUTES.users)
+  revalidatePath(ROUTES.settings, 'layout')
   return { token }
 }
 
@@ -86,7 +86,7 @@ export const saveUserAccess = async (
       isDisabled: isDisabled === true,
     })
   )
-  revalidatePath(ROUTES.users)
+  revalidatePath(ROUTES.settings, 'layout')
   redirect(ROUTES.users)
 }
 
@@ -103,6 +103,6 @@ export const removeUser = async (id: number): Promise<{ error: string }> => {
     return { error }
   }
   transaction(() => deleteUser(id))
-  revalidatePath(ROUTES.users)
+  revalidatePath(ROUTES.settings, 'layout')
   redirect(ROUTES.users)
 }
