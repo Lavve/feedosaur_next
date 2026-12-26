@@ -33,7 +33,7 @@
 ## Later
 
 - [ ] Article search, as a plugin
-- [ ] Decide where "Show read articles" and "Mark all as read" belong
+- [x] Decide where "Show read articles" and "Mark all as read" belong
 - [x] Swipe an article to mark it as read or save it
 - [ ] Tests that run with every change, with the odd feeds from development
 - [ ] Fine-tune the colors

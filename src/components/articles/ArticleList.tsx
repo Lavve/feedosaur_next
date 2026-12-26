@@ -1,5 +1,6 @@
 'use client'
 
+import DoneAll from '@mui/icons-material/DoneAll'
 import { Box, Button, CircularProgress, List } from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -37,6 +38,8 @@ const ArticleList = ({
     articles,
     markRead
   )
+  const canReadAll =
+    query.view !== 'saved' && articles.some(({ isRead }) => !isRead)
   const readAll = useReadAll(query, loadedAt, articles, setArticles)
   const { newCount, checkForNew } = useNewArticleCount(query, loadedAt)
   const { reload, isReloading } = useReloadArticles(checkForNew)
@@ -54,7 +57,7 @@ const ArticleList = ({
       <ArticleToolbar
         query={query}
         header={header}
-        canReadAll={articles.some(({ isRead }) => !isRead)}
+        canReadAll={canReadAll}
         onReadAll={readAll}
         isReloading={isReloading}
         onReload={reload}
@@ -87,6 +90,11 @@ const ArticleList = ({
           minHeight: openId === null ? undefined : '100dvh',
         }}
       >
+        {!hasMore && canReadAll && (
+          <Button onClick={readAll} variant='outlined' startIcon={<DoneAll />}>
+            {t('readAll')}
+          </Button>
+        )}
         {hasMore &&
           (hasFailed ? (
             <Button onClick={loadMore}>{t('loadMore')}</Button>

@@ -247,11 +247,14 @@ export type ArticleListProps = {
   header: ReactNode
 }
 
-export type ArticleToolbarProps = {
+export type ArticleListMenuProps = {
   query: ArticleQuery
-  header: ReactNode
   canReadAll: boolean
   onReadAll: () => void
+}
+
+export type ArticleToolbarProps = ArticleListMenuProps & {
+  header: ReactNode
   isReloading: boolean
   onReload: () => void
 }

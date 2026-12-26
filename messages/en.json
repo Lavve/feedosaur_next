@@ -61,6 +61,7 @@
     "categories": "Categories",
     "unknownFeed": "Unknown feed",
     "categoryWithCount": "{name} {count, number}",
+    "more": "More",
     "showRead": "Show read articles",
     "hideRead": "Hide read articles",
     "readAll": "Mark all as read",
