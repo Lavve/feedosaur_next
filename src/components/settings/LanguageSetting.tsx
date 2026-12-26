@@ -19,7 +19,6 @@ const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
       fullWidth
       disabled={!HAS_CHOICE}
       label={t('language')}
-      helperText={HAS_CHOICE ? undefined : t('onlyLanguage')}
       value={value ?? locale}
       onChange={({ target }) => onChange(target.value as Locale)}
     >
