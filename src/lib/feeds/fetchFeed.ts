@@ -4,7 +4,7 @@ import {
   FETCH_MAX_REDIRECTS,
   FETCH_TIMEOUT_MS,
 } from '@/constants/feeds'
-import { createHttpError, FeedError } from '@/lib/feeds/errors'
+import { createHttpError, FeedError, toFeedError } from '@/lib/feeds/errors'
 import { assertAllowedUrl, feedAgent } from '@/lib/feeds/network'
 import type { FetchResult } from '@/types/feeds'
 
@@ -13,8 +13,11 @@ const PERMANENT_REDIRECTS = [301, 308]
 
 const USER_AGENT = 'Mozilla/5.0 (compatible; Feedosaur/0.1; RSS reader)'
 
-const ACCEPT =
-  'application/atom+xml, application/rss+xml, application/feed+json, application/rdf+xml, application/xml;q=0.9, text/xml;q=0.9, application/json;q=0.8, */*;q=0.1'
+/**
+ * Not a list of feed formats: some firewalls turn away requests that have one,
+ * and sites give the feed anyway.
+ */
+const ACCEPT = '*/*'
 
 const getRetryAfter = (response: Response) => {
   const value = response.headers.get('retry-after')
@@ -77,6 +80,21 @@ const decodeBody = (body: Buffer, contentType: string) => {
   return createDecoder(bom ?? fromHeader ?? fromXml).decode(body)
 }
 
+/** Sites send programs that they do not want to addresses such as 127.0.0.1. */
+const assertAllowedRedirect = (url: URL) => {
+  try {
+    assertAllowedUrl(url)
+  } catch (cause) {
+    if (toFeedError(cause).code === 'blocked_address') {
+      throw new FeedError(
+        'turned_away',
+        `The site redirects to a private address, ${url.host}`
+      )
+    }
+    throw cause
+  }
+}
+
 export const fetchFeed = async (
   feedUrl: string,
   validators: { etag: string | null; lastModified: string | null }
@@ -90,7 +108,11 @@ export const fetchFeed = async (
   let isPermanent = true
 
   for (let hop = 0; hop <= FETCH_MAX_REDIRECTS; hop++) {
-    assertAllowedUrl(url)
+    if (hop === 0) {
+      assertAllowedUrl(url)
+    } else {
+      assertAllowedRedirect(url)
+    }
     const headers: Record<string, string> = {
       'user-agent': USER_AGENT,
       accept: ACCEPT,

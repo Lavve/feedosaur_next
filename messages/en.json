@@ -156,6 +156,7 @@
   "feedErrors": {
     "unknown": "The feed could not be fetched",
     "dns": "The site was not found",
+    "dns_blocked": "The site is blocked by the DNS server, such as an ad blocker on your network",
     "connection": "The site could not be reached",
     "timeout": "The site took too long to answer",
     "tls": "The security certificate is not valid",
@@ -163,6 +164,7 @@
     "too_large": "The feed is too large",
     "invalid_url": "The address is not valid",
     "blocked_address": "The address is on a private network. An administrator can allow it.",
+    "turned_away": "The site turns Feedosaur away",
     "no_feed": "No feed was found on this site",
     "not_a_feed": "The address is a web page, not a feed",
     "invalid_feed": "The feed is broken and cannot be read",

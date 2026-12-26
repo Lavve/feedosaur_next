@@ -57,6 +57,16 @@ const createBlockedError = () =>
     'The address is on a private network. An administrator can allow it.'
   )
 
+/** Ad blockers such as AdGuard and Pi-hole answer with this for a blocked site. */
+const isEmptyAddress = (address: string) =>
+  address === '0.0.0.0' || address === '::'
+
+const createDnsBlockedError = () =>
+  new FeedError(
+    'dns_blocked',
+    'The DNS server blocks this site. Check the ad blocker on the network.'
+  )
+
 /** Checked again for every redirect. */
 export const assertAllowedUrl = (url: URL) => {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
@@ -86,7 +96,12 @@ const safeLookup: LookupFunction = (hostname, options, callback) => {
       ? addresses
       : addresses.filter(({ address }) => isPublicAddress(address))
     if (usable.length === 0) {
-      callback(createBlockedError(), [])
+      callback(
+        addresses.every(({ address }) => isEmptyAddress(address))
+          ? createDnsBlockedError()
+          : createBlockedError(),
+        []
+      )
       return
     }
     if (options.all) {
