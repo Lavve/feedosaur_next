@@ -4,7 +4,9 @@ import ShortcutList from '@/components/articles/ShortcutList'
 import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import ReadingSettings from '@/components/settings/ReadingSettings'
 import { requireUser } from '@/lib/auth/session'
+import { getUserSettings } from '@/lib/db/userSettings'
 
 export const metadata: Metadata = { title: 'Settings' }
 
@@ -22,6 +24,7 @@ const SettingsPage = async () => {
         </Box>
         <SignOutButton />
       </Box>
+      <ReadingSettings settings={getUserSettings(user.id)} />
       <Typography component='h2' variant='h6'>
         Keyboard shortcuts
       </Typography>

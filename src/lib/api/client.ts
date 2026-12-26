@@ -7,6 +7,7 @@ import type {
   Counts,
   ReadAllResult,
 } from '@/types/articles'
+import type { UserSettings } from '@/types/userSettings'
 import { toQueryString } from '@/utils/articleQuery'
 
 const request = async (url: string, init?: RequestInit) => {
@@ -40,7 +41,8 @@ export const fetchArticlePage = async (
   cursor: string
 ): Promise<ArticlePage> => {
   const search = addParameter(query, 'cursor', cursor)
-  return (await request(API_ROUTES.articles + search)).json()
+  const url = `${API_ROUTES.articles}${search}&order=${query.order}`
+  return (await request(url)).json()
 }
 
 export const fetchArticleContents = async (
@@ -73,3 +75,6 @@ export const sendReadAll = async (
 
 export const sendUndoReadAll = (batch: string) =>
   sendJson('POST', API_ROUTES.undoReadAll, { batch })
+
+export const sendSettings = (changes: Partial<UserSettings>) =>
+  sendJson('PATCH', API_ROUTES.settings, changes)

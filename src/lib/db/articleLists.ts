@@ -10,6 +10,7 @@ import { getDb } from '@/lib/db/client'
 import type {
   Article,
   ArticleContents,
+  ArticleOrder,
   ArticlePage,
   ArticleQuery,
   CategoryFilter,
@@ -65,16 +66,20 @@ export const getFeedCondition = ({
   return { sql: 'TRUE', parameters: {} }
 }
 
+const getDirection = (order: ArticleOrder) =>
+  order === 'oldest' ? 'ASC' : 'DESC'
+
 const CURSOR = /^(\d+)_(\d+)$/
 
 const getCursorCondition = (
   cursor: string | null,
-  column: string
+  column: string,
+  order: ArticleOrder
 ): Condition => {
   const match = CURSOR.exec(cursor ?? '')
   return match
     ? {
-        sql: `(${column}, a.id) < (:cursorTime, :cursorId)`,
+        sql: `(${column}, a.id) ${order === 'oldest' ? '>' : '<'} (:cursorTime, :cursorId)`,
         parameters: {
           cursorTime: Number(match[1]),
           cursorId: Number(match[2]),
@@ -100,8 +105,13 @@ const createPage = (
 }
 
 /** Saved articles stay after an unsubscribe, so a subscription is optional. */
-const getSavedPage = (userId: number, cursor: string | null) => {
-  const after = getCursorCondition(cursor, 'st.saved_at')
+const getSavedPage = (
+  userId: number,
+  order: ArticleOrder,
+  cursor: string | null
+) => {
+  const after = getCursorCondition(cursor, 'st.saved_at', order)
+  const direction = getDirection(order)
   const rows = getDb()
     .prepare(
       `SELECT ${COLUMNS}
@@ -111,7 +121,7 @@ const getSavedPage = (userId: number, cursor: string | null) => {
        LEFT JOIN subscriptions s
          ON s.feed_id = a.feed_id AND s.user_id = :userId
        WHERE st.user_id = :userId AND st.saved_at IS NOT NULL AND ${after.sql}
-       ORDER BY st.saved_at DESC, a.id DESC
+       ORDER BY st.saved_at ${direction}, a.id ${direction}
        LIMIT :limit`
     )
     .all({ userId, limit: ARTICLES_PER_PAGE + 1, ...after.parameters })
@@ -124,17 +134,18 @@ export const getArticlePage = (
   cursor: string | null = null
 ): ArticlePage => {
   if (query.view === 'saved') {
-    return getSavedPage(userId, cursor)
+    return getSavedPage(userId, query.order, cursor)
   }
   const feeds = getFeedCondition(query)
-  const after = getCursorCondition(cursor, 'a.sort_at')
+  const after = getCursorCondition(cursor, 'a.sort_at', query.order)
+  const direction = getDirection(query.order)
   const rows = getDb()
     .prepare(
       `SELECT ${COLUMNS}
        ${FROM_SUBSCRIBED}
        WHERE ${feeds.sql} AND ${after.sql} AND ${IS_VISIBLE}
          AND ${query.view === 'unread' ? IS_UNREAD : 'TRUE'}
-       ORDER BY a.sort_at DESC, a.id DESC
+       ORDER BY a.sort_at ${direction}, a.id ${direction}
        LIMIT :limit`
     )
     .all({

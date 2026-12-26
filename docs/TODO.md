@@ -17,6 +17,7 @@
 
 ## Settings
 
+- [x] Order of articles: newest or oldest first
 - [ ] Theme mode and primary color
 - [ ] Font: 4 or 5 to choose from. Load only the chosen one
 - [ ] Text size for the app and for articles, per device

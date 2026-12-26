@@ -12,6 +12,7 @@ export const parseArticleQuery = (params: SearchParams): ArticleQuery => ({
     params.view === 'all' || params.view === 'saved' ? params.view : 'unread',
   category: params.category === 'none' ? 'none' : toId(params.category),
   subscriptionId: toId(params.feed),
+  order: params.order === 'oldest' ? 'oldest' : 'newest',
 })
 
 /** Leaves out what is default, so that addresses stay short. */
@@ -19,7 +20,7 @@ export const toQueryString = ({
   view,
   category,
   subscriptionId,
-}: ArticleQuery) => {
+}: Omit<ArticleQuery, 'order'>) => {
   const params = new URLSearchParams()
   if (view !== 'unread') {
     params.set('view', view)

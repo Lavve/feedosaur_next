@@ -57,6 +57,11 @@ export const createAppTheme = (primaryColor: PrimaryColor) => {
           },
         ],
       },
+      MuiToggleButton: {
+        styleOverrides: {
+          root: { textTransform: 'none', minHeight: 44, paddingInline: 16 },
+        },
+      },
       MuiChip: {
         variants: [
           {

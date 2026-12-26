@@ -1,11 +1,15 @@
 export type ArticleView = 'unread' | 'all' | 'saved'
 
+export type ArticleOrder = 'newest' | 'oldest'
+
 /** What a list shows. The same query is used for "Mark all read". */
 export type ArticleQuery = {
   view: ArticleView
   /** A category, or 'none' for feeds without one. */
   category: number | 'none' | null
   subscriptionId: number | null
+  /** From the user's settings, so it is never part of a page's address. */
+  order: ArticleOrder
 }
 
 export type Article = {

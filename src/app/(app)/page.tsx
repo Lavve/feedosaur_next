@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes'
 import { requireUser } from '@/lib/auth/session'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { getSubscriptionTitle, hasSubscriptions } from '@/lib/db/subscriptions'
+import { getUserSettings } from '@/lib/db/userSettings'
 import type { SearchParamsProps } from '@/types/components'
 import { parseArticleQuery } from '@/utils/articleQuery'
 
@@ -14,7 +15,10 @@ export const metadata: Metadata = { title: APP_NAME }
 
 const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
   const user = await requireUser()
-  const parsed = parseArticleQuery(await searchParams)
+  const parsed = {
+    ...parseArticleQuery(await searchParams),
+    order: getUserSettings(user.id).articleOrder,
+  }
   const query =
     parsed.view === 'saved' ? { ...parsed, view: 'all' as const } : parsed
   const feedTitle =

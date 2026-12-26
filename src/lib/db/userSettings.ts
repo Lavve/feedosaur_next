@@ -12,3 +12,12 @@ export const getUserSettings = (userId: number): UserSettings => {
     ...(row ? JSON.parse(String(row.settings)) : {}),
   }
 }
+
+export const saveUserSettings = (
+  userId: number,
+  changes: Partial<UserSettings>
+) => {
+  getDb()
+    .prepare('UPDATE users SET settings = json_patch(settings, ?) WHERE id = ?')
+    .run(JSON.stringify(changes), userId)
+}

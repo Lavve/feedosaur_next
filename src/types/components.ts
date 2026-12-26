@@ -10,6 +10,7 @@ import type {
   Subscription,
   SubscriptionGroup,
 } from '@/types/feeds'
+import type { UserSettings } from '@/types/userSettings'
 
 export type ChildrenProps = {
   children: ReactNode
@@ -142,4 +143,8 @@ export type ShortcutsDialogProps = {
 
 export type SearchParamsProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+export type ReadingSettingsProps = {
+  settings: UserSettings
 }
