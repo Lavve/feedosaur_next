@@ -33,18 +33,43 @@ const readFeed = ({ body, finalUrl, feedUrl }: Page): FoundFeed => {
   }
 }
 
-/** Addresses that do not work are left out. */
+const isCommentFeed = ({ title, url }: FoundFeed) =>
+  COMMENT_FEED.test(title) || COMMENT_FEED.test(url)
+
+/**
+ * Addresses that do not work are left out. Sites often have the same feed in
+ * several formats, and then the first one is enough.
+ */
 const readFeeds = async (urls: string[]) => {
   const results = await Promise.allSettled(
-    urls.map(async url => readFeed(await fetchPage(url)))
+    urls
+      .slice(0, MAX_FEED_CANDIDATES)
+      .map(async url => readFeed(await fetchPage(url)))
   )
   const feeds = new Map<string, FoundFeed>()
   for (const result of results) {
     if (result.status === 'fulfilled') {
-      feeds.set(result.value.url, result.value)
+      const { title, latestTitles } = result.value
+      const content = latestTitles.join('\n') || title
+      if (!feeds.has(content)) {
+        feeds.set(content, result.value)
+      }
     }
   }
   return [...feeds.values()]
+}
+
+/** The page itself, the part of the site that it belongs to, and the start. */
+const getFolders = (pageUrl: string) => {
+  const { origin, pathname } = new URL(pageUrl)
+  const parts = pathname
+    .split('/')
+    .filter(part => part && !/\.\w{2,5}$/.test(part))
+  return new Set(
+    [parts, parts.slice(0, 1), []].map(
+      folder => origin + folder.map(part => `/${part}`).join('')
+    )
+  )
 }
 
 /** People write "example.com"; sites at home often lack https. */
@@ -70,21 +95,23 @@ export const discoverFeeds = async (address: string): Promise<FoundFeed[]> => {
     return [readFeed(page)]
   }
 
-  const links = findFeedLinks(page.body, page.finalUrl)
-  const linked = await readFeeds(links.slice(0, MAX_FEED_CANDIDATES))
+  const { declared, visible } = findFeedLinks(page.body, page.finalUrl)
+  const linked = await readFeeds(declared)
   if (linked.length > 0) {
-    const withoutComments = linked.filter(
-      ({ title, url }) => !COMMENT_FEED.test(title) && !COMMENT_FEED.test(url)
-    )
+    const withoutComments = linked.filter(feed => !isCommentFeed(feed))
     return withoutComments.length > 0 ? withoutComments : linked
   }
 
-  const guesses = await readFeeds(
-    COMMON_FEED_PATHS.map(path => new URL(path, page.finalUrl).href)
+  const guesses = [...getFolders(page.finalUrl)].map(folder =>
+    COMMON_FEED_PATHS.map(path => folder + path)
   )
-  if (guesses.length === 0) {
-    throw new FeedError('no_feed', 'No feed was found on this site')
+  // One group at a time, so that a site is not asked for more than needed
+  for (const urls of [visible, ...guesses]) {
+    const found = await readFeeds(urls)
+    const withoutComments = found.filter(feed => !isCommentFeed(feed))
+    if (withoutComments.length > 0) {
+      return withoutComments
+    }
   }
-  // The guesses often lead to the same feed in different formats
-  return guesses.slice(0, 1)
+  throw new FeedError('no_feed', 'No feed was found on this site')
 }
