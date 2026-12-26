@@ -130,7 +130,7 @@ You need Node.js 22.18 or later and pnpm. [README.md](README.md#development) des
 
 The same checks run on GitHub and must pass. Every pull request is then reviewed before it is merged.
 
-Commit messages are one short line in English: `fix: keep the menu open`, `feat: add Swedish` or `docs: explain the settings`.
+Commit messages are one short line in English: `fix: keep the menu open`, `feat: add Swedish` or `docs: explain the settings`. The ones that start with `feat` and `fix` end up in the notes of the next release, so write them for those who use the app.
 
 Keep private things out of the repository: addresses of your own feeds and servers, passwords, and databases.
 

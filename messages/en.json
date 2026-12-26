@@ -383,6 +383,7 @@
   },
   "settings": {
     "title": "Settings",
+    "version": "v.{version}",
     "server": "Server",
     "profileSummary": "Profile, password and devices",
     "appearanceSummary": "{mode, select, light {Light, } dark {Dark, } other {}}{color}, {font}",

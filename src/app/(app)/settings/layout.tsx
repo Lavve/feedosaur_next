@@ -9,6 +9,7 @@ import { getTranslations } from 'next-intl/server'
 import SettingsNav from '@/components/settings/SettingsNav'
 import { ROUTES } from '@/constants/routes'
 import { FONTS } from '@/constants/theme'
+import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
 import { getCleanupSettings } from '@/lib/db/cleanup'
 import { getActivePlugins } from '@/lib/db/plugins'
@@ -87,9 +88,10 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
     ],
   }
   return (
-    <Box sx={{ display: { md: 'flex' } }}>
+    <Box sx={{ display: { md: 'flex' }, height: { xs: '100%', md: 'auto' } }}>
       <SettingsNav
         groups={user.role === 'admin' ? [personal, server] : [personal]}
+        version={APP_VERSION}
       />
       <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
     </Box>

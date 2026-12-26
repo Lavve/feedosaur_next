@@ -1,13 +1,14 @@
 'use client'
 
-import { Box, List, ListSubheader, Typography } from '@mui/material'
+import { Box, Link, List, ListSubheader, Typography } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import SettingsNavItem from '@/components/settings/SettingsNavItem'
+import { RELEASES_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import type { SettingsNavProps } from '@/types/components'
 
-const SettingsNav = ({ groups }: SettingsNavProps) => {
+const SettingsNav = ({ groups, version }: SettingsNavProps) => {
   const t = useTranslations('settings')
   const pathname = usePathname()
   const isStart = pathname === ROUTES.settings
@@ -18,12 +19,14 @@ const SettingsNav = ({ groups }: SettingsNavProps) => {
       component='nav'
       aria-label={t('title')}
       sx={{
-        display: { xs: isStart ? 'block' : 'none', md: 'block' },
+        display: { xs: isStart ? 'flex' : 'none', md: 'flex' },
+        flexDirection: 'column',
         width: { md: 300 },
         flexShrink: 0,
         position: { md: 'sticky' },
         top: 0,
         height: { md: '100dvh' },
+        minHeight: { xs: '100%', md: 0 },
         overflowY: { md: 'auto' },
         borderRight: { md: 1 },
         borderColor: { md: 'divider' },
@@ -62,6 +65,17 @@ const SettingsNav = ({ groups }: SettingsNavProps) => {
           ))}
         </List>
       ))}
+      <Link
+        href={RELEASES_URL}
+        target='_blank'
+        rel='noopener noreferrer'
+        underline='hover'
+        variant='body2'
+        color='secondary'
+        sx={{ mt: 'auto', px: 1, py: 2, textAlign: 'center' }}
+      >
+        {t('version', { version })}
+      </Link>
     </Box>
   )
 }

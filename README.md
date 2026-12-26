@@ -24,7 +24,7 @@ Feedosaur is then at port 3200. The image works on PCs and on ARM, such as a Ras
 | | |
 | --- | --- |
 | Update | `docker compose pull && docker compose up -d` |
-| Go back to an earlier version | Change `latest` in `compose.yaml` to a tag from the [list of versions](https://github.com/Lavve/feedosaur_next/pkgs/container/feedosaur) |
+| Choose a version | Change `latest` in `compose.yaml` to one from the [releases](https://github.com/Lavve/feedosaur_next/releases), such as `2026.12.1`, or to `edge` for what is not released yet |
 | Database and its backups | The volume `feedosaur`, in the container `/data` |
 | Logs | `docker compose logs` |
 

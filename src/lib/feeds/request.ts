@@ -1,13 +1,14 @@
 import { fetch, type Response } from 'undici'
 import { APP_NAME } from '@/constants/app'
 import { FETCH_MAX_REDIRECTS, FETCH_TIMEOUT_MS } from '@/constants/feeds'
+import { APP_VERSION } from '@/constants/version'
 import { createHttpError, FeedError, toFeedError } from '@/lib/feeds/errors'
 import { assertAllowedUrl, feedAgent } from '@/lib/feeds/network'
 
 const REDIRECTS = [301, 302, 303, 307, 308]
 const PERMANENT_REDIRECTS = [301, 308]
 
-const USER_AGENT = `Mozilla/5.0 (compatible; ${APP_NAME}/0.1; RSS reader)`
+const USER_AGENT = `Mozilla/5.0 (compatible; ${APP_NAME}/${APP_VERSION}; RSS reader)`
 
 /**
  * Not a list of feed formats: some firewalls turn away requests that have one,

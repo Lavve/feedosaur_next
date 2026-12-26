@@ -112,6 +112,7 @@ export type DeviceRowProps = {
 
 export type SettingsNavProps = {
   groups: SettingsGroup[]
+  version: string
 }
 
 export type SettingsNavItemProps = {
