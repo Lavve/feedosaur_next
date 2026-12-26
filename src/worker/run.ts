@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises'
+import { CLEANUP_CHECK_MS } from '@/constants/cleanup'
 import {
   WORKER_CONCURRENCY,
   WORKER_HEARTBEAT_MS,
@@ -9,6 +10,7 @@ import { getDueFeeds } from '@/lib/db/feeds'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
 import type { FeedToFetch } from '@/types/feeds'
 import { hideCredentials } from '@/utils/urls'
+import { cleanUpIfDue } from '@/worker/cleanUp'
 
 const BATCH_SIZE = 1000
 
@@ -43,6 +45,7 @@ export const runDueFeeds = async (signal: AbortSignal) => {
 export const runForever = async (signal: AbortSignal) => {
   console.log('The worker is running')
   let lastHeartbeat = 0
+  let nextCleanupCheck = 0
   while (!signal.aborted) {
     try {
       if (Date.now() - lastHeartbeat >= WORKER_HEARTBEAT_MS) {
@@ -50,8 +53,13 @@ export const runForever = async (signal: AbortSignal) => {
         setAppSetting(WORKER_HEARTBEAT_KEY, lastHeartbeat)
       }
       await runDueFeeds(signal)
+      if (Date.now() >= nextCleanupCheck) {
+        // Set first, so that an error does not repeat every few seconds
+        nextCleanupCheck = Date.now() + CLEANUP_CHECK_MS
+        await cleanUpIfDue(signal)
+      }
     } catch (error) {
-      console.error('The feeds could not be updated, trying again soon', error)
+      console.error('Something went wrong, trying again soon', error)
     }
     await sleep(WORKER_POLL_MS, undefined, { signal }).catch(() => undefined)
   }

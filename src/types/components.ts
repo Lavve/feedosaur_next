@@ -5,6 +5,7 @@ import type {
   ArticleQuery,
   Counts,
 } from '@/types/articles'
+import type { CleanupSettings } from '@/types/cleanup'
 import type {
   FeedCandidate,
   Subscription,
@@ -152,4 +153,16 @@ export type ReadingSettingsProps = {
 export type LanguageSettingProps = {
   value: UserSettings['language']
   onChange: (language: UserSettings['language']) => void
+}
+
+export type CleanupSettingsProps = {
+  settings: CleanupSettings
+}
+
+export type CleanupSelectProps = {
+  label: string
+  /** In days. Null = never. */
+  choices: readonly (number | null)[]
+  value: number | null
+  onChange: (days: number | null) => void
 }

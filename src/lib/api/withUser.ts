@@ -13,6 +13,9 @@ type Handler<P> = (
 export const badRequest = () =>
   Response.json({ error: 'Bad request' }, { status: 400 })
 
+export const forbidden = () =>
+  Response.json({ error: 'Forbidden' }, { status: 403 })
+
 export const notFound = () =>
   Response.json({ error: 'Not found' }, { status: 404 })
 

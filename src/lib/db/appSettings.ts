@@ -14,6 +14,14 @@ export const setAppSetting = (key: string, value: unknown) => {
     .run(key, JSON.stringify(value), Date.now())
 }
 
+/** Undefined when it has never been changed. The default lives in the code. */
+export const getAppSetting = <T>(key: string): T | undefined => {
+  const row = getDb()
+    .prepare('SELECT value FROM app_settings WHERE key = ?')
+    .get(key)
+  return row && JSON.parse(String(row.value))
+}
+
 export const isWorkerRunning = () => {
   const row = getDb()
     .prepare('SELECT updated_at FROM app_settings WHERE key = ?')

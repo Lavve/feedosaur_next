@@ -1,10 +1,11 @@
 import { closeDb } from '@/lib/db/client'
 import { checkFeed } from '@/worker/checkFeed'
+import { cleanUpIfDue } from '@/worker/cleanUp'
 import { runDueFeeds, runForever } from '@/worker/run'
 
 const USAGE = `Usage:
   worker               Fetch feeds until stopped
-  worker --once        Fetch the feeds that are due, then exit
+  worker --once        Fetch the feeds that are due, clean up, then exit
   worker check <url>   Fetch and read one feed without saving anything`
 
 const main = async () => {
@@ -26,6 +27,7 @@ const main = async () => {
   try {
     if (command === '--once') {
       await runDueFeeds(controller.signal)
+      await cleanUpIfDue(controller.signal)
     } else {
       await runForever(controller.signal)
     }

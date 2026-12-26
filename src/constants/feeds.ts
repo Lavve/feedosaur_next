@@ -1,6 +1,4 @@
-const MINUTE_MS = 60 * 1000
-const HOUR_MS = 60 * MINUTE_MS
-const DAY_MS = 24 * HOUR_MS
+import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/constants/time'
 
 export const FETCH_TIMEOUT_MS = 20_000
 export const FETCH_MAX_BYTES = 10 * 1024 * 1024

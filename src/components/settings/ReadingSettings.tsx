@@ -6,12 +6,13 @@ import { useTranslations } from 'next-intl'
 import LanguageSetting from '@/components/settings/LanguageSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { LOCALES } from '@/i18n/locales'
+import { sendSettings } from '@/lib/api/client'
 import type { ReadingSettingsProps } from '@/types/components'
 
 const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const router = useRouter()
-  const { settings, changeSettings } = useSettings(props.settings)
+  const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   return (
     <Box component='section'>
       <Typography component='h2' variant='h6' sx={{ mb: 1 }}>

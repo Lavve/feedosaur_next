@@ -7,6 +7,7 @@ import type {
   Counts,
   ReadAllResult,
 } from '@/types/articles'
+import type { CleanupSettings } from '@/types/cleanup'
 import type { UserSettings } from '@/types/userSettings'
 import { toQueryString } from '@/utils/articleQuery'
 
@@ -78,3 +79,6 @@ export const sendUndoReadAll = (batch: string) =>
 
 export const sendSettings = (changes: Partial<UserSettings>) =>
   sendJson('PATCH', API_ROUTES.settings, changes)
+
+export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
+  sendJson('PATCH', API_ROUTES.cleanupSettings, changes)

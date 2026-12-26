@@ -8,7 +8,7 @@
 - [x] Add feeds, import OPML
 - [x] Article list: read, save, undo, keyboard shortcuts
 - [x] Support for more languages. English only for now
-- [ ] Remove old articles that nobody has saved
+- [x] Remove old articles that nobody has saved
 - [ ] First deploy to an LXC
 - [ ] Edit and remove feeds. Feed health is shown in the list already
 - [ ] Filters

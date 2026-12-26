@@ -1,3 +1,4 @@
+import { FORGET_REMOVED_AFTER_MS } from '@/constants/cleanup'
 import { getDb } from '@/lib/db/client'
 import type { ArticleDraft } from '@/types/feeds'
 
@@ -82,5 +83,9 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
       changedArticles++
     }
   }
+  // Those that the feed still lists have just been marked as seen above
+  db.prepare(
+    'DELETE FROM removed_articles WHERE feed_id = ? AND last_seen_at < ?'
+  ).run(feedId, now - FORGET_REMOVED_AFTER_MS)
   return { newArticles, changedArticles }
 }

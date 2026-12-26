@@ -12,6 +12,7 @@ export const ROUTES = {
 export const API_ROUTES = {
   counts: '/api/counts',
   settings: '/api/settings',
+  cleanupSettings: '/api/settings/cleanup',
   articles: '/api/articles',
   article: (id: number) => `/api/articles/${id}`,
   articleContents: '/api/articles/content',

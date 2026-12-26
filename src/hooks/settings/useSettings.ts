@@ -1,20 +1,21 @@
 import { useTranslations } from 'next-intl'
 import { useSnackbar } from 'notistack'
 import { useState } from 'react'
-import { sendSettings } from '@/lib/api/client'
-import type { UserSettings } from '@/types/userSettings'
 
 /** Saves every change at once, and takes it back if the server cannot. */
-export const useSettings = (initialSettings: UserSettings) => {
+export const useSettings = <T extends object>(
+  initialSettings: T,
+  send: (changes: Partial<T>) => Promise<unknown>
+) => {
   const t = useTranslations('settings')
   const { enqueueSnackbar } = useSnackbar()
   const [settings, setSettings] = useState(initialSettings)
 
-  const changeSettings = async (changes: Partial<UserSettings>) => {
+  const changeSettings = async (changes: Partial<T>) => {
     const previous = settings
     setSettings({ ...settings, ...changes })
     try {
-      await sendSettings(changes)
+      await send(changes)
     } catch {
       setSettings(previous)
       enqueueSnackbar(t('saveFailed'), { variant: 'error' })

@@ -163,6 +163,12 @@
     "oldestFirst": "Oldest first",
     "language": "Language",
     "browserLanguage": "Same as the browser",
+    "cleanup": "Clean-up",
+    "cleanupHelp": "Old articles are removed once a day, for everyone on this server. Saved articles are never removed.",
+    "removeRead": "Remove read articles after",
+    "removeUnread": "Remove unread articles after",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "never": "Never",
     "saveFailed": "Could not save the setting"
   },
   "time": {

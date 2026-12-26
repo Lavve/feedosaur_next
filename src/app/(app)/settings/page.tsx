@@ -4,9 +4,11 @@ import ShortcutList from '@/components/articles/ShortcutList'
 import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import CleanupSettings from '@/components/settings/CleanupSettings'
 import ReadingSettings from '@/components/settings/ReadingSettings'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getCleanupSettings } from '@/lib/db/cleanup'
 import { getUserSettings } from '@/lib/db/userSettings'
 
 export const generateMetadata = createPageTitle('settings.title')
@@ -28,6 +30,9 @@ const SettingsPage = async () => {
         <SignOutButton />
       </Box>
       <ReadingSettings settings={getUserSettings(user.id)} />
+      {user.role === 'admin' && (
+        <CleanupSettings settings={getCleanupSettings()} />
+      )}
       <Typography component='h2' variant='h6'>
         {tShortcuts('title')}
       </Typography>

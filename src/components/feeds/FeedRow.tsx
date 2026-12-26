@@ -42,7 +42,7 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
           })
         }
         disableGutters
-        sx={{ minHeight: 48, gap: 2 }}
+        sx={{ minHeight: 48, gap: 2, px: 1 }}
       >
         <ListItemText
           primary={subscription.title}
