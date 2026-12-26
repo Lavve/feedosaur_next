@@ -4,9 +4,10 @@
 
 - [x] Project setup, database and theme
 - [x] Sign-in
-- [ ] Worker: fetch and parse feeds
+- [x] Worker: fetch and parse feeds
 - [ ] Add feeds, import OPML
 - [ ] Article list: read, save, undo, keyboard shortcuts
+- [ ] Remove old articles that nobody has saved
 - [ ] First deploy to an LXC
 - [ ] Edit feeds, feed health
 - [ ] Filters
@@ -23,6 +24,8 @@
 
 ## Later
 
+- [ ] Tests that run with every change, with the odd feeds from development
+- [ ] Warn in the app when the worker is not running
 - [ ] Fine-tune the colors
 - [ ] Find duplicates across feeds
 - [ ] Logo and icon

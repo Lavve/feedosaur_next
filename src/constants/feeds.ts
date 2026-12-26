@@ -1,0 +1,34 @@
+const MINUTE_MS = 60 * 1000
+const HOUR_MS = 60 * MINUTE_MS
+const DAY_MS = 24 * HOUR_MS
+
+export const FETCH_TIMEOUT_MS = 20_000
+export const FETCH_MAX_BYTES = 10 * 1024 * 1024
+export const FETCH_MAX_REDIRECTS = 5
+export const MAX_ARTICLES_PER_FETCH = 500
+
+/** How often the worker looks for feeds that are due. */
+export const WORKER_POLL_MS = 15_000
+export const WORKER_CONCURRENCY = 5
+export const WORKER_HEARTBEAT_MS = 5 * MINUTE_MS
+
+/** Automatic interval: the more a feed publishes in a week, the more often. */
+export const AUTO_INTERVALS = [
+  { minPerWeek: 35, intervalMs: 15 * MINUTE_MS },
+  { minPerWeek: 3, intervalMs: 30 * MINUTE_MS },
+  { minPerWeek: 1, intervalMs: HOUR_MS },
+  { minPerWeek: 0, intervalMs: 3 * HOUR_MS },
+] as const
+export const AUTO_INTERVAL_WINDOW_MS = 7 * DAY_MS
+
+/** A failing feed is tried less and less often, but at least once a day. */
+export const ERROR_BASE_INTERVAL_MS = 15 * MINUTE_MS
+export const MAX_INTERVAL_MS = DAY_MS
+
+/** Embedded players that are allowed in articles. */
+export const ALLOWED_IFRAME_HOSTS = [
+  'www.youtube.com',
+  'www.youtube-nocookie.com',
+  'youtube.com',
+  'player.vimeo.com',
+]

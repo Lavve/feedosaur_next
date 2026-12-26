@@ -18,11 +18,26 @@ Open http://localhost:3200. The database is created in `data/` on the first star
 
 Create that account before you make the app reachable from the internet: the first visitor becomes the administrator.
 
+The worker fetches the feeds and runs beside the app, in its own terminal:
+
+```sh
+pnpm worker
+```
+
+To see how a feed is read, without saving anything:
+
+```sh
+pnpm feed:check "https://example.com/feed"
+```
+
 ## Configuration
+
+In development, put these in `.env.local`. In production, both the app and the worker need them.
 
 | Variable | Description |
 | --- | --- |
 | `DATA_DIR` | Folder for the database and its backups. Required in production, `./data` in development. |
+| `ALLOWED_PRIVATE_HOSTS` | Hosts on your own network that feeds may be fetched from, separated by commas, such as `rss-bridge.lan,192.0.2.10`. All other private addresses are blocked. |
 
 ## Forgotten password
 

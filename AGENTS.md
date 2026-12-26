@@ -15,8 +15,8 @@ Mutations use Server Actions; data is read in Server Components. External tools 
 
 ## Architecture
 
-- **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down.
-- **Pipeline**: every fetched article passes the same steps: parse, sanitize, thumbnail, filter, save. A new feature is a new step.
+- **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down. Code in `src/worker/`, bundled to `dist/worker.cjs`, so nothing it imports may depend on Next.js.
+- **Pipeline**: every fetched article passes the same steps: parse, sanitize, title, image, fingerprint, save. A new feature is a new `ArticleStep` in `src/lib/feeds/pipeline.ts`.
 - **Extension points**: sources, article processing, filter conditions and actions, article buttons. Built-in features use the same points as plugins. A plugin is a folder in the repo, included at build time.
 - **Article search** will be a bundled plugin. Finding feeds and settings is part of the core.
 
@@ -27,6 +27,7 @@ Mutations use Server Actions; data is read in Server Components. External tools 
 - Never change a migration that has been applied; add a new file (`0002_name.sql`). They run at startup, and the database is backed up first.
 - Feeds and articles are shared. Everything else belongs to a user: always filter on `user_id`.
 - `hide` and `mark_read` filters are read from `filter_matches` and never written to `article_states`. The user's own choice always wins.
+- An article counts as unread from the start when `sort_at >= subscriptions.unread_from`.
 - Saved articles are never removed by cleanup or by an unsubscribe.
 - User settings are JSON with defaults in code. Text size is stored on the device.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.
@@ -46,7 +47,8 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Pages call `requireUser()` from `src/lib/auth/session.ts`. Server Actions and API routes call `getCurrentUser()` and handle `null` themselves.
 - Check access in every Server Action and API route; never trust the client.
 - Feed HTML is untrusted: sanitize it before it is saved.
-- The server fetches addresses that users enter: block private networks unless the admin has allowed the host.
+- The server fetches addresses that users enter: always use `feedAgent` and `assertAllowedUrl` from `src/lib/feeds/network.ts`, which block private networks. `ALLOWED_PRIVATE_HOSTS` lists the exceptions.
+- Errors shown to users are a `FeedError`, with a reason that anyone can understand.
 - No personal domains, IP addresses or keys in the repo.
 
 ## Code style
@@ -77,6 +79,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 | Types | `src/types/*.ts`, props in `components.ts` |
 | Constants | `src/constants/` |
 | Database access | `src/lib/db/<domain>.ts`, with `getDb()` from `src/lib/db/client.ts` |
+| Fetching and reading feeds | `src/lib/feeds/` |
 | Pure functions | `src/utils/` |
 
 ## Way of working

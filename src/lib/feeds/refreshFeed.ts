@@ -1,0 +1,44 @@
+import { saveArticles } from '@/lib/db/articles'
+import { transaction } from '@/lib/db/client'
+import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
+import { toFeedError } from '@/lib/feeds/errors'
+import { fetchFeed } from '@/lib/feeds/fetchFeed'
+import { parseFeed } from '@/lib/feeds/parseFeed'
+import { createArticles } from '@/lib/feeds/pipeline'
+import type { FeedToFetch, RefreshResult } from '@/types/feeds'
+import { resolveUrl } from '@/utils/urls'
+
+const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
+  const result = await fetchFeed(feed.url, feed)
+  if (result.status === 'unchanged') {
+    saveFeedSuccess(feed.id, null)
+    return { newArticles: 0, changedArticles: 0, unchanged: true }
+  }
+  const parsed = parseFeed(result.body)
+  const articles = createArticles(parsed, result.finalUrl)
+  return transaction(() => {
+    const saved = saveArticles(feed.id, articles)
+    saveFeedSuccess(feed.id, {
+      title: parsed.title,
+      siteUrl: resolveUrl(parsed.siteUrl, result.finalUrl),
+      iconUrl: resolveUrl(parsed.iconUrl, result.finalUrl),
+      etag: result.etag,
+      lastModified: result.lastModified,
+    })
+    return { ...saved, unchanged: false }
+  })
+}
+
+/** Fetches one feed and saves the result. Throws a FeedError after saving it. */
+export const refreshFeed = async (feed: FeedToFetch) => {
+  try {
+    return await fetchAndSave(feed)
+  } catch (cause) {
+    const error = toFeedError(cause)
+    if (error.code === 'unknown') {
+      console.error(`Unexpected error for ${feed.url}`, cause)
+    }
+    saveFeedError(feed.id, feed.errorCount + 1, error)
+    throw error
+  }
+}

@@ -1,0 +1,79 @@
+import { getDb } from '@/lib/db/client'
+import type { ArticleDraft } from '@/types/feeds'
+
+/** Must run in a transaction: a feed is saved as a whole or not at all. */
+export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
+  const db = getDb()
+  const now = Date.now()
+  const markRemovedAsSeen = db.prepare(
+    `UPDATE removed_articles SET last_seen_at = ?
+     WHERE feed_id = ? AND guid = ?`
+  )
+  const find = db.prepare(
+    `SELECT id, url, title, author, content_html, image_url
+     FROM articles WHERE feed_id = ? AND guid = ?`
+  )
+  const insert = db.prepare(
+    `INSERT INTO articles
+       (feed_id, guid, url, title, author, content_html, image_url,
+        published_at, sort_at, first_seen_at, fingerprint, raw)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  )
+  const update = db.prepare(
+    `UPDATE articles SET
+       url = ?, title = ?, author = ?, content_html = ?, image_url = ?,
+       fingerprint = ?, raw = ?, updated_at = ?
+     WHERE id = ?`
+  )
+
+  let newArticles = 0
+  let changedArticles = 0
+  for (const article of articles) {
+    const { guid, url, title, author, contentHtml, imageUrl } = article
+    if (markRemovedAsSeen.run(now, feedId, guid).changes > 0) {
+      continue
+    }
+    const existing = find.get(feedId, guid)
+    if (!existing) {
+      const { publishedAt } = article
+      const sortAt = publishedAt && publishedAt <= now ? publishedAt : now
+      insert.run(
+        feedId,
+        guid,
+        url,
+        title,
+        author,
+        contentHtml,
+        imageUrl,
+        publishedAt,
+        sortAt,
+        now,
+        article.fingerprint,
+        article.raw
+      )
+      newArticles++
+      continue
+    }
+    if (
+      existing.url !== url ||
+      existing.title !== title ||
+      existing.author !== author ||
+      existing.content_html !== contentHtml ||
+      existing.image_url !== imageUrl
+    ) {
+      update.run(
+        url,
+        title,
+        author,
+        contentHtml,
+        imageUrl,
+        article.fingerprint,
+        article.raw,
+        now,
+        Number(existing.id)
+      )
+      changedArticles++
+    }
+  }
+  return { newArticles, changedArticles }
+}
