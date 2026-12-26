@@ -48,6 +48,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Pages call `requireUser()` from `src/lib/auth/session.ts`. Server Actions and API routes call `getCurrentUser()` and handle `null` themselves.
 - Check access in every Server Action and API route; never trust the client.
 - Feed HTML is untrusted: sanitize it before it is saved.
+- Links to other sites always have `rel='noopener noreferrer'`, and no tracking parameters: use `resolveLink()`.
 - The server fetches addresses that users enter: always use `feedAgent` and `assertAllowedUrl` from `src/lib/feeds/network.ts`, which block private networks. `ALLOWED_PRIVATE_HOSTS` lists the exceptions.
 - Errors shown to users are a `FeedError`, with a reason that anyone can understand.
 - No personal domains, IP addresses or keys in the repo.

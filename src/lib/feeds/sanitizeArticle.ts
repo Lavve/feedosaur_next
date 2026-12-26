@@ -1,6 +1,6 @@
 import sanitizeHtml, { type Attributes } from 'sanitize-html'
 import { ALLOWED_IFRAME_HOSTS } from '@/constants/feeds'
-import { resolveUrl } from '@/utils/urls'
+import { resolveLink, resolveUrl } from '@/utils/urls'
 
 const TRACKING_PIXEL_MAX_PX = 2
 
@@ -62,7 +62,7 @@ export const sanitizeArticle = (html: string, baseUrl: string) =>
       a: (tagName, { href, title }) => ({
         tagName,
         attribs: keep({
-          href: href?.startsWith('mailto:') ? href : resolveUrl(href, baseUrl),
+          href: href?.startsWith('mailto:') ? href : resolveLink(href, baseUrl),
           title,
           target: '_blank',
           rel: 'noopener noreferrer',

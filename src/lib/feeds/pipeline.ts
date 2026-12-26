@@ -9,7 +9,7 @@ import type {
   PipelineContext,
 } from '@/types/feeds'
 import { toPlainText, truncate } from '@/utils/text'
-import { getComparableUrl, resolveUrl } from '@/utils/urls'
+import { getComparableUrl, removeTracking, resolveUrl } from '@/utils/urls'
 
 const MAX_RAW_LENGTH = 200_000
 const MAX_TITLE_FROM_TEXT = 80
@@ -20,11 +20,12 @@ const createDraft = (item: ParsedItem, baseUrl: string): ArticleDraft => {
   const url = resolveUrl(item.url, baseUrl)
   const raw = JSON.stringify(item.raw)
   return {
+    // The untouched address: without an id, a change would make the article new
     guid:
       item.guid?.trim() ||
       url ||
       hash([item.title, item.publishedAt, item.html].join('\n')),
-    url,
+    url: url && removeTracking(url),
     title: item.title ?? '',
     author: item.author,
     contentHtml: item.html,
