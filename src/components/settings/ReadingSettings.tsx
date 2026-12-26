@@ -6,9 +6,7 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material'
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import LanguageSetting from '@/components/settings/LanguageSetting'
 import SettingRow from '@/components/settings/SettingRow'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
@@ -17,7 +15,6 @@ import type { ReadingSettingsProps } from '@/types/components'
 
 const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
-  const router = useRouter()
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   return (
     <Stack component='section' sx={{ gap: 2 }}>
@@ -42,14 +39,6 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
       <UnreadDaysSetting
         value={settings.newFeedUnreadDays}
         onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
-      />
-      <LanguageSetting
-        value={settings.language}
-        onChange={async language => {
-          await changeSettings({ language })
-          // The texts come from the server
-          router.refresh()
-        }}
       />
     </Stack>
   )

@@ -1,13 +1,18 @@
 import { Box, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 import TextSizeSlider from '@/components/settings/TextSizeSlider'
 import { TEXT_SIZE_LIMITS } from '@/constants/textSize'
+import { TEXT_SIZE_VARIABLE } from '@/constants/theme'
 import { useTextSize } from '@/hooks/settings/useTextSize'
 import type { TextSizeSettingsProps } from '@/types/components'
+import { getTextSizeStyle } from '@/utils/textSize'
 
 const TextSizeSettings = (props: TextSizeSettingsProps) => {
   const t = useTranslations('settings')
   const { textSize, saveTextSize } = useTextSize(props.textSize)
+  const [exampleSize, setExampleSize] = useState(textSize.article)
+  const example = getTextSizeStyle({ ...textSize, article: exampleSize })
   return (
     <Stack sx={{ gap: 1 }}>
       <TextSizeSlider
@@ -20,10 +25,12 @@ const TextSizeSettings = (props: TextSizeSettingsProps) => {
         label={t('articleTextSize')}
         limits={TEXT_SIZE_LIMITS.article}
         value={textSize.article}
+        onDrag={setExampleSize}
         onSave={article => saveTextSize({ article })}
       />
       <Box
         className='article-text'
+        style={{ fontSize: example[TEXT_SIZE_VARIABLE] }}
         sx={{ p: 2, borderRadius: 1, backgroundColor: 'background.paper' }}
       >
         <p>{t('textSizeExample')}</p>

@@ -237,6 +237,7 @@ export type ThemeModeSyncProps = {
 }
 
 export type AppearanceSettingsProps = {
+  settings: UserSettings
   textSize: TextSize
 }
 
@@ -269,6 +270,8 @@ export type TextSizeSliderProps = {
   label: string
   limits: { min: number; max: number }
   value: number
+  /** While the handle is dragged. */
+  onDrag?: (size: number) => void
   onSave: (size: number) => void
 }
 

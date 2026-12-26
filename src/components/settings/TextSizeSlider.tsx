@@ -7,6 +7,7 @@ const TextSizeSlider = ({
   label,
   limits,
   value,
+  onDrag,
   onSave,
 }: TextSizeSliderProps) => {
   const t = useTranslations('settings')
@@ -29,7 +30,10 @@ const TextSizeSlider = ({
           min={limits.min}
           max={limits.max}
           value={shown}
-          onChange={(_event, size) => setShown(Number(size))}
+          onChange={(_event, size) => {
+            setShown(Number(size))
+            onDrag?.(Number(size))
+          }}
           onChangeCommitted={(_event, size) => onSave(Number(size))}
         />
       </Box>

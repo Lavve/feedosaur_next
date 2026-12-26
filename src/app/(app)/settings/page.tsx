@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material'
+import { Box, Divider, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
@@ -16,6 +16,7 @@ export const generateMetadata = createPageTitle('settings.title')
 
 const SettingsPage = async () => {
   const user = await requireUser()
+  const settings = getUserSettings(user.id)
   const t = await getTranslations('settings')
 
   return (
@@ -30,10 +31,15 @@ const SettingsPage = async () => {
         </Box>
         <SignOutButton />
       </Box>
-      <AppearanceSettings textSize={await getTextSize()} />
-      <ReadingSettings settings={getUserSettings(user.id)} />
+      <Divider sx={{ my: 2 }} />
+      <AppearanceSettings settings={settings} textSize={await getTextSize()} />
+      <Divider sx={{ my: 2 }} />
+      <ReadingSettings settings={settings} />
       {user.role === 'admin' && (
-        <CleanupSettings settings={getCleanupSettings()} />
+        <>
+          <Divider sx={{ my: 2 }} />
+          <CleanupSettings settings={getCleanupSettings()} />
+        </>
       )}
     </PageContent>
   )
