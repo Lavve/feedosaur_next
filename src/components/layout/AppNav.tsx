@@ -44,7 +44,9 @@ const AppNav = () => {
       count: 0,
     },
   ]
-  const current = items.findLast(({ href }) => pathname.startsWith(href))
+  // Filters are reached from the feeds
+  const section = pathname.startsWith(ROUTES.filters) ? ROUTES.feeds : pathname
+  const current = items.findLast(({ href }) => section.startsWith(href))
   return (
     <BottomNavigation
       component='nav'

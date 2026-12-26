@@ -6,6 +6,7 @@ import StarBorder from '@mui/icons-material/StarBorder'
 import { Box, Button, Skeleton, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleLeadImage from '@/components/articles/ArticleLeadImage'
+import CreateFilterButton from '@/components/filters/CreateFilterButton'
 import type { ArticleBodyProps } from '@/types/components'
 
 const HAS_MEDIA = /<(?:iframe|img|video)\b/
@@ -69,6 +70,7 @@ const ArticleBody = ({
         >
           {t(isRead ? 'markUnread' : 'markRead')}
         </Button>
+        <CreateFilterButton from='article' id={article.id} />
       </Stack>
     </Box>
   )

@@ -1,0 +1,57 @@
+import {
+  FILTER_ACTIONS,
+  FILTER_FIELDS,
+  FILTER_MAX_CONDITIONS,
+  FILTER_MAX_VALUE_LENGTH,
+  FILTER_OPERATORS,
+} from '@/constants/filters'
+import type { FilterCondition, FilterDraft } from '@/types/filters'
+
+const isOneOf = <T extends string>(
+  values: readonly T[],
+  value: unknown
+): value is T => values.some(item => item === value)
+
+const parseCondition = (value: unknown): FilterCondition | null => {
+  if (typeof value !== 'object' || value === null) {
+    return null
+  }
+  const { field, op, value: text } = value as Record<string, unknown>
+  return isOneOf(FILTER_FIELDS, field) &&
+    isOneOf(FILTER_OPERATORS, op) &&
+    typeof text === 'string' &&
+    text.trim() !== '' &&
+    text.length <= FILTER_MAX_VALUE_LENGTH
+    ? { field, op, value: text.trim() }
+    : null
+}
+
+/** Returns null unless every part is valid. */
+export const parseFilterDraft = (body: unknown): FilterDraft | null => {
+  if (typeof body !== 'object' || body === null) {
+    return null
+  }
+  const { subscriptionId, match, conditions, action } = body as Record<
+    string,
+    unknown
+  >
+  if (
+    !(subscriptionId === null || Number.isSafeInteger(subscriptionId)) ||
+    !isOneOf(['all', 'any'], match) ||
+    !isOneOf(FILTER_ACTIONS, action) ||
+    !Array.isArray(conditions) ||
+    conditions.length === 0 ||
+    conditions.length > FILTER_MAX_CONDITIONS
+  ) {
+    return null
+  }
+  const parsed = conditions.map(parseCondition)
+  return parsed.every(condition => condition !== null)
+    ? {
+        subscriptionId: subscriptionId as number | null,
+        match,
+        conditions: parsed,
+        action,
+      }
+    : null
+}

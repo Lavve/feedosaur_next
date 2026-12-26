@@ -4,6 +4,7 @@ import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { IS_UNREAD, IS_VISIBLE, JOIN_STATE } from '@/lib/db/articleSql'
 import { getOrCreateCategory, removeEmptyCategories } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
+import { filterFeedForUser } from '@/lib/db/filterMatches'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type {
   FeedStatus,
@@ -76,6 +77,7 @@ export const addSubscription = (
     getUnreadFrom(userId),
     now
   )
+  filterFeedForUser(feedId, userId)
   fetchSoon(feedId)
   return feedId
 }
@@ -293,6 +295,7 @@ export const moveSubscription = (
     `UPDATE subscriptions SET feed_id = ?, unread_from = ?
      WHERE user_id = ? AND id = ?`
   ).run(newFeedId, getUnreadFrom(userId), userId, subscriptionId)
+  filterFeedForUser(newFeedId, userId)
   fetchSoon(newFeedId)
   removeAbandonedFeeds()
   return true

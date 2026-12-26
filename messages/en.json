@@ -174,6 +174,60 @@
     "http_server": "The site has a problem ({status})",
     "http_other": "The site answered with an error ({status})"
   },
+  "filters": {
+    "title": "Filters",
+    "newTitle": "New filter",
+    "editTitle": "Edit filter",
+    "create": "New",
+    "createFrom": "Create filter",
+    "empty": "No filters yet. A filter can hide articles, mark them as read or save them, as soon as they come in.",
+    "feed": "Feed",
+    "allFeeds": "All feeds",
+    "field": "Look in",
+    "operator": "Condition",
+    "value": "Text",
+    "fields": {
+      "title": "Title",
+      "text": "Text",
+      "author": "Author",
+      "url": "Link"
+    },
+    "operators": {
+      "contains": "contains",
+      "word": "contains the word",
+      "not_contains": "does not contain",
+      "equals": "is exactly"
+    },
+    "actions": {
+      "hide": "Hide",
+      "mark_read": "Mark read",
+      "save": "Save"
+    },
+    "condition": "{field} {operator} “{value}”",
+    "details": "{action} · {feed} · {count, plural, one {# article} other {# articles}}",
+    "isOn": "On: {filter}",
+    "addCondition": "Add condition",
+    "removeCondition": "Remove condition",
+    "match": "How many conditions must be met",
+    "matchAll": "All",
+    "matchAny": "Any",
+    "action": "What to do",
+    "previewHelp": "Write something to see which articles it matches.",
+    "matches": "Matches {count, number} of {total, plural, one {# article} other {# articles}}",
+    "andMore": "and {count, number} more",
+    "save": "Save filter",
+    "savedDone": "The filter is on and matches {count, plural, one {# article} other {# articles}}",
+    "delete": "Delete filter",
+    "deleteTitle": "Delete this filter?",
+    "deleteText": "Articles that it has hidden come back. Articles that it has saved stay saved.",
+    "settingsHelp": "Hide, mark as read or save articles automatically.",
+    "showAll": "Show filters",
+    "errors": {
+      "invalid": "Fill in every condition",
+      "feedNotFound": "The feed was not found",
+      "notFound": "The filter was not found"
+    }
+  },
   "settings": {
     "title": "Settings",
     "reading": "Reading",

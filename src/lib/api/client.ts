@@ -9,6 +9,7 @@ import type {
 } from '@/types/articles'
 import type { CleanupSettings } from '@/types/cleanup'
 import type { FetchStatus } from '@/types/feeds'
+import type { FilterDraft, FilterPreview } from '@/types/filters'
 import type { UserSettings } from '@/types/userSettings'
 import { toQueryString } from '@/utils/articleQuery'
 
@@ -89,3 +90,19 @@ export const sendSettings = (changes: Partial<UserSettings>) =>
 
 export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
   sendJson('PATCH', API_ROUTES.cleanupSettings, changes)
+
+export const sendFilterEnabled = (id: number, isEnabled: boolean) =>
+  sendJson('PATCH', API_ROUTES.filter(id), { isEnabled })
+
+export const fetchFilterPreview = async (
+  draft: FilterDraft,
+  signal: AbortSignal
+): Promise<FilterPreview> => {
+  const response = await request(API_ROUTES.filterPreview, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(draft),
+    signal,
+  })
+  return response.json()
+}

@@ -8,6 +8,9 @@ type TitleKey =
   | 'feeds.addFeed'
   | 'feeds.editFeed'
   | 'feeds.importTitle'
+  | 'filters.title'
+  | 'filters.newTitle'
+  | 'filters.editTitle'
   | 'nav.saved'
   | 'settings.title'
 

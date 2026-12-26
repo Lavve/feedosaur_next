@@ -1,16 +1,15 @@
 import { useSnackbar } from 'notistack'
 import { useState, useTransition } from 'react'
-import { removeFeed } from '@/app/(app)/feeds/actions'
 
-/** Asks first, since the articles cannot be brought back. */
-export const useRemoveFeed = (subscriptionId: number) => {
+/** Asks first. The action leaves the page, and returns only if it fails. */
+export const useConfirm = (action: () => Promise<{ error: string }>) => {
   const { enqueueSnackbar } = useSnackbar()
   const [isAsking, setIsAsking] = useState(false)
   const [isPending, startTransition] = useTransition()
 
-  const remove = () =>
+  const confirm = () =>
     startTransition(async () => {
-      const { error } = await removeFeed(subscriptionId)
+      const { error } = await action()
       setIsAsking(false)
       enqueueSnackbar(error, { variant: 'error' })
     })
@@ -20,6 +19,6 @@ export const useRemoveFeed = (subscriptionId: number) => {
     isPending,
     ask: () => setIsAsking(true),
     cancel: () => setIsAsking(false),
-    remove,
+    confirm,
   }
 }

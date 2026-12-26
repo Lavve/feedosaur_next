@@ -13,7 +13,7 @@
 - [x] First deploy to an LXC
 - [x] Edit and remove feeds
 - [ ] Edit categories: name and order
-- [ ] Filters
+- [x] Filters
 - [ ] Settings and profile
 - [x] PWA: installable, share a site to find its feed
 - [ ] Article search, as the first bundled plugin

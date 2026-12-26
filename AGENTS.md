@@ -28,6 +28,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - Never change a migration that has been applied; add a new file (`0002_name.sql`). They run at startup, and the database is backed up first.
 - Feeds and articles are shared. Everything else belongs to a user: always filter on `user_id`.
 - `hide` and `mark_read` filters are read from `filter_matches` and never written to `article_states`. The user's own choice always wins.
+- A filter is tested in one place, `src/lib/filters/createMatcher.ts`, for the preview, for existing articles and for new ones. A new field or operator is added there and in `src/constants/filters.ts`.
 - What a user sees is decided in one place, `src/lib/db/articleSql.ts` (`IS_VISIBLE`, `IS_UNREAD`). Never write that condition again.
 - An article counts as unread from the start when `sort_at >= subscriptions.unread_from`.
 - Saved articles are never removed by cleanup or by an unsubscribe.

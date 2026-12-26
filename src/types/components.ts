@@ -12,6 +12,12 @@ import type {
   SubscriptionDetails,
   SubscriptionGroup,
 } from '@/types/feeds'
+import type {
+  Filter,
+  FilterCondition,
+  FilterDraft,
+  FilterFeed,
+} from '@/types/filters'
 import type { UserSettings } from '@/types/userSettings'
 
 export type ChildrenProps = {
@@ -175,9 +181,11 @@ export type RemoveFeedProps = {
   feed: SubscriptionDetails
 }
 
-export type EditFeedPageProps = SearchParamsProps & {
+export type IdPageProps = {
   params: Promise<{ id: string }>
 }
+
+export type EditFeedPageProps = SearchParamsProps & IdPageProps
 
 export type SearchParamsProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
@@ -202,4 +210,45 @@ export type CleanupSelectProps = {
   choices: readonly (number | null)[]
   value: number | null
   onChange: (days: number | null) => void
+}
+
+export type ConfirmButtonProps = {
+  label: string
+  title: string
+  text: string
+  /** Leaves the page when it works. */
+  action: () => Promise<{ error: string }>
+}
+
+export type FilterRowProps = {
+  filter: Filter
+}
+
+export type RemoveFilterProps = {
+  id: number
+}
+
+export type FilterFormProps = {
+  /** Null for a new filter. */
+  id: number | null
+  draft: FilterDraft
+  feeds: FilterFeed[]
+  returnTo: string
+}
+
+export type ConditionFieldsProps = {
+  condition: FilterCondition
+  onChange: (changes: Partial<FilterCondition>) => void
+  /** Left out for the only condition. */
+  onRemove?: () => void
+}
+
+export type FilterPreviewListProps = {
+  draft: FilterDraft
+  isComplete: boolean
+}
+
+export type CreateFilterButtonProps = {
+  from: 'article' | 'feed'
+  id: number
 }

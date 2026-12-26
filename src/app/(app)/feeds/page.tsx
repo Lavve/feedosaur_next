@@ -6,6 +6,7 @@ import FailingFeeds from '@/components/feeds/FailingFeeds'
 import FeedGroup from '@/components/feeds/FeedGroup'
 import FetchFeeds from '@/components/feeds/FetchFeeds'
 import RefreshWhileWaiting from '@/components/feeds/RefreshWhileWaiting'
+import FiltersButton from '@/components/filters/FiltersButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import NextLink from '@/components/ui/NextLink'
@@ -31,6 +32,7 @@ const FeedsPage = async () => {
         {all.length > 0 && (
           <>
             <FetchFeeds />
+            <FiltersButton />
             <Button component={NextLink} href={ROUTES.importFeeds}>
               {t('import')}
             </Button>

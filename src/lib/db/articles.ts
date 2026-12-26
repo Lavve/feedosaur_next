@@ -1,5 +1,6 @@
 import { FORGET_REMOVED_AFTER_MS } from '@/constants/cleanup'
 import { getDb } from '@/lib/db/client'
+import { filterArticles } from '@/lib/db/filterMatches'
 import type { ArticleDraft } from '@/types/feeds'
 
 /** Must run in a transaction: a feed is saved as a whole or not at all. */
@@ -30,6 +31,8 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
     'UPDATE articles SET published_at = ?, sort_at = ? WHERE id = ?'
   )
 
+  /** New or changed, so the filters must look at them. */
+  const toFilter: number[] = []
   let newArticles = 0
   let changedArticles = 0
   for (const article of articles) {
@@ -41,7 +44,7 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
     if (!existing) {
       const { publishedAt } = article
       const sortAt = publishedAt && publishedAt <= now ? publishedAt : now
-      insert.run(
+      const { lastInsertRowid } = insert.run(
         feedId,
         guid,
         url,
@@ -55,6 +58,7 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
         article.fingerprint,
         article.raw
       )
+      toFilter.push(Number(lastInsertRowid))
       newArticles++
       continue
     }
@@ -80,9 +84,11 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
         now,
         Number(existing.id)
       )
+      toFilter.push(Number(existing.id))
       changedArticles++
     }
   }
+  filterArticles(feedId, toFilter)
   // Those that the feed still lists have just been marked as seen above
   db.prepare(
     'DELETE FROM removed_articles WHERE feed_id = ? AND last_seen_at < ?'
