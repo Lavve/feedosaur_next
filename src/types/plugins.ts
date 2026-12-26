@@ -47,6 +47,47 @@ export type Plugin = {
 
 export type PluginId = (typeof PLUGINS)[number]['id']
 
+/** plugin.json in the repository of a plugin. */
+export type PluginManifest = {
+  name: string
+  description: string
+  version: string
+  settings: Record<string, PluginNumberSetting & { label: string }>
+}
+
+export type InstalledPlugin = {
+  id: number
+  repository: string
+  manifest: PluginManifest
+  revision: number
+  latestVersion: string
+  error: string | null
+}
+
+export type PluginPreview = {
+  repository: string
+  manifest: PluginManifest
+}
+
+export type PluginSearchState = {
+  error?: string
+  preview?: PluginPreview
+}
+
+/** What the app needs to know about a plugin, wherever it comes from. */
+export type PluginInfo = Pick<Plugin, 'id' | 'settings'> & {
+  /** Null = does nothing with articles. */
+  dataVersion: number | null
+}
+
+export type InstalledPluginInfo = Pick<
+  InstalledPlugin,
+  'id' | 'repository' | 'error'
+> & {
+  version: string
+  hasUpdate: boolean
+}
+
 export type PluginComponentProps = {
   article: Article
   /** From articleData.create(). Never null. */
@@ -66,11 +107,13 @@ export type PluginState = {
   settings: PluginSettings
 }
 
-export type ActivePlugin = { id: PluginId; settings: PluginSettings }
+export type ActivePlugin = { id: string; settings: PluginSettings }
 
 export type ManagedPlugin = PluginState & {
-  id: PluginId
+  id: string
   name: string
   description: string
   fields: (PluginNumberSetting & { key: string; label: string })[]
+  /** Null = in src/plugins/. */
+  installed: InstalledPluginInfo | null
 }

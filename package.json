@@ -17,6 +17,7 @@
     "worker": "pnpm worker:build && node --disable-warning=ExperimentalWarning --env-file-if-exists=.env.local dist/worker.cjs",
     "worker:build": "esbuild src/worker/index.ts --bundle --platform=node --target=node22 --outfile=dist/worker.cjs --log-level=warning",
     "feed:check": "pnpm worker check",
+    "plugin:try": "pnpm worker plugin",
     "typecheck": "next typegen && tsc --noEmit",
     "user:password": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/reset-password.mjs",
     "biome:check": "biome check .",
@@ -47,11 +48,13 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@jitl/quickjs-singlefile-cjs-release-sync": "0.32.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/sanitize-html": "^2.16.2",
     "esbuild": "^0.28.2",
+    "quickjs-emscripten-core": "0.32.0",
     "typescript": "^7.1.2"
   }
 }

@@ -1,4 +1,5 @@
-import { List, Typography } from '@mui/material'
+import Add from '@mui/icons-material/Add'
+import { Button, List, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -16,7 +17,11 @@ const PluginsPage = async () => {
   const plugins = await getManagedPlugins()
   return (
     <PageContent>
-      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings} />
+      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings}>
+        <Button href={ROUTES.addPlugin} variant='contained' startIcon={<Add />}>
+          {t('add')}
+        </Button>
+      </PageHeader>
       <Typography variant='body2' color='secondary'>
         {t('help')}
       </Typography>

@@ -13,6 +13,7 @@ import type { FeedToFetch } from '@/types/feeds'
 import { hideCredentials } from '@/utils/urls'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
+import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
 
 const BATCH_SIZE = 1000
@@ -51,6 +52,8 @@ export const runForever = async (signal: AbortSignal) => {
   let nextCleanupCheck = 0
   /** Beside the feeds, which should never have to wait for an icon. */
   let icons: Promise<void> | null = null
+  /** Beside the feeds too, since a plugin can be slow. */
+  let plugins: Promise<void> | null = null
   while (!signal.aborted) {
     let pause = WORKER_POLL_MS
     try {
@@ -59,7 +62,11 @@ export const runForever = async (signal: AbortSignal) => {
         setAppSetting(WORKER_HEARTBEAT_KEY, lastHeartbeat)
       }
       await runDueFeeds(signal)
-      await runPlugins(signal)
+      plugins ??= runPlugins(signal)
+        .catch(error => console.error('The plugins could not be run', error))
+        .finally(() => {
+          plugins = null
+        })
       icons ??= refreshIcons(signal)
         .catch(error => console.error('The icons could not be fetched', error))
         .finally(() => {
@@ -69,6 +76,7 @@ export const runForever = async (signal: AbortSignal) => {
         // Set first, so that an error does not repeat every few seconds
         nextCleanupCheck = Date.now() + CLEANUP_CHECK_MS
         await cleanUpIfDue(signal)
+        await checkForUpdates(signal)
       }
     } catch (error) {
       console.error('Something went wrong, trying again soon', error)
@@ -76,6 +84,6 @@ export const runForever = async (signal: AbortSignal) => {
     }
     await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
-  await icons
+  await Promise.all([icons, plugins])
   console.log('The worker has stopped')
 }

@@ -19,6 +19,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down. Code in `src/worker/`, bundled to `dist/worker.cjs`, so nothing it imports may depend on Next.js.
 - **Pipeline**: every fetched article passes the same steps: parse, sanitize, title, image, fingerprint, save. A new feature is a new `ArticleStep` in `src/lib/feeds/pipeline.ts`.
 - **Plugins**: a folder in `src/plugins/`, included at build time and turned on by an administrator. `CONTRIBUTING.md` describes how to make one. `plugin.ts` and `registry.ts` are used by the worker; what is shown is in `components.ts`. A new place in the UI is a new key in `PluginComponents` and a `<PluginSlot>`. Add extension points when a plugin needs them, not before.
+- **Installed plugins**: come from a repository on GitHub, are kept in `installed_plugins` and are not checked by anyone. Only the worker runs their code, in `src/worker/pluginBox.ts`, where it gets an article and hands back a text. Never run it anywhere else, never give it access to anything without asking the administrator, and treat what it returns as unsafe.
 - What a plugin knows about an article is saved in `plugin_article_data` by `src/worker/plugins.ts`. It must be possible to work out again.
 - An error in a plugin must never stop the app, the worker or another plugin.
 

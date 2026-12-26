@@ -1,4 +1,8 @@
-import type { Plugin, PluginNumberSetting, PluginState } from '@/types/plugins'
+import type {
+  PluginInfo,
+  PluginNumberSetting,
+  PluginState,
+} from '@/types/plugins'
 
 export const isAllowedNumber = (
   value: unknown,
@@ -6,7 +10,7 @@ export const isAllowedNumber = (
 ): value is number =>
   Number.isInteger(value) && Number(value) >= min && Number(value) <= max
 
-const parseSettings = ({ settings = {} }: Plugin, input: unknown) => {
+const parseSettings = ({ settings = {} }: PluginInfo, input: unknown) => {
   if (typeof input !== 'object' || input === null) {
     return null
   }
@@ -20,7 +24,7 @@ const parseSettings = ({ settings = {} }: Plugin, input: unknown) => {
 }
 
 export const parsePluginState = (
-  plugin: Plugin,
+  plugin: PluginInfo,
   { isEnabled, settings }: Record<string, unknown>
 ): Partial<PluginState> | null => {
   if (typeof isEnabled === 'boolean' && settings === undefined) {

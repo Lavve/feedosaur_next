@@ -2,6 +2,7 @@
 
 import { Box, ListItem, Stack, Switch, Typography } from '@mui/material'
 import { useId } from 'react'
+import InstalledPluginStatus from '@/components/plugins/InstalledPluginStatus'
 import NumberSetting from '@/components/settings/NumberSetting'
 import { usePluginSettings } from '@/hooks/plugins/usePluginSettings'
 import type { PluginRowProps } from '@/types/components'
@@ -26,6 +27,12 @@ const PluginRow = ({ plugin }: PluginRowProps) => {
           slotProps={{ input: { 'aria-labelledby': nameId } }}
         />
       </Box>
+      {plugin.installed && (
+        <InstalledPluginStatus
+          name={plugin.name}
+          installed={plugin.installed}
+        />
+      )}
       {isEnabled && plugin.fields.length > 0 && (
         <Stack sx={{ gap: 2, mt: 2 }}>
           {plugin.fields.map(({ key, label, min, max }) => (

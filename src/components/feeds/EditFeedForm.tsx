@@ -16,7 +16,6 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
     formAction,
     isPending,
     values,
-    hasChanges,
     handleChange,
     handleCategoryChange,
   } = useEditFeed(feed)
@@ -72,7 +71,6 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
         type='submit'
         variant='contained'
         loading={isPending}
-        disabled={!hasChanges}
         sx={{ alignSelf: { sm: 'flex-start' } }}
       >
         {t('saveFeed')}

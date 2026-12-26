@@ -2,18 +2,26 @@ import { closeDb } from '@/lib/db/client'
 import { checkFeed } from '@/worker/checkFeed'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
+import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
 import { runDueFeeds, runForever } from '@/worker/run'
+import { tryPlugin } from '@/worker/tryPlugin'
 
 const USAGE = `Usage:
   worker               Fetch feeds until stopped
   worker --once        Fetch the feeds that are due, clean up, then exit
-  worker check <url>   Fetch and read one feed without saving anything`
+  worker check <url>   Fetch and read one feed without saving anything
+  worker plugin <folder> <url>
+                       Try a plugin on a feed without saving anything`
 
 const main = async () => {
-  const [command, url] = process.argv.slice(2)
+  const [command, url, feedUrl] = process.argv.slice(2)
   if (command === 'check' && url) {
     process.exitCode = (await checkFeed(url)) ? 0 : 1
+    return
+  }
+  if (command === 'plugin' && url && feedUrl) {
+    process.exitCode = (await tryPlugin(url, feedUrl)) ? 0 : 1
     return
   }
   if (command && command !== '--once') {
@@ -32,6 +40,7 @@ const main = async () => {
       await runPlugins(controller.signal)
       await refreshIcons(controller.signal)
       await cleanUpIfDue(controller.signal)
+      await checkForUpdates(controller.signal)
     } else {
       await runForever(controller.signal)
     }

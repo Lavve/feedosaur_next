@@ -57,6 +57,10 @@ Feedosaur can be installed as an app, and then opens without the browser around 
 
 Put the app behind a reverse proxy with a certificate first. Android only installs apps over HTTPS, and it keeps your password safe on every phone.
 
+## Plugins
+
+Administrators turn on plugins under **Settings → Plugins**, and can install more from GitHub with **Add**. Plugins from other repositories are not made or checked by us, and we take no responsibility for their quality or what they do. They run in a closed box, where they can read articles but not reach the internet, your files, accounts or passwords. [CONTRIBUTING.md](CONTRIBUTING.md#plugins) describes how to make one.
+
 ## Development
 
 Requires Node.js 22.18 or later and pnpm.

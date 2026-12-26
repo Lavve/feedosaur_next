@@ -49,9 +49,75 @@ A few tips:
 
 ## Plugins
 
-A plugin adds something that not everyone needs. It is a folder in [`src/plugins/`](src/plugins), and administrators turn it on under **Settings → Plugins**. It has the same access as the rest of the app, so plugins come with a pull request and cannot be installed from the app.
+A plugin adds something that not everyone needs. Administrators turn it on under **Settings → Plugins**. There are two ways to make one:
 
-Look at [`reading-time`](src/plugins/reading-time) for one that is finished. This is how to make a small one, which shows how many links an article has:
+| | In your own repository | In this repository |
+| --- | --- | --- |
+| How others get it | They paste the address of your repository | It comes with Feedosaur |
+| Who checks it | Nobody. Users have to trust you | We test it, and accept or decline your pull request |
+| What it can do | Show a text with each article | The same as the rest of the app, with components of its own |
+| What it can reach | The article | Everything |
+| Language | JavaScript, in one file | TypeScript and React |
+
+Both can show something below the title of an article so far. Open an issue if you need another place, or something else that a plugin cannot do yet.
+
+### In your own repository
+
+The repository must be public and on GitHub, with two files at the top. This plugin shows how many links an article has.
+
+`plugin.json` is what users see before they install it:
+
+```json
+{
+  "apiVersion": 1,
+  "name": "Links",
+  "description": "Shows how many links an article has.",
+  "version": "1.0.0",
+  "settings": {
+    "minimum": {
+      "type": "number",
+      "label": "Fewest links to show",
+      "default": 1,
+      "min": 0,
+      "max": 100
+    }
+  }
+}
+```
+
+`plugin.js` exports a function that gets an article and returns a text, or `null` when there is nothing to show:
+
+```js
+export const articleMeta = ({ html }, settings) => {
+  const count = html?.match(/<a /g)?.length ?? 0
+  if (count < settings.minimum) {
+    return null
+  }
+  return count === 1 ? '1 link' : `${count} links`
+}
+```
+
+- The article has `title`, `url` and `html`. The last two can be `null`.
+- `settings` in `plugin.json` can be left out. Only whole numbers work so far.
+- The text can have 80 characters. It is shown as it is, so HTML does not work.
+- The function runs once for every article, and again when the article, the settings or the plugin changes.
+- The code runs in a closed box with plain JavaScript. There is no `fetch`, `process`, `require`, `document` or `setTimeout`, and it cannot import other files. Put everything in `plugin.js`, with a bundler if you need to.
+- It has one second for an article and 64 MB of memory. After five errors in a row, the plugin is turned off and the administrator sees the last one.
+
+Try it on a feed before you publish it. This needs a copy of this repository, see [Code](#code), and saves nothing:
+
+```sh
+pnpm plugin:try ../my-plugin https://example.com/feed
+```
+
+To publish it:
+
+1. Add the topic `feedosaur-plugin` to the repository, so that [others can find it](https://github.com/topics/feedosaur-plugin).
+2. Change `version` in `plugin.json` when you have something new. Feedosaur looks once a day, and administrators choose when to update. What is in the main branch is what they get.
+
+### In this repository
+
+A plugin is a folder in [`src/plugins/`](src/plugins). Look at [`reading-time`](src/plugins/reading-time) for one that is finished. This is how to make a small one, which shows how many links an article has:
 
 1. Make a folder, `src/plugins/link-count/`. Its name is the id of the plugin and must never change.
 2. Write the texts in `messages/en.json` in that folder. `name` and `description` are shown in the settings:
@@ -107,7 +173,6 @@ Good to know:
 - `plugin.ts` is also used by the worker, so it may not import React, Next.js or MUI.
 - Raise `version` when `create` gives another answer than before. All articles are then done again.
 - Numbers that administrators can change go in `settings`, see `reading-time`.
-- `articleMeta`, below the title, is the only place so far. Open an issue if you need another one, or something else that a plugin cannot do yet.
 - An error in a plugin leaves out what it shows and is written to the log. The rest of the app goes on.
 - Translations are in the folder of the plugin, `messages/sv.json`, and are added to `messages` in `plugin.ts`.
 

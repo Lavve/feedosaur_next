@@ -29,7 +29,9 @@ import type {
 } from '@/types/filters'
 import type {
   ActivePlugin,
+  InstalledPluginInfo,
   ManagedPlugin,
+  PluginPreview,
   PluginSlotName,
 } from '@/types/plugins'
 import type { SettingsGroup, SettingsItem } from '@/types/settingsNav'
@@ -122,6 +124,20 @@ export type SettingsNavItemProps = {
 
 export type PluginRowProps = {
   plugin: ManagedPlugin
+}
+
+export type PluginDetailsProps = {
+  repository: string
+  version: string
+}
+
+export type InstalledPluginProps = {
+  name: string
+  installed: InstalledPluginInfo
+}
+
+export type InstallPluginProps = {
+  preview: PluginPreview
 }
 
 export type NumberSettingProps = {

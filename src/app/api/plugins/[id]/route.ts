@@ -5,15 +5,15 @@ import {
   readJson,
   withUser,
 } from '@/lib/api/withUser'
-import { savePluginState } from '@/lib/db/plugins'
-import { findPlugin } from '@/lib/plugins/findPlugin'
+import { transaction } from '@/lib/db/client'
+import { getAllPlugins, savePluginState } from '@/lib/db/plugins'
 import { parsePluginState } from '@/utils/pluginState'
 
 export const PATCH = withUser<{ id: string }>(async (request, user, params) => {
   if (user.role !== 'admin') {
     return forbidden()
   }
-  const plugin = findPlugin(params.id)
+  const plugin = getAllPlugins().find(({ id }) => id === params.id)
   if (!plugin) {
     return notFound()
   }
@@ -22,6 +22,6 @@ export const PATCH = withUser<{ id: string }>(async (request, user, params) => {
   if (!changes) {
     return badRequest()
   }
-  savePluginState(plugin, changes)
+  transaction(() => savePluginState(plugin, changes))
   return new Response(null, { status: 204 })
 })

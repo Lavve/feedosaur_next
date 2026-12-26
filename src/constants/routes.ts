@@ -9,6 +9,8 @@ export const ROUTES = {
   reading: '/settings/reading',
   cleanup: '/settings/cleanup',
   plugins: '/settings/plugins',
+  addPlugin: '/settings/plugins/add',
+  plugin: (id: number) => `/settings/plugins/${id}`,
   users: '/settings/users',
   newUser: '/settings/users/new',
   editUser: (id: number) => `/settings/users/${id}`,

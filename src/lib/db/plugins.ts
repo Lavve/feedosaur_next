@@ -1,45 +1,86 @@
 import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import { getDb, transaction } from '@/lib/db/client'
+import {
+  getInstalledPlugins,
+  requestNewRevision,
+  saveInstalledError,
+} from '@/lib/db/installedPlugins'
 import { ALL_PLUGINS } from '@/lib/plugins/findPlugin'
 import type {
   ActivePlugin,
   JsonValue,
-  Plugin,
   PluginArticle,
+  PluginInfo,
   PluginState,
 } from '@/types/plugins'
+import { getInstalledKey, toInstalledId } from '@/utils/installedPluginKey'
+import { isAllowedNumber } from '@/utils/pluginState'
 
 const PLUGINS_KEY = 'plugins'
 
 type SavedStates = Record<string, Partial<PluginState> | undefined>
 
+/** The ones in this repository first. */
+export const getAllPlugins = (): PluginInfo[] => [
+  ...ALL_PLUGINS.map(({ id, settings, articleData }) => ({
+    id,
+    settings,
+    dataVersion: articleData?.version ?? null,
+  })),
+  ...getInstalledPlugins().map(({ id, manifest, revision }) => ({
+    id: getInstalledKey(id),
+    settings: manifest.settings,
+    dataVersion: revision,
+  })),
+]
+
 /** Plugins are off until an administrator turns them on. */
-export const getPluginState = ({ id, settings }: Plugin): PluginState => {
+export const getPluginState = ({
+  id,
+  settings,
+}: Pick<PluginInfo, 'id' | 'settings'>): PluginState => {
   const saved = getAppSetting<SavedStates>(PLUGINS_KEY)?.[id]
   return {
     isEnabled: saved?.isEnabled ?? false,
     settings: Object.fromEntries(
       Object.entries(settings ?? {}).map(([key, setting]) => [
         key,
-        saved?.settings?.[key] ?? setting.default,
+        // An update can have changed what is allowed
+        isAllowedNumber(saved?.settings?.[key], setting)
+          ? saved?.settings?.[key]
+          : setting.default,
       ])
     ),
   }
 }
 
 export const savePluginState = (
-  plugin: Plugin,
+  plugin: Pick<PluginInfo, 'id' | 'settings'>,
   changes: Partial<PluginState>
-) =>
-  transaction(() =>
-    setAppSetting(PLUGINS_KEY, {
-      ...getAppSetting<SavedStates>(PLUGINS_KEY),
-      [plugin.id]: { ...getPluginState(plugin), ...changes },
-    })
-  )
+) => {
+  setAppSetting(PLUGINS_KEY, {
+    ...getAppSetting<SavedStates>(PLUGINS_KEY),
+    [plugin.id]: { ...getPluginState(plugin), ...changes },
+  })
+  const installedId = toInstalledId(plugin.id)
+  if (installedId !== null) {
+    if (changes.settings) {
+      requestNewRevision(installedId)
+    }
+    if (changes.isEnabled) {
+      saveInstalledError(installedId, null)
+    }
+  }
+}
+
+export const removePluginState = (id: string) => {
+  const { [id]: _removed, ...others } =
+    getAppSetting<SavedStates>(PLUGINS_KEY) ?? {}
+  setAppSetting(PLUGINS_KEY, others)
+}
 
 const getEnabledPlugins = () =>
-  ALL_PLUGINS.filter(plugin => getPluginState(plugin).isEnabled)
+  getAllPlugins().filter(plugin => getPluginState(plugin).isEnabled)
 
 export const getActivePlugins = (): ActivePlugin[] =>
   getEnabledPlugins().map(plugin => ({
@@ -74,7 +115,7 @@ export const getPluginData = (articleIds: number[]) => {
 type PendingArticle = PluginArticle & { id: number }
 
 export const getPendingArticles = (
-  { id, articleData }: Plugin,
+  { id, dataVersion }: PluginInfo,
   beforeId: number,
   limit: number
 ): PendingArticle[] =>
@@ -94,7 +135,7 @@ export const getPendingArticles = (
     .all({
       plugin: id,
       beforeId,
-      version: articleData?.version ?? 0,
+      version: dataVersion,
       limit,
     })
     .map(row => ({
@@ -105,7 +146,7 @@ export const getPendingArticles = (
     }))
 
 export const savePluginData = (
-  { id, articleData }: Plugin,
+  { id, dataVersion }: PluginInfo,
   results: { articleId: number; value: JsonValue }[]
 ) => {
   const now = Date.now()
@@ -122,7 +163,7 @@ export const savePluginData = (
     for (const { articleId, value } of results) {
       save.run(
         id,
-        articleData?.version ?? 0,
+        dataVersion,
         value === null ? null : JSON.stringify(value),
         now,
         articleId
@@ -137,11 +178,11 @@ export const removeUnknownPluginData = () => {
       `DELETE FROM plugin_article_data
        WHERE plugin NOT IN (SELECT value FROM json_each(?))`
     )
-    .run(JSON.stringify(ALL_PLUGINS.map(({ id }) => id)))
+    .run(JSON.stringify(getAllPlugins().map(({ id }) => id)))
 }
 
 export const getEnabledPluginsWithData = () =>
-  getEnabledPlugins().filter(({ articleData }) => articleData)
+  getEnabledPlugins().filter(({ dataVersion }) => dataVersion !== null)
 
 const PLUGIN_RUN_KEY = 'plugins.requestedAt'
 
