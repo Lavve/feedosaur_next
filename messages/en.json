@@ -297,10 +297,33 @@
   },
   "settings": {
     "title": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeModes": {
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "color": "Color",
+    "colors": {
+      "moss": "Moss",
+      "sage": "Sage",
+      "lichen": "Lichen",
+      "bark": "Bark",
+      "slate": "Slate",
+      "plum": "Plum"
+    },
+    "font": "Font",
+    "appTextSize": "Text size in the app",
+    "articleTextSize": "Text size in articles",
+    "textSizeValue": "{size, number} px",
+    "textSizeExample": "This is how an article looks. Dinosaurs never had to choose a text size, and look how that ended. They ruled the Earth for 165 million years without once asking for larger letters. Then a very large full stop fell from the sky. You have better odds: drag the handle until this is easy to read, even at breakfast and without your glasses.",
+    "textSizeHelp": "Text sizes are only for this device. Everything else follows your account.",
     "reading": "Reading",
     "articleOrder": "Order of articles",
     "newestFirst": "Newest first",
     "oldestFirst": "Oldest first",
+    "unreadInNewFeeds": "Unread when a feed is added",
+    "unreadInNewFeedsDays": "{count, plural, =0 {Nothing} one {Articles from the last day} other {Articles from the last # days}}",
     "language": "Language",
     "browserLanguage": "Same as the browser",
     "cleanup": "Clean-up",
@@ -309,6 +332,7 @@
     "removeUnread": "Remove unread articles after",
     "days": "{count, plural, one {# day} other {# days}}",
     "never": "Never",
+    "saved": "Setting saved",
     "saveFailed": "Could not save the setting"
   },
   "time": {

@@ -1,12 +1,12 @@
 import { createTheme } from '@mui/material/styles'
 import Link from 'next/link'
 import {
-  APP_FONT_FAMILY,
   DARK_COLORS,
+  FONTS,
   LIGHT_COLORS,
   PRIMARY_COLORS,
-  type PrimaryColor,
 } from '@/constants/theme'
+import type { Font, PrimaryColor } from '@/types/theme'
 
 type PrimaryTones = (typeof PRIMARY_COLORS)[PrimaryColor]['dark' | 'light']
 
@@ -24,7 +24,7 @@ const createPalette = (
   divider: colors.DIVIDER,
 })
 
-export const createAppTheme = (primaryColor: PrimaryColor) => {
+export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
   const primary = PRIMARY_COLORS[primaryColor]
   return createTheme({
     cssVariables: { colorSchemeSelector: 'data' },
@@ -34,7 +34,7 @@ export const createAppTheme = (primaryColor: PrimaryColor) => {
     },
     shape: { borderRadius: 10 },
     typography: {
-      fontFamily: APP_FONT_FAMILY,
+      fontFamily: FONTS[font].family,
       h5: { fontWeight: 600 },
       h6: { fontWeight: 600 },
     },

@@ -11,6 +11,8 @@ import {
 type Options = {
   visibleMs?: number
   action?: SnackbarAction
+  /** For what can happen many times in a row. */
+  isOnlyOnce?: boolean
 }
 
 /** Longer texts take longer to read. */
@@ -32,11 +34,15 @@ export const useNotify = () => {
     () => ({
       showInfo: (text: string) =>
         enqueueSnackbar(text, { autoHideDuration: getVisibleTime(text) }),
-      showSuccess: (text: string, { visibleMs, action }: Options = {}) =>
+      showSuccess: (
+        text: string,
+        { visibleMs, action, isOnlyOnce }: Options = {}
+      ) =>
         enqueueSnackbar(text, {
           variant: 'success',
           autoHideDuration: visibleMs ?? getVisibleTime(text),
           action,
+          ...(isOnlyOnce && { key: text, preventDuplicate: true }),
         }),
       showError: (text: string) =>
         enqueueSnackbar(text, {

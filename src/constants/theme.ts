@@ -29,11 +29,31 @@ export const PRIMARY_COLORS = {
   },
 } as const
 
-export type PrimaryColor = keyof typeof PRIMARY_COLORS
+export const THEME_MODES = ['light', 'dark'] as const
 
-export const DEFAULT_PRIMARY_COLOR: PrimaryColor = 'moss'
+/** The names are saved in the database, so a key must never change. */
+export const FONTS = {
+  plex: {
+    name: 'IBM Plex Sans',
+    family: '"IBM Plex Sans Variable", Arial, sans-serif',
+  },
+  inter: { name: 'Inter', family: '"Inter Variable", Arial, sans-serif' },
+  nunito: {
+    name: 'Nunito Sans',
+    family: '"Nunito Sans Variable", Arial, sans-serif',
+  },
+  atkinson: {
+    name: 'Atkinson Hyperlegible',
+    family: '"Atkinson Hyperlegible Next Variable", Arial, sans-serif',
+  },
+  literata: {
+    name: 'Literata',
+    family: '"Literata Variable", Georgia, serif',
+  },
+} as const
 
-export const DEFAULT_THEME_MODE = 'dark'
+/** Used in articleText.css. */
+export const TEXT_SIZE_VARIABLE = '--article-text-size'
 
 /** Neutral, so that only what the user can act on has the primary color. */
 export const DARK_COLORS = {
@@ -59,5 +79,3 @@ export const LIGHT_COLORS = {
   WARNING: '#7A5610',
   SUCCESS: '#4A6343',
 } as const
-
-export const APP_FONT_FAMILY = 'IBM Plex Sans Variable, Arial, sans-serif'

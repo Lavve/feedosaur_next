@@ -1,22 +1,23 @@
 import { Box, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
-import ShortcutList from '@/components/articles/ShortcutList'
 import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import AppearanceSettings from '@/components/settings/AppearanceSettings'
 import CleanupSettings from '@/components/settings/CleanupSettings'
 import ReadingSettings from '@/components/settings/ReadingSettings'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getCleanupSettings } from '@/lib/db/cleanup'
 import { getUserSettings } from '@/lib/db/userSettings'
+import { getTextSize } from '@/lib/theme/getTextSize'
 
 export const generateMetadata = createPageTitle('settings.title')
 
 const SettingsPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('settings')
-  const tShortcuts = await getTranslations('shortcuts')
+
   return (
     <PageContent>
       <PageHeader title={t('title')} />
@@ -29,14 +30,11 @@ const SettingsPage = async () => {
         </Box>
         <SignOutButton />
       </Box>
+      <AppearanceSettings textSize={await getTextSize()} />
       <ReadingSettings settings={getUserSettings(user.id)} />
       {user.role === 'admin' && (
         <CleanupSettings settings={getCleanupSettings()} />
       )}
-      <Typography component='h2' variant='h6'>
-        {tShortcuts('title')}
-      </Typography>
-      <ShortcutList />
     </PageContent>
   )
 }

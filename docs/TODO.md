@@ -22,10 +22,10 @@
 ## Settings
 
 - [x] Order of articles: newest or oldest first
-- [ ] Theme mode and primary color
-- [ ] Font: 4 or 5 to choose from. Load only the chosen one
-- [ ] Text size for the app and for articles, per device
-- [ ] How many days back a new feed counts as unread (3 by default)
+- [x] Theme mode and primary color
+- [x] Font: 4 or 5 to choose from. Load only the chosen one
+- [x] Text size for the app and for articles, per device
+- [x] How many days back a new feed counts as unread (3 by default)
 
 ## Later
 

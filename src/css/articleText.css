@@ -4,6 +4,7 @@
  * paragraphs themselves, where they work however deep the paragraphs are.
  */
 .article-text {
+  font-size: var(--article-text-size);
   line-height: 1.65;
   overflow-wrap: anywhere;
 }

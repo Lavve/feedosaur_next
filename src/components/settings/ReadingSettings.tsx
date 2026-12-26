@@ -1,9 +1,16 @@
 'use client'
 
-import { Box, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import {
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import LanguageSetting from '@/components/settings/LanguageSetting'
+import SettingRow from '@/components/settings/SettingRow'
+import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { LOCALES } from '@/i18n/locales'
 import { sendSettings } from '@/lib/api/client'
@@ -14,20 +21,11 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
   const router = useRouter()
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   return (
-    <Box component='section'>
-      <Typography component='h2' variant='h6' sx={{ mb: 1 }}>
+    <Stack component='section' sx={{ gap: 2 }}>
+      <Typography component='h2' variant='h6'>
         {t('reading')}
       </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 1,
-        }}
-      >
-        <Typography id='article-order'>{t('articleOrder')}</Typography>
+      <SettingRow label={t('articleOrder')} labelId='article-order'>
         <ToggleButtonGroup
           exclusive
           color='primary'
@@ -41,7 +39,11 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           <ToggleButton value='newest'>{t('newestFirst')}</ToggleButton>
           <ToggleButton value='oldest'>{t('oldestFirst')}</ToggleButton>
         </ToggleButtonGroup>
-      </Box>
+      </SettingRow>
+      <UnreadDaysSetting
+        value={settings.newFeedUnreadDays}
+        onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
+      />
       {LOCALES.length > 1 && (
         <LanguageSetting
           value={settings.language}
@@ -52,7 +54,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           }}
         />
       )}
-    </Box>
+    </Stack>
   )
 }
 

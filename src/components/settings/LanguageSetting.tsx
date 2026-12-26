@@ -20,7 +20,6 @@ const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
       onChange={({ target }) =>
         onChange(isLocale(target.value) ? target.value : null)
       }
-      sx={{ mt: 2 }}
     >
       <MenuItem value={BROWSER}>{t('browserLanguage')}</MenuItem>
       {LOCALES.map(locale => (

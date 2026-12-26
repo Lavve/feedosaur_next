@@ -24,6 +24,13 @@ import type {
   FilterDraft,
   FilterPlaces,
 } from '@/types/filters'
+import type {
+  Appearance,
+  Font,
+  PrimaryColor,
+  TextSize,
+  ThemeMode,
+} from '@/types/theme'
 import type { UserSettings } from '@/types/userSettings'
 
 export type ChildrenProps = {
@@ -203,6 +210,55 @@ export type EditFeedPageProps = SearchParamsProps & IdPageProps
 
 export type SearchParamsProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+export type AppearanceProviderProps = ChildrenProps & {
+  initialAppearance: Appearance
+}
+
+export type ThemeModeSyncProps = {
+  mode: Appearance['themeMode']
+}
+
+export type AppearanceSettingsProps = {
+  textSize: TextSize
+}
+
+export type SettingRowProps = ChildrenProps & {
+  label: string
+  /** For aria-labelledby on the choices. */
+  labelId: string
+}
+
+export type ThemeModeSettingProps = {
+  value: Appearance['themeMode']
+  onChange: (mode: ThemeMode) => void
+}
+
+export type PrimaryColorSettingProps = {
+  value: PrimaryColor
+  onChange: (color: PrimaryColor) => void
+}
+
+export type FontSettingProps = {
+  value: Font
+  onChange: (font: Font) => void
+}
+
+export type TextSizeSettingsProps = {
+  textSize: TextSize
+}
+
+export type TextSizeSliderProps = {
+  label: string
+  limits: { min: number; max: number }
+  value: number
+  onSave: (size: number) => void
+}
+
+export type UnreadDaysSettingProps = {
+  value: number
+  onChange: (days: number) => void
 }
 
 export type ReadingSettingsProps = {

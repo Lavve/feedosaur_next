@@ -1,16 +1,15 @@
 'use client'
 
 import { CssBaseline } from '@mui/material'
-import { ThemeProvider } from '@mui/material/styles'
 import { SnackbarProvider } from 'notistack'
-import { DEFAULT_PRIMARY_COLOR, DEFAULT_THEME_MODE } from '@/constants/theme'
-import { createAppTheme } from '@/lib/theme/muiTheme'
-import type { ChildrenProps } from '@/types/components'
+import AppearanceProvider from '@/providers/AppearanceProvider'
+import type { AppearanceProviderProps } from '@/types/components'
 
-const theme = createAppTheme(DEFAULT_PRIMARY_COLOR)
-
-const AppProviders = ({ children }: ChildrenProps) => (
-  <ThemeProvider theme={theme} defaultMode={DEFAULT_THEME_MODE}>
+const AppProviders = ({
+  initialAppearance,
+  children,
+}: AppearanceProviderProps) => (
+  <AppearanceProvider initialAppearance={initialAppearance}>
     <CssBaseline enableColorScheme />
     <SnackbarProvider
       maxSnack={3}
@@ -18,7 +17,7 @@ const AppProviders = ({ children }: ChildrenProps) => (
     >
       {children}
     </SnackbarProvider>
-  </ThemeProvider>
+  </AppearanceProvider>
 )
 
 export default AppProviders

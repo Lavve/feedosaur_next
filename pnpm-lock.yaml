@@ -17,7 +17,19 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.1
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)
+      '@fontsource-variable/atkinson-hyperlegible-next':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/ibm-plex-sans':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/inter':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/literata':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/nunito-sans':
         specifier: ^6.0.0
         version: 6.0.0
       '@mui/icons-material':
@@ -438,8 +450,20 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0':
+    resolution: {integrity: sha512-M9xWukv2Kd9AdsxTAsU7DlKJxhOz2qFlGgrinkBxEWAD/IO0YUWUo3rHmQfWO+YWwPiNgd3YN9NsVs6/+NvN4w==}
+
   '@fontsource-variable/ibm-plex-sans@6.0.0':
     resolution: {integrity: sha512-XuTi4BvcZcSWqGz2nnmUUPUrX86DooWbYVTQ5118aBZ5EesQe+tzPw0si2eKUcDnzDtATSltPiwnAVYzj/RGXQ==}
+
+  '@fontsource-variable/inter@6.0.0':
+    resolution: {integrity: sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==}
+
+  '@fontsource-variable/literata@6.0.0':
+    resolution: {integrity: sha512-GZLyM7sfIe+nwH+hKUim6o6TrlaDVdOoXqdJLbMOYLi6aLzV6SvFVOkQMytdIui5lWvKa4OLf80+NEwdkGkdZw==}
+
+  '@fontsource-variable/nunito-sans@6.0.0':
+    resolution: {integrity: sha512-NW3jao9OF5JsNo1Qw/LzwHKI2tmnYxicfGcikLDb4Ai/+G4HK3i65qIQyhkwxZKK49vkKK6Lk62Fp6iypfvn1Q==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -1890,7 +1914,15 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0': {}
+
   '@fontsource-variable/ibm-plex-sans@6.0.0': {}
+
+  '@fontsource-variable/inter@6.0.0': {}
+
+  '@fontsource-variable/literata@6.0.0': {}
+
+  '@fontsource-variable/nunito-sans@6.0.0': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

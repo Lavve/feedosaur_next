@@ -1,12 +1,23 @@
+import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
+import { NEW_FEED_UNREAD_DAYS } from '@/constants/userSettings'
 import { isLocale } from '@/i18n/locales'
 import type { UserSettings } from '@/types/userSettings'
 
 type Check = (value: unknown) => boolean
 
+const isKeyOf =
+  (choices: object): Check =>
+  value =>
+    typeof value === 'string' && Object.hasOwn(choices, value)
+
 /** A setting can only be saved if it has a check here. */
-const CHECKS: Partial<Record<keyof UserSettings, Check>> = {
+const CHECKS: Record<keyof UserSettings, Check> = {
   language: value => value === null || isLocale(value),
   articleOrder: value => value === 'newest' || value === 'oldest',
+  newFeedUnreadDays: value => NEW_FEED_UNREAD_DAYS.some(days => days === value),
+  themeMode: value => THEME_MODES.some(mode => mode === value),
+  primaryColor: isKeyOf(PRIMARY_COLORS),
+  font: isKeyOf(FONTS),
 }
 
 /** Returns null when a setting is unknown or has a value that is not allowed. */
@@ -16,7 +27,7 @@ export const parseUserSettings = (
   const entries = Object.entries(body)
   const isValid = entries.every(([key, value]) =>
     Object.hasOwn(CHECKS, key)
-      ? CHECKS[key as keyof UserSettings]?.(value)
+      ? CHECKS[key as keyof UserSettings](value)
       : false
   )
   return isValid && entries.length > 0 ? (body as Partial<UserSettings>) : null
