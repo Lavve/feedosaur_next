@@ -27,7 +27,12 @@ const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
             htmlInput: { autoCapitalize: 'none', spellCheck: false },
           }}
         />
-        <Button type='submit' variant='contained' loading={isPending}>
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!address.trim()}
+        >
           {t('find')}
         </Button>
       </Stack>

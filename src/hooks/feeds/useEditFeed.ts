@@ -7,14 +7,19 @@ import {
 import { editFeed } from '@/app/(app)/feeds/actions'
 import type { SubscriptionDetails } from '@/types/feeds'
 
+const getInitialValues = (feed: SubscriptionDetails) => ({
+  title: feed.customTitle ?? '',
+  category: feed.category ?? '',
+  address: feed.url,
+  interval: String(feed.intervalMinutes ?? ''),
+})
+
 export const useEditFeed = (feed: SubscriptionDetails) => {
   const [state, formAction, isPending] = useActionState(editFeed, {})
-  const [values, setValues] = useState({
-    title: feed.customTitle ?? '',
-    category: feed.category ?? '',
-    address: feed.url,
-    interval: String(feed.intervalMinutes ?? ''),
-  })
+  const [values, setValues] = useState(getInitialValues(feed))
+  const hasChanges = Object.entries(getInitialValues(feed)).some(
+    ([name, value]) => values[name as keyof typeof values].trim() !== value
+  )
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setValues(current => ({ ...current, [target.name]: target.value }))
@@ -26,6 +31,7 @@ export const useEditFeed = (feed: SubscriptionDetails) => {
     formAction,
     isPending,
     values,
+    hasChanges,
     handleChange,
     handleCategoryChange,
   }

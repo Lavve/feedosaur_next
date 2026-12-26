@@ -76,6 +76,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Write whole sentences with values and plurals in the message (`{count, plural, …}`); never build a sentence from pieces
 - Dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
 - English is the source. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
+- A button that saves is disabled until something has changed, and a button that sends a form until the required field is filled in. Sign-in and setup are exceptions, since browsers fill them in without telling the page
 - Logs, scripts and code comments are in English and not translated
 - No re-exports or barrel files
 - Run `pnpm biome:check` and `pnpm typecheck` after every change
