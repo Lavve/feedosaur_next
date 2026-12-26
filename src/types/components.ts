@@ -243,6 +243,13 @@ export type ArticleRowProps = {
   onToggleSaved: (article: Article) => void
 }
 
+export type SwipeAreaProps = ChildrenProps & {
+  onSwipeLeft: () => void
+  onSwipeRight: () => void
+  leftIcon: ReactNode
+  rightIcon: ReactNode
+}
+
 export type ArticleBodyProps = {
   article: Article
   /** Undefined until it has been loaded. */
