@@ -25,7 +25,6 @@
 ## Later
 
 - [ ] Swipe an article to mark it as read or save it
-- [ ] Update the numbers on the categories while reading
 - [ ] Tests that run with every change, with the odd feeds from development
 - [ ] Fine-tune the colors
 - [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge

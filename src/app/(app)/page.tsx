@@ -5,8 +5,8 @@ import PageHeader from '@/components/layout/PageHeader'
 import { APP_NAME } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { requireUser } from '@/lib/auth/session'
-import { getArticlePage, getCategoryFilters } from '@/lib/db/articleLists'
-import { getSubscriptionTitle } from '@/lib/db/subscriptions'
+import { getArticlePage } from '@/lib/db/articleLists'
+import { getSubscriptionTitle, hasSubscriptions } from '@/lib/db/subscriptions'
 import type { SearchParamsProps } from '@/types/components'
 import { parseArticleQuery } from '@/utils/articleQuery'
 
@@ -17,7 +17,6 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
   const parsed = parseArticleQuery(await searchParams)
   const query =
     parsed.view === 'saved' ? { ...parsed, view: 'all' as const } : parsed
-  const filters = getCategoryFilters(user.id)
   const feedTitle =
     query.subscriptionId && getSubscriptionTitle(user.id, query.subscriptionId)
   const loadedAt = Date.now()
@@ -25,7 +24,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
     <ArticleList
       // A new list starts from the top, with nothing open
       key={loadedAt}
-      hasFeeds={filters.length > 0}
+      hasFeeds={hasSubscriptions(user.id)}
       query={query}
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
@@ -36,7 +35,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
             backHref={ROUTES.feeds}
           />
         ) : (
-          <CategoryChips filters={filters} query={query} />
+          <CategoryChips query={query} />
         )
       }
     />

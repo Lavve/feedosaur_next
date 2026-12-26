@@ -3,7 +3,7 @@ import type {
   Article,
   ArticlePage,
   ArticleQuery,
-  CategoryFilter,
+  Counts,
 } from '@/types/articles'
 import type { FeedCandidate, Subscription } from '@/types/feeds'
 
@@ -68,8 +68,13 @@ export type FeedCandidateOptionProps = {
   isOnly: boolean
 }
 
-export type AppNavProps = {
-  failingFeeds: number
+export type CountsProviderProps = ChildrenProps & {
+  initialCounts: Counts
+}
+
+export type NavIconProps = ChildrenProps & {
+  count: number
+  isError?: boolean
 }
 
 export type ArticleListProps = {
@@ -112,7 +117,6 @@ export type ArticleImageProps = {
 }
 
 export type CategoryChipsProps = {
-  filters: CategoryFilter[]
   query: ArticleQuery
 }
 

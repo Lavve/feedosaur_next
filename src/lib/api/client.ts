@@ -4,6 +4,7 @@ import type {
   ArticleContents,
   ArticlePage,
   ArticleQuery,
+  Counts,
   ReadAllResult,
 } from '@/types/articles'
 import { toQueryString } from '@/utils/articleQuery'
@@ -55,6 +56,9 @@ export const fetchNewArticleCount = async (
   const response = await request(API_ROUTES.newArticleCount + search)
   return (await response.json()).count
 }
+
+export const fetchCounts = async (): Promise<Counts> =>
+  (await request(API_ROUTES.counts)).json()
 
 export const sendArticleChange = (id: number, change: ArticleChange) =>
   sendJson('PATCH', API_ROUTES.article(id), change)

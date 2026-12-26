@@ -22,10 +22,18 @@ type Condition = {
 
 const COLUMNS = `a.id, a.title, a.url, a.author, a.image_url, a.sort_at,
   COALESCE(s.title, f.title) AS feed_title,
+  s.id AS subscription_id, s.category_id,
   st.saved_at, ${IS_UNREAD} AS is_unread`
 
 const toText = (value: SQLOutputValue) =>
   value === null ? null : String(value)
+
+const getCategory = (row: Record<string, SQLOutputValue>) => {
+  if (row.subscription_id === null) {
+    return null
+  }
+  return row.category_id === null ? 'none' : Number(row.category_id)
+}
 
 const toArticle = (row: Record<string, SQLOutputValue>): Article => ({
   id: Number(row.id),
@@ -33,6 +41,7 @@ const toArticle = (row: Record<string, SQLOutputValue>): Article => ({
   url: toText(row.url),
   author: toText(row.author),
   feedTitle: String(row.feed_title),
+  category: getCategory(row),
   imageUrl: toText(row.image_url),
   sortAt: Number(row.sort_at),
   isRead: row.is_unread !== 1,

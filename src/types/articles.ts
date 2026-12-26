@@ -14,6 +14,8 @@ export type Article = {
   url: string | null
   author: string | null
   feedTitle: string
+  /** Null for a saved article whose feed the user no longer follows. */
+  category: number | 'none' | null
   imageUrl: string | null
   sortAt: number
   isRead: boolean
@@ -44,4 +46,10 @@ export type CategoryFilter = {
   value: number | 'none'
   name: string
   unreadCount: number
+}
+
+export type Counts = {
+  categories: CategoryFilter[]
+  saved: number
+  failingFeeds: number
 }

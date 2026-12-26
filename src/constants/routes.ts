@@ -10,6 +10,7 @@ export const ROUTES = {
 } as const
 
 export const API_ROUTES = {
+  counts: '/api/counts',
   articles: '/api/articles',
   article: (id: number) => `/api/articles/${id}`,
   articleContents: '/api/articles/content',
