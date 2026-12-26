@@ -36,7 +36,7 @@
 - [x] Decide where "Show read articles" and "Mark all as read" belong
 - [x] Swipe an article to mark it as read or save it
 - [ ] Tests that run with every change, with the odd feeds from development
-- [ ] Fine-tune the colors
+- [x] Fine-tune the colors
 - [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds

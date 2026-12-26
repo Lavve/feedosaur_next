@@ -97,7 +97,7 @@ const AppNav = () => {
             '&.Mui-selected': {
               borderColor: 'primary.main',
               backgroundColor:
-                'color-mix(in srgb, var(--mui-palette-primary-main) 14%, transparent)',
+                'color-mix(in srgb, var(--mui-palette-primary-main) 10%, transparent)',
             },
           }}
         />

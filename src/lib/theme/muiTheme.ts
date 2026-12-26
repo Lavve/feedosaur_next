@@ -22,6 +22,12 @@ const createPalette = (
   background: { default: colors.BACKGROUND, paper: colors.SURFACE },
   text: { primary: colors.TEXT, secondary: colors.TEXT_SECONDARY },
   divider: colors.DIVIDER,
+  action: {
+    // The icons of buttons, which are pure white in the dark by default
+    active: colors.ICON,
+    disabled: colors.DISABLED,
+    disabledBackground: colors.DISABLED_BACKGROUND,
+  },
 })
 
 export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {

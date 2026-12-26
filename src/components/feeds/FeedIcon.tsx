@@ -44,6 +44,7 @@ const FeedIcon = ({ src, title, size = 16 }: FeedIconProps) => {
     )
   }
   const tones = getTones(title)
+  const color = `light-dark(${tones.light}, ${tones.dark})`
   return (
     <span
       aria-hidden
@@ -55,8 +56,8 @@ const FeedIcon = ({ src, title, size = 16 }: FeedIconProps) => {
         fontSize: size * 0.65,
         fontWeight: 700,
         lineHeight: 1,
-        color: 'light-dark(#fff, #181818)',
-        backgroundColor: `light-dark(${tones.light}, ${tones.dark})`,
+        color,
+        backgroundColor: `color-mix(in srgb, ${color} 22%, transparent)`,
       }}
     >
       {[...title.trim()][0]?.toUpperCase()}
