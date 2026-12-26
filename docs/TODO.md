@@ -41,5 +41,5 @@
 - [ ] Find duplicates across feeds
 - [x] Logo and icon
 - [ ] Polish the logo
-- [ ] Docker image
+- [x] Docker image
 - [ ] Before the repo goes public: check the history for private data

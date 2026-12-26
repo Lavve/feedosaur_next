@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./db/migrations/**/*'],
   },
+  // Images are shown as they are. The library for it is large, and different for
+  // every kind of processor
+  images: { unoptimized: true },
+  outputFileTracingExcludes: {
+    'next-server': ['./node_modules/.pnpm/{sharp,@img}*/**/*'],
+  },
   async headers() {
     return [
       {

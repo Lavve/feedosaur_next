@@ -35,6 +35,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - Saved articles are never removed by cleanup or by an unsubscribe.
 - Checks on GitHub: `.github/workflows/ci.yml`. Its job must be named `build`, since the rules for `main` refer to it. The rules themselves are set on GitHub; `.github/rulesets/` holds what was imported.
 - Installation and updates: `deploy/`. The server runs a copy of the build in `/opt/feedosaur/current`, so the app may only read files that are in the standalone build.
+- Docker: one container runs both the app and the worker (`docker/start.mjs`), and `.github/workflows/docker.yml` publishes the image from `main`. The last stage of the `Dockerfile` may not have a `RUN`, or it would need emulation for ARM.
 - Everything from other sites is fetched with `requestUrl()` in `src/lib/feeds/request.ts`. It keeps the server away from private addresses.
 - Always remove articles with `removeOldArticles()` in `src/lib/db/cleanup.ts`. It remembers them, or they would come back as new while the feed still lists them. The exception is a feed without subscribers, see `src/lib/db/abandonedFeeds.ts`.
 - Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route or action too, not only in the page (`requireAdmin()`).

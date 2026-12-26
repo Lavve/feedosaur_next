@@ -9,6 +9,29 @@ A self-hosted RSS reader with powerful features.
 
 ## Installation
 
+Open the address when Feedosaur has started and create your account before you make it reachable from the internet: the first visitor becomes the administrator.
+
+### Docker
+
+Save [`compose.yaml`](compose.yaml) in an empty folder and start it from there:
+
+```sh
+docker compose up -d
+```
+
+Feedosaur is then at port 3200. The image works on PCs and on ARM, such as a Raspberry Pi.
+
+| | |
+| --- | --- |
+| Update | `docker compose pull && docker compose up -d` |
+| Go back to an earlier version | Change `latest` in `compose.yaml` to a tag from the [list of versions](https://github.com/Lavve/feedosaur_next/pkgs/container/feedosaur) |
+| Database and its backups | The volume `feedosaur`, in the container `/data` |
+| Logs | `docker compose logs` |
+
+If you use a folder instead of a volume, it must belong to user 1000: `chown 1000:1000 <folder>`.
+
+### Without Docker
+
 For Debian 12 or later, for example in an LXC with 1 GB of memory and 8 GB of disk. Run as root:
 
 ```sh
@@ -16,8 +39,6 @@ apt-get update && apt-get install -y git
 git clone https://github.com/Lavve/feedosaur_next.git /opt/feedosaur/app
 bash /opt/feedosaur/app/deploy/install.sh
 ```
-
-Open the address that is shown and create your account before you make the app reachable from the internet: the first visitor becomes the administrator.
 
 | | |
 | --- | --- |
@@ -63,7 +84,7 @@ pnpm feed:check "https://example.com/feed"
 
 ## Configuration
 
-In development, put these in `.env.local`. On a server they are in `/etc/feedosaur.env`.
+In development, copy `.env.example` to `.env.local` and change it there. On a server they are in `/etc/feedosaur.env`, and with Docker under `environment` in `compose.yaml`.
 
 | Variable | Description |
 | --- | --- |
@@ -75,6 +96,14 @@ In development, put these in `.env.local`. On a server they are in `/etc/feedosa
 An administrator can create a link for a new password under **Settings → Users**.
 
 If the administrator has forgotten it, run this on the server. It asks for a new password and signs the user out everywhere.
+
+With Docker:
+
+```sh
+docker exec -it feedosaur node scripts/reset-password.mjs you@example.com
+```
+
+Without Docker:
 
 ```sh
 cd /opt/feedosaur/app

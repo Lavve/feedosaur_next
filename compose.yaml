@@ -1,0 +1,15 @@
+services:
+  feedosaur:
+    image: ghcr.io/lavve/feedosaur:latest
+    container_name: feedosaur
+    restart: unless-stopped
+    ports:
+      - 3200:3200
+    volumes:
+      - feedosaur:/data
+    # Hosts on your own network that feeds may be fetched from
+    # environment:
+    #   ALLOWED_PRIVATE_HOSTS: rss-bridge.lan,192.0.2.10
+
+volumes:
+  feedosaur:
