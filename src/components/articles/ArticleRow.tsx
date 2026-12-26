@@ -5,6 +5,7 @@ import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
 import ArticleImage from '@/components/articles/ArticleImage'
 import FeedIcon from '@/components/feeds/FeedIcon'
+import PluginSlot from '@/components/plugins/PluginSlot'
 import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { ArticleRowProps } from '@/types/components'
@@ -91,6 +92,11 @@ const ArticleRow = ({
             <FeedIcon src={feedIcon} title={feedTitle} />
             <span>
               {feedTitle} · {formatAge(sortAt, now)}
+              <PluginSlot
+                name='articleMeta'
+                article={article}
+                separator=' · '
+              />
             </span>
             {isOpen && author && (
               <Box

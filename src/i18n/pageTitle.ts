@@ -16,6 +16,7 @@ type TitleKey =
   | 'filters.newTitle'
   | 'filters.editTitle'
   | 'nav.saved'
+  | 'plugins.title'
   | 'profile.title'
   | 'settings.title'
   | 'settings.appearance'

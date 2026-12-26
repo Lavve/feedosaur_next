@@ -9,6 +9,7 @@ import {
 import { toCategoryLook } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
+import { getPluginData } from '@/lib/db/plugins'
 import { getAttachments } from '@/lib/feeds/getAttachments'
 import type {
   Article,
@@ -19,6 +20,7 @@ import type {
   ArticleQuery,
   CategoryFilter,
 } from '@/types/articles'
+import { removeEmptyBlocks } from '@/utils/removeEmptyBlocks'
 import { hideCredentials } from '@/utils/urls'
 import { getYouTubeId } from '@/utils/youTube'
 
@@ -43,7 +45,10 @@ const getCategory = (row: Record<string, SQLOutputValue>) => {
   return row.category_id === null ? 'none' : Number(row.category_id)
 }
 
-const toArticle = (row: Record<string, SQLOutputValue>): Article => ({
+const toArticle = (
+  row: Record<string, SQLOutputValue>,
+  pluginData: Article['pluginData'] = {}
+): Article => ({
   id: Number(row.id),
   title: String(row.title),
   url: toText(row.url),
@@ -55,6 +60,7 @@ const toArticle = (row: Record<string, SQLOutputValue>): Article => ({
   sortAt: Number(row.sort_at),
   isRead: row.is_unread !== 1,
   isSaved: row.saved_at !== null,
+  pluginData,
 })
 
 /** The part of a query that chooses feeds. Also used by "Mark all read". */
@@ -103,8 +109,9 @@ const createPage = (
   // One more than a page is read, to know if there is a next one
   const page = rows.slice(0, ARTICLES_PER_PAGE)
   const last = page.at(-1)
+  const pluginData = getPluginData(page.map(({ id }) => Number(id)))
   return {
-    articles: page.map(toArticle),
+    articles: page.map(row => toArticle(row, pluginData.get(Number(row.id)))),
     nextCursor:
       rows.length > ARTICLES_PER_PAGE && last
         ? `${last[column]}_${last.id}`
@@ -169,7 +176,7 @@ export const getArticlePage = (
 
 const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
   const url = toText(row.url)
-  const html = toText(row.html)
+  const html = removeEmptyBlocks(toText(row.html) ?? '') || null
   const raw = toText(row.raw)
   return {
     html,

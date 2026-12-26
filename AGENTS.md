@@ -18,7 +18,9 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 
 - **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down. Code in `src/worker/`, bundled to `dist/worker.cjs`, so nothing it imports may depend on Next.js.
 - **Pipeline**: every fetched article passes the same steps: parse, sanitize, title, image, fingerprint, save. A new feature is a new `ArticleStep` in `src/lib/feeds/pipeline.ts`.
-- **Extension points**: sources, article processing, filter conditions and actions, article buttons. Built-in features use the same points as plugins. A plugin is a folder in the repo, included at build time.
+- **Plugins**: a folder in `src/plugins/`, included at build time and turned on by an administrator. `CONTRIBUTING.md` describes how to make one. `plugin.ts` and `registry.ts` are used by the worker; what is shown is in `components.ts`. A new place in the UI is a new key in `PluginComponents` and a `<PluginSlot>`. Add extension points when a plugin needs them, not before.
+- What a plugin knows about an article is saved in `plugin_article_data` by `src/worker/plugins.ts`. It must be possible to work out again.
+- An error in a plugin must never stop the app, the worker or another plugin.
 - **Article search** will be a bundled plugin. Finding feeds and settings is part of the core.
 
 ## Data model
@@ -75,7 +77,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Arrow functions in components and hooks
 - Logic goes in hooks (`src/hooks/`, never under `src/components/`)
 - List subcomponents are purely presentational and wrapped in `React.memo`
-- Comment only *why*, never *what*
+- Comment only *why*, never *what*, and only if needed
 - Keep it simple
 - **Never write UI text in the code.** Put it in `messages/en.json` and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
 - Write `{appName}` for the name of the app. It is filled in when the messages are loaded, so nobody has to pass it. In code, use `APP_NAME`
@@ -100,6 +102,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 | Constants | `src/constants/` |
 | Database access | `src/lib/db/<domain>.ts`, with `getDb()` from `src/lib/db/client.ts` |
 | Fetching and reading feeds | `src/lib/feeds/` |
+| Plugins | `src/plugins/<id>/` |
 | Pure functions | `src/utils/` |
 
 ## Way of working

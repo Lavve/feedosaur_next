@@ -19,7 +19,8 @@
 - [x] Settings and profile
 - [x] Users: add, disable and delete, and links for a new password
 - [x] PWA: installable, share a site to find its feed
-- [ ] Article search, as the first bundled plugin
+- [x] Plugins, with reading time as the first one
+- [ ] Article search, as a bundled plugin
 
 ## Settings
 

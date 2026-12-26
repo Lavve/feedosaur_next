@@ -1,6 +1,6 @@
 import { APP_NAME } from '@/constants/app'
 
-type Messages = { [key: string]: string | Messages }
+export type Messages = { [key: string]: string | Messages }
 
 /** In one place, so that a text can use {appName} without being given it. */
 export const addAppName = (messages: Messages): Messages =>

@@ -2,6 +2,7 @@ import { closeDb } from '@/lib/db/client'
 import { checkFeed } from '@/worker/checkFeed'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
+import { runPlugins } from '@/worker/plugins'
 import { runDueFeeds, runForever } from '@/worker/run'
 
 const USAGE = `Usage:
@@ -27,7 +28,8 @@ const main = async () => {
   }
   try {
     if (command === '--once') {
-      await runDueFeeds(controller.signal)
+      const hasNews = await runDueFeeds(controller.signal)
+      await runPlugins(hasNews, controller.signal)
       await refreshIcons(controller.signal)
       await cleanUpIfDue(controller.signal)
     } else {

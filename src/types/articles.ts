@@ -1,5 +1,6 @@
 import type { Attachment } from '@/types/attachments'
 import type { CategoryLook } from '@/types/categories'
+import type { JsonValue } from '@/types/plugins'
 
 export type ArticleView = 'unread' | 'all' | 'saved'
 
@@ -29,6 +30,8 @@ export type Article = {
   sortAt: number
   isRead: boolean
   isSaved: boolean
+  /** What the plugins know about the article, by their ids. */
+  pluginData: Record<string, JsonValue>
 }
 
 export type ArticlePage = {

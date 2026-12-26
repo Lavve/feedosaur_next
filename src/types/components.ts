@@ -27,6 +27,11 @@ import type {
   FilterDraft,
   FilterPlaces,
 } from '@/types/filters'
+import type {
+  ActivePlugin,
+  ManagedPlugin,
+  PluginSlotName,
+} from '@/types/plugins'
 import type { SettingsGroup, SettingsItem } from '@/types/settingsNav'
 import type {
   Appearance,
@@ -112,6 +117,32 @@ export type SettingsNavProps = {
 export type SettingsNavItemProps = {
   item: SettingsItem
   isCurrent: boolean
+}
+
+export type PluginRowProps = {
+  plugin: ManagedPlugin
+}
+
+export type NumberSettingProps = {
+  label: string
+  min: number
+  max: number
+  value: number
+  onSave: (value: number) => void
+}
+
+export type PluginsProviderProps = ChildrenProps & {
+  plugins: ActivePlugin[]
+}
+
+export type PluginSlotProps = {
+  name: PluginSlotName
+  article: Article
+  separator?: string
+}
+
+export type PluginBoundaryProps = ChildrenProps & {
+  id: string
 }
 
 export type PageHeaderProps = {

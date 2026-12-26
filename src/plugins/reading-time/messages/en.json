@@ -1,0 +1,8 @@
+{
+  "name": "Reading time",
+  "description": "Shows how long an article takes to read. Left out for short texts, since they are often only an introduction.",
+  "minutes": "{minutes, number} min read",
+  "settings": {
+    "wordsPerMinute": "Words per minute"
+  }
+}

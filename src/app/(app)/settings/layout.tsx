@@ -1,4 +1,5 @@
 import AutoDeleteOutlined from '@mui/icons-material/AutoDeleteOutlined'
+import ExtensionOutlined from '@mui/icons-material/ExtensionOutlined'
 import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined'
 import PaletteOutlined from '@mui/icons-material/PaletteOutlined'
 import PeopleOutlined from '@mui/icons-material/PeopleOutlined'
@@ -10,6 +11,7 @@ import { ROUTES } from '@/constants/routes'
 import { FONTS } from '@/constants/theme'
 import { requireUser } from '@/lib/auth/session'
 import { getCleanupSettings } from '@/lib/db/cleanup'
+import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { countUsers } from '@/lib/db/users'
 import type { ChildrenProps } from '@/types/components'
@@ -23,6 +25,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
   const t = await getTranslations('settings')
   const tUsers = await getTranslations('users')
+  const tPlugins = await getTranslations('plugins')
   const { themeMode, primaryColor, font, articleOrder } = getUserSettings(
     user.id
   )
@@ -65,6 +68,12 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
         label: tUsers('title'),
         text: tUsers('count', { count: countUsers() }),
         icon: <PeopleOutlined />,
+      },
+      {
+        href: ROUTES.plugins,
+        label: tPlugins('title'),
+        text: tPlugins('activeCount', { count: getActivePlugins().length }),
+        icon: <ExtensionOutlined />,
       },
       {
         href: ROUTES.cleanup,

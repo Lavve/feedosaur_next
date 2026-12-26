@@ -306,6 +306,11 @@
     "categories": "Categories",
     "feeds": "Feeds"
   },
+  "plugins": {
+    "title": "Plugins",
+    "help": "For everyone on this server. Articles get what a plugin adds within a few seconds of turning it on. Open the list again to see it.",
+    "activeCount": "{count, plural, =0 {None active} other {# active}}"
+  },
   "profile": {
     "title": "Profile",
     "save": "Save",
@@ -403,6 +408,7 @@
     "removeUnread": "Remove unread articles after",
     "days": "{count, plural, one {# day} other {# days}}",
     "never": "Never",
+    "numberHelp": "Between {min, number} and {max, number}",
     "saved": "Setting saved",
     "saveFailed": "Could not save the setting"
   },

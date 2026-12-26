@@ -8,7 +8,7 @@ Thanks for helping Feedosaur survive. Small fixes, translations and ideas are al
 
 ## Languages
 
-You do not need to know how to code. The texts are in [`messages/`](messages), one file for every language, and `en.json` is the original.
+You do not need to know how to code. The texts are in [`messages/`](messages), one file for every language, and `en.json` is the original. Every plugin has its own texts, in `src/plugins/<name>/messages/`.
 
 ### Correct a text
 
@@ -46,6 +46,70 @@ A few tips:
 - Keep buttons short, since they have to fit on a phone.
 - Buttons, settings and errors are plain. The jokes are on empty pages, and a joke that works in your language is better than an exact translation.
 - Write `{appName}` instead of Feedosaur.
+
+## Plugins
+
+A plugin adds something that not everyone needs. It is a folder in [`src/plugins/`](src/plugins), and administrators turn it on under **Settings → Plugins**. It has the same access as the rest of the app, so plugins come with a pull request and cannot be installed from the app.
+
+Look at [`reading-time`](src/plugins/reading-time) for one that is finished. This is how to make a small one, which shows how many links an article has:
+
+1. Make a folder, `src/plugins/link-count/`. Its name is the id of the plugin and must never change.
+2. Write the texts in `messages/en.json` in that folder. `name` and `description` are shown in the settings:
+
+   ```json
+   {
+     "name": "Links",
+     "description": "Shows how many links an article has.",
+     "links": "{count, plural, one {# link} other {# links}}"
+   }
+   ```
+
+3. Describe the plugin in `plugin.ts`. The worker runs `create` once for every article and saves the answer. Return `null` when there is nothing to show:
+
+   ```ts
+   import en from '@/plugins/link-count/messages/en.json'
+   import type { Plugin } from '@/types/plugins'
+
+   export const linkCount = {
+     id: 'link-count',
+     messages: { en },
+     articleData: {
+       version: 1,
+       create: ({ html }) => html?.match(/<a /g)?.length ?? null,
+     },
+   } as const satisfies Plugin
+   ```
+
+4. Show it with a component, `LinkCount.tsx`. `data` is what `create` returned:
+
+   ```tsx
+   import { useTranslations } from 'next-intl'
+   import type { PluginComponentProps } from '@/types/plugins'
+
+   const LinkCount = ({ data }: PluginComponentProps) => {
+     const t = useTranslations('plugin.link-count')
+     return t('links', { count: Number(data) })
+   }
+
+   export default LinkCount
+   ```
+
+5. Add the plugin to the list in [`src/plugins/registry.ts`](src/plugins/registry.ts), and its component to [`src/plugins/components.ts`](src/plugins/components.ts):
+
+   ```ts
+   'link-count': { articleMeta: LinkCount },
+   ```
+
+6. Restart `pnpm worker`, and turn the plugin on. `pnpm dev` finds it by itself.
+
+Good to know:
+
+- `plugin.ts` is also used by the worker, so it may not import React, Next.js or MUI.
+- Raise `version` when `create` gives another answer than before. All articles are then done again.
+- Numbers that administrators can change go in `settings`, see `reading-time`.
+- `articleMeta`, below the title, is the only place so far. Open an issue if you need another one, or something else that a plugin cannot do yet.
+- An error in a plugin leaves out what it shows and is written to the log. The rest of the app goes on.
+- Translations are in the folder of the plugin, `messages/sv.json`, and are added to `messages` in `plugin.ts`.
 
 ## Code
 
