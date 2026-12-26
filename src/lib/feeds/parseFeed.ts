@@ -9,7 +9,7 @@ import {
 import { MAX_ARTICLES_PER_FETCH } from '@/constants/feeds'
 import { FeedError } from '@/lib/feeds/errors'
 import type { ParsedFeed, ParsedItem } from '@/types/feeds'
-import { parseDate } from '@/utils/dates'
+import { findDate } from '@/utils/dates'
 import { escapeHtml, toPlainText } from '@/utils/text'
 
 type Media = MediaNs.ItemOrFeed | undefined
@@ -81,7 +81,15 @@ const parseRss = (feed: RssFeed.Feed<string>): ParsedFeed => ({
         ...keepText(enclosures.map(({ url }) => url)),
         ...keepText([item.itunes?.image]),
       ],
-      publishedAt: parseDate(item.pubDate ?? item.dc?.dates?.[0]),
+      publishedAt: findDate([
+        item.pubDate,
+        item.dc?.dates?.[0],
+        item.atom?.published,
+        item.dcterms?.issued?.[0],
+        item.dcterms?.created?.[0],
+        item.atom?.updated,
+        item.dcterms?.modified?.[0],
+      ]),
       raw: item,
     }
   }),
@@ -119,7 +127,7 @@ const parseAtom = (feed: AtomFeed.Feed<string>): ParsedFeed => {
           getAtomHtml(entry.summary) ??
           media.html,
         images: media.images,
-        publishedAt: parseDate(entry.published ?? entry.updated),
+        publishedAt: findDate([entry.published, entry.updated]),
         raw: entry,
       }
     }),
@@ -139,7 +147,12 @@ const parseRdf = (feed: RdfFeed.Feed<string>): ParsedFeed => ({
       author: toPlainText(item.dc?.creators?.[0]),
       html: item.content?.encoded ?? descriptionToHtml(item.description),
       images: media.images,
-      publishedAt: parseDate(item.dc?.dates?.[0]),
+      publishedAt: findDate([
+        item.dc?.dates?.[0],
+        item.dcterms?.issued?.[0],
+        item.dcterms?.created?.[0],
+        item.dcterms?.modified?.[0],
+      ]),
       raw: item,
     }
   }),
@@ -160,7 +173,7 @@ const parseJson = (feed: JsonFeed.Feed<string>): ParsedFeed => ({
         textToHtml(item.content_text) ??
         textToHtml(item.summary),
       images: keepText([item.image, item.banner_image]),
-      publishedAt: parseDate(item.date_published ?? item.date_modified),
+      publishedAt: findDate([item.date_published, item.date_modified]),
       raw: item,
     })
   ),

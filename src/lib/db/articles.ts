@@ -10,7 +10,7 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
      WHERE feed_id = ? AND guid = ?`
   )
   const find = db.prepare(
-    `SELECT id, url, title, author, content_html, image_url
+    `SELECT id, url, title, author, content_html, image_url, published_at
      FROM articles WHERE feed_id = ? AND guid = ?`
   )
   const insert = db.prepare(
@@ -24,6 +24,9 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
        url = ?, title = ?, author = ?, content_html = ?, image_url = ?,
        fingerprint = ?, raw = ?, updated_at = ?
      WHERE id = ?`
+  )
+  const addDate = db.prepare(
+    'UPDATE articles SET published_at = ?, sort_at = ? WHERE id = ?'
   )
 
   let newArticles = 0
@@ -53,6 +56,10 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
       )
       newArticles++
       continue
+    }
+    const { publishedAt } = article
+    if (existing.published_at === null && publishedAt && publishedAt <= now) {
+      addDate.run(publishedAt, publishedAt, Number(existing.id))
     }
     if (
       existing.url !== url ||

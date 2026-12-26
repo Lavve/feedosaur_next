@@ -33,6 +33,17 @@ const MINUTE_MS = 60 * 1000
 const HOUR_MS = 60 * MINUTE_MS
 const DAY_MS = 24 * HOUR_MS
 
+/** The first date that can be read. Feeds put it in many places. */
+export const findDate = (values: (string | undefined)[]) => {
+  for (const value of values) {
+    const time = parseDate(value)
+    if (time !== null) {
+      return time
+    }
+  }
+  return null
+}
+
 /** For example "3 days" or "2 months". */
 export const formatDuration = (durationMs: number) => {
   if (durationMs < HOUR_MS) {
