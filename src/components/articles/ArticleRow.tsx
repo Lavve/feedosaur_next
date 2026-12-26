@@ -16,7 +16,7 @@ const ArticleRow = ({
   onToggleRead,
   onToggleSaved,
 }: ArticleRowProps) => {
-  const rowRef = useScrollToOpen(isOpen, html !== undefined)
+  const rowRef = useScrollToOpen(isOpen)
   const { title, feedTitle, imageUrl, sortAt, isRead, isSaved } = article
   return (
     <ListItem

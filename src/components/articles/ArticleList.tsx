@@ -69,7 +69,15 @@ const ArticleList = ({
           />
         ))}
       </List>
-      <Box ref={endRef} sx={{ textAlign: 'center', py: 3 }}>
+      <Box
+        ref={endRef}
+        sx={{
+          textAlign: 'center',
+          py: 3,
+          // Room for the last articles to reach the top when they are opened
+          minHeight: openId === null ? undefined : '100dvh',
+        }}
+      >
         {hasMore &&
           (hasFailed ? (
             <Button onClick={loadMore}>Load more</Button>

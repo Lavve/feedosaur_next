@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes'
 import type { ArticleToolbarProps } from '@/types/components'
 import { toQueryString } from '@/utils/articleQuery'
 
+/** Scrolls away with the list, so that an open article gets all the space. */
 const ArticleToolbar = ({
   query,
   header,
@@ -17,11 +18,7 @@ const ArticleToolbar = ({
   const viewLabel = isAll ? 'Hide read articles' : 'Show read articles'
   return (
     <Box
-      data-toolbar
       sx={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 'appBar',
         display: 'flex',
         alignItems: 'center',
         gap: 0.5,
@@ -29,7 +26,6 @@ const ArticleToolbar = ({
         py: 1,
         borderBottom: 1,
         borderColor: 'divider',
-        backgroundColor: 'background.default',
       }}
     >
       <Box sx={{ flex: 1, minWidth: 0 }}>{header}</Box>
