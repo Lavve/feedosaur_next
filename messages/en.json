@@ -222,8 +222,6 @@
     "delete": "Delete filter",
     "deleteTitle": "Delete this filter?",
     "deleteText": "Articles that it has hidden come back. Articles that it has saved stay saved.",
-    "settingsHelp": "Hide, mark as read or save articles automatically.",
-    "showAll": "Show filters",
     "errors": {
       "invalid": "Fill in every condition",
       "feedNotFound": "The feed was not found",
