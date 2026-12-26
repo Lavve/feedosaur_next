@@ -43,7 +43,7 @@ const isSubscribedTo = (userId: number, feedId: number) =>
     .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? AND feed_id = ?')
     .get(userId, feedId) !== undefined
 
-import { removeTracking } from '@/utils/urls'
+import { getFeedSite } from '@/utils/feedSite'
 
 /** Older articles in a new feed count as read. */
 const getUnreadFrom = (userId: number) =>
@@ -190,8 +190,15 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
   return [...groups.values()]
 }
 
-const toSiteUrl = (value: SQLOutputValue) =>
-  value === null ? null : removeTracking(String(value))
+/** Expects f.url and f.site_url. */
+const getSiteFromFeed = (row: Record<string, SQLOutputValue>) =>
+  getFeedSite(
+    row.site_url === null ? null : String(row.site_url),
+    String(row.url)
+  )
+
+const getCustomSite = (row: Record<string, SQLOutputValue>) =>
+  row.custom_site_url === null ? null : String(row.custom_site_url)
 
 export const getSubscriptionSource = (
   userId: number,
@@ -199,7 +206,8 @@ export const getSubscriptionSource = (
 ) => {
   const row = getDb()
     .prepare(
-      `SELECT COALESCE(s.title, f.title) AS title, f.site_url, s.paused_at
+      `SELECT COALESCE(s.title, f.title) AS title, f.url, f.site_url,
+         s.site_url AS custom_site_url, s.paused_at
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        WHERE s.user_id = ? AND s.id = ?`
@@ -208,7 +216,7 @@ export const getSubscriptionSource = (
   return row
     ? {
         title: String(row.title),
-        siteUrl: toSiteUrl(row.site_url),
+        siteUrl: getCustomSite(row) ?? getSiteFromFeed(row),
         isPaused: row.paused_at !== null,
       }
     : null
@@ -237,7 +245,8 @@ export const getSubscriptionDetails = (
 ): SubscriptionDetails | null => {
   const row = getDb()
     .prepare(
-      `SELECT s.id, f.url, f.site_url, f.title AS feed_title, s.title, c.name AS category,
+      `SELECT s.id, f.url, f.site_url, s.site_url AS custom_site_url,
+         f.title AS feed_title, s.title, c.name AS category,
          s.interval_minutes, s.paused_at
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
@@ -249,7 +258,8 @@ export const getSubscriptionDetails = (
     ? {
         id: Number(row.id),
         url: String(row.url),
-        siteUrl: toSiteUrl(row.site_url),
+        feedSiteUrl: getSiteFromFeed(row),
+        customSiteUrl: getCustomSite(row),
         feedTitle: String(row.feed_title),
         customTitle: row.title === null ? null : String(row.title),
         category: row.category === null ? null : String(row.category),
@@ -283,13 +293,13 @@ export const setSubscriptionPaused = (
 export const changeSubscription = (
   userId: number,
   subscriptionId: number,
-  { customTitle, category, intervalMinutes }: SubscriptionChanges
+  { customTitle, customSiteUrl, category, intervalMinutes }: SubscriptionChanges
 ) => {
   const db = getDb()
   db.prepare(
-    `UPDATE subscriptions SET title = ?, interval_minutes = ?
+    `UPDATE subscriptions SET title = ?, site_url = ?, interval_minutes = ?
      WHERE user_id = ? AND id = ?`
-  ).run(customTitle, intervalMinutes, userId, subscriptionId)
+  ).run(customTitle, customSiteUrl, intervalMinutes, userId, subscriptionId)
   setSubscriptionCategory(
     userId,
     subscriptionId,

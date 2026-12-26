@@ -35,6 +35,7 @@ import type {
   RefreshResult,
 } from '@/types/feeds'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
+import { parseSite } from '@/utils/feedSite'
 import { getText } from '@/utils/formData'
 import { resolveUrl } from '@/utils/urls'
 
@@ -221,6 +222,11 @@ export const editFeed = async (
   if (!address) {
     return { error: t('addressMissing') }
   }
+  const site = getText(formData, 'site').trim()
+  const customSiteUrl = site ? parseSite(site) : null
+  if (site && !customSiteUrl) {
+    return { error: t('invalidSite') }
+  }
 
   let moved: { url: string; title: string } | null = null
   if (address !== feed.url) {
@@ -240,6 +246,7 @@ export const editFeed = async (
     }
     changeSubscription(user.id, id, {
       customTitle: cleanName(getText(formData, 'title')),
+      customSiteUrl,
       category: cleanName(getText(formData, 'category')),
       intervalMinutes: toInterval(getText(formData, 'interval')),
     })

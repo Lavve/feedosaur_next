@@ -152,6 +152,8 @@
     "intervalHelp": "Automatic: more often for feeds that publish a lot.",
     "automatic": "Automatically",
     "addressHelp": "Change it if the feed has moved.",
+    "site": "Site",
+    "siteHelp": "Where the link below the name goes. Leave it empty to use the one from the feed.",
     "saveFeed": "Save",
     "unsubscribe": "Unsubscribe",
     "unsubscribeTitle": "Unsubscribe from {title}?",
@@ -165,6 +167,7 @@
     "importInvalid": "{count, number} had no valid address and were left out.",
     "showFeeds": "Show feeds",
     "errors": {
+      "invalidSite": "The address of the site is not valid",
       "addressMissing": "Enter the address of a site or a feed",
       "severalFeeds": "The site has more than one feed. Enter the address of the one that you want",
       "notChosen": "Choose a feed",

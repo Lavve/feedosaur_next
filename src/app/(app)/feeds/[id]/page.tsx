@@ -30,7 +30,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
     <PageContent>
       <PageHeader
         title={t('editFeed')}
-        siteUrl={feed.siteUrl}
+        siteUrl={feed.customSiteUrl ?? feed.feedSiteUrl}
         backHref={
           returnTo === 'articles' ? getFeedArticlesPath(feed.id) : ROUTES.feeds
         }

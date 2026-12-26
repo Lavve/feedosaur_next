@@ -43,6 +43,19 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
         autoComplete='off'
         slotProps={{ htmlInput: { inputMode: 'url', autoCapitalize: 'none' } }}
       />
+      <TextField
+        name='site'
+        label={t('site')}
+        value={values.site}
+        onChange={handleChange}
+        placeholder={feed.feedSiteUrl}
+        helperText={t('siteHelp')}
+        autoComplete='off'
+        slotProps={{
+          inputLabel: { shrink: true },
+          htmlInput: { inputMode: 'url', autoCapitalize: 'none' },
+        }}
+      />
       <CategoryField
         categories={categories}
         value={values.category}

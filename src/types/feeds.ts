@@ -132,7 +132,9 @@ export type FetchStatus = {
 export type SubscriptionDetails = {
   id: number
   url: string
-  siteUrl: string | null
+  feedSiteUrl: string
+  /** The user's own choice of site. */
+  customSiteUrl: string | null
   /** The name from the feed itself. */
   feedTitle: string
   /** The user's own name for it. */
@@ -149,5 +151,5 @@ export type EditFeedState = {
 
 export type SubscriptionChanges = Pick<
   SubscriptionDetails,
-  'customTitle' | 'category' | 'intervalMinutes'
+  'customTitle' | 'customSiteUrl' | 'category' | 'intervalMinutes'
 >

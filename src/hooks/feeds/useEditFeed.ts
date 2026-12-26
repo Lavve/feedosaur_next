@@ -11,6 +11,7 @@ const getInitialValues = (feed: SubscriptionDetails) => ({
   title: feed.customTitle ?? '',
   category: feed.category ?? '',
   address: feed.url,
+  site: feed.customSiteUrl ?? '',
   interval: String(feed.intervalMinutes ?? ''),
 })
 
