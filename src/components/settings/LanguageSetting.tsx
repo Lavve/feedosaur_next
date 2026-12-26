@@ -1,30 +1,31 @@
 import { MenuItem, TextField } from '@mui/material'
-import { useTranslations } from 'next-intl'
-import { isLocale, LOCALES } from '@/i18n/locales'
+import { useLocale, useTranslations } from 'next-intl'
+import { LOCALES, type Locale } from '@/i18n/locales'
 import type { LanguageSettingProps } from '@/types/components'
 
-const BROWSER = 'browser'
+const HAS_CHOICE = LOCALES.length > 1
 
 /** Languages are written in their own language, so that anyone finds theirs. */
 const getLanguageName = (locale: string) =>
   new Intl.DisplayNames(locale, { type: 'language' }).of(locale)
 
+/** Shows the language of the browser until the user has chosen one. */
 const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
   const t = useTranslations('settings')
+  const locale = useLocale()
   return (
     <TextField
       select
       fullWidth
+      disabled={!HAS_CHOICE}
       label={t('language')}
-      value={value ?? BROWSER}
-      onChange={({ target }) =>
-        onChange(isLocale(target.value) ? target.value : null)
-      }
+      helperText={HAS_CHOICE ? undefined : t('onlyLanguage')}
+      value={value ?? locale}
+      onChange={({ target }) => onChange(target.value as Locale)}
     >
-      <MenuItem value={BROWSER}>{t('browserLanguage')}</MenuItem>
-      {LOCALES.map(locale => (
-        <MenuItem key={locale} value={locale} lang={locale}>
-          {getLanguageName(locale)}
+      {LOCALES.map(option => (
+        <MenuItem key={option} value={option} lang={option}>
+          {getLanguageName(option)}
         </MenuItem>
       ))}
     </TextField>

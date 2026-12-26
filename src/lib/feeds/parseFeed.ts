@@ -126,7 +126,17 @@ const parseAtom = (feed: AtomFeed.Feed<string>): ParsedFeed => {
           getAtomHtml(entry.content) ??
           getAtomHtml(entry.summary) ??
           media.html,
-        images: media.images,
+        images: [
+          ...media.images,
+          ...keepText(
+            (entry.links ?? [])
+              .filter(
+                ({ rel, type, href }) =>
+                  rel === 'enclosure' && isImage(type, href)
+              )
+              .map(({ href }) => href)
+          ),
+        ],
         publishedAt: findDate([entry.published, entry.updated]),
         raw: entry,
       }

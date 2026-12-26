@@ -1,10 +1,12 @@
 import type { ReactNode, SyntheticEvent } from 'react'
 import type {
   Article,
+  ArticleContent,
   ArticlePage,
   ArticleQuery,
   Counts,
 } from '@/types/articles'
+import type { Attachment } from '@/types/attachments'
 import type {
   Category,
   CategoryDraft,
@@ -142,7 +144,7 @@ export type ArticleRowProps = {
   article: Article
   isOpen: boolean
   /** Undefined until it has been loaded. */
-  html: string | null | undefined
+  content: ArticleContent | undefined
   now: number
   onToggle: (article: Article) => void
   onToggleRead: (article: Article) => void
@@ -151,13 +153,27 @@ export type ArticleRowProps = {
 
 export type ArticleBodyProps = {
   article: Article
-  html: string | null | undefined
+  /** Undefined until it has been loaded. */
+  content: ArticleContent | undefined
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
 }
 
 export type ArticleImageProps = {
   src: string
+}
+
+export type AttachmentProps = {
+  attachment: Attachment
+}
+
+export type AttachmentListProps = {
+  attachments: Attachment[]
+}
+
+export type YouTubePlayerProps = {
+  videoId: string
+  title: string
 }
 
 export type CategoryChipsProps = {

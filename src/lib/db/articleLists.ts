@@ -9,14 +9,18 @@ import {
 import { toCategoryLook } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
+import { getAttachments } from '@/lib/feeds/getAttachments'
 import type {
   Article,
+  ArticleContent,
   ArticleContents,
   ArticleOrder,
   ArticlePage,
   ArticleQuery,
   CategoryFilter,
 } from '@/types/articles'
+import { hideCredentials } from '@/utils/urls'
+import { getYouTubeId } from '@/utils/youTube'
 
 type Condition = {
   sql: string
@@ -163,6 +167,23 @@ export const getArticlePage = (
   return createPage(rows, 'sort_at')
 }
 
+const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
+  const url = toText(row.url)
+  const html = toText(row.html)
+  const raw = toText(row.raw)
+  return {
+    html,
+    attachments: raw
+      ? getAttachments(raw, {
+          baseUrl: url ?? hideCredentials(String(row.feed_url)),
+          html,
+          imageUrl: toText(row.image_url),
+        })
+      : [],
+    youTubeId: html?.includes('<iframe') ? null : getYouTubeId(url),
+  }
+}
+
 /** Leaves out articles that the user has no access to. */
 export const getArticleContents = (
   userId: number,
@@ -170,8 +191,10 @@ export const getArticleContents = (
 ): ArticleContents => {
   const rows = getDb()
     .prepare(
-      `SELECT a.id, COALESCE(a.full_html, a.content_html) AS html
+      `SELECT a.id, a.url, a.image_url, a.raw, f.url AS feed_url,
+         COALESCE(a.full_html, a.content_html) AS html
        FROM articles a
+       JOIN feeds f ON f.id = a.feed_id
        ${JOIN_STATE}
        WHERE a.id IN (SELECT value FROM json_each(:ids))
          AND (st.saved_at IS NOT NULL OR EXISTS (
@@ -180,7 +203,7 @@ export const getArticleContents = (
          ))`
     )
     .all({ userId, ids: JSON.stringify(ids) })
-  return Object.fromEntries(rows.map(row => [Number(row.id), toText(row.html)]))
+  return Object.fromEntries(rows.map(row => [Number(row.id), toContent(row)]))
 }
 
 /** Unread articles that have come in since the list was loaded. */

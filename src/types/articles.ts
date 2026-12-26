@@ -1,3 +1,4 @@
+import type { Attachment } from '@/types/attachments'
 import type { CategoryLook } from '@/types/categories'
 
 export type ArticleView = 'unread' | 'all' | 'saved'
@@ -36,8 +37,15 @@ export type ArticlePage = {
   nextCursor: string | null
 }
 
-/** Null for articles without text. */
-export type ArticleContents = Record<number, string | null>
+export type ArticleContent = {
+  /** Null for articles without text. */
+  html: string | null
+  attachments: Attachment[]
+  /** For an article that is a video, when the text has no player. */
+  youTubeId: string | null
+}
+
+export type ArticleContents = Record<number, ArticleContent>
 
 export type ArticleChange = {
   isRead?: boolean

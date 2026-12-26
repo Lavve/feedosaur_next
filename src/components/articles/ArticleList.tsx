@@ -71,7 +71,7 @@ const ArticleList = ({
             key={article.id}
             article={article}
             isOpen={article.id === openId}
-            html={contents[article.id]}
+            content={contents[article.id]}
             now={loadedAt}
             onToggle={toggle}
             onToggleRead={toggleRead}

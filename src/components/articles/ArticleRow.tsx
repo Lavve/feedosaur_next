@@ -12,7 +12,7 @@ import type { ArticleRowProps } from '@/types/components'
 const ArticleRow = ({
   article,
   isOpen,
-  html,
+  content,
   now,
   onToggle,
   onToggleRead,
@@ -107,7 +107,7 @@ const ArticleRow = ({
       {isOpen && (
         <ArticleBody
           article={article}
-          html={html}
+          content={content}
           onToggleRead={onToggleRead}
           onToggleSaved={onToggleSaved}
         />

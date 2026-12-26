@@ -31,9 +31,16 @@ const getImageUrl = (attributes: Attributes, baseUrl: string) => {
   return null
 }
 
+/** The address may be in a tag inside the player. The first one is enough. */
+const moveSourceToPlayer = (html: string) =>
+  html.replace(
+    /<(video|audio)\b((?:(?!\ssrc=)[^>])*)>\s*<source\b[^>]*?\ssrc=(["'])(.*?)\3/gi,
+    '<$1 src=$3$4$3$2><source'
+  )
+
 /** Removes scripts, styles and trackers, and makes every address complete. */
 export const sanitizeArticle = (html: string, baseUrl: string) =>
-  sanitizeHtml(html, {
+  sanitizeHtml(moveSourceToPlayer(html), {
     allowedTags: [
       ...sanitizeHtml.defaults.allowedTags,
       'audio',

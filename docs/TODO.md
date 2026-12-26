@@ -14,6 +14,7 @@
 - [x] Edit and remove feeds
 - [x] Edit categories: name, color, icon and feeds
 - [x] Icons of feeds, fetched by the worker
+- [x] Attachments: video, sound, images and other files
 - [x] Filters
 - [ ] Settings and profile
 - [x] PWA: installable, share a site to find its feed
@@ -34,6 +35,7 @@
 - [ ] Tests that run with every change, with the odd feeds from development
 - [ ] Fine-tune the colors
 - [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge
+- [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds
 - [x] Logo and icon
 - [ ] Polish the logo

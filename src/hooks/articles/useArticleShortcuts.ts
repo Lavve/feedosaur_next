@@ -17,8 +17,11 @@ const isBusy = (event: KeyboardEvent) =>
   event.altKey ||
   // Shift is needed for ?, but Shift and an arrow selects text
   (event.shiftKey && event.key.startsWith('Arrow')) ||
+  // The arrows move forward and back in a video
   (event.target instanceof Element &&
-    event.target.closest('input, textarea, select, [contenteditable=true]')) ||
+    event.target.closest(
+      'input, textarea, select, video, audio, [contenteditable=true]'
+    )) ||
   document.querySelector('[role=dialog]')
 
 export const useArticleShortcuts = ({

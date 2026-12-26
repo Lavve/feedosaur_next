@@ -12,7 +12,6 @@ import LanguageSetting from '@/components/settings/LanguageSetting'
 import SettingRow from '@/components/settings/SettingRow'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
-import { LOCALES } from '@/i18n/locales'
 import { sendSettings } from '@/lib/api/client'
 import type { ReadingSettingsProps } from '@/types/components'
 
@@ -44,16 +43,14 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         value={settings.newFeedUnreadDays}
         onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
       />
-      {LOCALES.length > 1 && (
-        <LanguageSetting
-          value={settings.language}
-          onChange={async language => {
-            await changeSettings({ language })
-            // The texts come from the server
-            router.refresh()
-          }}
-        />
-      )}
+      <LanguageSetting
+        value={settings.language}
+        onChange={async language => {
+          await changeSettings({ language })
+          // The texts come from the server
+          router.refresh()
+        }}
+      />
     </Stack>
   )
 }

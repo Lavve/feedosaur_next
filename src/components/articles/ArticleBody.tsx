@@ -6,6 +6,8 @@ import StarBorder from '@mui/icons-material/StarBorder'
 import { Box, Button, Skeleton, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleLeadImage from '@/components/articles/ArticleLeadImage'
+import AttachmentList from '@/components/attachments/AttachmentList'
+import YouTubePlayer from '@/components/attachments/YouTubePlayer'
 import CreateFilterButton from '@/components/filters/CreateFilterButton'
 import type { ArticleBodyProps } from '@/types/components'
 
@@ -13,21 +15,22 @@ const HAS_MEDIA = /<(?:iframe|img|video)\b/
 
 const ArticleBody = ({
   article,
-  html,
+  content,
   onToggleRead,
   onToggleSaved,
 }: ArticleBodyProps) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
   const { url, imageUrl, isRead, isSaved } = article
-  const needsImage = html !== undefined && !HAS_MEDIA.test(html ?? '')
+  const { html, attachments = [], youTubeId } = content ?? {}
+  const needsImage = content && !youTubeId && !HAS_MEDIA.test(html ?? '')
+  const isEmpty = content && !html && !youTubeId && attachments.length === 0
   return (
     <Box sx={{ px: 2, pb: 1 }}>
+      {youTubeId && <YouTubePlayer videoId={youTubeId} title={article.title} />}
       {imageUrl && needsImage && <ArticleLeadImage src={imageUrl} />}
-      {html === undefined && <Skeleton variant='rounded' height={120} />}
-      {html === null && (
-        <Typography color='secondary'>{t('noText')}</Typography>
-      )}
+      {!content && <Skeleton variant='rounded' height={120} />}
+      {isEmpty && <Typography color='secondary'>{t('noText')}</Typography>}
       {html && (
         <div
           className='article-text'
@@ -35,6 +38,7 @@ const ArticleBody = ({
           dangerouslySetInnerHTML={{ __html: html }}
         />
       )}
+      {attachments.length > 0 && <AttachmentList attachments={attachments} />}
       <Stack
         direction='row'
         sx={{
