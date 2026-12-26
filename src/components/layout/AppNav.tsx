@@ -20,7 +20,7 @@ const AppNav = () => {
     {
       label: t('unread'),
       href: ROUTES.home,
-      icon: <Logo />,
+      icon: <Logo color='inherit' />,
       count: getUnreadTotal(counts),
     },
     {
