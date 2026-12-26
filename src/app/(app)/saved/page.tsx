@@ -12,11 +12,12 @@ export const generateMetadata = createPageTitle('nav.saved')
 const SavedPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('nav')
+  const settings = getUserSettings(user.id)
   const query: ArticleQuery = {
     view: 'saved',
     category: null,
     subscriptionId: null,
-    order: getUserSettings(user.id).articleOrder,
+    order: settings.articleOrder,
   }
   const loadedAt = Date.now()
   return (
@@ -26,6 +27,7 @@ const SavedPage = async () => {
       query={query}
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
+      swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
       header={<PageHeader title={t('saved')} />}
     />
   )

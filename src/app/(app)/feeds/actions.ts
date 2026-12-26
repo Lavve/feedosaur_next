@@ -19,6 +19,7 @@ import {
   getSubscribedUrls,
   moveSubscription,
   removeSubscription,
+  setSubscriptionPaused,
 } from '@/lib/db/subscriptions'
 import { discoverFeeds } from '@/lib/feeds/discoverFeeds'
 import { toFeedError } from '@/lib/feeds/errors'
@@ -270,4 +271,22 @@ export const removeFeed = async (
   transaction(() => removeSubscription(user.id, Number(subscriptionId)))
   revalidateAll()
   redirect(ROUTES.feeds)
+}
+
+export const pauseFeed = async (
+  subscriptionId: number,
+  isPaused: boolean
+): Promise<{ error?: string }> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { error: await getSignedOutText() }
+  }
+  const isFound = transaction(() =>
+    setSubscriptionPaused(user.id, Number(subscriptionId), isPaused === true)
+  )
+  if (!isFound) {
+    return { error: (await getTranslations('feeds.errors'))('notFound') }
+  }
+  revalidateAll()
+  return {}
 }

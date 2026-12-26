@@ -1,7 +1,4 @@
-import MarkEmailRead from '@mui/icons-material/MarkEmailReadOutlined'
-import MarkEmailUnread from '@mui/icons-material/MarkEmailUnreadOutlined'
 import Star from '@mui/icons-material/Star'
-import StarBorder from '@mui/icons-material/StarBorder'
 import { Box, ButtonBase, ListItem, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
@@ -11,11 +8,13 @@ import FeedIcon from '@/components/feeds/FeedIcon'
 import PluginSlot from '@/components/plugins/PluginSlot'
 import SwipeArea from '@/components/ui/SwipeArea'
 import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
+import { useSwipeActions } from '@/hooks/articles/useSwipeActions'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { ArticleRowProps } from '@/types/components'
 
 const ArticleRow = ({
   article,
+  swipe,
   isOpen,
   content,
   now,
@@ -27,6 +26,12 @@ const ArticleRow = ({
   const tCommon = useTranslations('common')
   const { formatAge } = useTimeText()
   const rowRef = useScrollToOpen(isOpen)
+  const swipeSides = useSwipeActions({
+    article,
+    swipe,
+    onToggleRead,
+    onToggleSaved,
+  })
   const {
     title,
     author,
@@ -56,12 +61,7 @@ const ArticleRow = ({
         },
       }}
     >
-      <SwipeArea
-        onSwipeRight={() => onToggleRead(article)}
-        onSwipeLeft={() => onToggleSaved(article)}
-        rightIcon={isRead ? <MarkEmailUnread /> : <MarkEmailRead />}
-        leftIcon={isSaved ? <StarBorder /> : <Star />}
-      >
+      <SwipeArea {...swipeSides}>
         <ButtonBase
           onClick={() => onToggle(article)}
           aria-expanded={isOpen}

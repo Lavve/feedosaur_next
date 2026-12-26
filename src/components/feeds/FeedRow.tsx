@@ -8,11 +8,13 @@ import { useTranslations } from 'next-intl'
 import EditFeedButton from '@/components/feeds/EditFeedButton'
 import FeedIcon from '@/components/feeds/FeedIcon'
 import RefetchFeedButton from '@/components/feeds/RefetchFeedButton'
+import ResumeFeedButton from '@/components/feeds/ResumeFeedButton'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { FeedRowProps } from '@/types/components'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 
 const COLORS = {
+  paused: 'secondary',
   failing: 'error',
   waiting: 'secondary',
   quiet: 'warning',
@@ -23,7 +25,10 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
   const t = useTranslations('feeds')
   const { formatDuration } = useTimeText()
   const { status, unreadCount, lastArticleAt } = subscription
+  const isPaused = status === 'paused'
+  const FetchButton = isPaused ? ResumeFeedButton : RefetchFeedButton
   const notes = {
+    paused: () => t('paused'),
     failing: () => t('failing'),
     waiting: () => t('waiting'),
     quiet: () =>
@@ -38,7 +43,7 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
       sx={{ '& > .MuiListItemButton-root': { pr: 11 } }}
       secondaryAction={
         <>
-          <RefetchFeedButton id={subscription.id} title={subscription.title} />
+          <FetchButton id={subscription.id} title={subscription.title} />
           <EditFeedButton id={subscription.id} title={subscription.title} />
         </>
       }
@@ -50,6 +55,7 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
           minHeight: 48,
           gap: 1.5,
           px: 1,
+          opacity: isPaused ? 0.6 : 1,
         }}
       >
         <FeedIcon src={subscription.icon} title={subscription.title} />

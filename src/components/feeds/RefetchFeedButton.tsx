@@ -4,9 +4,9 @@ import CloudDownloadOutlined from '@mui/icons-material/CloudDownloadOutlined'
 import { IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useRefetchFeed } from '@/hooks/feeds/useRefetchFeed'
-import type { RefetchFeedButtonProps } from '@/types/components'
+import type { FeedButtonProps } from '@/types/components'
 
-const RefetchFeedButton = ({ id, title }: RefetchFeedButtonProps) => {
+const RefetchFeedButton = ({ id, title }: FeedButtonProps) => {
   const t = useTranslations('feeds')
   const { refetch, isPending } = useRefetchFeed({ id, title })
   return (

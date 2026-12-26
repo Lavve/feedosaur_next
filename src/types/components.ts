@@ -40,7 +40,7 @@ import type {
   TextSize,
   ThemeMode,
 } from '@/types/theme'
-import type { UserSettings } from '@/types/userSettings'
+import type { SwipeAction, UserSettings } from '@/types/userSettings'
 import type { ManagedUser } from '@/types/users'
 
 export type ChildrenProps = {
@@ -145,9 +145,15 @@ export type PluginBoundaryProps = ChildrenProps & {
   id: string
 }
 
+export type SiteLinkProps = {
+  url: string
+}
+
 export type PageHeaderProps = {
   title: string
   backHref?: string
+  /** The site that the page is about. */
+  siteUrl?: string | null
   /** For pages that have a list beside them on a wide screen. */
   phoneBackHref?: string
   /** Buttons on the right. */
@@ -219,6 +225,7 @@ export type ArticleListProps = {
   initialPage: ArticlePage
   /** When the server read the list. Later articles are new. */
   loadedAt: number
+  swipe: SwipeSettings
   /** Shown above the list, beside the buttons. */
   header: ReactNode
 }
@@ -234,6 +241,7 @@ export type ArticleToolbarProps = {
 
 export type ArticleRowProps = {
   article: Article
+  swipe: SwipeSettings
   isOpen: boolean
   /** Undefined until it has been loaded. */
   content: ArticleContent | undefined
@@ -243,11 +251,20 @@ export type ArticleRowProps = {
   onToggleSaved: (article: Article) => void
 }
 
+export type SwipeSide = { icon: ReactNode; onSwipe: () => void }
+
+/** Null = the row cannot be dragged that way. */
 export type SwipeAreaProps = ChildrenProps & {
-  onSwipeLeft: () => void
-  onSwipeRight: () => void
-  leftIcon: ReactNode
-  rightIcon: ReactNode
+  left: SwipeSide | null
+  right: SwipeSide | null
+}
+
+export type SwipeSettings = { left: SwipeAction; right: SwipeAction }
+
+export type SwipeSettingProps = {
+  label: string
+  value: SwipeAction
+  onChange: (action: SwipeAction) => void
 }
 
 export type ArticleBodyProps = {
@@ -300,7 +317,11 @@ export type CategoryFieldProps = {
   onChange: (event: SyntheticEvent | null, value: string) => void
 }
 
-export type RefetchFeedButtonProps = {
+export type PauseFeedProps = {
+  feed: SubscriptionDetails
+}
+
+export type FeedButtonProps = {
   id: number
   title: string
 }

@@ -15,14 +15,15 @@ type FeedDetails = {
   lastModified: string | null
 }
 
-/** Only feeds that someone subscribes to, the most overdue first. */
+/** Only feeds that someone has running, the most overdue first. */
 export const getDueFeeds = (limit: number): FeedToFetch[] =>
   getDb()
     .prepare(
       `SELECT id, url, etag, last_modified, error_count
        FROM feeds f
        WHERE next_fetch_at <= ?
-         AND EXISTS (SELECT 1 FROM subscriptions s WHERE s.feed_id = f.id)
+         AND EXISTS (SELECT 1 FROM subscriptions s
+                     WHERE s.feed_id = f.id AND s.paused_at IS NULL)
        ORDER BY next_fetch_at
        LIMIT ?`
     )
@@ -45,7 +46,8 @@ export const requestFetch = (userId: number) => {
   getDb()
     .prepare(
       `UPDATE feeds SET next_fetch_at = 0
-       WHERE id IN (SELECT feed_id FROM subscriptions WHERE user_id = :userId)
+       WHERE id IN (SELECT feed_id FROM subscriptions
+                    WHERE user_id = :userId AND paused_at IS NULL)
          AND (last_fetched_at IS NULL OR last_fetched_at < :recently)
          AND NOT (error_code IS 'http_429' AND next_fetch_at > :now)`
     )
@@ -58,7 +60,7 @@ export const countPendingFeeds = (userId: number) => {
     .prepare(
       `SELECT COUNT(*) AS count FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
-       WHERE s.user_id = ? AND f.next_fetch_at = 0`
+       WHERE s.user_id = ? AND s.paused_at IS NULL AND f.next_fetch_at = 0`
     )
     .get(userId)
   return Number(row?.count)
@@ -68,10 +70,12 @@ const getInterval = (feedId: number, now: number) => {
   const row = getDb()
     .prepare(
       `SELECT
-         (SELECT MIN(interval_minutes) FROM subscriptions WHERE feed_id = :id)
+         (SELECT MIN(interval_minutes) FROM subscriptions
+          WHERE feed_id = :id AND paused_at IS NULL)
            AS chosen,
          EXISTS (SELECT 1 FROM subscriptions
-                 WHERE feed_id = :id AND interval_minutes IS NULL)
+                 WHERE feed_id = :id AND interval_minutes IS NULL
+                   AND paused_at IS NULL)
            AS has_automatic,
          (SELECT COUNT(*) FROM articles WHERE feed_id = :id AND sort_at > :since)
            AS recent`

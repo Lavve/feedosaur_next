@@ -82,7 +82,7 @@ export type FeedCandidate = {
   isSubscribed: boolean
 }
 
-export type FeedStatus = 'failing' | 'waiting' | 'quiet' | 'ok'
+export type FeedStatus = 'paused' | 'failing' | 'waiting' | 'quiet' | 'ok'
 
 export type Subscription = {
   id: number
@@ -132,6 +132,7 @@ export type FetchStatus = {
 export type SubscriptionDetails = {
   id: number
   url: string
+  siteUrl: string | null
   /** The name from the feed itself. */
   feedTitle: string
   /** The user's own name for it. */
@@ -139,6 +140,7 @@ export type SubscriptionDetails = {
   category: string | null
   /** Null = automatic. */
   intervalMinutes: number | null
+  isPaused: boolean
 }
 
 export type EditFeedState = {

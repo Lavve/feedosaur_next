@@ -10,7 +10,8 @@ const hasFilterMatch = (action: 'hide' | 'mark_read') => `EXISTS (
     AND fi.enabled = 1 AND fi.action = '${action}'
 )`
 
-export const IS_VISIBLE = `NOT ${hasFilterMatch('hide')}`
+export const IS_VISIBLE = `(s.paused_at IS NULL OR a.first_seen_at <= s.paused_at)
+  AND NOT ${hasFilterMatch('hide')}`
 
 /** The user's own choice always wins over filters and age. */
 export const IS_UNREAD = `CASE

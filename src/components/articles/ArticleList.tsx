@@ -24,6 +24,7 @@ const ArticleList = ({
   query,
   initialPage,
   loadedAt,
+  swipe,
   header,
 }: ArticleListProps) => {
   const t = useTranslations('articles')
@@ -67,6 +68,7 @@ const ArticleList = ({
           <ArticleRow
             key={article.id}
             article={article}
+            swipe={swipe}
             isOpen={article.id === openId}
             content={contents[article.id]}
             now={loadedAt}

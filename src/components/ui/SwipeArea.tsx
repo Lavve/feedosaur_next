@@ -3,17 +3,8 @@ import { useSwipe } from '@/hooks/useSwipe'
 import type { SwipeAreaProps } from '@/types/components'
 
 /** Everything here can also be done with a button, so the icons are enough. */
-const SwipeArea = ({
-  onSwipeLeft,
-  onSwipeRight,
-  leftIcon,
-  rightIcon,
-  children,
-}: SwipeAreaProps) => {
-  const { offset, isFarEnough, handlers } = useSwipe({
-    onSwipeLeft,
-    onSwipeRight,
-  })
+const SwipeArea = ({ left, right, children }: SwipeAreaProps) => {
+  const { offset, isFarEnough, handlers } = useSwipe({ left, right })
   const isRight = offset > 0
   return (
     <Box
@@ -39,7 +30,7 @@ const SwipeArea = ({
             [isRight ? 'left' : 'right']: 0,
           }}
         >
-          {isRight ? rightIcon : leftIcon}
+          {(isRight ? right : left)?.icon}
         </Box>
       )}
       <Box

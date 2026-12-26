@@ -7,6 +7,8 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   themeMode: 'system',
   primaryColor: 'moss',
   font: 'plex',
+  swipeLeft: 'save',
+  swipeRight: 'read',
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

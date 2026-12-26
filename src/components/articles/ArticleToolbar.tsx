@@ -24,7 +24,9 @@ const ArticleToolbar = ({
     <Box
       sx={{
         display: 'flex',
+        flexWrap: { xs: 'wrap', sm: 'nowrap' },
         alignItems: 'center',
+        justifyContent: 'flex-end',
         gap: 0.5,
         px: 2,
         py: 1,
@@ -32,7 +34,15 @@ const ArticleToolbar = ({
         borderColor: 'divider',
       }}
     >
-      <Box sx={{ flex: 1, minWidth: 0 }}>{header}</Box>
+      <Box
+        sx={{
+          // A feed has a name, a site and buttons of its own
+          flex: { xs: query.subscriptionId ? '1 0 100%' : 1, sm: 1 },
+          minWidth: 0,
+        }}
+      >
+        {header}
+      </Box>
       {query.view !== 'saved' && (
         <>
           <Tooltip title={t('reload')}>

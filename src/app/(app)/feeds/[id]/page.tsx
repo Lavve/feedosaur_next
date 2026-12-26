@@ -2,6 +2,7 @@ import { Box } from '@mui/material'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import EditFeedForm from '@/components/feeds/EditFeedForm'
+import PauseFeed from '@/components/feeds/PauseFeed'
 import RemoveFeed from '@/components/feeds/RemoveFeed'
 import CreateFilterButton from '@/components/filters/CreateFilterButton'
 import PageContent from '@/components/layout/PageContent'
@@ -29,6 +30,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
     <PageContent>
       <PageHeader
         title={t('editFeed')}
+        siteUrl={feed.siteUrl}
         backHref={
           returnTo === 'articles' ? getFeedArticlesPath(feed.id) : ROUTES.feeds
         }
@@ -41,6 +43,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
       <Box>
         <CreateFilterButton from='feed' id={feed.id} />
       </Box>
+      <PauseFeed feed={feed} />
       <RemoveFeed feed={feed} />
     </PageContent>
   )

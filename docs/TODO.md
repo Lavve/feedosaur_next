@@ -11,7 +11,7 @@
 - [x] Remove old articles that nobody has saved
 - [x] Fetch new articles now, with a button or R
 - [x] First deploy to an LXC
-- [x] Edit and remove feeds
+- [x] Edit, pause and remove feeds
 - [x] Edit categories: name, color, icon and feeds
 - [x] Icons of feeds, fetched by the worker
 - [x] Attachments: video, sound, images and other files

@@ -11,14 +11,13 @@ import {
   SWIPE_MAX_PX,
   SWIPE_START_PX,
 } from '@/constants/swipe'
-
-type Actions = { onSwipeLeft: () => void; onSwipeRight: () => void }
+import type { SwipeAreaProps } from '@/types/components'
 
 const isAtEdge = (x: number) =>
   x < SWIPE_EDGE_PX || x > window.innerWidth - SWIPE_EDGE_PX
 
 /** Only for touch, since a mouse has the buttons and the keyboard. */
-export const useSwipe = ({ onSwipeLeft, onSwipeRight }: Actions) => {
+export const useSwipe = ({ left, right }: Omit<SwipeAreaProps, 'children'>) => {
   const [offset, setOffset] = useState(0)
   const start = useRef<{ x: number; y: number } | null>(null)
   const isSwiping = useRef(false)
@@ -49,7 +48,9 @@ export const useSwipe = ({ onSwipeLeft, onSwipeRight }: Actions) => {
       }
       isSwiping.current = true
     }
-    setOffset(Math.max(-SWIPE_MAX_PX, Math.min(SWIPE_MAX_PX, x)))
+    const min = left ? -SWIPE_MAX_PX : 0
+    const max = right ? SWIPE_MAX_PX : 0
+    setOffset(Math.max(min, Math.min(max, x)))
   }
 
   const reset = () => {
@@ -59,9 +60,9 @@ export const useSwipe = ({ onSwipeLeft, onSwipeRight }: Actions) => {
 
   const handlePointerUp = () => {
     if (offset >= SWIPE_DONE_PX) {
-      onSwipeRight()
+      right?.onSwipe()
     } else if (offset <= -SWIPE_DONE_PX) {
-      onSwipeLeft()
+      left?.onSwipe()
     }
     reset()
   }

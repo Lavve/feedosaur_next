@@ -3,6 +3,7 @@
 import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingRow from '@/components/settings/SettingRow'
+import SwipeSetting from '@/components/settings/SwipeSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
@@ -31,6 +32,16 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
       <UnreadDaysSetting
         value={settings.newFeedUnreadDays}
         onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
+      />
+      <SwipeSetting
+        label={t('swipeRight')}
+        value={settings.swipeRight}
+        onChange={swipeRight => changeSettings({ swipeRight })}
+      />
+      <SwipeSetting
+        label={t('swipeLeft')}
+        value={settings.swipeLeft}
+        onChange={swipeLeft => changeSettings({ swipeLeft })}
       />
     </Stack>
   )

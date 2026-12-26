@@ -1,3 +1,4 @@
+import type { SQLOutputValue } from 'node:sqlite'
 import { QUIET_AFTER_MS } from '@/constants/feeds'
 import { DAY_MS, MINUTE_MS } from '@/constants/time'
 import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
@@ -41,6 +42,8 @@ const isSubscribedTo = (userId: number, feedId: number) =>
   getDb()
     .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? AND feed_id = ?')
     .get(userId, feedId) !== undefined
+
+import { removeTracking } from '@/utils/urls'
 
 /** Older articles in a new feed count as read. */
 const getUnreadFrom = (userId: number) =>
@@ -123,6 +126,9 @@ export const getSubscribedFeed = (
 }
 
 const getStatus = (row: Record<string, unknown>, now: number): FeedStatus => {
+  if (row.paused_at !== null) {
+    return 'paused'
+  }
   if (Number(row.error_count) > 0) {
     return 'failing'
   }
@@ -145,7 +151,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
       `SELECT
          s.id, COALESCE(s.title, f.title) AS title,
          f.id AS feed_id, fic.changed_at AS icon_version, c.id AS category_id, c.name AS category, c.color, c.icon,
-         f.last_fetched_at, f.last_article_at,
+         s.paused_at, f.last_fetched_at, f.last_article_at,
          f.error_count, f.error_code, f.failing_since,
          (SELECT COUNT(*) FROM articles a
           ${JOIN_STATE}
@@ -184,19 +190,28 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
   return [...groups.values()]
 }
 
-/** Null when the subscription does not belong to the user. */
-export const getSubscriptionTitle = (
+const toSiteUrl = (value: SQLOutputValue) =>
+  value === null ? null : removeTracking(String(value))
+
+export const getSubscriptionSource = (
   userId: number,
   subscriptionId: number
 ) => {
   const row = getDb()
     .prepare(
-      `SELECT COALESCE(s.title, f.title) AS title FROM subscriptions s
+      `SELECT COALESCE(s.title, f.title) AS title, f.site_url, s.paused_at
+       FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        WHERE s.user_id = ? AND s.id = ?`
     )
     .get(userId, subscriptionId)
-  return row ? String(row.title) : null
+  return row
+    ? {
+        title: String(row.title),
+        siteUrl: toSiteUrl(row.site_url),
+        isPaused: row.paused_at !== null,
+      }
+    : null
 }
 
 export const countFailingFeeds = (userId: number) => {
@@ -204,7 +219,7 @@ export const countFailingFeeds = (userId: number) => {
     .prepare(
       `SELECT COUNT(*) AS count FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
-       WHERE s.user_id = ? AND f.error_count > 0`
+       WHERE s.user_id = ? AND s.paused_at IS NULL AND f.error_count > 0`
     )
     .get(userId)
   return Number(row?.count)
@@ -222,8 +237,8 @@ export const getSubscriptionDetails = (
 ): SubscriptionDetails | null => {
   const row = getDb()
     .prepare(
-      `SELECT s.id, f.url, f.title AS feed_title, s.title, c.name AS category,
-         s.interval_minutes
+      `SELECT s.id, f.url, f.site_url, f.title AS feed_title, s.title, c.name AS category,
+         s.interval_minutes, s.paused_at
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        LEFT JOIN categories c ON c.id = s.category_id
@@ -234,12 +249,34 @@ export const getSubscriptionDetails = (
     ? {
         id: Number(row.id),
         url: String(row.url),
+        siteUrl: toSiteUrl(row.site_url),
         feedTitle: String(row.feed_title),
         customTitle: row.title === null ? null : String(row.title),
         category: row.category === null ? null : String(row.category),
         intervalMinutes: toNumberOrNull(row.interval_minutes),
+        isPaused: row.paused_at !== null,
       }
     : null
+}
+
+/** A feed that is started again is fetched at once. Must run in a transaction. */
+export const setSubscriptionPaused = (
+  userId: number,
+  subscriptionId: number,
+  isPaused: boolean
+) => {
+  const row = getDb()
+    .prepare(
+      `UPDATE subscriptions
+       SET paused_at = CASE WHEN ? THEN COALESCE(paused_at, ?) END
+       WHERE user_id = ? AND id = ?
+       RETURNING feed_id`
+    )
+    .get(isPaused ? 1 : 0, Date.now(), userId, subscriptionId)
+  if (row && !isPaused) {
+    fetchSoon(Number(row.feed_id))
+  }
+  return row !== undefined
 }
 
 /** Must run in a transaction. */

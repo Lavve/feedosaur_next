@@ -1,3 +1,4 @@
+import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import { NEW_FEED_UNREAD_DAYS } from '@/constants/userSettings'
 import { isLocale } from '@/i18n/locales'
@@ -10,6 +11,9 @@ const isKeyOf =
   value =>
     typeof value === 'string' && Object.hasOwn(choices, value)
 
+const isSwipeAction: Check = value =>
+  SWIPE_ACTIONS.some(action => action === value)
+
 /** A setting can only be saved if it has a check here. */
 const CHECKS: Record<keyof UserSettings, Check> = {
   language: value => value === null || isLocale(value),
@@ -18,6 +22,8 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   themeMode: value => THEME_MODES.some(mode => mode === value),
   primaryColor: isKeyOf(PRIMARY_COLORS),
   font: isKeyOf(FONTS),
+  swipeLeft: isSwipeAction,
+  swipeRight: isSwipeAction,
 }
 
 /** Returns null when a setting is unknown or has a value that is not allowed. */
