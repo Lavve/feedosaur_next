@@ -166,13 +166,17 @@ const parseJson = (feed: JsonFeed.Feed<string>): ParsedFeed => ({
   ),
 })
 
+/** Some pages start with a comment or an XML line, so look a bit further. */
+export const isHtml = (body: string) =>
+  /<(?:!doctype html|html)[\s>]/i.test(body.slice(0, 2000))
+
 export const parseFeed = (body: string): ParsedFeed => {
   const options = { maxItems: MAX_ARTICLES_PER_FETCH }
   let parsed: ReturnType<typeof parseAnyFeed<string>>
   try {
     parsed = parseAnyFeed<string>(body, options)
   } catch {
-    throw /^\s*<(?:!doctype html|html)/i.test(body)
+    throw isHtml(body)
       ? new FeedError('not_a_feed', 'The address is a web page, not a feed')
       : new FeedError('invalid_feed', 'The feed is broken and cannot be read')
   }

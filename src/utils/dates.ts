@@ -28,3 +28,21 @@ export const parseDate = (value: string | undefined | null): number | null => {
   const fixedTime = Date.parse(fixed)
   return Number.isNaN(fixedTime) ? null : fixedTime
 }
+
+const HOUR_MS = 60 * 60 * 1000
+const DAY_MS = 24 * HOUR_MS
+
+/** For example "3 days" or "2 months". */
+export const formatDuration = (durationMs: number) => {
+  if (durationMs < HOUR_MS) {
+    return 'less than an hour'
+  }
+  const days = Math.floor(durationMs / DAY_MS)
+  const [count, unit] =
+    days >= 60
+      ? [Math.floor(days / 30), 'month']
+      : days >= 1
+        ? [days, 'day']
+        : [Math.floor(durationMs / HOUR_MS), 'hour']
+  return `${count} ${unit}${count === 1 ? '' : 's'}`
+}

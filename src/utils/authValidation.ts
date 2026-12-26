@@ -4,11 +4,6 @@ const EMAIL = /^[^\s@]+@[^\s@]+$/
 const NAME_MAX_LENGTH = 100
 const EMAIL_MAX_LENGTH = 254
 
-export const getText = (formData: FormData, name: string) => {
-  const value = formData.get(name)
-  return typeof value === 'string' ? value : ''
-}
-
 export const getNameError = (name: string) => {
   if (!name) {
     return 'Enter your name'

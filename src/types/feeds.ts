@@ -59,6 +59,8 @@ export type FetchResult =
       body: string
       /** Where the feed was found after redirects. */
       finalUrl: string
+      /** The address to subscribe to: the new one if the feed has moved. */
+      feedUrl: string
       etag: string | null
       lastModified: string | null
     }
@@ -67,4 +69,52 @@ export type RefreshResult = {
   newArticles: number
   changedArticles: number
   unchanged: boolean
+}
+
+/** A feed that was found, before the user has added it. */
+export type FeedCandidate = {
+  url: string
+  title: string
+  latestTitles: string[]
+  articleCount: number
+  isSubscribed: boolean
+}
+
+export type FeedStatus = 'failing' | 'waiting' | 'quiet' | 'ok'
+
+export type Subscription = {
+  id: number
+  title: string
+  status: FeedStatus
+  /** Why the feed is failing, in words. */
+  errorMessage: string | null
+  failingSince: number | null
+  lastArticleAt: number | null
+  unreadCount: number
+}
+
+export type SubscriptionGroup = {
+  /** Null for feeds without a category. */
+  category: string | null
+  subscriptions: Subscription[]
+}
+
+export type OpmlFeed = {
+  url: string
+  title: string | null
+  category: string | null
+}
+
+export type FindFeedState = {
+  error?: string
+  candidates?: FeedCandidate[]
+}
+
+export type AddFeedState = {
+  error?: string
+}
+
+export type ImportState = {
+  error?: string
+  result?: { added: number; existing: number; invalid: number }
 }

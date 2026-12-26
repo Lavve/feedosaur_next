@@ -1,0 +1,46 @@
+'use client'
+
+import { Alert, Button, Stack, TextField } from '@mui/material'
+import AddFeedForm from '@/components/feeds/AddFeedForm'
+import { useFindFeeds } from '@/hooks/feeds/useFindFeeds'
+import type { AddFeedPanelProps } from '@/types/components'
+
+const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
+  const { state, formAction, isPending, address, handleAddressChange } =
+    useFindFeeds()
+  return (
+    <Stack spacing={3}>
+      <Stack component='form' action={formAction} noValidate spacing={2}>
+        <TextField
+          name='address'
+          label='Address of a site or a feed'
+          placeholder='example.com'
+          type='url'
+          autoComplete='off'
+          autoFocus
+          fullWidth
+          value={address}
+          onChange={handleAddressChange}
+          slotProps={{
+            htmlInput: { autoCapitalize: 'none', spellCheck: false },
+          }}
+        />
+        <Button type='submit' variant='contained' loading={isPending}>
+          Find feed
+        </Button>
+      </Stack>
+      {state.error && !isPending && (
+        <Alert severity='error'>{state.error}</Alert>
+      )}
+      {state.candidates && !isPending && (
+        <AddFeedForm
+          key={state.candidates.map(({ url }) => url).join()}
+          candidates={state.candidates}
+          categories={categories}
+        />
+      )}
+    </Stack>
+  )
+}
+
+export default AddFeedPanel

@@ -5,11 +5,11 @@
 - [x] Project setup, database and theme
 - [x] Sign-in
 - [x] Worker: fetch and parse feeds
-- [ ] Add feeds, import OPML
+- [x] Add feeds, import OPML
 - [ ] Article list: read, save, undo, keyboard shortcuts
 - [ ] Remove old articles that nobody has saved
 - [ ] First deploy to an LXC
-- [ ] Edit feeds, feed health
+- [ ] Edit and remove feeds. Feed health is shown in the list already
 - [ ] Filters
 - [ ] Settings and profile
 - [ ] PWA: full screen, share a site to find its feed
@@ -25,8 +25,8 @@
 ## Later
 
 - [ ] Tests that run with every change, with the odd feeds from development
-- [ ] Warn in the app when the worker is not running
 - [ ] Fine-tune the colors
+- [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge
 - [ ] Find duplicates across feeds
 - [ ] Logo and icon
 - [ ] Docker image

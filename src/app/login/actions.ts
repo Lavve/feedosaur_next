@@ -12,7 +12,8 @@ import { hashPassword, verifyPassword } from '@/lib/auth/password'
 import { endSession, startSession } from '@/lib/auth/session'
 import { getCredentials } from '@/lib/db/users'
 import type { AuthFormState } from '@/types/auth'
-import { getEmailError, getText } from '@/utils/authValidation'
+import { getEmailError } from '@/utils/authValidation'
+import { getText } from '@/utils/formData'
 
 const WAIT_MINUTES = LOGIN_WINDOW_MS / 60_000
 

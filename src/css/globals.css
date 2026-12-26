@@ -10,3 +10,14 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+/* The messages have strong colors of their own that do not fit the theme */
+.notistack-MuiContent.notistack-MuiContent-success {
+  color: var(--mui-palette-primary-onContainer);
+  background-color: var(--mui-palette-primary-container);
+}
+
+.notistack-MuiContent.notistack-MuiContent-error {
+  color: var(--mui-palette-error-contrastText);
+  background-color: var(--mui-palette-error-main);
+}

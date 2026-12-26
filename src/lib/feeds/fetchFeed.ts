@@ -9,6 +9,7 @@ import { assertAllowedUrl, feedAgent } from '@/lib/feeds/network'
 import type { FetchResult } from '@/types/feeds'
 
 const REDIRECTS = [301, 302, 303, 307, 308]
+const PERMANENT_REDIRECTS = [301, 308]
 
 const USER_AGENT = 'Mozilla/5.0 (compatible; Feedosaur/0.1; RSS reader)'
 
@@ -86,6 +87,7 @@ export const fetchFeed = async (
   }
   const start = splitCredentials(new URL(feedUrl))
   let { url } = start
+  let isPermanent = true
 
   for (let hop = 0; hop <= FETCH_MAX_REDIRECTS; hop++) {
     assertAllowedUrl(url)
@@ -123,6 +125,7 @@ export const fetchFeed = async (
         )
       }
       url = new URL(location, url)
+      isPermanent &&= PERMANENT_REDIRECTS.includes(response.status)
       continue
     }
     if (!response.ok) {
@@ -136,6 +139,8 @@ export const fetchFeed = async (
         response.headers.get('content-type') ?? ''
       ),
       finalUrl: url.href,
+      // Keeps the password, and an address that only moved for now
+      feedUrl: isPermanent && !start.authorization ? url.href : feedUrl,
       etag: response.headers.get('etag'),
       lastModified: response.headers.get('last-modified'),
     }

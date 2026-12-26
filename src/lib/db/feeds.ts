@@ -81,6 +81,11 @@ export const saveFeedSuccess = (
     feedId,
     feedId
   )
+  // An import gives every feed a name; only names that the user chose are kept
+  db.prepare(
+    `UPDATE subscriptions SET title = NULL
+     WHERE feed_id = :id AND title = (SELECT title FROM feeds WHERE id = :id)`
+  ).run({ id: feedId })
 }
 
 export const saveFeedError = (

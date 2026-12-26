@@ -10,8 +10,8 @@ import {
   getEmailError,
   getNameError,
   getNewPasswordError,
-  getText,
 } from '@/utils/authValidation'
+import { getText } from '@/utils/formData'
 
 export const setUp = async (
   _previous: AuthFormState,

@@ -7,10 +7,9 @@ const HomePage = async () => {
   const user = await requireUser()
   return (
     <Stack
-      component='main'
       spacing={2}
       sx={{
-        minHeight: '100dvh',
+        minHeight: '100%',
         alignItems: 'center',
         justifyContent: 'center',
         textAlign: 'center',
@@ -21,7 +20,9 @@ const HomePage = async () => {
         {APP_NAME}
       </Typography>
       <Typography>Signed in as {user.name}</Typography>
-      <Typography color='secondary'>Nothing to eat yet.</Typography>
+      <Typography color='secondary'>
+        The article list is coming next.
+      </Typography>
       <SignOutButton />
     </Stack>
   )

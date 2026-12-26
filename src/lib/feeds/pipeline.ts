@@ -51,12 +51,25 @@ const addTitle: ArticleStep = draft => {
   }
 }
 
+const YOUTUBE_ID =
+  /(?:youtube(?:-nocookie)?\.com\/embed\/|youtube\.com\/watch\?v=)([\w-]{11})/
+
+const getYouTubeImage = ({ url, contentHtml }: ArticleDraft) => {
+  const id =
+    YOUTUBE_ID.exec(url ?? '')?.[1] ?? YOUTUBE_ID.exec(contentHtml ?? '')?.[1]
+  return id && `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+}
+
 const addImage: ArticleStep = (draft, { item, baseUrl }) => {
   // Safe to search as text: the sanitizer has written these tags itself
   const inContent = /<img[^>]* ?src="([^"]+)"/.exec(
     draft.contentHtml ?? ''
   )?.[1]
-  const candidates = [...item.images, inContent && decodeHTML(inContent)]
+  const candidates = [
+    ...item.images,
+    inContent && decodeHTML(inContent),
+    getYouTubeImage(draft),
+  ]
   const imageUrl = candidates
     .map(candidate => resolveUrl(candidate, baseUrl))
     .find(url => url !== null)
