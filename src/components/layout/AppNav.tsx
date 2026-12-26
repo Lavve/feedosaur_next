@@ -55,7 +55,6 @@ const AppNav = () => {
         width: { md: 88 },
         flexDirection: { md: 'column' },
         justifyContent: { md: 'flex-start' },
-        pt: { md: 1 },
         borderTop: { xs: 1, md: 0 },
         borderRight: { md: 1 },
         borderColor: { xs: 'divider', md: 'divider' },
@@ -79,7 +78,19 @@ const AppNav = () => {
               : undefined
           }
           aria-current={current?.href === href ? 'page' : undefined}
-          sx={{ flex: { md: '0 0 64px' }, minWidth: 0 }}
+          sx={{
+            flex: { md: '0 0 64px' },
+            minWidth: 0,
+            // Always there, so that nothing moves when another page is chosen
+            borderStyle: 'solid',
+            borderColor: 'transparent',
+            borderWidth: { xs: '0 1px', md: '1px 0' },
+            '&.Mui-selected': {
+              borderColor: 'primary.main',
+              backgroundColor:
+                'color-mix(in srgb, var(--mui-palette-primary-main) 14%, transparent)',
+            },
+          }}
         />
       ))}
     </BottomNavigation>
