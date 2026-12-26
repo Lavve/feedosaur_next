@@ -1,8 +1,13 @@
-import Bookmark from '@mui/icons-material/Bookmark'
-import BookmarkBorder from '@mui/icons-material/BookmarkBorder'
+import MarkEmailRead from '@mui/icons-material/MarkEmailReadOutlined'
+import MarkEmailUnread from '@mui/icons-material/MarkEmailUnreadOutlined'
 import OpenInNew from '@mui/icons-material/OpenInNew'
+import Star from '@mui/icons-material/Star'
+import StarBorder from '@mui/icons-material/StarBorder'
 import { Box, Button, Skeleton, Stack, Typography } from '@mui/material'
+import ArticleLeadImage from '@/components/articles/ArticleLeadImage'
 import type { ArticleBodyProps } from '@/types/components'
+
+const HAS_MEDIA = /<(?:iframe|img|video)\b/
 
 const ArticleBody = ({
   article,
@@ -10,7 +15,8 @@ const ArticleBody = ({
   onToggleRead,
   onToggleSaved,
 }: ArticleBodyProps) => {
-  const { url, author, isRead, isSaved } = article
+  const { url, author, imageUrl, isRead, isSaved } = article
+  const needsImage = html !== undefined && !HAS_MEDIA.test(html ?? '')
   return (
     <Box sx={{ px: 2, pb: 2 }}>
       {author && (
@@ -18,6 +24,7 @@ const ArticleBody = ({
           By {author}
         </Typography>
       )}
+      {imageUrl && needsImage && <ArticleLeadImage src={imageUrl} />}
       {html === undefined && <Skeleton variant='rounded' height={120} />}
       {html === null && (
         <Typography color='secondary'>
@@ -38,7 +45,7 @@ const ArticleBody = ({
         <Button
           onClick={() => onToggleSaved(article)}
           aria-pressed={isSaved}
-          startIcon={isSaved ? <Bookmark /> : <BookmarkBorder />}
+          startIcon={isSaved ? <Star /> : <StarBorder />}
         >
           {isSaved ? 'Saved' : 'Save'}
         </Button>
@@ -52,7 +59,10 @@ const ArticleBody = ({
             Open
           </Button>
         )}
-        <Button onClick={() => onToggleRead(article)}>
+        <Button
+          onClick={() => onToggleRead(article)}
+          startIcon={isRead ? <MarkEmailUnread /> : <MarkEmailRead />}
+        >
           {isRead ? 'Mark unread' : 'Mark read'}
         </Button>
       </Stack>

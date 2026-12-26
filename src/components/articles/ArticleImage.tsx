@@ -1,27 +1,19 @@
 import { Box } from '@mui/material'
-import { useCallback, useState } from 'react'
+import { useImageFailure } from '@/hooks/articles/useImageFailure'
 import type { ArticleImageProps } from '@/types/components'
 
 const SIZE = 56
 
-/** Leaves an image out when it cannot be shown. */
+/** The small image in the list. */
 const ArticleImage = ({ src }: ArticleImageProps) => {
-  const [hasFailed, setHasFailed] = useState(false)
-
-  /** An image can fail before React has started to listen for errors. */
-  const checkImage = useCallback((image: HTMLImageElement | null) => {
-    if (image?.complete && image.naturalWidth === 0 && image.currentSrc) {
-      setHasFailed(true)
-    }
-  }, [])
-
+  const { hasFailed, imageProps } = useImageFailure()
   if (hasFailed) {
     return null
   }
   return (
     <Box
       component='img'
-      ref={checkImage}
+      {...imageProps}
       src={src}
       alt=''
       width={SIZE}
@@ -29,7 +21,6 @@ const ArticleImage = ({ src }: ArticleImageProps) => {
       loading='lazy'
       decoding='async'
       referrerPolicy='no-referrer'
-      onError={() => setHasFailed(true)}
       sx={{
         width: SIZE,
         height: SIZE,

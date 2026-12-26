@@ -7,13 +7,10 @@ export const useOpenArticle = (
   markRead: (article: Article) => void
 ) => {
   const [openId, setOpenId] = useState<number | null>(null)
-  /** Where the keyboard continues from after an article has been closed. */
-  const [lastId, setLastId] = useState<number | null>(null)
 
   const open = useCallback(
     (article: Article) => {
       setOpenId(article.id)
-      setLastId(article.id)
       markRead(article)
     },
     [markRead]
@@ -30,16 +27,19 @@ export const useOpenArticle = (
     [openId, open]
   )
 
-  /** Steps to the next (1) or the previous (-1) article. */
+  /**
+   * Steps to the next (1) or the previous (-1) article. Starts with the first
+   * one when all are closed.
+   */
   const move = useCallback(
     (step: 1 | -1) => {
-      const index = articles.findIndex(({ id }) => id === lastId)
+      const index = articles.findIndex(({ id }) => id === openId)
       const article = index === -1 ? articles[0] : articles[index + step]
       if (article) {
         open(article)
       }
     },
-    [articles, lastId, open]
+    [articles, openId, open]
   )
 
   return {

@@ -1,8 +1,8 @@
 import { Table, TableBody, TableCell, TableRow } from '@mui/material'
 
 const SHORTCUTS = [
-  ['J', 'Next article'],
-  ['K', 'Previous article'],
+  ['J  ←  ↑', 'Previous article'],
+  ['K  →  ↓', 'Next article'],
   ['S', 'Save'],
   ['O', 'Open the original'],
   ['M', 'Mark as read or unread'],
@@ -14,7 +14,11 @@ const ShortcutList = () => (
     <TableBody>
       {SHORTCUTS.map(([key, text]) => (
         <TableRow key={key}>
-          <TableCell component='th' scope='row' sx={{ width: 48, pl: 0 }}>
+          <TableCell
+            component='th'
+            scope='row'
+            sx={{ width: 96, pl: 0, whiteSpace: 'pre' }}
+          >
             <kbd>{key}</kbd>
           </TableCell>
           <TableCell>{text}</TableCell>

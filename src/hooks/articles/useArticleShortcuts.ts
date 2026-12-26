@@ -13,6 +13,8 @@ const isBusy = (event: KeyboardEvent) =>
   event.ctrlKey ||
   event.metaKey ||
   event.altKey ||
+  // Shift is needed for ?, but Shift and an arrow selects text
+  (event.shiftKey && event.key.startsWith('Arrow')) ||
   (event.target instanceof Element &&
     event.target.closest('input, textarea, select, [contenteditable=true]')) ||
   document.querySelector('[role=dialog]')
@@ -26,9 +28,15 @@ export const useArticleShortcuts = ({
   const [isHelpOpen, setIsHelpOpen] = useState(false)
 
   useEffect(() => {
+    const previous = () => move(-1)
+    const next = () => move(1)
     const actions: Record<string, () => void> = {
-      j: () => move(1),
-      k: () => move(-1),
+      j: previous,
+      arrowleft: previous,
+      arrowup: previous,
+      k: next,
+      arrowright: next,
+      arrowdown: next,
       s: () => openArticle && toggleSaved(openArticle),
       m: () => openArticle && toggleRead(openArticle),
       o: () => {

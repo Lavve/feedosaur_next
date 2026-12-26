@@ -35,24 +35,25 @@ export const DEFAULT_PRIMARY_COLOR: PrimaryColor = 'moss'
 
 export const DEFAULT_THEME_MODE = 'dark'
 
+/** Neutral, so that only what the user can act on has the primary color. */
 export const DARK_COLORS = {
-  BACKGROUND: '#171A15',
-  SURFACE: '#20241D',
-  DIVIDER: '#30352B',
-  TEXT: '#DADDD0',
-  TEXT_SECONDARY: '#A3A896',
-  ON_COLOR: '#171A15',
+  BACKGROUND: '#181818',
+  SURFACE: '#212121',
+  DIVIDER: '#343434',
+  TEXT: '#DEDEDB',
+  TEXT_SECONDARY: '#A6A6A1',
+  ON_COLOR: '#181818',
   ERROR: '#FF8A78',
   WARNING: '#D3B57C',
   SUCCESS: '#98AD8E',
 } as const
 
 export const LIGHT_COLORS = {
-  BACKGROUND: '#F4F5EF',
-  SURFACE: '#FCFCF9',
-  DIVIDER: '#D2D5C6',
-  TEXT: '#2A2E24',
-  TEXT_SECONDARY: '#5C6250',
+  BACKGROUND: '#F5F5F4',
+  SURFACE: '#FFFFFF',
+  DIVIDER: '#D6D6D3',
+  TEXT: '#292927',
+  TEXT_SECONDARY: '#5F5F5A',
   ON_COLOR: '#FFFFFF',
   ERROR: '#B3261E',
   WARNING: '#7A5610',

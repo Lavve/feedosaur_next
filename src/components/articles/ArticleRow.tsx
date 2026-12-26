@@ -1,4 +1,4 @@
-import Bookmark from '@mui/icons-material/Bookmark'
+import Star from '@mui/icons-material/Star'
 import { Box, ButtonBase, ListItem, Typography } from '@mui/material'
 import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
@@ -47,7 +47,8 @@ const ArticleRow = ({
             color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
             sx={{
               fontWeight: isRead && !isOpen ? 400 : 600,
-              lineHeight: 1.35,
+              fontSize: isOpen ? '1.375rem' : '1.125rem',
+              lineHeight: 1.3,
               overflowWrap: 'anywhere',
             }}
           >
@@ -59,11 +60,7 @@ const ArticleRow = ({
             sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.25 }}
           >
             {isSaved && (
-              <Bookmark
-                titleAccess='Saved'
-                color='primary'
-                sx={{ fontSize: 16 }}
-              />
+              <Star titleAccess='Saved' color='primary' sx={{ fontSize: 16 }} />
             )}
             <span>
               {feedTitle} · {formatAge(sortAt, now)}

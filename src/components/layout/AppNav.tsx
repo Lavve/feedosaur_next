@@ -1,9 +1,9 @@
 'use client'
 
 import ArticleOutlined from '@mui/icons-material/ArticleOutlined'
-import BookmarkBorder from '@mui/icons-material/BookmarkBorder'
 import RssFeed from '@mui/icons-material/RssFeed'
 import Settings from '@mui/icons-material/SettingsOutlined'
+import StarBorder from '@mui/icons-material/StarBorder'
 import { BottomNavigation, BottomNavigationAction } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import NavIcon from '@/components/layout/NavIcon'
@@ -25,7 +25,7 @@ const AppNav = () => {
     {
       label: 'Saved',
       href: ROUTES.saved,
-      icon: <BookmarkBorder />,
+      icon: <StarBorder />,
       count: counts.saved,
     },
     {
