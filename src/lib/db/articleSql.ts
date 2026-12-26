@@ -6,7 +6,7 @@
 const hasFilterMatch = (action: 'hide' | 'mark_read') => `EXISTS (
   SELECT 1 FROM filter_matches fm
   JOIN filters fi ON fi.id = fm.filter_id
-  WHERE fm.article_id = a.id AND fi.user_id = :userId
+  WHERE fm.article_id = a.id AND fi.user_id = s.user_id
     AND fi.enabled = 1 AND fi.action = '${action}'
 )`
 

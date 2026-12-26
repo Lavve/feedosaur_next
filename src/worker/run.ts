@@ -15,6 +15,7 @@ import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
+import { runPluginTasks } from '@/worker/pluginTasks'
 
 const BATCH_SIZE = 1000
 
@@ -54,6 +55,7 @@ export const runForever = async (signal: AbortSignal) => {
   let icons: Promise<void> | null = null
   /** Beside the feeds too, since a plugin can be slow. */
   let plugins: Promise<void> | null = null
+  let tasks: Promise<void> | null = null
   while (!signal.aborted) {
     let pause = WORKER_POLL_MS
     try {
@@ -66,6 +68,11 @@ export const runForever = async (signal: AbortSignal) => {
         .catch(error => console.error('The plugins could not be run', error))
         .finally(() => {
           plugins = null
+        })
+      tasks ??= runPluginTasks(signal)
+        .catch(error => console.error('A task of a plugin failed', error))
+        .finally(() => {
+          tasks = null
         })
       icons ??= refreshIcons(signal)
         .catch(error => console.error('The icons could not be fetched', error))
@@ -84,6 +91,6 @@ export const runForever = async (signal: AbortSignal) => {
     }
     await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
-  await Promise.all([icons, plugins])
+  await Promise.all([icons, plugins, tasks])
   console.log('The worker has stopped')
 }

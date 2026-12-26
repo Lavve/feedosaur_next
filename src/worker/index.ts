@@ -4,6 +4,7 @@ import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
+import { runPluginTasks } from '@/worker/pluginTasks'
 import { runDueFeeds, runForever } from '@/worker/run'
 import { tryPlugin } from '@/worker/tryPlugin'
 
@@ -37,6 +38,7 @@ const main = async () => {
   try {
     if (command === '--once') {
       await runDueFeeds(controller.signal)
+      await runPluginTasks(controller.signal)
       await runPlugins(controller.signal)
       await refreshIcons(controller.signal)
       await cleanUpIfDue(controller.signal)

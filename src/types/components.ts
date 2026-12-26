@@ -353,6 +353,12 @@ export type EditFeedButtonProps = {
   from?: 'articles'
 }
 
+export type FullArticlesFieldProps = {
+  isOn: boolean
+  errorCode: string | null
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void
+}
+
 export type EditFeedFormProps = {
   feed: SubscriptionDetails
   categories: string[]

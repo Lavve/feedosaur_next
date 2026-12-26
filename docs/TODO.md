@@ -37,10 +37,10 @@
 - [x] Swipe an article to mark it as read or save it
 - [ ] Tests that run with every change, with the odd feeds from development
 - [x] Fine-tune the colors
-- [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge
+- [x] Full text as a plugin: fetch the whole article from the site
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds
 - [x] Logo and icon
 - [x] Polish the logo
 - [x] Docker image
-- [ ] Before the repo goes public: check the history for private data
+- [x] Check the history for private data

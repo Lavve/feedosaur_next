@@ -12,6 +12,7 @@ import { ROUTES } from '@/constants/routes'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
 import { getCurrentUser } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
+import { isPluginEnabled } from '@/lib/db/plugins'
 import {
   addSubscription,
   changeSubscription,
@@ -249,6 +250,9 @@ export const editFeed = async (
       customSiteUrl,
       category: cleanName(getText(formData, 'category')),
       intervalMinutes: toInterval(getText(formData, 'interval')),
+      hasFullArticles: isPluginEnabled('full-articles')
+        ? formData.has('fullArticles')
+        : null,
     })
     return true
   })

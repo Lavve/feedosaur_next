@@ -143,6 +143,8 @@ export type SubscriptionDetails = {
   /** Null = automatic. */
   intervalMinutes: number | null
   isPaused: boolean
+  /** Null = the plugin is turned off. */
+  fullArticles: { isOn: boolean; errorCode: string | null } | null
 }
 
 export type EditFeedState = {
@@ -152,4 +154,7 @@ export type EditFeedState = {
 export type SubscriptionChanges = Pick<
   SubscriptionDetails,
   'customTitle' | 'customSiteUrl' | 'category' | 'intervalMinutes'
->
+> & {
+  /** Null = keeps what was chosen before. */
+  hasFullArticles: boolean | null
+}

@@ -10,6 +10,7 @@ import type {
   ActivePlugin,
   JsonValue,
   PluginArticle,
+  PluginId,
   PluginInfo,
   PluginState,
 } from '@/types/plugins'
@@ -81,6 +82,9 @@ export const removePluginState = (id: string) => {
 
 const getEnabledPlugins = () =>
   getAllPlugins().filter(plugin => getPluginState(plugin).isEnabled)
+
+export const isPluginEnabled = (id: PluginId) =>
+  getEnabledPlugins().some(plugin => plugin.id === id)
 
 export const getActivePlugins = (): ActivePlugin[] =>
   getEnabledPlugins().map(plugin => ({

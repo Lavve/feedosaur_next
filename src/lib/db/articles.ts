@@ -24,7 +24,10 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
   const update = db.prepare(
     `UPDATE articles SET
        url = ?, title = ?, author = ?, content_html = ?, image_url = ?,
-       fingerprint = ?, raw = ?, updated_at = ?
+       fingerprint = ?, raw = ?, updated_at = ?,
+       -- Another address is another page
+       full_html = CASE WHEN url IS ? THEN full_html END,
+       full_next_at = CASE WHEN url IS ? THEN full_next_at ELSE 0 END
      WHERE id = ?`
   )
   const addDate = db.prepare(
@@ -82,6 +85,8 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
         article.fingerprint,
         article.raw,
         now,
+        url,
+        url,
         Number(existing.id)
       )
       toFilter.push(Number(existing.id))

@@ -21,6 +21,8 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - **Plugins**: a folder in `src/plugins/`, included at build time and turned on by an administrator. `CONTRIBUTING.md` describes how to make one. `plugin.ts` and `registry.ts` are used by the worker; what is shown is in `components.ts`. A new place in the UI is a new key in `PluginComponents` and a `<PluginSlot>`. Add extension points when a plugin needs them, not before.
 - **Installed plugins**: come from a repository on GitHub, are kept in `installed_plugins` and are not checked by anyone. Only the worker runs their code, in `src/worker/pluginBox.ts`, where it gets an article and hands back a text. Never run it anywhere else, never give it access to anything without asking the administrator, and treat what it returns as unsafe.
 - What a plugin knows about an article is saved in `plugin_article_data` by `src/worker/plugins.ts`. It must be possible to work out again.
+- **Full articles**: fetched by the worker, in `src/plugins/full-articles/`, for feeds that a subscriber has turned it on for (`subscriptions.full_text`), and kept in `articles.full_html`. One page at a time from each site, with a pause between, and a site that says no is left alone for an hour. Never work around a site that turns us away, nor a paywall.
+- Work that a plugin does in the background is in `src/plugins/tasks.ts`, which only the worker may import.
 - An error in a plugin must never stop the app, the worker or another plugin.
 
 ## Data model

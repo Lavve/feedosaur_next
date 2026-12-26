@@ -13,6 +13,7 @@ const getInitialValues = (feed: SubscriptionDetails) => ({
   address: feed.url,
   site: feed.customSiteUrl ?? '',
   interval: String(feed.intervalMinutes ?? ''),
+  fullArticles: feed.fullArticles?.isOn ? 'on' : '',
 })
 
 export const useEditFeed = (feed: SubscriptionDetails) => {
@@ -24,6 +25,11 @@ export const useEditFeed = (feed: SubscriptionDetails) => {
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setValues(current => ({ ...current, [target.name]: target.value }))
+  const handleSwitch = ({ target }: ChangeEvent<HTMLInputElement>) =>
+    setValues(current => ({
+      ...current,
+      [target.name]: target.checked ? 'on' : '',
+    }))
   const handleCategoryChange = (_event: SyntheticEvent | null, value: string) =>
     setValues(current => ({ ...current, category: value }))
 
@@ -34,6 +40,7 @@ export const useEditFeed = (feed: SubscriptionDetails) => {
     values,
     hasChanges,
     handleChange,
+    handleSwitch,
     handleCategoryChange,
   }
 }

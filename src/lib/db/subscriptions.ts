@@ -11,6 +11,8 @@ import {
 import { getDb } from '@/lib/db/client'
 import { forgetFeedIcon, getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
 import { filterFeedForUser } from '@/lib/db/filterMatches'
+import { forgetFullArticles, getFullArticleError } from '@/lib/db/fullArticles'
+import { isPluginEnabled } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type {
   FeedStatus,
@@ -247,7 +249,7 @@ export const getSubscriptionDetails = (
     .prepare(
       `SELECT s.id, f.url, f.site_url, s.site_url AS custom_site_url,
          f.title AS feed_title, s.title, c.name AS category,
-         s.interval_minutes, s.paused_at
+         s.interval_minutes, s.paused_at, s.full_text, s.feed_id
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        LEFT JOIN categories c ON c.id = s.category_id
@@ -265,6 +267,12 @@ export const getSubscriptionDetails = (
         category: row.category === null ? null : String(row.category),
         intervalMinutes: toNumberOrNull(row.interval_minutes),
         isPaused: row.paused_at !== null,
+        fullArticles: isPluginEnabled('full-articles')
+          ? {
+              isOn: row.full_text === 1,
+              errorCode: getFullArticleError(Number(row.feed_id)),
+            }
+          : null,
       }
     : null
 }
@@ -293,13 +301,37 @@ export const setSubscriptionPaused = (
 export const changeSubscription = (
   userId: number,
   subscriptionId: number,
-  { customTitle, customSiteUrl, category, intervalMinutes }: SubscriptionChanges
+  {
+    customTitle,
+    customSiteUrl,
+    category,
+    intervalMinutes,
+    hasFullArticles,
+  }: SubscriptionChanges
 ) => {
   const db = getDb()
+  if (
+    hasFullArticles &&
+    db
+      .prepare(
+        'SELECT 1 FROM subscriptions WHERE user_id = ? AND id = ? AND full_text = 0'
+      )
+      .get(userId, subscriptionId)
+  ) {
+    forgetFullArticles(subscriptionId)
+  }
   db.prepare(
-    `UPDATE subscriptions SET title = ?, site_url = ?, interval_minutes = ?
+    `UPDATE subscriptions SET title = ?, site_url = ?, interval_minutes = ?,
+       full_text = COALESCE(?, full_text)
      WHERE user_id = ? AND id = ?`
-  ).run(customTitle, customSiteUrl, intervalMinutes, userId, subscriptionId)
+  ).run(
+    customTitle,
+    customSiteUrl,
+    intervalMinutes,
+    hasFullArticles === null ? null : Number(hasFullArticles),
+    userId,
+    subscriptionId
+  )
   setSubscriptionCategory(
     userId,
     subscriptionId,

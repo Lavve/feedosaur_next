@@ -3,6 +3,7 @@
 import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
+import FullArticlesField from '@/components/feeds/FullArticlesField'
 import { FETCH_INTERVALS_MINUTES } from '@/constants/feeds'
 import { useEditFeed } from '@/hooks/feeds/useEditFeed'
 import { useTimeText } from '@/hooks/useTimeText'
@@ -18,6 +19,7 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
     values,
     hasChanges,
     handleChange,
+    handleSwitch,
     handleCategoryChange,
   } = useEditFeed(feed)
   return (
@@ -81,6 +83,15 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
           </MenuItem>
         ))}
       </TextField>
+      {feed.fullArticles && (
+        <FullArticlesField
+          isOn={values.fullArticles === 'on'}
+          errorCode={
+            feed.fullArticles.isOn ? feed.fullArticles.errorCode : null
+          }
+          onChange={handleSwitch}
+        />
+      )}
       <Button
         type='submit'
         variant='contained'

@@ -1,0 +1,4 @@
+{
+  "name": "Full articles",
+  "description": "Fetches the whole article from the site when the feed only has an introduction. Choose which feeds to use it for under Edit feed."
+}

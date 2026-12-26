@@ -9,7 +9,7 @@ import {
 import { toCategoryLook } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
-import { getPluginData } from '@/lib/db/plugins'
+import { getPluginData, isPluginEnabled } from '@/lib/db/plugins'
 import { getAttachments } from '@/lib/feeds/getAttachments'
 import type {
   Article,
@@ -199,7 +199,12 @@ export const getArticleContents = (
   const rows = getDb()
     .prepare(
       `SELECT a.id, a.url, a.image_url, a.raw, f.url AS feed_url,
-         COALESCE(a.full_html, a.content_html) AS html
+         CASE WHEN :hasFullArticles AND EXISTS (
+           SELECT 1 FROM subscriptions s
+           WHERE s.feed_id = a.feed_id AND s.user_id = :userId
+             AND s.full_text = 1
+         ) THEN COALESCE(a.full_html, a.content_html)
+         ELSE a.content_html END AS html
        FROM articles a
        JOIN feeds f ON f.id = a.feed_id
        ${JOIN_STATE}
@@ -209,7 +214,11 @@ export const getArticleContents = (
            WHERE s.feed_id = a.feed_id AND s.user_id = :userId
          ))`
     )
-    .all({ userId, ids: JSON.stringify(ids) })
+    .all({
+      userId,
+      ids: JSON.stringify(ids),
+      hasFullArticles: isPluginEnabled('full-articles') ? 1 : 0,
+    })
   return Object.fromEntries(rows.map(row => [Number(row.id), toContent(row)]))
 }
 
