@@ -1,9 +1,9 @@
 import DoneAll from '@mui/icons-material/DoneAll'
+import Refresh from '@mui/icons-material/Refresh'
 import Visibility from '@mui/icons-material/Visibility'
 import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
 import { Box, IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import FetchNowButton from '@/components/feeds/FetchNowButton'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleToolbarProps } from '@/types/components'
 import { toQueryString } from '@/utils/articleQuery'
@@ -14,8 +14,8 @@ const ArticleToolbar = ({
   header,
   canReadAll,
   onReadAll,
-  isFetching,
-  onFetchNow,
+  isReloading,
+  onReload,
 }: ArticleToolbarProps) => {
   const t = useTranslations('articles')
   const isAll = query.view === 'all'
@@ -35,7 +35,17 @@ const ArticleToolbar = ({
       <Box sx={{ flex: 1, minWidth: 0 }}>{header}</Box>
       {query.view !== 'saved' && (
         <>
-          <FetchNowButton isFetching={isFetching} onClick={onFetchNow} />
+          <Tooltip title={t('reload')}>
+            <span>
+              <IconButton
+                onClick={onReload}
+                loading={isReloading}
+                aria-label={t('reload')}
+              >
+                <Refresh />
+              </IconButton>
+            </span>
+          </Tooltip>
           <Tooltip title={viewLabel}>
             <IconButton
               href={

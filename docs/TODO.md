@@ -20,7 +20,6 @@
 - [x] Users: add, disable and delete, and links for a new password
 - [x] PWA: installable, share a site to find its feed
 - [x] Plugins, with reading time as the first one
-- [ ] Article search, as a bundled plugin
 
 ## Settings
 
@@ -32,6 +31,7 @@
 
 ## Later
 
+- [ ] Article search, as a plugin
 - [ ] Decide where "Show read articles" and "Mark all as read" belong
 - [ ] Swipe an article to mark it as read or save it
 - [ ] Tests that run with every change, with the odd feeds from development

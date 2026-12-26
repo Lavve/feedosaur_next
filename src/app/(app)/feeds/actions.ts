@@ -31,6 +31,7 @@ import type {
   FindFeedState,
   ImportState,
   OpmlFeed,
+  RefreshResult,
 } from '@/types/feeds'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 import { getText } from '@/utils/formData'
@@ -170,10 +171,9 @@ export const importFeeds = async (
   return { result }
 }
 
-/** Returns the reason when the feed still fails. */
-export const retryFeed = async (
+export const refetchFeed = async (
   subscriptionId: number
-): Promise<{ error?: string }> => {
+): Promise<{ error: string } | RefreshResult> => {
   const user = await getCurrentUser()
   if (!user) {
     return { error: await getSignedOutText() }
@@ -183,8 +183,7 @@ export const retryFeed = async (
     return { error: (await getTranslations('feeds.errors'))('notFound') }
   }
   try {
-    await refreshFeed(feed)
-    return {}
+    return await refreshFeed(feed)
   } catch (error) {
     return { error: await getReason(error) }
   } finally {

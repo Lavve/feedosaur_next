@@ -2,6 +2,7 @@ import { setImmediate as pause } from 'node:timers/promises'
 import {
   getEnabledPluginsWithData,
   getPendingArticles,
+  getPluginRunRequest,
   removeUnknownPluginData,
   savePluginData,
 } from '@/lib/db/plugins'
@@ -9,7 +10,7 @@ import type { JsonValue, Plugin, PluginArticle } from '@/types/plugins'
 
 const BATCH_SIZE = 200
 
-/** Which plugins have looked at every article since the worker started. */
+/** What the last complete run was for: the plugins, and the latest request. */
 let finished: string | null = null
 
 /** A broken plugin must not stop the worker, nor the other plugins. */
@@ -57,10 +58,10 @@ const runPlugin = async (plugin: Plugin, signal: AbortSignal) => {
  * Lets the plugins look at new and changed articles, and at all of them when a
  * plugin has been turned on. Reads every article, so only when it is needed.
  */
-export const runPlugins = async (hasNews: boolean, signal: AbortSignal) => {
+export const runPlugins = async (signal: AbortSignal) => {
   const plugins = getEnabledPluginsWithData()
-  const wanted = plugins.map(({ id }) => id).join()
-  if (!hasNews && finished === wanted) {
+  const wanted = [...plugins.map(({ id }) => id), getPluginRunRequest()].join()
+  if (finished === wanted) {
     return
   }
   if (finished === null) {

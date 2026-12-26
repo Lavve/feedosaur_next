@@ -1,6 +1,7 @@
 import { saveArticles } from '@/lib/db/articles'
 import { transaction } from '@/lib/db/client'
 import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
+import { requestPluginRun } from '@/lib/db/plugins'
 import { toFeedError } from '@/lib/feeds/errors'
 import { fetchFeed } from '@/lib/feeds/fetchFeed'
 import { parseFeed } from '@/lib/feeds/parseFeed'
@@ -18,6 +19,9 @@ const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
   const articles = createArticles(parsed, result.finalUrl)
   return transaction(() => {
     const saved = saveArticles(feed.id, articles)
+    if (saved.newArticles > 0 || saved.changedArticles > 0) {
+      requestPluginRun()
+    }
     saveFeedSuccess(feed.id, {
       title: parsed.title,
       siteUrl: resolveUrl(parsed.siteUrl, result.finalUrl),

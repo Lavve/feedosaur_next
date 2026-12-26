@@ -23,7 +23,19 @@ const PageHeader = ({
           <ArrowBack />
         </IconButton>
       )}
-      <Typography component='h1' variant='h5' sx={{ flex: 1, minWidth: 0 }}>
+      <Typography
+        component='h1'
+        variant='h5'
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          overflow: 'hidden',
+          display: '-webkit-box',
+          WebkitBoxOrient: 'vertical',
+          // The names of feeds can be long
+          WebkitLineClamp: 2,
+        }}
+      >
         {title}
       </Typography>
       {children}

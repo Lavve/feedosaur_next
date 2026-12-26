@@ -28,8 +28,8 @@ const main = async () => {
   }
   try {
     if (command === '--once') {
-      const hasNews = await runDueFeeds(controller.signal)
-      await runPlugins(hasNews, controller.signal)
+      await runDueFeeds(controller.signal)
+      await runPlugins(controller.signal)
       await refreshIcons(controller.signal)
       await cleanUpIfDue(controller.signal)
     } else {

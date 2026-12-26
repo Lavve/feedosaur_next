@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import ArticleList from '@/components/articles/ArticleList'
 import CategoryChips from '@/components/articles/CategoryChips'
 import EditFeedButton from '@/components/feeds/EditFeedButton'
+import RefetchFeedButton from '@/components/feeds/RefetchFeedButton'
 import PageHeader from '@/components/layout/PageHeader'
 import { APP_NAME } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
@@ -42,11 +43,17 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
             backHref={ROUTES.feeds}
           >
             {feedTitle && (
-              <EditFeedButton
-                id={query.subscriptionId}
-                title={feedTitle}
-                from='articles'
-              />
+              <>
+                <RefetchFeedButton
+                  id={query.subscriptionId}
+                  title={feedTitle}
+                />
+                <EditFeedButton
+                  id={query.subscriptionId}
+                  title={feedTitle}
+                  from='articles'
+                />
+              </>
             )}
           </PageHeader>
         ) : (

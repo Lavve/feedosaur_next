@@ -142,3 +142,10 @@ export const removeUnknownPluginData = () => {
 
 export const getEnabledPluginsWithData = () =>
   getEnabledPlugins().filter(({ articleData }) => articleData)
+
+const PLUGIN_RUN_KEY = 'plugins.requestedAt'
+
+/** Both the app and the worker fetch feeds, but only the worker runs plugins. */
+export const requestPluginRun = () => setAppSetting(PLUGIN_RUN_KEY, Date.now())
+
+export const getPluginRunRequest = () => getAppSetting<number>(PLUGIN_RUN_KEY)

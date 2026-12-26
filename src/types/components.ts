@@ -228,13 +228,8 @@ export type ArticleToolbarProps = {
   header: ReactNode
   canReadAll: boolean
   onReadAll: () => void
-  isFetching: boolean
-  onFetchNow: () => void
-}
-
-export type FetchNowButtonProps = {
-  isFetching: boolean
-  onClick: () => void
+  isReloading: boolean
+  onReload: () => void
 }
 
 export type ArticleRowProps = {
@@ -296,6 +291,11 @@ export type CategoryFieldProps = {
   categories: string[]
   value: string
   onChange: (event: SyntheticEvent | null, value: string) => void
+}
+
+export type RefetchFeedButtonProps = {
+  id: number
+  title: string
 }
 
 export type EditFeedButtonProps = {

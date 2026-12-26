@@ -7,7 +7,7 @@ type Actions = {
   toggleRead: (article: Article) => void
   toggleSaved: (article: Article) => void
   /** Undefined where new articles do not show up. */
-  fetchNow: (() => void) | undefined
+  reload: (() => void) | undefined
 }
 
 const isBusy = (event: KeyboardEvent) =>
@@ -29,7 +29,7 @@ export const useArticleShortcuts = ({
   move,
   toggleRead,
   toggleSaved,
-  fetchNow,
+  reload,
 }: Actions) => {
   const [isHelpOpen, setIsHelpOpen] = useState(false)
 
@@ -48,7 +48,7 @@ export const useArticleShortcuts = ({
           window.open(openArticle.url, '_blank', 'noopener,noreferrer')
         }
       },
-      r: () => fetchNow?.(),
+      r: () => reload?.(),
       '?': () => setIsHelpOpen(true),
     }
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -60,7 +60,7 @@ export const useArticleShortcuts = ({
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openArticle, move, toggleRead, toggleSaved, fetchNow])
+  }, [openArticle, move, toggleRead, toggleSaved, reload])
 
   return { isHelpOpen, closeHelp: () => setIsHelpOpen(false) }
 }

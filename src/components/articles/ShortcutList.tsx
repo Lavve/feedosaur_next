@@ -7,7 +7,7 @@ const SHORTCUTS = [
   ['S', 'save'],
   ['O', 'open'],
   ['M', 'toggleRead'],
-  ['R', 'fetchNow'],
+  ['R', 'reload'],
   ['?', 'help'],
 ] as const
 

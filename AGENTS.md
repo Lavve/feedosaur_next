@@ -21,7 +21,6 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - **Plugins**: a folder in `src/plugins/`, included at build time and turned on by an administrator. `CONTRIBUTING.md` describes how to make one. `plugin.ts` and `registry.ts` are used by the worker; what is shown is in `components.ts`. A new place in the UI is a new key in `PluginComponents` and a `<PluginSlot>`. Add extension points when a plugin needs them, not before.
 - What a plugin knows about an article is saved in `plugin_article_data` by `src/worker/plugins.ts`. It must be possible to work out again.
 - An error in a plugin must never stop the app, the worker or another plugin.
-- **Article search** will be a bundled plugin. Finding feeds and settings is part of the core.
 
 ## Data model
 
@@ -51,7 +50,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Marking as read, saving and similar actions update the UI right away and are undone if the server says no.
 - Keep components on the server unless they need interaction. Import MUI icons one by one (`@mui/icons-material/Close`).
 - Lists load in pages, and images load lazily with a fixed size so that nothing jumps.
-- No request may wait for a feed or another site, except when the user adds a feed or asks for a retry.
+- No request may wait for a feed or another site, except when the user adds a feed or fetches one again. Reloading the list only reads the database.
 
 ## Security
 
