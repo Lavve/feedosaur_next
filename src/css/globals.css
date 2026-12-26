@@ -25,6 +25,6 @@ a {
 /* Above the menu, which is at the bottom on small screens */
 @media (max-width: 899.95px) {
   .notistack-SnackbarContainer {
-    margin-bottom: 64px;
+    margin-bottom: calc(64px + env(safe-area-inset-bottom));
   }
 }

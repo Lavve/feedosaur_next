@@ -64,6 +64,8 @@ export type RefreshWhileWaitingProps = {
 
 export type AddFeedPanelProps = {
   categories: string[]
+  /** From another app, or empty. */
+  sharedAddress: string
 }
 
 export type AddFeedFormProps = {

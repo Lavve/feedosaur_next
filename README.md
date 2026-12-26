@@ -1,3 +1,5 @@
+<img src="public/icons/logo.svg" width="96" alt="">
+
 # Feedosaur
 
 **Dinosaurs died out. RSS didn't.**
@@ -24,6 +26,12 @@ Open the address that is shown and create your account before you make the app r
 | Settings | `/etc/feedosaur.env` |
 | Database and its backups | `/var/lib/feedosaur` |
 | Logs | `journalctl -u feedosaur -u feedosaur-worker` |
+
+## On the phone
+
+Open the app in Chrome on Android and choose **Add to home screen**, then **Install**. It then opens without the browser around it, and shows up when you share a site from another app, to find its feed.
+
+The browser only allows this over HTTPS, so put the app behind a reverse proxy with a certificate.
 
 ## Development
 

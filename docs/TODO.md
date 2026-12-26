@@ -15,7 +15,7 @@
 - [ ] Edit categories: name and order
 - [ ] Filters
 - [ ] Settings and profile
-- [ ] PWA: full screen, share a site to find its feed
+- [x] PWA: installable, share a site to find its feed
 - [ ] Article search, as the first bundled plugin
 
 ## Settings
@@ -34,6 +34,7 @@
 - [ ] Fine-tune the colors
 - [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge
 - [ ] Find duplicates across feeds
-- [ ] Logo and icon
+- [x] Logo and icon
+- [ ] Polish the logo
 - [ ] Docker image
 - [ ] Before the repo goes public: check the history for private data

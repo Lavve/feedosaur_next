@@ -53,7 +53,9 @@ const AppNav = () => {
       value={current?.href ?? false}
       sx={{
         flexShrink: 0,
+        boxSizing: 'content-box',
         height: { xs: 64, md: 'auto' },
+        pb: 'env(safe-area-inset-bottom)',
         width: { md: 88 },
         flexDirection: { md: 'column' },
         justifyContent: { md: 'flex-start' },

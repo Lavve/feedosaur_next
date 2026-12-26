@@ -1,5 +1,6 @@
 import { Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import Logo from '@/components/ui/Logo'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 
@@ -10,6 +11,7 @@ const EmptyFeeds = () => {
       spacing={2}
       sx={{ alignItems: 'center', textAlign: 'center', py: 8 }}
     >
+      <Logo sx={{ fontSize: 96, opacity: 0.6 }} />
       <Typography variant='h6' component='p'>
         {t('emptyTitle')}
       </Typography>

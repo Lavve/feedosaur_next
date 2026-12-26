@@ -1,4 +1,5 @@
 import { Box, Paper, Stack, Typography } from '@mui/material'
+import Logo from '@/components/ui/Logo'
 import type { AuthCardProps } from '@/types/components'
 
 const AuthCard = ({ title, description, children }: AuthCardProps) => (
@@ -18,6 +19,7 @@ const AuthCard = ({ title, description, children }: AuthCardProps) => (
     >
       <Stack spacing={3}>
         <Stack spacing={0.5} sx={{ textAlign: 'center' }}>
+          <Logo sx={{ alignSelf: 'center', fontSize: 72 }} />
           <Typography component='h1' variant='h5' color='primary'>
             {title}
           </Typography>

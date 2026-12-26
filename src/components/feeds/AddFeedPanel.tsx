@@ -6,10 +6,10 @@ import AddFeedForm from '@/components/feeds/AddFeedForm'
 import { useFindFeeds } from '@/hooks/feeds/useFindFeeds'
 import type { AddFeedPanelProps } from '@/types/components'
 
-const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
+const AddFeedPanel = ({ categories, sharedAddress }: AddFeedPanelProps) => {
   const t = useTranslations('feeds')
   const { state, formAction, isPending, address, handleAddressChange } =
-    useFindFeeds()
+    useFindFeeds(sharedAddress)
   return (
     <Stack spacing={3}>
       <Stack component='form' action={formAction} noValidate spacing={2}>
@@ -19,7 +19,7 @@ const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
           placeholder='example.com'
           type='url'
           autoComplete='off'
-          autoFocus
+          autoFocus={!sharedAddress}
           fullWidth
           value={address}
           onChange={handleAddressChange}
