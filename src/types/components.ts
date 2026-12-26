@@ -5,7 +5,11 @@ import type {
   ArticleQuery,
   Counts,
 } from '@/types/articles'
-import type { FeedCandidate, Subscription } from '@/types/feeds'
+import type {
+  FeedCandidate,
+  Subscription,
+  SubscriptionGroup,
+} from '@/types/feeds'
 
 export type ChildrenProps = {
   children: ReactNode
@@ -30,6 +34,7 @@ export type PageHeaderProps = {
 }
 
 export type FeedGroupProps = {
+  category: SubscriptionGroup['category']
   title: string | null
   subscriptions: Subscription[]
   now: number

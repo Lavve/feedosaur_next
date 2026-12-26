@@ -3,12 +3,7 @@ import { IS_UNREAD, IS_VISIBLE, JOIN_STATE } from '@/lib/db/articleSql'
 import { getOrCreateCategory } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getUserSettings } from '@/lib/db/userSettings'
-import type {
-  FeedStatus,
-  FeedToFetch,
-  Subscription,
-  SubscriptionGroup,
-} from '@/types/feeds'
+import type { FeedStatus, FeedToFetch, SubscriptionGroup } from '@/types/feeds'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -121,7 +116,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
   const rows = getDb()
     .prepare(
       `SELECT
-         s.id, COALESCE(s.title, f.title) AS title, c.name AS category,
+         s.id, COALESCE(s.title, f.title) AS title, c.id AS category_id, c.name AS category,
          f.last_fetched_at, f.last_article_at,
          f.error_count, f.error_message, f.failing_since,
          (SELECT COUNT(*) FROM articles a
@@ -136,11 +131,15 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
     )
     .all({ userId })
 
-  const groups = new Map<string | null, Subscription[]>()
+  const groups = new Map<SubscriptionGroup['category'], SubscriptionGroup>()
   for (const row of rows) {
-    const category = row.category === null ? null : String(row.category)
-    const subscriptions = groups.get(category) ?? []
-    subscriptions.push({
+    const category = row.category_id === null ? 'none' : Number(row.category_id)
+    const group = groups.get(category) ?? {
+      category,
+      name: row.category === null ? null : String(row.category),
+      subscriptions: [],
+    }
+    group.subscriptions.push({
       id: Number(row.id),
       title: String(row.title),
       status: getStatus(row, now),
@@ -150,12 +149,9 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
       lastArticleAt: toNumberOrNull(row.last_article_at),
       unreadCount: Number(row.unread_count),
     })
-    groups.set(category, subscriptions)
+    groups.set(category, group)
   }
-  return [...groups].map(([category, subscriptions]) => ({
-    category,
-    subscriptions,
-  }))
+  return [...groups.values()]
 }
 
 /** Null when the subscription does not belong to the user. */

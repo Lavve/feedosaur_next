@@ -48,10 +48,11 @@ const FeedsPage = async () => {
       )}
       {waiting > 0 && <RefreshWhileWaiting count={waiting} />}
       {failing.length > 0 && <FailingFeeds feeds={failing} now={Date.now()} />}
-      {groups.map(({ category, subscriptions }) => (
+      {groups.map(({ category, name, subscriptions }) => (
         <FeedGroup
           key={category}
-          title={category ?? (groups.length > 1 ? 'No category' : null)}
+          category={category}
+          title={name ?? (groups.length > 1 ? 'No category' : null)}
           subscriptions={subscriptions}
           now={Date.now()}
         />

@@ -94,8 +94,9 @@ export type Subscription = {
 }
 
 export type SubscriptionGroup = {
+  category: number | 'none'
   /** Null for feeds without a category. */
-  category: string | null
+  name: string | null
   subscriptions: Subscription[]
 }
 
