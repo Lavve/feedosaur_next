@@ -1,0 +1,27 @@
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  devIndicators: false,
+  reactStrictMode: true,
+  output: 'standalone',
+  // The migrations are read from disk at startup, so the bundler cannot see them
+  outputFileTracingIncludes: {
+    '/*': ['./db/migrations/**/*'],
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          // YouTube refuses to play embedded videos without a referrer
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+        ],
+      },
+    ]
+  },
+}
+
+export default nextConfig

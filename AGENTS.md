@@ -1,0 +1,95 @@
+# Feedosaur
+
+A self-hosted RSS reader for one or more users. This file is the single source of truth for the project's rules.
+
+## Tech stack
+
+Versions: see `package.json`.
+
+- Next.js (App Router), React, TypeScript
+- MUI: follow its guides and documentation
+- SQLite through Node's built-in `node:sqlite`, no ORM
+- Biome
+
+Mutations use Server Actions; data is read in Server Components. External tools use the API routes.
+
+## Architecture
+
+- **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down.
+- **Pipeline**: every fetched article passes the same steps: parse, sanitize, thumbnail, filter, save. A new feature is a new step.
+- **Extension points**: sources, article processing, filter conditions and actions, article buttons. Built-in features use the same points as plugins. A plugin is a folder in the repo, included at build time.
+- **Article search** will be a bundled plugin. Finding feeds and settings is part of the core.
+
+## Data model
+
+`db/migrations/` is the source of truth. Read the comments in `0001_init.sql` first.
+
+- Never change a migration that has been applied; add a new file (`0002_name.sql`). They run at startup, and the database is backed up first.
+- Feeds and articles are shared. Everything else belongs to a user: always filter on `user_id`.
+- `hide` and `mark_read` filters are read from `filter_matches` and never written to `article_states`. The user's own choice always wins.
+- Saved articles are never removed by cleanup or by an unsubscribe.
+- User settings are JSON with defaults in code. Text size is stored on the device.
+- New subscriptions: how many days back count as unread is a user setting, 3 days by default.
+
+## Security
+
+- Check access in every Server Action and API route; never trust the client.
+- Feed HTML is untrusted: sanitize it before it is saved.
+- The server fetches addresses that users enter: block private networks unless the admin has allowed the host.
+- No personal domains, IP addresses or keys in the repo.
+
+## Code style
+
+- Use MUI components first
+- Clear TypeScript types, **never** `any`
+- Style with `sx`, inside the component
+- Grey text on Typography: `color='secondary'` (not `'text.secondary'`)
+- Colors come from the theme, and must work in both light and dark mode
+- One file = one React component
+- Arrow functions in components and hooks
+- Logic goes in hooks (`src/hooks/`, never under `src/components/`)
+- List subcomponents are purely presentational and wrapped in `React.memo`
+- Comment only *why*, never *what*
+- Keep it simple
+- UI text in English. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
+- No re-exports or barrel files
+- Run `pnpm biome:check` and `pnpm typecheck` after every change
+
+## Structure
+
+| Content | Location |
+| --- | --- |
+| Pages and Server Actions | `src/app/<route>/page.tsx`, `src/app/<route>/actions.ts` |
+| Components | `src/components/<feature>/` |
+| Hooks | `src/hooks/` |
+| Types | `src/types/*.ts`, props in `components.ts` |
+| Constants | `src/constants/` |
+| Database access | `src/lib/db/<domain>.ts`, with `getDb()` from `src/lib/db/client.ts` |
+| Pure functions | `src/utils/` |
+
+## Way of working
+
+1. Do one step only.
+2. Check with Biome and TypeScript before the step counts as done.
+3. Summarize briefly what was done and what comes next.
+4. Wait for an explicit "ok" before the next step.
+
+Never run git commands; the user handles git. Commit messages, when asked for: one short line, `<type>: <change>`, in English.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
