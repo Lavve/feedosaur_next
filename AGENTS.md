@@ -45,6 +45,7 @@ Mutations use Server Actions; data is read in Server Components. External tools 
 - Style with `sx`, inside the component
 - Grey text on Typography: `color='secondary'` (not `'text.secondary'`)
 - Colors come from the theme, and must work in both light and dark mode
+- Muted colors: buttons and chips use the `container` tone, never a large area of `main`. Errors must stand out clearly
 - One file = one React component
 - Arrow functions in components and hooks
 - Logic goes in hooks (`src/hooks/`, never under `src/components/`)

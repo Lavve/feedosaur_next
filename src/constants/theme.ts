@@ -1,41 +1,62 @@
-/** Every primary color has one tone per mode, so text stays readable in both. */
+/**
+ * Every primary color has one set of tones per mode, so text stays readable.
+ * main: text, icons and links. container: the muted fill of buttons and chips.
+ */
 export const PRIMARY_COLORS = {
-  blue: { dark: '#8CC8FF', light: '#0B62A8' },
-  green: { dark: '#A9D6B8', light: '#1F6B40' },
-  amber: { dark: '#F3C26B', light: '#855300' },
-  coral: { dark: '#FFB3A8', light: '#A93B2B' },
-  violet: { dark: '#CDBBFF', light: '#6243B5' },
-  grey: { dark: '#C6D0DA', light: '#46545F' },
+  moss: {
+    dark: { main: '#A5AE7F', container: '#3B4229', onContainer: '#D5DBBC' },
+    light: { main: '#58613A', container: '#DDE2C8', onContainer: '#3A4222' },
+  },
+  sage: {
+    dark: { main: '#98AD8E', container: '#334130', onContainer: '#CBDAC4' },
+    light: { main: '#4A6343', container: '#D6E2D0', onContainer: '#2F4529' },
+  },
+  lichen: {
+    dark: { main: '#A9A88C', container: '#3E3E30', onContainer: '#DAD9C6' },
+    light: { main: '#605E43', container: '#E2E1D0', onContainer: '#424029' },
+  },
+  bark: {
+    dark: { main: '#B5A08A', container: '#43392D', onContainer: '#E2D5C6' },
+    light: { main: '#735B42', container: '#EADFD2', onContainer: '#4E3B28' },
+  },
+  slate: {
+    dark: { main: '#93AABD', container: '#2E3D4A', onContainer: '#C8D8E5' },
+    light: { main: '#44607A', container: '#D3DFE9', onContainer: '#2A4258' },
+  },
+  plum: {
+    dark: { main: '#B29FBA', container: '#40364A', onContainer: '#DFD2E5' },
+    light: { main: '#6B5478', container: '#E6DBEB', onContainer: '#483556' },
+  },
 } as const
 
 export type PrimaryColor = keyof typeof PRIMARY_COLORS
 
-export const DEFAULT_PRIMARY_COLOR: PrimaryColor = 'blue'
+export const DEFAULT_PRIMARY_COLOR: PrimaryColor = 'moss'
 
 export const DEFAULT_THEME_MODE = 'dark'
 
 export const DARK_COLORS = {
-  BACKGROUND: '#11161C',
-  SURFACE: '#171E26',
-  DIVIDER: '#2B3742',
-  TEXT: '#E8EDF2',
-  TEXT_SECONDARY: '#A9B7C4',
-  ON_COLOR: '#11161C',
-  ERROR: '#FF9C90',
-  WARNING: '#F3C26B',
-  SUCCESS: '#A9D6B8',
+  BACKGROUND: '#171A15',
+  SURFACE: '#20241D',
+  DIVIDER: '#30352B',
+  TEXT: '#DADDD0',
+  TEXT_SECONDARY: '#A3A896',
+  ON_COLOR: '#171A15',
+  ERROR: '#FF8A78',
+  WARNING: '#D3B57C',
+  SUCCESS: '#98AD8E',
 } as const
 
 export const LIGHT_COLORS = {
-  BACKGROUND: '#F6F8FA',
-  SURFACE: '#FFFFFF',
-  DIVIDER: '#C9D3DC',
-  TEXT: '#17202A',
-  TEXT_SECONDARY: '#506070',
+  BACKGROUND: '#F4F5EF',
+  SURFACE: '#FCFCF9',
+  DIVIDER: '#D2D5C6',
+  TEXT: '#2A2E24',
+  TEXT_SECONDARY: '#5C6250',
   ON_COLOR: '#FFFFFF',
   ERROR: '#B3261E',
-  WARNING: '#855300',
-  SUCCESS: '#1F6B40',
+  WARNING: '#7A5610',
+  SUCCESS: '#4A6343',
 } as const
 
 export const APP_FONT_FAMILY = 'IBM Plex Sans Variable, Arial, sans-serif'

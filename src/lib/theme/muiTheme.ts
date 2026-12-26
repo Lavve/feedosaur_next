@@ -7,11 +7,13 @@ import {
   type PrimaryColor,
 } from '@/constants/theme'
 
+type PrimaryTones = (typeof PRIMARY_COLORS)[PrimaryColor]['dark' | 'light']
+
 const createPalette = (
   colors: typeof DARK_COLORS | typeof LIGHT_COLORS,
-  primary: string
+  primary: PrimaryTones
 ) => ({
-  primary: { main: primary, contrastText: colors.ON_COLOR },
+  primary: { ...primary, contrastText: colors.ON_COLOR },
   secondary: { main: colors.TEXT_SECONDARY, contrastText: colors.ON_COLOR },
   error: { main: colors.ERROR, contrastText: colors.ON_COLOR },
   warning: { main: colors.WARNING, contrastText: colors.ON_COLOR },
@@ -41,6 +43,30 @@ export const createAppTheme = (primaryColor: PrimaryColor) => {
         styleOverrides: {
           root: { textTransform: 'none', fontWeight: 600, minHeight: 44 },
         },
+        variants: [
+          {
+            // Large areas of the main tone are tiring to look at
+            props: { variant: 'contained', color: 'primary' },
+            style: ({ theme }) => ({
+              backgroundColor: theme.vars?.palette.primary.container,
+              color: theme.vars?.palette.primary.onContainer,
+              '&:hover': {
+                backgroundColor: `color-mix(in srgb, ${theme.vars?.palette.primary.container}, ${theme.vars?.palette.primary.onContainer} 12%)`,
+              },
+            }),
+          },
+        ],
+      },
+      MuiChip: {
+        variants: [
+          {
+            props: { variant: 'filled', color: 'primary' },
+            style: ({ theme }) => ({
+              backgroundColor: theme.vars?.palette.primary.container,
+              color: theme.vars?.palette.primary.onContainer,
+            }),
+          },
+        ],
       },
     },
   })

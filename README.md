@@ -1,7 +1,7 @@
 # Feedosaur
 
 **Dinosaurs died out. RSS didn't.**
-A self-hosted RSS reader with powerful filters.
+A self-hosted RSS reader with powerful features.
 
 > Early development. Nothing to install yet.
 
