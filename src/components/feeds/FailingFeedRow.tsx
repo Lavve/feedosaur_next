@@ -1,18 +1,26 @@
 'use client'
 
 import { Button, ListItem, ListItemText } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { useRetryFeed } from '@/hooks/feeds/useRetryFeed'
+import { useTimeText } from '@/hooks/useTimeText'
+import { getFeedErrorText } from '@/i18n/feedErrorText'
 import type { FailingFeedRowProps } from '@/types/components'
-import { formatDuration } from '@/utils/dates'
 
 const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
+  const t = useTranslations('feeds')
+  const tErrors = useTranslations('feedErrors')
+  const { formatDuration } = useTimeText()
   const { retry, isPending } = useRetryFeed(feed)
   const duration = formatDuration(now - (feed.failingSince ?? now))
   return (
     <ListItem disableGutters sx={{ gap: 2 }}>
       <ListItemText
         primary={feed.title}
-        secondary={`${feed.errorMessage}, for ${duration}`}
+        secondary={t('failingFor', {
+          reason: getFeedErrorText(tErrors, feed.errorCode),
+          duration,
+        })}
         slotProps={{ primary: { noWrap: true } }}
       />
       <Button
@@ -21,7 +29,7 @@ const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
         variant='outlined'
         color='error'
       >
-        Retry
+        {t('retry')}
       </Button>
     </ListItem>
   )

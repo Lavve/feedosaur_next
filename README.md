@@ -47,6 +47,15 @@ Run this in the project folder on the server. It asks for a new password and sig
 DATA_DIR=/path/to/data pnpm user:password you@example.com
 ```
 
+## Languages
+
+The texts are in `messages/`, one file for every language. To add a language:
+
+1. Copy `messages/en.json` to a file named after the language, such as `messages/sv.json`, and translate it. Texts that you leave out are shown in English.
+2. Add the language to `LOCALES` in `src/i18n/locales.ts`.
+
+The app follows the language of the browser until the user chooses another one in the settings.
+
 ## License
 
 [AGPL-3.0](LICENSE)

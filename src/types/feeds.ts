@@ -86,8 +86,8 @@ export type Subscription = {
   id: number
   title: string
   status: FeedStatus
-  /** Why the feed is failing, in words. */
-  errorMessage: string | null
+  /** Why the feed is failing. Shown with getFeedErrorText(). */
+  errorCode: string | null
   failingSince: number | null
   lastArticleAt: number | null
   unreadCount: number

@@ -1,0 +1,18 @@
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+
+type TitleKey =
+  | 'auth.signInTitle'
+  | 'auth.setupPageTitle'
+  | 'feeds.title'
+  | 'feeds.addFeed'
+  | 'feeds.importTitle'
+  | 'nav.saved'
+  | 'settings.title'
+
+/** Use as: export const generateMetadata = createPageTitle('feeds.title') */
+export const createPageTitle =
+  (key: TitleKey) => async (): Promise<Metadata> => {
+    const t = await getTranslations()
+    return { title: t(key) }
+  }

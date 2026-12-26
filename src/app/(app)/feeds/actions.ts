@@ -2,8 +2,10 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { OPML_MAX_BYTES, OPML_MAX_FEEDS } from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
+import { getFeedErrorText } from '@/i18n/feedErrorText'
 import { getCurrentUser } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import {
@@ -25,7 +27,12 @@ import { getText } from '@/utils/formData'
 import { resolveUrl } from '@/utils/urls'
 
 const CATEGORY_MAX_LENGTH = 100
-const SIGNED_OUT = 'You have been signed out. Sign in and try again.'
+
+const getSignedOutText = async () =>
+  (await getTranslations('common'))('signedOut')
+
+const getReason = async (error: unknown) =>
+  getFeedErrorText(await getTranslations('feedErrors'), toFeedError(error).code)
 
 /** Also the menu, which shows how many feeds are failing. */
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
@@ -39,11 +46,12 @@ export const findFeeds = async (
 ): Promise<FindFeedState> => {
   const user = await getCurrentUser()
   if (!user) {
-    return { error: SIGNED_OUT }
+    return { error: await getSignedOutText() }
   }
+  const t = await getTranslations('feeds.errors')
   const address = getText(formData, 'address').trim()
   if (!address) {
-    return { error: 'Enter the address of a site or a feed' }
+    return { error: t('addressMissing') }
   }
   try {
     const feeds = await discoverFeeds(address)
@@ -55,7 +63,7 @@ export const findFeeds = async (
       })),
     }
   } catch (error) {
-    return { error: toFeedError(error).message }
+    return { error: await getReason(error) }
   }
 }
 
@@ -65,11 +73,12 @@ export const addFeed = async (
 ): Promise<AddFeedState> => {
   const user = await getCurrentUser()
   if (!user) {
-    return { error: SIGNED_OUT }
+    return { error: await getSignedOutText() }
   }
+  const t = await getTranslations('feeds.errors')
   const url = resolveUrl(getText(formData, 'url'), 'https://localhost')
   if (!url) {
-    return { error: 'Choose a feed' }
+    return { error: t('notChosen') }
   }
   const feedId = transaction(() =>
     addSubscription(user.id, {
@@ -80,7 +89,7 @@ export const addFeed = async (
     })
   )
   if (feedId === null) {
-    return { error: 'You already have this feed' }
+    return { error: (await getTranslations('feeds'))('alreadyAdded') }
   }
   try {
     await refreshFeed({
@@ -126,24 +135,25 @@ export const importFeeds = async (
 ): Promise<ImportState> => {
   const user = await getCurrentUser()
   if (!user) {
-    return { error: SIGNED_OUT }
+    return { error: await getSignedOutText() }
   }
+  const t = await getTranslations('feeds.errors')
   const file = formData.get('file')
   if (!(file instanceof File) || file.size === 0) {
-    return { error: 'Choose an OPML file' }
+    return { error: t('fileMissing') }
   }
   if (file.size > OPML_MAX_BYTES) {
-    return { error: 'The file is too large' }
+    return { error: t('fileTooLarge') }
   }
   const feeds = parseOpml(await file.text())
   if (!feeds) {
-    return { error: 'The file is not an OPML file' }
+    return { error: t('notOpml') }
   }
   if (feeds.length === 0) {
-    return { error: 'There are no feeds in the file' }
+    return { error: t('fileEmpty') }
   }
   if (feeds.length > OPML_MAX_FEEDS) {
-    return { error: `The file has more than ${OPML_MAX_FEEDS} feeds` }
+    return { error: t('tooManyFeeds', { max: OPML_MAX_FEEDS }) }
   }
   const result = importAll(user.id, feeds)
   revalidateAll()
@@ -155,15 +165,18 @@ export const retryFeed = async (
   subscriptionId: number
 ): Promise<{ error?: string }> => {
   const user = await getCurrentUser()
-  const feed = user && getSubscribedFeed(user.id, Number(subscriptionId))
+  if (!user) {
+    return { error: await getSignedOutText() }
+  }
+  const feed = getSubscribedFeed(user.id, Number(subscriptionId))
   if (!feed) {
-    return { error: user ? 'The feed was not found' : SIGNED_OUT }
+    return { error: (await getTranslations('feeds.errors'))('notFound') }
   }
   try {
     await refreshFeed(feed)
     return {}
   } catch (error) {
-    return { error: toFeedError(error).message }
+    return { error: await getReason(error) }
   } finally {
     revalidateAll()
   }

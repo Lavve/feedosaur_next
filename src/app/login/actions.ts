@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { LOGIN_WINDOW_MS, PASSWORD_MAX_LENGTH } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
 import {
@@ -35,9 +36,10 @@ export const signIn = async (
 ): Promise<AuthFormState> => {
   const email = getText(formData, 'email').trim()
   const password = getText(formData, 'password')
+  const t = await getTranslations('auth.errors')
   const fieldErrors = {
-    email: getEmailError(email),
-    password: password ? undefined : 'Enter your password',
+    email: getEmailError(t, email),
+    password: password ? undefined : t('passwordMissing'),
   }
   if (fieldErrors.email || fieldErrors.password) {
     return { fieldErrors }
@@ -46,7 +48,7 @@ export const signIn = async (
   const address = await getClientAddress()
   if (!registerLoginAttempt(email, address)) {
     return {
-      error: `Too many attempts. Wait ${WAIT_MINUTES} minutes and try again.`,
+      error: t('tooManyAttempts', { minutes: WAIT_MINUTES }),
     }
   }
 
@@ -60,7 +62,7 @@ export const signIn = async (
       credentials?.passwordHash ?? (await unknownUserHash)
     ))
   if (!credentials || !isValid) {
-    return { error: 'Wrong email or password' }
+    return { error: t('wrongCredentials') }
   }
 
   clearLoginAttempts(email, address)

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import ArticleList from '@/components/articles/ArticleList'
 import CategoryChips from '@/components/articles/CategoryChips'
 import PageHeader from '@/components/layout/PageHeader'
@@ -15,6 +16,7 @@ export const metadata: Metadata = { title: APP_NAME }
 
 const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
   const user = await requireUser()
+  const t = await getTranslations('articles')
   const parsed = {
     ...parseArticleQuery(await searchParams),
     order: getUserSettings(user.id).articleOrder,
@@ -35,7 +37,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
       header={
         query.subscriptionId ? (
           <PageHeader
-            title={feedTitle || 'Unknown feed'}
+            title={feedTitle || t('unknownFeed')}
             backHref={ROUTES.feeds}
           />
         ) : (

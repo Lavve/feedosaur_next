@@ -1,20 +1,23 @@
 import { Box, Typography } from '@mui/material'
-import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import ShortcutList from '@/components/articles/ShortcutList'
 import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import ReadingSettings from '@/components/settings/ReadingSettings'
+import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getUserSettings } from '@/lib/db/userSettings'
 
-export const metadata: Metadata = { title: 'Settings' }
+export const generateMetadata = createPageTitle('settings.title')
 
 const SettingsPage = async () => {
   const user = await requireUser()
+  const t = await getTranslations('settings')
+  const tShortcuts = await getTranslations('shortcuts')
   return (
     <PageContent>
-      <PageHeader title='Settings' />
+      <PageHeader title={t('title')} />
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography noWrap>{user.name}</Typography>
@@ -26,7 +29,7 @@ const SettingsPage = async () => {
       </Box>
       <ReadingSettings settings={getUserSettings(user.id)} />
       <Typography component='h2' variant='h6'>
-        Keyboard shortcuts
+        {tShortcuts('title')}
       </Typography>
       <ShortcutList />
     </PageContent>

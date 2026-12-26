@@ -6,6 +6,7 @@ import Settings from '@mui/icons-material/SettingsOutlined'
 import StarBorder from '@mui/icons-material/StarBorder'
 import { BottomNavigation, BottomNavigationAction } from '@mui/material'
 import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import NavIcon from '@/components/layout/NavIcon'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
@@ -13,30 +14,31 @@ import { useCounts } from '@/providers/CountsProvider'
 import { getUnreadTotal } from '@/utils/counts'
 
 const AppNav = () => {
+  const t = useTranslations('nav')
   const pathname = usePathname()
   const { counts } = useCounts()
   const items = [
     {
-      label: 'Unread',
+      label: t('unread'),
       href: ROUTES.home,
       icon: <ArticleOutlined />,
       count: getUnreadTotal(counts),
     },
     {
-      label: 'Saved',
+      label: t('saved'),
       href: ROUTES.saved,
       icon: <StarBorder />,
       count: counts.saved,
     },
     {
-      label: 'Feeds',
+      label: t('feeds'),
       href: ROUTES.feeds,
       icon: <RssFeed />,
       count: counts.failingFeeds,
       isError: true,
     },
     {
-      label: 'Settings',
+      label: t('settings'),
       href: ROUTES.settings,
       icon: <Settings />,
       count: 0,
@@ -46,7 +48,7 @@ const AppNav = () => {
   return (
     <BottomNavigation
       component='nav'
-      aria-label='Main'
+      aria-label={t('main')}
       showLabels
       value={current?.href ?? false}
       sx={{
@@ -74,7 +76,7 @@ const AppNav = () => {
           }
           aria-label={
             count > 0
-              ? `${label}, ${count}${isError ? ' failing' : ''}`
+              ? t(isError ? 'withFailing' : 'withCount', { label, count })
               : undefined
           }
           aria-current={current?.href === href ? 'page' : undefined}

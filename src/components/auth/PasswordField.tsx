@@ -3,6 +3,7 @@
 import Visibility from '@mui/icons-material/Visibility'
 import VisibilityOff from '@mui/icons-material/VisibilityOff'
 import { IconButton, InputAdornment, TextField } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility'
 import type { PasswordFieldProps } from '@/types/components'
 
@@ -11,11 +12,12 @@ const PasswordField = ({
   error,
   helperText,
 }: PasswordFieldProps) => {
+  const t = useTranslations('auth')
   const { isVisible, toggle } = usePasswordVisibility()
   return (
     <TextField
       name='password'
-      label='Password'
+      label={t('password')}
       type={isVisible ? 'text' : 'password'}
       autoComplete={autoComplete}
       required
@@ -29,7 +31,7 @@ const PasswordField = ({
               <IconButton
                 onClick={toggle}
                 edge='end'
-                aria-label={isVisible ? 'Hide password' : 'Show password'}
+                aria-label={t(isVisible ? 'hidePassword' : 'showPassword')}
               >
                 {isVisible ? <VisibilityOff /> : <Visibility />}
               </IconButton>

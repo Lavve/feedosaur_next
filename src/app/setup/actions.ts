@@ -1,6 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { hashPassword } from '@/lib/auth/password'
 import { startSession } from '@/lib/auth/session'
@@ -25,10 +26,11 @@ export const setUp = async (
   const name = getText(formData, 'name').trim()
   const email = getText(formData, 'email').trim()
   const password = getText(formData, 'password')
+  const t = await getTranslations('auth.errors')
   const fieldErrors = {
-    name: getNameError(name),
-    email: getEmailError(email),
-    password: getNewPasswordError(password),
+    name: getNameError(t, name),
+    email: getEmailError(t, email),
+    password: getNewPasswordError(t, password),
   }
   if (Object.values(fieldErrors).some(Boolean)) {
     return { fieldErrors }

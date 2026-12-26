@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { useSnackbar } from 'notistack'
 import { useCallback } from 'react'
 import { sendArticleChange } from '@/lib/api/client'
@@ -8,6 +9,7 @@ import type { Article, ArticleChange } from '@/types/articles'
 export const useArticleActions = (
   changeArticle: (id: number, change: Partial<Article>) => void
 ) => {
+  const t = useTranslations('articles.errors')
   const { enqueueSnackbar } = useSnackbar()
   const { changeUnread, changeSaved } = useCounts()
 
@@ -45,28 +47,20 @@ export const useArticleActions = (
   const markRead = useCallback(
     (article: Article) => {
       if (!article.isRead) {
-        save(article, { isRead: true }, 'Could not mark as read')
+        save(article, { isRead: true }, t('markRead'))
       }
     },
-    [save]
+    [save, t]
   )
   const toggleRead = useCallback(
     (article: Article) =>
-      save(
-        article,
-        { isRead: !article.isRead },
-        'Could not change the article'
-      ),
-    [save]
+      save(article, { isRead: !article.isRead }, t('change')),
+    [save, t]
   )
   const toggleSaved = useCallback(
     (article: Article) =>
-      save(
-        article,
-        { isSaved: !article.isSaved },
-        'Could not save the article'
-      ),
-    [save]
+      save(article, { isSaved: !article.isSaved }, t('save')),
+    [save, t]
   )
 
   return { markRead, toggleRead, toggleSaved }

@@ -8,11 +8,13 @@ import {
   Stack,
   TextField,
 } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import FeedCandidateOption from '@/components/feeds/FeedCandidateOption'
 import { useAddFeed } from '@/hooks/feeds/useAddFeed'
 import type { AddFeedFormProps } from '@/types/components'
 
 const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
+  const t = useTranslations('feeds')
   const {
     state,
     formAction,
@@ -27,7 +29,11 @@ const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <input type='hidden' name='url' value={url} />
       <input type='hidden' name='category' value={category} />
-      <RadioGroup aria-label='Feeds' value={url} onChange={handleUrlChange}>
+      <RadioGroup
+        aria-label={t('foundFeeds')}
+        value={url}
+        onChange={handleUrlChange}
+      >
         {candidates.map(candidate => (
           <FeedCandidateOption
             key={candidate.url}
@@ -46,13 +52,13 @@ const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
             renderInput={params => (
               <TextField
                 {...params}
-                label='Category'
-                helperText='Choose one, or write a new name. You can leave it empty.'
+                label={t('category')}
+                helperText={t('categoryHelp')}
               />
             )}
           />
           <Button type='submit' variant='contained' loading={isPending}>
-            Add feed
+            {t('addFeed')}
           </Button>
         </>
       )}

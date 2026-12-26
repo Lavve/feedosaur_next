@@ -1,11 +1,13 @@
 'use client'
 
 import { Alert, Button, Stack, TextField } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { signIn } from '@/app/login/actions'
 import PasswordField from '@/components/auth/PasswordField'
 import { useAuthForm } from '@/hooks/auth/useAuthForm'
 
 const LoginForm = () => {
+  const t = useTranslations('auth')
   const { state, formAction, isPending, values, handleChange } =
     useAuthForm(signIn)
   return (
@@ -13,7 +15,7 @@ const LoginForm = () => {
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <TextField
         name='email'
-        label='Email'
+        label={t('email')}
         type='email'
         autoComplete='username'
         required
@@ -28,7 +30,7 @@ const LoginForm = () => {
         error={state.fieldErrors?.password}
       />
       <Button type='submit' variant='contained' loading={isPending}>
-        Sign in
+        {t('signIn')}
       </Button>
     </Stack>
   )

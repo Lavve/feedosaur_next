@@ -2,6 +2,7 @@
 
 import { Box, Button, CircularProgress, List } from '@mui/material'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import ArticleRow from '@/components/articles/ArticleRow'
 import ArticleToolbar from '@/components/articles/ArticleToolbar'
 import EmptyArticles from '@/components/articles/EmptyArticles'
@@ -24,6 +25,7 @@ const ArticleList = ({
   loadedAt,
   header,
 }: ArticleListProps) => {
+  const t = useTranslations('articles')
   const router = useRouter()
   const { articles, setArticles, changeArticle, loadMore, hasMore, hasFailed } =
     useArticlePages(query, initialPage)
@@ -80,9 +82,9 @@ const ArticleList = ({
       >
         {hasMore &&
           (hasFailed ? (
-            <Button onClick={loadMore}>Load more</Button>
+            <Button onClick={loadMore}>{t('loadMore')}</Button>
           ) : (
-            <CircularProgress size={24} aria-label='Loading more' />
+            <CircularProgress size={24} aria-label={t('loadingMore')} />
           ))}
       </Box>
       <ShortcutsDialog open={isHelpOpen} onClose={closeHelp} />

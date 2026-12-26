@@ -12,7 +12,7 @@ const hashToken = (token: string) =>
   createHash('sha256').update(token).digest('hex')
 
 /** Returns the token for the cookie. Only its hash is stored. */
-export const createSession = (userId: number, deviceName: string) => {
+export const createSession = (userId: number, deviceName: string | null) => {
   const db = getDb()
   const now = Date.now()
   const token = randomBytes(TOKEN_LENGTH).toString('base64url')

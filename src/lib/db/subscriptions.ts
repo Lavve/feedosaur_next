@@ -118,7 +118,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
       `SELECT
          s.id, COALESCE(s.title, f.title) AS title, c.id AS category_id, c.name AS category,
          f.last_fetched_at, f.last_article_at,
-         f.error_count, f.error_message, f.failing_since,
+         f.error_count, f.error_code, f.failing_since,
          (SELECT COUNT(*) FROM articles a
           ${JOIN_STATE}
           WHERE a.feed_id = s.feed_id AND ${IS_VISIBLE} AND ${IS_UNREAD}
@@ -143,8 +143,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
       id: Number(row.id),
       title: String(row.title),
       status: getStatus(row, now),
-      errorMessage:
-        row.error_message === null ? null : String(row.error_message),
+      errorCode: row.error_code === null ? null : String(row.error_code),
       failingSince: toNumberOrNull(row.failing_since),
       lastArticleAt: toNumberOrNull(row.last_article_at),
       unreadCount: Number(row.unread_count),

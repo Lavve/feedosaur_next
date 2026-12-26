@@ -2,25 +2,23 @@
 
 import UploadFile from '@mui/icons-material/UploadFile'
 import { Alert, Button, Stack, Typography } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import { useImportFeeds } from '@/hooks/feeds/useImportFeeds'
 
 const ImportForm = () => {
+  const t = useTranslations('feeds')
   const { state, isPending, inputRef, chooseFile, handleFileChange } =
     useImportFeeds()
   const { error, result } = state
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-      <Typography color='secondary'>
-        Export your feeds as an OPML file from the other reader and choose the
-        file here. Categories come along, and feeds that you already have are
-        left as they are.
-      </Typography>
+      <Typography color='secondary'>{t('importHelp')}</Typography>
       <input
         ref={inputRef}
         type='file'
-        aria-label='OPML file'
+        aria-label={t('opmlFile')}
         accept='.opml,.xml,text/xml,text/x-opml'
         hidden
         onChange={handleFileChange}
@@ -32,19 +30,24 @@ const ImportForm = () => {
         variant='contained'
         startIcon={<UploadFile />}
       >
-        Choose file
+        {t('chooseFile')}
       </Button>
       {error && <Alert severity='error'>{error}</Alert>}
       {result && (
         <>
           <Alert severity='success'>
-            Added {result.added} feeds.
-            {result.existing > 0 && ` You already had ${result.existing}.`}
-            {result.invalid > 0 &&
-              ` ${result.invalid} had no valid address and were left out.`}
+            {[
+              t('importAdded', { count: result.added }),
+              result.existing > 0 &&
+                t('importExisting', { count: result.existing }),
+              result.invalid > 0 &&
+                t('importInvalid', { count: result.invalid }),
+            ]
+              .filter(Boolean)
+              .join(' ')}
           </Alert>
           <Button component={NextLink} href={ROUTES.feeds}>
-            Show feeds
+            {t('showFeeds')}
           </Button>
         </>
       )}

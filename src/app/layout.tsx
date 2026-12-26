@@ -1,29 +1,36 @@
 import InitColorSchemeScript from '@mui/material/InitColorSchemeScript'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter'
 import type { Metadata } from 'next'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale, getTranslations } from 'next-intl/server'
 import '@fontsource-variable/ibm-plex-sans/wght.css'
 import '@/css/globals.css'
-import { APP_DESCRIPTION, APP_NAME } from '@/constants/app'
+import { APP_NAME } from '@/constants/app'
 import { DEFAULT_THEME_MODE } from '@/constants/theme'
 import AppProviders from '@/providers/AppProviders'
 import type { ChildrenProps } from '@/types/components'
 
-export const metadata: Metadata = {
-  title: APP_NAME,
-  description: APP_DESCRIPTION,
-  robots: { index: false, follow: false },
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations('app')
+  return {
+    title: APP_NAME,
+    description: t('description'),
+    robots: { index: false, follow: false },
+  }
 }
 
-const RootLayout = ({ children }: ChildrenProps) => (
+const RootLayout = async ({ children }: ChildrenProps) => (
   // The color scheme script changes <html> before React starts
-  <html lang='en' suppressHydrationWarning>
+  <html lang={await getLocale()} suppressHydrationWarning>
     <body>
       <InitColorSchemeScript
         attribute='data'
         defaultMode={DEFAULT_THEME_MODE}
       />
       <AppRouterCacheProvider>
-        <AppProviders>{children}</AppProviders>
+        <NextIntlClientProvider>
+          <AppProviders>{children}</AppProviders>
+        </NextIntlClientProvider>
       </AppRouterCacheProvider>
     </body>
   </html>

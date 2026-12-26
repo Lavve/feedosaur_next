@@ -4,6 +4,7 @@ import OpenInNew from '@mui/icons-material/OpenInNew'
 import Star from '@mui/icons-material/Star'
 import StarBorder from '@mui/icons-material/StarBorder'
 import { Box, Button, Skeleton, Stack, Typography } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import ArticleLeadImage from '@/components/articles/ArticleLeadImage'
 import type { ArticleBodyProps } from '@/types/components'
 
@@ -15,21 +16,21 @@ const ArticleBody = ({
   onToggleRead,
   onToggleSaved,
 }: ArticleBodyProps) => {
+  const t = useTranslations('articles')
+  const tCommon = useTranslations('common')
   const { url, author, imageUrl, isRead, isSaved } = article
   const needsImage = html !== undefined && !HAS_MEDIA.test(html ?? '')
   return (
     <Box sx={{ px: 2, pb: 2 }}>
       {author && (
         <Typography variant='body2' color='secondary' sx={{ mb: 1 }}>
-          By {author}
+          {t('by', { author })}
         </Typography>
       )}
       {imageUrl && needsImage && <ArticleLeadImage src={imageUrl} />}
       {html === undefined && <Skeleton variant='rounded' height={120} />}
       {html === null && (
-        <Typography color='secondary'>
-          The feed has no text for this article.
-        </Typography>
+        <Typography color='secondary'>{t('noText')}</Typography>
       )}
       {html && (
         <div
@@ -47,7 +48,7 @@ const ArticleBody = ({
           aria-pressed={isSaved}
           startIcon={isSaved ? <Star /> : <StarBorder />}
         >
-          {isSaved ? 'Saved' : 'Save'}
+          {tCommon(isSaved ? 'saved' : 'save')}
         </Button>
         {url && (
           <Button
@@ -56,14 +57,14 @@ const ArticleBody = ({
             rel='noopener noreferrer'
             startIcon={<OpenInNew />}
           >
-            Open
+            {t('open')}
           </Button>
         )}
         <Button
           onClick={() => onToggleRead(article)}
           startIcon={isRead ? <MarkEmailUnread /> : <MarkEmailRead />}
         >
-          {isRead ? 'Mark unread' : 'Mark read'}
+          {t(isRead ? 'markUnread' : 'markRead')}
         </Button>
       </Stack>
     </Box>

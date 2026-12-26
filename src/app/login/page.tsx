@@ -1,13 +1,14 @@
-import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import AuthCard from '@/components/auth/AuthCard'
 import LoginForm from '@/components/auth/LoginForm'
-import { APP_NAME, APP_TAGLINE } from '@/constants/app'
+import { APP_NAME } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
+import { createPageTitle } from '@/i18n/pageTitle'
 import { getCurrentUser } from '@/lib/auth/session'
 import { hasUsers } from '@/lib/db/users'
 
-export const metadata: Metadata = { title: `Sign in to ${APP_NAME}` }
+export const generateMetadata = createPageTitle('auth.signInTitle')
 
 const LoginPage = async () => {
   if (await getCurrentUser()) {
@@ -16,8 +17,9 @@ const LoginPage = async () => {
   if (!hasUsers()) {
     redirect(ROUTES.setup)
   }
+  const t = await getTranslations('app')
   return (
-    <AuthCard title={APP_NAME} description={APP_TAGLINE}>
+    <AuthCard title={APP_NAME} description={t('tagline')}>
       <LoginForm />
     </AuthCard>
   )

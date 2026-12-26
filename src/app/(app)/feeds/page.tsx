@@ -1,6 +1,6 @@
 import Add from '@mui/icons-material/Add'
 import { Alert, Button } from '@mui/material'
-import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import EmptyFeeds from '@/components/feeds/EmptyFeeds'
 import FailingFeeds from '@/components/feeds/FailingFeeds'
 import FeedGroup from '@/components/feeds/FeedGroup'
@@ -9,25 +9,28 @@ import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
+import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { isWorkerRunning } from '@/lib/db/appSettings'
 import { getSubscriptionGroups } from '@/lib/db/subscriptions'
 
-export const metadata: Metadata = { title: 'Feeds' }
+export const generateMetadata = createPageTitle('feeds.title')
 
 const FeedsPage = async () => {
   const user = await requireUser()
+  const t = await getTranslations('feeds')
+  const tCommon = await getTranslations('common')
   const groups = getSubscriptionGroups(user.id)
   const all = groups.flatMap(({ subscriptions }) => subscriptions)
   const failing = all.filter(({ status }) => status === 'failing')
   const waiting = all.filter(({ status }) => status === 'waiting').length
   return (
     <PageContent>
-      <PageHeader title='Feeds'>
+      <PageHeader title={t('title')}>
         {all.length > 0 && (
           <>
             <Button component={NextLink} href={ROUTES.importFeeds}>
-              Import
+              {t('import')}
             </Button>
             <Button
               component={NextLink}
@@ -35,7 +38,7 @@ const FeedsPage = async () => {
               variant='contained'
               startIcon={<Add />}
             >
-              Add
+              {t('add')}
             </Button>
           </>
         )}
@@ -43,7 +46,7 @@ const FeedsPage = async () => {
       {all.length === 0 && <EmptyFeeds />}
       {all.length > 0 && !isWorkerRunning() && (
         <Alert severity='warning' variant='outlined'>
-          The worker is not running, so nothing new is fetched.
+          {t('workerStopped')}
         </Alert>
       )}
       {waiting > 0 && <RefreshWhileWaiting count={waiting} />}
@@ -52,7 +55,7 @@ const FeedsPage = async () => {
         <FeedGroup
           key={category}
           category={category}
-          title={name ?? (groups.length > 1 ? 'No category' : null)}
+          title={name ?? (groups.length > 1 ? tCommon('noCategory') : null)}
           subscriptions={subscriptions}
           now={Date.now()}
         />

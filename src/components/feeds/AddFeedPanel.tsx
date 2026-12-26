@@ -1,11 +1,13 @@
 'use client'
 
 import { Alert, Button, Stack, TextField } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import AddFeedForm from '@/components/feeds/AddFeedForm'
 import { useFindFeeds } from '@/hooks/feeds/useFindFeeds'
 import type { AddFeedPanelProps } from '@/types/components'
 
 const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
+  const t = useTranslations('feeds')
   const { state, formAction, isPending, address, handleAddressChange } =
     useFindFeeds()
   return (
@@ -13,7 +15,7 @@ const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
       <Stack component='form' action={formAction} noValidate spacing={2}>
         <TextField
           name='address'
-          label='Address of a site or a feed'
+          label={t('address')}
           placeholder='example.com'
           type='url'
           autoComplete='off'
@@ -26,7 +28,7 @@ const AddFeedPanel = ({ categories }: AddFeedPanelProps) => {
           }}
         />
         <Button type='submit' variant='contained' loading={isPending}>
-          Find feed
+          {t('find')}
         </Button>
       </Stack>
       {state.error && !isPending && (

@@ -1,15 +1,21 @@
 'use client'
 
 import { Box, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import LanguageSetting from '@/components/settings/LanguageSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
+import { LOCALES } from '@/i18n/locales'
 import type { ReadingSettingsProps } from '@/types/components'
 
 const ReadingSettings = (props: ReadingSettingsProps) => {
+  const t = useTranslations('settings')
+  const router = useRouter()
   const { settings, changeSettings } = useSettings(props.settings)
   return (
     <Box component='section'>
       <Typography component='h2' variant='h6' sx={{ mb: 1 }}>
-        Reading
+        {t('reading')}
       </Typography>
       <Box
         sx={{
@@ -20,7 +26,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           gap: 1,
         }}
       >
-        <Typography id='article-order'>Order of articles</Typography>
+        <Typography id='article-order'>{t('articleOrder')}</Typography>
         <ToggleButtonGroup
           exclusive
           color='primary'
@@ -31,10 +37,20 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
             articleOrder && changeSettings({ articleOrder })
           }
         >
-          <ToggleButton value='newest'>Newest first</ToggleButton>
-          <ToggleButton value='oldest'>Oldest first</ToggleButton>
+          <ToggleButton value='newest'>{t('newestFirst')}</ToggleButton>
+          <ToggleButton value='oldest'>{t('oldestFirst')}</ToggleButton>
         </ToggleButtonGroup>
       </Box>
+      {LOCALES.length > 1 && (
+        <LanguageSetting
+          value={settings.language}
+          onChange={async language => {
+            await changeSettings({ language })
+            // The texts come from the server
+            router.refresh()
+          }}
+        />
+      )}
     </Box>
   )
 }

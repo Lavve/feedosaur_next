@@ -48,7 +48,8 @@ export type ReadAllResult = {
 
 export type CategoryFilter = {
   value: number | 'none'
-  name: string
+  /** Null for feeds without a category. */
+  name: string | null
   unreadCount: number
 }
 

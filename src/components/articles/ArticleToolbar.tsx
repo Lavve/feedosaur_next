@@ -2,6 +2,7 @@ import DoneAll from '@mui/icons-material/DoneAll'
 import Visibility from '@mui/icons-material/Visibility'
 import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
 import { Box, IconButton, Tooltip } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleToolbarProps } from '@/types/components'
@@ -14,8 +15,9 @@ const ArticleToolbar = ({
   canReadAll,
   onReadAll,
 }: ArticleToolbarProps) => {
+  const t = useTranslations('articles')
   const isAll = query.view === 'all'
-  const viewLabel = isAll ? 'Hide read articles' : 'Show read articles'
+  const viewLabel = t(isAll ? 'hideRead' : 'showRead')
   return (
     <Box
       sx={{
@@ -44,12 +46,12 @@ const ArticleToolbar = ({
               {isAll ? <Visibility /> : <VisibilityOffOutlined />}
             </IconButton>
           </Tooltip>
-          <Tooltip title='Mark all as read'>
+          <Tooltip title={t('readAll')}>
             <span>
               <IconButton
                 onClick={onReadAll}
                 disabled={!canReadAll}
-                aria-label='Mark all as read'
+                aria-label={t('readAll')}
                 edge='end'
               >
                 <DoneAll />

@@ -1,4 +1,5 @@
 import { Button } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { useSnackbar } from 'notistack'
 import type { Dispatch, SetStateAction } from 'react'
 import { UNDO_VISIBLE_MS } from '@/constants/articles'
@@ -12,6 +13,8 @@ export const useReadAll = (
   articles: Article[],
   setArticles: Dispatch<SetStateAction<Article[]>>
 ) => {
+  const t = useTranslations('articles')
+  const tCommon = useTranslations('common')
   const { enqueueSnackbar, closeSnackbar } = useSnackbar()
   const { refresh: refreshCounts } = useCounts()
 
@@ -32,7 +35,7 @@ export const useReadAll = (
       setArticles(current =>
         current.map(article => ({ ...article, isRead: true }))
       )
-      enqueueSnackbar('Could not undo', { variant: 'error' })
+      enqueueSnackbar(t('errors.undo'), { variant: 'error' })
     }
   }
 
@@ -46,27 +49,24 @@ export const useReadAll = (
     try {
       const { batch, count } = await sendReadAll(query, loadedAt)
       refreshCounts()
-      enqueueSnackbar(
-        `${count} ${count === 1 ? 'article' : 'articles'} marked as read`,
-        {
-          variant: 'success',
-          autoHideDuration: UNDO_VISIBLE_MS,
-          action: key => (
-            <Button
-              color='inherit'
-              onClick={() => {
-                closeSnackbar(key)
-                undo(batch, unreadIds)
-              }}
-            >
-              Undo
-            </Button>
-          ),
-        }
-      )
+      enqueueSnackbar(t('readAllDone', { count }), {
+        variant: 'success',
+        autoHideDuration: UNDO_VISIBLE_MS,
+        action: key => (
+          <Button
+            color='inherit'
+            onClick={() => {
+              closeSnackbar(key)
+              undo(batch, unreadIds)
+            }}
+          >
+            {tCommon('undo')}
+          </Button>
+        ),
+      })
     } catch {
       restore(unreadIds)
-      enqueueSnackbar('Could not mark all as read', { variant: 'error' })
+      enqueueSnackbar(t('errors.readAll'), { variant: 'error' })
     }
   }
 }

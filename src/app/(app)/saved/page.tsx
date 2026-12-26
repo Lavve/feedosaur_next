@@ -1,15 +1,17 @@
-import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import ArticleList from '@/components/articles/ArticleList'
 import PageHeader from '@/components/layout/PageHeader'
+import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type { ArticleQuery } from '@/types/articles'
 
-export const metadata: Metadata = { title: 'Saved' }
+export const generateMetadata = createPageTitle('nav.saved')
 
 const SavedPage = async () => {
   const user = await requireUser()
+  const t = await getTranslations('nav')
   const query: ArticleQuery = {
     view: 'saved',
     category: null,
@@ -24,7 +26,7 @@ const SavedPage = async () => {
       query={query}
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
-      header={<PageHeader title='Saved' />}
+      header={<PageHeader title={t('saved')} />}
     />
   )
 }

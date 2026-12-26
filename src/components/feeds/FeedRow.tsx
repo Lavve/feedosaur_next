@@ -4,35 +4,31 @@ import {
   ListItemText,
   Typography,
 } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
+import { useTimeText } from '@/hooks/useTimeText'
 import type { FeedRowProps } from '@/types/components'
-import type { Subscription } from '@/types/feeds'
 import { toQueryString } from '@/utils/articleQuery'
-import { formatDuration } from '@/utils/dates'
 
-const getNote = (subscription: Subscription, now: number) => {
-  const { status, unreadCount, lastArticleAt } = subscription
-  switch (status) {
-    case 'failing':
-      return { text: 'Failing', color: 'error' }
-    case 'waiting':
-      return { text: 'Waiting', color: 'secondary' }
-    case 'quiet':
-      return {
-        text: `Quiet for ${formatDuration(now - (lastArticleAt ?? now))}`,
-        color: 'warning',
-      }
-    case 'ok':
-      return {
-        text: unreadCount > 0 ? `${unreadCount} unread` : '',
-        color: 'secondary',
-      }
-  }
-}
+const COLORS = {
+  failing: 'error',
+  waiting: 'secondary',
+  quiet: 'warning',
+  ok: 'secondary',
+} as const
 
 const FeedRow = ({ subscription, now }: FeedRowProps) => {
-  const { text, color } = getNote(subscription, now)
+  const t = useTranslations('feeds')
+  const { formatDuration } = useTimeText()
+  const { status, unreadCount, lastArticleAt } = subscription
+  const notes = {
+    failing: () => t('failing'),
+    waiting: () => t('waiting'),
+    quiet: () =>
+      t('quietFor', { duration: formatDuration(now - (lastArticleAt ?? now)) }),
+    ok: () => (unreadCount > 0 ? t('unreadCount', { count: unreadCount }) : ''),
+  }
   return (
     <ListItem divider disablePadding>
       <ListItemButton
@@ -52,8 +48,8 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
           primary={subscription.title}
           slotProps={{ primary: { noWrap: true } }}
         />
-        <Typography variant='body2' color={color} noWrap>
-          {text}
+        <Typography variant='body2' color={COLORS[status]} noWrap>
+          {notes[status]()}
         </Typography>
       </ListItemButton>
     </ListItem>

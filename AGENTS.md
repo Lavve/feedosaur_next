@@ -8,6 +8,7 @@ Versions: see `package.json`.
 
 - Next.js (App Router), React, TypeScript
 - MUI: follow its guides and documentation
+- next-intl for texts, without the language in the address
 - SQLite through Node's built-in `node:sqlite`, no ORM
 - Biome
 
@@ -68,7 +69,11 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - List subcomponents are purely presentational and wrapped in `React.memo`
 - Comment only *why*, never *what*
 - Keep it simple
-- UI text in English. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
+- **Never write UI text in the code.** Put it in `messages/en.json` and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
+- Write whole sentences with values and plurals in the message (`{count, plural, …}`); never build a sentence from pieces
+- Dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
+- English is the source. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
+- Logs, scripts and code comments are in English and not translated
 - No re-exports or barrel files
 - Run `pnpm biome:check` and `pnpm typecheck` after every change
 
@@ -79,6 +84,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 | Pages and Server Actions | `src/app/<route>/page.tsx`, `src/app/<route>/actions.ts` |
 | Components | `src/components/<feature>/` |
 | Hooks | `src/hooks/` |
+| Texts | `messages/<language>.json`, set up in `src/i18n/` |
 | Types | `src/types/*.ts`, props in `components.ts` |
 | Constants | `src/constants/` |
 | Database access | `src/lib/db/<domain>.ts`, with `getDb()` from `src/lib/db/client.ts` |

@@ -212,6 +212,6 @@ export const getCategoryFilters = (userId: number): CategoryFilter[] =>
     .all({ userId })
     .map(row => ({
       value: row.id === null ? 'none' : Number(row.id),
-      name: toText(row.name) ?? 'No category',
+      name: toText(row.name),
       unreadCount: Number(row.unread_count),
     }))

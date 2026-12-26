@@ -148,3 +148,8 @@ export type SearchParamsProps = {
 export type ReadingSettingsProps = {
   settings: UserSettings
 }
+
+export type LanguageSettingProps = {
+  value: UserSettings['language']
+  onChange: (language: UserSettings['language']) => void
+}

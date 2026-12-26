@@ -1,9 +1,11 @@
+import { isLocale } from '@/i18n/locales'
 import type { UserSettings } from '@/types/userSettings'
 
 type Check = (value: unknown) => boolean
 
 /** A setting can only be saved if it has a check here. */
 const CHECKS: Partial<Record<keyof UserSettings, Check>> = {
+  language: value => value === null || isLocale(value),
   articleOrder: value => value === 'newest' || value === 'oldest',
 }
 

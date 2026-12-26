@@ -21,8 +21,8 @@ const SYSTEMS: [RegExp, string][] = [
 const find = (list: [RegExp, string][], userAgent: string) =>
   list.find(([pattern]) => pattern.test(userAgent))?.[1]
 
-/** Helps the user recognize a session, for example "Chrome on Android". */
+/** Helps the user recognize a session. The same in every language. */
 export const getDeviceName = (userAgent: string) => {
   const names = [find(BROWSERS, userAgent), find(SYSTEMS, userAgent)]
-  return names.filter(Boolean).join(' on ') || 'Unknown device'
+  return names.filter(Boolean).join(', ') || null
 }

@@ -1,12 +1,14 @@
 'use client'
 
 import { Alert, Button, Stack, TextField } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { setUp } from '@/app/setup/actions'
 import PasswordField from '@/components/auth/PasswordField'
 import { PASSWORD_MIN_LENGTH } from '@/constants/auth'
 import { useAuthForm } from '@/hooks/auth/useAuthForm'
 
 const SetupForm = () => {
+  const t = useTranslations('auth')
   const { state, formAction, isPending, values, handleChange } =
     useAuthForm(setUp)
   return (
@@ -14,7 +16,7 @@ const SetupForm = () => {
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <TextField
         name='name'
-        label='Name'
+        label={t('name')}
         autoComplete='name'
         required
         fullWidth
@@ -25,7 +27,7 @@ const SetupForm = () => {
       />
       <TextField
         name='email'
-        label='Email'
+        label={t('email')}
         type='email'
         autoComplete='username'
         required
@@ -38,10 +40,10 @@ const SetupForm = () => {
       <PasswordField
         autoComplete='new-password'
         error={state.fieldErrors?.password}
-        helperText={`At least ${PASSWORD_MIN_LENGTH} characters`}
+        helperText={t('passwordHelp', { min: PASSWORD_MIN_LENGTH })}
       />
       <Button type='submit' variant='contained' loading={isPending}>
-        Create account
+        {t('createAccount')}
       </Button>
     </Stack>
   )

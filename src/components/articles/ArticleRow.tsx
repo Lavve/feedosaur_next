@@ -1,11 +1,12 @@
 import Star from '@mui/icons-material/Star'
 import { Box, ButtonBase, ListItem, Typography } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
 import ArticleImage from '@/components/articles/ArticleImage'
 import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
+import { useTimeText } from '@/hooks/useTimeText'
 import type { ArticleRowProps } from '@/types/components'
-import { formatAge } from '@/utils/dates'
 
 const ArticleRow = ({
   article,
@@ -16,6 +17,8 @@ const ArticleRow = ({
   onToggleRead,
   onToggleSaved,
 }: ArticleRowProps) => {
+  const t = useTranslations('common')
+  const { formatAge } = useTimeText()
   const rowRef = useScrollToOpen(isOpen)
   const { title, feedTitle, imageUrl, sortAt, isRead, isSaved } = article
   return (
@@ -60,7 +63,11 @@ const ArticleRow = ({
             sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.25 }}
           >
             {isSaved && (
-              <Star titleAccess='Saved' color='primary' sx={{ fontSize: 16 }} />
+              <Star
+                titleAccess={t('saved')}
+                color='primary'
+                sx={{ fontSize: 16 }}
+              />
             )}
             <span>
               {feedTitle} · {formatAge(sortAt, now)}

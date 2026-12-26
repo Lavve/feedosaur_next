@@ -5,6 +5,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
+import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import type { FeedCandidateOptionProps } from '@/types/components'
 
@@ -12,6 +13,7 @@ const FeedCandidateOption = ({
   candidate,
   isOnly,
 }: FeedCandidateOptionProps) => {
+  const t = useTranslations('feeds')
   const { url, title, latestTitles, articleCount, isSubscribed } = candidate
   return (
     <Paper variant='outlined' sx={{ px: 2, py: 1.5, mb: 1 }}>
@@ -32,8 +34,8 @@ const FeedCandidateOption = ({
               sx={{ overflowWrap: 'anywhere' }}
             >
               {isSubscribed
-                ? 'You already have this feed'
-                : `${url} · ${articleCount} ${articleCount === 1 ? 'article' : 'articles'}`}
+                ? t('alreadyAdded')
+                : t('candidateInfo', { url, count: articleCount })}
             </Typography>
             {latestTitles.map(latest => (
               <Typography key={latest} variant='body2' noWrap>
