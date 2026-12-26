@@ -10,7 +10,7 @@ Versions: see `package.json`.
 - MUI: follow its guides and documentation
 - next-intl for texts, without the language in the address
 - SQLite through Node's built-in `node:sqlite`, no ORM
-- Biome
+- Biome and Vitest
 
 Data is read in Server Components, and forms use Server Actions. What happens often while reading (marking as read, saving, loading more) goes through the API routes in `src/app/api/`, since Server Actions run one at a time. API routes are wrapped in `withUser()`, and the browser calls them through `src/lib/api/client.ts`. External tools use the same routes.
 
@@ -92,7 +92,8 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - A button that saves is disabled until something has changed, and a button that sends a form until the required field is filled in. Sign-in and setup are exceptions, since browsers fill them in without telling the page
 - Logs, scripts and code comments are in English and not translated
 - No re-exports or barrel files
-- Run `pnpm biome:check` and `pnpm typecheck` after every change
+- Run `pnpm biome:check`, `pnpm typecheck` and `pnpm test` after every change
+- Tests are beside what they test, such as `parseFeed.test.ts`, and are run with Vitest. Only add tests that are necessary and useful, never for their own sake or to reach a number: each one should catch a mistake that could really happen and that would matter. That is logic that can go wrong, and a bug that has been fixed, where the test should fail without the fix. No tests for what TypeScript already checks, for what another test covers, or for how something looks. `startWithEmptyDatabase()` gives every test a database of its own, and `createTestData.ts` fills it. Everything in a test is made up: no real feeds, addresses or texts
 
 ## Structure
 
@@ -108,11 +109,12 @@ The app must feel fast and be easy to move around in. This comes before new feat
 | Fetching and reading feeds | `src/lib/feeds/` |
 | Plugins | `src/plugins/<id>/` |
 | Pure functions | `src/utils/` |
+| Help for tests | `src/testing/` |
 
 ## Way of working
 
 1. Do one step only.
-2. Check with Biome and TypeScript before the step counts as done.
+2. Check with Biome, TypeScript and the tests before the step counts as done.
 3. Summarize briefly what was done and what comes next.
 4. Wait for an explicit "ok" before the next step.
 

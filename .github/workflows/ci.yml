@@ -31,6 +31,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm biome:check
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
       - name: Start the app and the worker with an empty database
         run: bash .github/smoke-test.sh

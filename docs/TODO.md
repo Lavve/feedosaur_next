@@ -36,7 +36,8 @@
 - [ ] Article search, as a plugin
 - [x] Decide where "Show read articles" and "Mark all as read" belong
 - [x] Swipe an article to mark it as read or save it
-- [ ] Tests that run with every change, with the odd feeds from development
+- [x] Tests that run with every change
+- [ ] Tests in a browser, for the most important things
 - [x] Fine-tune the colors
 - [x] Full text as a plugin: fetch the whole article from the site
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing

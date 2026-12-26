@@ -188,6 +188,7 @@ You need Node.js 22.18 or later and pnpm. [README.md](README.md#development) des
    ```sh
    pnpm biome:check:write
    pnpm typecheck
+   pnpm test
    pnpm build
    ```
 

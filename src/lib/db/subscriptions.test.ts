@@ -1,0 +1,143 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { getArticlePage } from '@/lib/db/articleLists'
+import { getDb, transaction } from '@/lib/db/client'
+import { getDueFeeds, saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
+import {
+  addSubscription,
+  getSubscriptionDetails,
+  moveSubscription,
+  removeSubscription,
+  setSubscriptionPaused,
+} from '@/lib/db/subscriptions'
+import { FeedError } from '@/lib/feeds/errors'
+import {
+  ALL_ARTICLES,
+  createTestFeed,
+  createTestUser,
+  saveTestArticles,
+} from '@/testing/createTestData'
+import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
+
+startWithEmptyDatabase()
+
+const URL = 'https://example.com/feed'
+const NEW_URL = 'https://example.com/new'
+
+let userId = 0
+
+beforeEach(() => {
+  userId = createTestUser()
+})
+
+const countFeeds = () =>
+  Number(getDb().prepare('SELECT COUNT(*) AS count FROM feeds').get()?.count)
+const countArticles = (user: number) =>
+  getArticlePage(user, ALL_ARTICLES).articles.length
+const getFeed = (id: number, url = URL) => ({
+  id,
+  url,
+  etag: null,
+  lastModified: null,
+  errorCount: 0,
+})
+
+describe('adding', () => {
+  it('shares the feed between users, but never adds it twice for one', () => {
+    createTestFeed(userId)
+    createTestFeed(createTestUser('Trixie'))
+    expect(countFeeds()).toBe(1)
+    const again = transaction(() =>
+      addSubscription(userId, {
+        url: URL,
+        title: 'Again',
+        customTitle: null,
+        category: null,
+      })
+    )
+    expect(again).toBeNull()
+  })
+})
+
+describe('removing', () => {
+  it('removes the feed when nobody is left', () => {
+    const other = createTestUser('Trixie')
+    const mine = createTestFeed(userId)
+    const theirs = createTestFeed(other)
+    saveTestArticles(mine.feedId, ['A'])
+    transaction(() => removeSubscription(userId, mine.subscriptionId))
+    expect(countArticles(other)).toBe(1)
+    transaction(() => removeSubscription(other, theirs.subscriptionId))
+    expect(countFeeds()).toBe(0)
+  })
+
+  it('does nothing for the subscription of someone else', () => {
+    const { subscriptionId } = createTestFeed(userId)
+    const other = createTestUser('Trixie')
+    transaction(() => removeSubscription(other, subscriptionId))
+    expect(getSubscriptionDetails(other, subscriptionId)).toBeNull()
+    expect(getSubscriptionDetails(userId, subscriptionId)).not.toBeNull()
+  })
+})
+
+describe('moving to another address', () => {
+  const move = (user: number, subscriptionId: number, feedId: number) =>
+    transaction(() =>
+      moveSubscription(user, subscriptionId, getFeed(feedId), {
+        url: NEW_URL,
+        title: 'New',
+      })
+    )
+
+  it('keeps the articles', () => {
+    const { feedId, subscriptionId } = createTestFeed(userId)
+    saveTestArticles(feedId, ['A'])
+    expect(move(userId, subscriptionId, feedId)).toBe(true)
+    expect(countArticles(userId)).toBe(1)
+    expect(getSubscriptionDetails(userId, subscriptionId)?.url).toBe(NEW_URL)
+  })
+
+  it('leaves the old feed to the others', () => {
+    const other = createTestUser('Trixie')
+    const theirs = createTestFeed(other)
+    const { feedId, subscriptionId } = createTestFeed(userId)
+    move(userId, subscriptionId, feedId)
+    expect(getSubscriptionDetails(other, theirs.subscriptionId)?.url).toBe(URL)
+  })
+
+  it('refuses when the user already has the new one', () => {
+    createTestFeed(userId, NEW_URL)
+    const { feedId, subscriptionId } = createTestFeed(userId)
+    expect(move(userId, subscriptionId, feedId)).toBe(false)
+  })
+})
+
+describe('fetching', () => {
+  const getDueUrls = () => getDueFeeds(10).map(({ url }) => url)
+
+  it('starts at once with a new feed, and then waits', () => {
+    const { feedId } = createTestFeed(userId)
+    expect(getDueUrls()).toEqual([URL])
+    saveFeedSuccess(feedId, null)
+    expect(getDueUrls()).toEqual([])
+  })
+
+  it('leaves out a feed that everyone has paused', () => {
+    const { subscriptionId } = createTestFeed(userId)
+    transaction(() => setSubscriptionPaused(userId, subscriptionId, true))
+    expect(getDueUrls()).toEqual([])
+    transaction(() => setSubscriptionPaused(userId, subscriptionId, false))
+    expect(getDueUrls()).toEqual([URL])
+  })
+
+  it('waits longer after every error', () => {
+    const { feedId } = createTestFeed(userId)
+    const getWait = (errorCount: number) => {
+      saveFeedError(feedId, errorCount, new FeedError('timeout', 'Slow'))
+      const row = getDb()
+        .prepare('SELECT next_fetch_at FROM feeds WHERE id = ?')
+        .get(feedId)
+      return Number(row?.next_fetch_at) - Date.now()
+    }
+    expect(getWait(4)).toBeGreaterThan(getWait(1) * 4)
+  })
+})

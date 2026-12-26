@@ -18,6 +18,8 @@
     "worker:build": "esbuild src/worker/index.ts --bundle --platform=node --target=node22 --outfile=dist/worker.cjs --log-level=warning",
     "feed:check": "pnpm worker check",
     "plugin:try": "pnpm worker plugin",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "user:password": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/reset-password.mjs",
     "biome:check": "biome check .",
@@ -57,6 +59,8 @@
     "esbuild": "^0.28.2",
     "linkedom": "0.18.15",
     "quickjs-emscripten-core": "0.32.0",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   }
 }
