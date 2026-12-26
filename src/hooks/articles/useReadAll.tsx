@@ -1,8 +1,8 @@
 import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import { useSnackbar } from 'notistack'
 import type { Dispatch, SetStateAction } from 'react'
 import { UNDO_VISIBLE_MS } from '@/constants/articles'
+import { useNotify } from '@/hooks/useNotify'
 import { sendReadAll, sendUndoReadAll } from '@/lib/api/client'
 import { useCounts } from '@/providers/CountsProvider'
 import type { Article, ArticleQuery } from '@/types/articles'
@@ -15,7 +15,7 @@ export const useReadAll = (
 ) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
-  const { enqueueSnackbar, closeSnackbar } = useSnackbar()
+  const { showError, showSuccess, closeMessage } = useNotify()
   const { refresh: refreshCounts } = useCounts()
 
   /** Only what was unread before, so that later changes are kept. */
@@ -35,7 +35,7 @@ export const useReadAll = (
       setArticles(current =>
         current.map(article => ({ ...article, isRead: true }))
       )
-      enqueueSnackbar(t('errors.undo'), { variant: 'error' })
+      showError(t('errors.undo'))
     }
   }
 
@@ -49,14 +49,13 @@ export const useReadAll = (
     try {
       const { batch, count } = await sendReadAll(query, loadedAt)
       refreshCounts()
-      enqueueSnackbar(t('readAllDone', { count }), {
-        variant: 'success',
-        autoHideDuration: UNDO_VISIBLE_MS,
+      showSuccess(t('readAllDone', { count }), {
+        visibleMs: UNDO_VISIBLE_MS,
         action: key => (
           <Button
             color='inherit'
             onClick={() => {
-              closeSnackbar(key)
+              closeMessage(key)
               undo(batch, unreadIds)
             }}
           >
@@ -66,7 +65,7 @@ export const useReadAll = (
       })
     } catch {
       restore(unreadIds)
-      enqueueSnackbar(t('errors.readAll'), { variant: 'error' })
+      showError(t('errors.readAll'))
     }
   }
 }

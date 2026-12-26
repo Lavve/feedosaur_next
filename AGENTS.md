@@ -76,6 +76,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Keep it simple
 - **Never write UI text in the code.** Put it in `messages/en.json` and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
 - Write whole sentences with values and plurals in the message (`{count, plural, …}`); never build a sentence from pieces
+- Messages: `useNotify()`, never notistack directly. Errors stay until the user closes them
 - Dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
 - English is the source. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
 - A button that saves is disabled until something has changed, and a button that sends a form until the required field is filled in. Sign-in and setup are exceptions, since browsers fill them in without telling the page

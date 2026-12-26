@@ -1,13 +1,13 @@
 import { useTranslations } from 'next-intl'
-import { useSnackbar } from 'notistack'
 import { useState } from 'react'
+import { useNotify } from '@/hooks/useNotify'
 import { sendFilterEnabled } from '@/lib/api/client'
 import { useCounts } from '@/providers/CountsProvider'
 import type { Filter } from '@/types/filters'
 
 export const useFilterToggle = (filter: Filter) => {
   const t = useTranslations('settings')
-  const { enqueueSnackbar } = useSnackbar()
+  const { showError } = useNotify()
   const { refresh: refreshCounts } = useCounts()
   const [isEnabled, setIsEnabled] = useState(filter.isEnabled)
 
@@ -18,7 +18,7 @@ export const useFilterToggle = (filter: Filter) => {
       refreshCounts()
     } catch {
       setIsEnabled(isEnabled)
-      enqueueSnackbar(t('saveFailed'), { variant: 'error' })
+      showError(t('saveFailed'))
     }
   }
 

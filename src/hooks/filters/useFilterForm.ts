@@ -1,8 +1,8 @@
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useSnackbar } from 'notistack'
 import { useRef, useState, useTransition } from 'react'
 import { saveFilter } from '@/app/(app)/filters/actions'
+import { useNotify } from '@/hooks/useNotify'
 import type { FilterFormProps } from '@/types/components'
 import type { FilterCondition, FilterDraft } from '@/types/filters'
 
@@ -21,7 +21,7 @@ export const useFilterForm = ({
 }: FilterFormProps) => {
   const t = useTranslations('filters')
   const router = useRouter()
-  const { enqueueSnackbar } = useSnackbar()
+  const { showSuccess } = useNotify()
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string>()
   const nextKey = useRef(initialDraft.conditions.length)
@@ -54,9 +54,7 @@ export const useFilterForm = ({
         setError(result.error)
         return
       }
-      enqueueSnackbar(t('savedDone', { count: result.count }), {
-        variant: 'success',
-      })
+      showSuccess(t('savedDone', { count: result.count }))
       router.push(returnTo)
     })
 

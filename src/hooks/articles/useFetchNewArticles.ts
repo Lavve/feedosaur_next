@@ -1,7 +1,7 @@
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useSnackbar } from 'notistack'
 import { useFetchNow } from '@/hooks/feeds/useFetchNow'
+import { useNotify } from '@/hooks/useNotify'
 import { useCounts } from '@/providers/CountsProvider'
 
 /**
@@ -14,7 +14,7 @@ export const useFetchNewArticles = (
 ) => {
   const t = useTranslations('articles')
   const router = useRouter()
-  const { enqueueSnackbar } = useSnackbar()
+  const { showInfo } = useNotify()
   const { refresh: refreshCounts } = useCounts()
 
   return useFetchNow(async isComplete => {
@@ -23,7 +23,7 @@ export const useFetchNewArticles = (
     if (count > 0 && !isReading) {
       router.refresh()
     } else if (count === 0 && isComplete) {
-      enqueueSnackbar(t('nothingNew'))
+      showInfo(t('nothingNew'))
     }
   })
 }

@@ -1,9 +1,9 @@
-import { useSnackbar } from 'notistack'
 import { useState, useTransition } from 'react'
+import { useNotify } from '@/hooks/useNotify'
 
 /** Asks first. The action leaves the page, and returns only if it fails. */
 export const useConfirm = (action: () => Promise<{ error: string }>) => {
-  const { enqueueSnackbar } = useSnackbar()
+  const { showError } = useNotify()
   const [isAsking, setIsAsking] = useState(false)
   const [isPending, startTransition] = useTransition()
 
@@ -11,7 +11,7 @@ export const useConfirm = (action: () => Promise<{ error: string }>) => {
     startTransition(async () => {
       const { error } = await action()
       setIsAsking(false)
-      enqueueSnackbar(error, { variant: 'error' })
+      showError(error)
     })
 
   return {

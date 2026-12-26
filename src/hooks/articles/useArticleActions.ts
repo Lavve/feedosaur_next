@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import { useSnackbar } from 'notistack'
 import { useCallback } from 'react'
+import { useNotify } from '@/hooks/useNotify'
 import { sendArticleChange } from '@/lib/api/client'
 import { useCounts } from '@/providers/CountsProvider'
 import type { Article, ArticleChange } from '@/types/articles'
@@ -10,7 +10,7 @@ export const useArticleActions = (
   changeArticle: (id: number, change: Partial<Article>) => void
 ) => {
   const t = useTranslations('articles.errors')
-  const { enqueueSnackbar } = useSnackbar()
+  const { showError } = useNotify()
   const { changeUnread, changeSaved } = useCounts()
 
   const apply = useCallback(
@@ -34,14 +34,10 @@ export const useArticleActions = (
       } catch {
         const { isRead, isSaved } = article
         apply(article, 'isRead' in change ? { isRead } : { isSaved })
-        enqueueSnackbar(errorMessage, {
-          variant: 'error',
-          key: errorMessage,
-          preventDuplicate: true,
-        })
+        showError(errorMessage)
       }
     },
-    [apply, enqueueSnackbar]
+    [apply, showError]
   )
 
   const markRead = useCallback(

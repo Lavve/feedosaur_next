@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import { useSnackbar } from 'notistack'
 import { useState } from 'react'
+import { useNotify } from '@/hooks/useNotify'
 
 /** Saves every change at once, and takes it back if the server cannot. */
 export const useSettings = <T extends object>(
@@ -8,7 +8,7 @@ export const useSettings = <T extends object>(
   send: (changes: Partial<T>) => Promise<unknown>
 ) => {
   const t = useTranslations('settings')
-  const { enqueueSnackbar } = useSnackbar()
+  const { showError } = useNotify()
   const [settings, setSettings] = useState(initialSettings)
 
   const changeSettings = async (changes: Partial<T>) => {
@@ -18,7 +18,7 @@ export const useSettings = <T extends object>(
       await send(changes)
     } catch {
       setSettings(previous)
-      enqueueSnackbar(t('saveFailed'), { variant: 'error' })
+      showError(t('saveFailed'))
     }
   }
 

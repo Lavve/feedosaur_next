@@ -14,7 +14,6 @@ const AppProviders = ({ children }: ChildrenProps) => (
     <CssBaseline enableColorScheme />
     <SnackbarProvider
       maxSnack={3}
-      autoHideDuration={3000}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
     >
       {children}
