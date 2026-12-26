@@ -2,8 +2,8 @@ import { Table, TableBody, TableCell, TableRow } from '@mui/material'
 import { useTranslations } from 'next-intl'
 
 const SHORTCUTS = [
-  ['J  ←  ↑', 'previous'],
-  ['K  →  ↓', 'next'],
+  ['J  ←', 'previous'],
+  ['K  →', 'next'],
   ['S', 'save'],
   ['O', 'open'],
   ['M', 'toggleRead'],

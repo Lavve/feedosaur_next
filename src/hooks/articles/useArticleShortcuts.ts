@@ -33,10 +33,8 @@ export const useArticleShortcuts = ({
     const actions: Record<string, () => void> = {
       j: previous,
       arrowleft: previous,
-      arrowup: previous,
       k: next,
       arrowright: next,
-      arrowdown: next,
       s: () => openArticle && toggleSaved(openArticle),
       m: () => openArticle && toggleRead(openArticle),
       o: () => {
