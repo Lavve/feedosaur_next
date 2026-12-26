@@ -11,7 +11,7 @@ Versions: see `package.json`.
 - SQLite through Node's built-in `node:sqlite`, no ORM
 - Biome
 
-Mutations use Server Actions; data is read in Server Components. External tools use the API routes.
+Data is read in Server Components, and forms use Server Actions. What happens often while reading (marking as read, saving, loading more) goes through the API routes in `src/app/api/`, since Server Actions run one at a time. API routes are wrapped in `withUser()`, and the browser calls them through `src/lib/api/client.ts`. External tools use the same routes.
 
 ## Architecture
 
@@ -27,6 +27,7 @@ Mutations use Server Actions; data is read in Server Components. External tools 
 - Never change a migration that has been applied; add a new file (`0002_name.sql`). They run at startup, and the database is backed up first.
 - Feeds and articles are shared. Everything else belongs to a user: always filter on `user_id`.
 - `hide` and `mark_read` filters are read from `filter_matches` and never written to `article_states`. The user's own choice always wins.
+- What a user sees is decided in one place, `src/lib/db/articleSql.ts` (`IS_VISIBLE`, `IS_UNREAD`). Never write that condition again.
 - An article counts as unread from the start when `sort_at >= subscriptions.unread_from`.
 - Saved articles are never removed by cleanup or by an unsubscribe.
 - User settings are JSON with defaults in code. Text size is stored on the device.

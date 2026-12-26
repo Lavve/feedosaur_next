@@ -27,6 +27,9 @@ import { resolveUrl } from '@/utils/urls'
 const CATEGORY_MAX_LENGTH = 100
 const SIGNED_OUT = 'You have been signed out. Sign in and try again.'
 
+/** Also the menu, which shows how many feeds are failing. */
+const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
+
 const cleanCategory = (name: string | null) =>
   name?.trim().slice(0, CATEGORY_MAX_LENGTH) || null
 
@@ -90,7 +93,7 @@ export const addFeed = async (
   } catch {
     // The reason is saved and shown in the list, and the worker tries again
   }
-  revalidatePath(ROUTES.feeds)
+  revalidateAll()
   redirect(ROUTES.feeds)
 }
 
@@ -143,7 +146,7 @@ export const importFeeds = async (
     return { error: `The file has more than ${OPML_MAX_FEEDS} feeds` }
   }
   const result = importAll(user.id, feeds)
-  revalidatePath(ROUTES.feeds)
+  revalidateAll()
   return { result }
 }
 
@@ -162,6 +165,6 @@ export const retryFeed = async (
   } catch (error) {
     return { error: toFeedError(error).message }
   } finally {
-    revalidatePath(ROUTES.feeds)
+    revalidateAll()
   }
 }

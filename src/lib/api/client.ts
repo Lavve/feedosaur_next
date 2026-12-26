@@ -1,0 +1,71 @@
+import { API_ROUTES, ROUTES } from '@/constants/routes'
+import type {
+  ArticleChange,
+  ArticleContents,
+  ArticlePage,
+  ArticleQuery,
+  ReadAllResult,
+} from '@/types/articles'
+import { toQueryString } from '@/utils/articleQuery'
+
+const request = async (url: string, init?: RequestInit) => {
+  const response = await fetch(url, init)
+  if (response.status === 401) {
+    window.location.assign(ROUTES.login)
+  }
+  if (!response.ok) {
+    throw new Error(`${url} answered ${response.status}`)
+  }
+  return response
+}
+
+const sendJson = (method: 'PATCH' | 'POST', url: string, body: unknown) =>
+  request(url, {
+    method,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+    // Finishes even if the user leaves the page
+    keepalive: true,
+  })
+
+const addParameter = (query: ArticleQuery, name: string, value: string) => {
+  const params = new URLSearchParams(toQueryString(query))
+  params.set(name, value)
+  return `?${params}`
+}
+
+export const fetchArticlePage = async (
+  query: ArticleQuery,
+  cursor: string
+): Promise<ArticlePage> => {
+  const search = addParameter(query, 'cursor', cursor)
+  return (await request(API_ROUTES.articles + search)).json()
+}
+
+export const fetchArticleContents = async (
+  ids: number[]
+): Promise<ArticleContents> =>
+  (await request(`${API_ROUTES.articleContents}?ids=${ids.join()}`)).json()
+
+export const fetchNewArticleCount = async (
+  query: ArticleQuery,
+  since: number
+): Promise<number> => {
+  const search = addParameter(query, 'since', String(since))
+  const response = await request(API_ROUTES.newArticleCount + search)
+  return (await response.json()).count
+}
+
+export const sendArticleChange = (id: number, change: ArticleChange) =>
+  sendJson('PATCH', API_ROUTES.article(id), change)
+
+export const sendReadAll = async (
+  query: ArticleQuery,
+  loadedAt: number
+): Promise<ReadAllResult> => {
+  const url = API_ROUTES.readAll + toQueryString(query)
+  return (await sendJson('POST', url, { loadedAt })).json()
+}
+
+export const sendUndoReadAll = (batch: string) =>
+  sendJson('POST', API_ROUTES.undoReadAll, { batch })

@@ -2,7 +2,18 @@ export const ROUTES = {
   home: '/',
   login: '/login',
   setup: '/setup',
+  saved: '/saved',
+  settings: '/settings',
   feeds: '/feeds',
   addFeed: '/feeds/add',
   importFeeds: '/feeds/import',
+} as const
+
+export const API_ROUTES = {
+  articles: '/api/articles',
+  article: (id: number) => `/api/articles/${id}`,
+  articleContents: '/api/articles/content',
+  newArticleCount: '/api/articles/new-count',
+  readAll: '/api/articles/read-all',
+  undoReadAll: '/api/articles/undo-read-all',
 } as const

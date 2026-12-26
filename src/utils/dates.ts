@@ -29,7 +29,8 @@ export const parseDate = (value: string | undefined | null): number | null => {
   return Number.isNaN(fixedTime) ? null : fixedTime
 }
 
-const HOUR_MS = 60 * 60 * 1000
+const MINUTE_MS = 60 * 1000
+const HOUR_MS = 60 * MINUTE_MS
 const DAY_MS = 24 * HOUR_MS
 
 /** For example "3 days" or "2 months". */
@@ -45,4 +46,29 @@ export const formatDuration = (durationMs: number) => {
         ? [days, 'day']
         : [Math.floor(durationMs / HOUR_MS), 'hour']
   return `${count} ${unit}${count === 1 ? '' : 's'}`
+}
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  // The same on the server and in the browser
+  timeZone: 'UTC',
+})
+
+/** Short, for lists: "5 min", "3 h", "2 d" or "4 Dec 2026". */
+export const formatAge = (time: number, now: number) => {
+  const age = Math.max(0, now - time)
+  if (age < MINUTE_MS) {
+    return 'now'
+  }
+  if (age < HOUR_MS) {
+    return `${Math.floor(age / MINUTE_MS)} min`
+  }
+  if (age < DAY_MS) {
+    return `${Math.floor(age / HOUR_MS)} h`
+  }
+  return age < 7 * DAY_MS
+    ? `${Math.floor(age / DAY_MS)} d`
+    : dateFormat.format(time)
 }

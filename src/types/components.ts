@@ -1,4 +1,10 @@
 import type { ReactNode } from 'react'
+import type {
+  Article,
+  ArticlePage,
+  ArticleQuery,
+  CategoryFilter,
+} from '@/types/articles'
 import type { FeedCandidate, Subscription } from '@/types/feeds'
 
 export type ChildrenProps = {
@@ -60,4 +66,71 @@ export type AddFeedFormProps = {
 export type FeedCandidateOptionProps = {
   candidate: FeedCandidate
   isOnly: boolean
+}
+
+export type AppNavProps = {
+  failingFeeds: number
+}
+
+export type ArticleListProps = {
+  hasFeeds: boolean
+  query: ArticleQuery
+  initialPage: ArticlePage
+  /** When the server read the list. Later articles are new. */
+  loadedAt: number
+  /** Shown above the list, beside the buttons. */
+  header: ReactNode
+}
+
+export type ArticleToolbarProps = {
+  query: ArticleQuery
+  header: ReactNode
+  canReadAll: boolean
+  onReadAll: () => void
+}
+
+export type ArticleRowProps = {
+  article: Article
+  isOpen: boolean
+  /** Undefined until it has been loaded. */
+  html: string | null | undefined
+  now: number
+  onToggle: (article: Article) => void
+  onToggleRead: (article: Article) => void
+  onToggleSaved: (article: Article) => void
+}
+
+export type ArticleBodyProps = {
+  article: Article
+  html: string | null | undefined
+  onToggleRead: (article: Article) => void
+  onToggleSaved: (article: Article) => void
+}
+
+export type ArticleImageProps = {
+  src: string
+}
+
+export type CategoryChipsProps = {
+  filters: CategoryFilter[]
+  query: ArticleQuery
+}
+
+export type EmptyArticlesProps = {
+  query: ArticleQuery
+  hasFeeds: boolean
+}
+
+export type NewArticlesButtonProps = {
+  count: number
+  onClick: () => void
+}
+
+export type ShortcutsDialogProps = {
+  open: boolean
+  onClose: () => void
+}
+
+export type SearchParamsProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }

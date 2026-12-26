@@ -1,0 +1,5 @@
+export const ARTICLES_PER_PAGE = 30
+/** The most that one request may ask for. */
+export const MAX_CONTENT_IDS = 50
+export const NEW_ARTICLES_POLL_MS = 60_000
+export const UNDO_VISIBLE_MS = 10_000

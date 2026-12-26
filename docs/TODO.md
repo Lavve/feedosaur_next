@@ -6,7 +6,7 @@
 - [x] Sign-in
 - [x] Worker: fetch and parse feeds
 - [x] Add feeds, import OPML
-- [ ] Article list: read, save, undo, keyboard shortcuts
+- [x] Article list: read, save, undo, keyboard shortcuts
 - [ ] Remove old articles that nobody has saved
 - [ ] First deploy to an LXC
 - [ ] Edit and remove feeds. Feed health is shown in the list already
@@ -24,6 +24,8 @@
 
 ## Later
 
+- [ ] Swipe an article to mark it as read or save it
+- [ ] Update the numbers on the categories while reading
 - [ ] Tests that run with every change, with the odd feeds from development
 - [ ] Fine-tune the colors
 - [ ] Full text as a plugin: fetch the whole article and its image from the site. Until then, use RSS-Bridge

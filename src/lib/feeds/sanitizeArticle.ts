@@ -50,7 +50,7 @@ export const sanitizeArticle = (html: string, baseUrl: string) =>
       a: ['href', 'target', 'rel'],
       audio: ['src', 'controls', 'preload'],
       iframe: ['src', 'width', 'height', 'allowfullscreen', 'loading'],
-      img: ['src', 'alt', 'width', 'height', 'loading'],
+      img: ['src', 'alt', 'width', 'height', 'loading', 'referrerpolicy'],
       ol: ['start'],
       td: ['colspan', 'rowspan'],
       th: ['colspan', 'rowspan'],
@@ -80,6 +80,8 @@ export const sanitizeArticle = (html: string, baseUrl: string) =>
                 width: attributes.width,
                 height: attributes.height,
                 loading: 'lazy',
+                // Sites do not need to know who reads their feed
+                referrerpolicy: 'no-referrer',
               }),
       }),
       iframe: (tagName, attributes) => ({

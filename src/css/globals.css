@@ -21,3 +21,71 @@ a {
   color: var(--mui-palette-error-contrastText);
   background-color: var(--mui-palette-error-main);
 }
+
+/* The text of an article comes from the feed, so it cannot be styled with sx */
+.article-text {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.article-text > * + * {
+  margin-top: 1em;
+}
+
+.article-text :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1.15em;
+  line-height: 1.35;
+}
+
+.article-text a {
+  color: var(--mui-palette-primary-main);
+  text-decoration: underline;
+}
+
+.article-text :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.article-text :is(img, video) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.article-text iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+}
+
+.article-text blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--mui-palette-divider);
+}
+
+.article-text :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.article-text pre {
+  padding: 12px;
+  background-color: var(--mui-palette-background-default);
+  border-radius: 8px;
+}
+
+.article-text :is(td, th) {
+  padding: 4px 8px;
+  text-align: left;
+  border: 1px solid var(--mui-palette-divider);
+}
+
+/* Above the menu, which is at the bottom on small screens */
+@media (max-width: 899.95px) {
+  .notistack-SnackbarContainer {
+    margin-bottom: 64px;
+  }
+}

@@ -1,6 +1,14 @@
-import { ListItem, ListItemText, Typography } from '@mui/material'
+import {
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Typography,
+} from '@mui/material'
+import NextLink from '@/components/ui/NextLink'
+import { ROUTES } from '@/constants/routes'
 import type { FeedRowProps } from '@/types/components'
 import type { Subscription } from '@/types/feeds'
+import { toQueryString } from '@/utils/articleQuery'
 import { formatDuration } from '@/utils/dates'
 
 const getNote = (subscription: Subscription, now: number) => {
@@ -26,14 +34,28 @@ const getNote = (subscription: Subscription, now: number) => {
 const FeedRow = ({ subscription, now }: FeedRowProps) => {
   const { text, color } = getNote(subscription, now)
   return (
-    <ListItem divider disableGutters sx={{ minHeight: 48, gap: 2 }}>
-      <ListItemText
-        primary={subscription.title}
-        slotProps={{ primary: { noWrap: true } }}
-      />
-      <Typography variant='body2' color={color} noWrap>
-        {text}
-      </Typography>
+    <ListItem divider disablePadding>
+      <ListItemButton
+        component={NextLink}
+        href={
+          ROUTES.home +
+          toQueryString({
+            view: 'all',
+            category: null,
+            subscriptionId: subscription.id,
+          })
+        }
+        disableGutters
+        sx={{ minHeight: 48, gap: 2 }}
+      >
+        <ListItemText
+          primary={subscription.title}
+          slotProps={{ primary: { noWrap: true } }}
+        />
+        <Typography variant='body2' color={color} noWrap>
+          {text}
+        </Typography>
+      </ListItemButton>
     </ListItem>
   )
 }

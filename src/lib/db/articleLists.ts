@@ -1,0 +1,197 @@
+import type { SQLInputValue, SQLOutputValue } from 'node:sqlite'
+import { ARTICLES_PER_PAGE } from '@/constants/articles'
+import {
+  FROM_SUBSCRIBED,
+  IS_UNREAD,
+  IS_VISIBLE,
+  JOIN_STATE,
+} from '@/lib/db/articleSql'
+import { getDb } from '@/lib/db/client'
+import type {
+  Article,
+  ArticleContents,
+  ArticlePage,
+  ArticleQuery,
+  CategoryFilter,
+} from '@/types/articles'
+
+type Condition = {
+  sql: string
+  parameters: Record<string, SQLInputValue>
+}
+
+const COLUMNS = `a.id, a.title, a.url, a.author, a.image_url, a.sort_at,
+  COALESCE(s.title, f.title) AS feed_title,
+  st.saved_at, ${IS_UNREAD} AS is_unread`
+
+const toText = (value: SQLOutputValue) =>
+  value === null ? null : String(value)
+
+const toArticle = (row: Record<string, SQLOutputValue>): Article => ({
+  id: Number(row.id),
+  title: String(row.title),
+  url: toText(row.url),
+  author: toText(row.author),
+  feedTitle: String(row.feed_title),
+  imageUrl: toText(row.image_url),
+  sortAt: Number(row.sort_at),
+  isRead: row.is_unread !== 1,
+  isSaved: row.saved_at !== null,
+})
+
+/** The part of a query that chooses feeds. Also used by "Mark all read". */
+export const getFeedCondition = ({
+  category,
+  subscriptionId,
+}: ArticleQuery): Condition => {
+  if (subscriptionId !== null) {
+    return { sql: 's.id = :subscriptionId', parameters: { subscriptionId } }
+  }
+  if (category === 'none') {
+    return { sql: 's.category_id IS NULL', parameters: {} }
+  }
+  if (category !== null) {
+    return { sql: 's.category_id = :category', parameters: { category } }
+  }
+  return { sql: 'TRUE', parameters: {} }
+}
+
+const CURSOR = /^(\d+)_(\d+)$/
+
+const getCursorCondition = (
+  cursor: string | null,
+  column: string
+): Condition => {
+  const match = CURSOR.exec(cursor ?? '')
+  return match
+    ? {
+        sql: `(${column}, a.id) < (:cursorTime, :cursorId)`,
+        parameters: {
+          cursorTime: Number(match[1]),
+          cursorId: Number(match[2]),
+        },
+      }
+    : { sql: 'TRUE', parameters: {} }
+}
+
+const createPage = (
+  rows: Record<string, SQLOutputValue>[],
+  column: string
+): ArticlePage => {
+  // One more than a page is read, to know if there is a next one
+  const page = rows.slice(0, ARTICLES_PER_PAGE)
+  const last = page.at(-1)
+  return {
+    articles: page.map(toArticle),
+    nextCursor:
+      rows.length > ARTICLES_PER_PAGE && last
+        ? `${last[column]}_${last.id}`
+        : null,
+  }
+}
+
+/** Saved articles stay after an unsubscribe, so a subscription is optional. */
+const getSavedPage = (userId: number, cursor: string | null) => {
+  const after = getCursorCondition(cursor, 'st.saved_at')
+  const rows = getDb()
+    .prepare(
+      `SELECT ${COLUMNS}
+       FROM article_states st
+       JOIN articles a ON a.id = st.article_id
+       JOIN feeds f ON f.id = a.feed_id
+       LEFT JOIN subscriptions s
+         ON s.feed_id = a.feed_id AND s.user_id = :userId
+       WHERE st.user_id = :userId AND st.saved_at IS NOT NULL AND ${after.sql}
+       ORDER BY st.saved_at DESC, a.id DESC
+       LIMIT :limit`
+    )
+    .all({ userId, limit: ARTICLES_PER_PAGE + 1, ...after.parameters })
+  return createPage(rows, 'saved_at')
+}
+
+export const getArticlePage = (
+  userId: number,
+  query: ArticleQuery,
+  cursor: string | null = null
+): ArticlePage => {
+  if (query.view === 'saved') {
+    return getSavedPage(userId, cursor)
+  }
+  const feeds = getFeedCondition(query)
+  const after = getCursorCondition(cursor, 'a.sort_at')
+  const rows = getDb()
+    .prepare(
+      `SELECT ${COLUMNS}
+       ${FROM_SUBSCRIBED}
+       WHERE ${feeds.sql} AND ${after.sql} AND ${IS_VISIBLE}
+         AND ${query.view === 'unread' ? IS_UNREAD : 'TRUE'}
+       ORDER BY a.sort_at DESC, a.id DESC
+       LIMIT :limit`
+    )
+    .all({
+      userId,
+      limit: ARTICLES_PER_PAGE + 1,
+      ...feeds.parameters,
+      ...after.parameters,
+    })
+  return createPage(rows, 'sort_at')
+}
+
+/** Leaves out articles that the user has no access to. */
+export const getArticleContents = (
+  userId: number,
+  ids: number[]
+): ArticleContents => {
+  const rows = getDb()
+    .prepare(
+      `SELECT a.id, COALESCE(a.full_html, a.content_html) AS html
+       FROM articles a
+       ${JOIN_STATE}
+       WHERE a.id IN (SELECT value FROM json_each(:ids))
+         AND (st.saved_at IS NOT NULL OR EXISTS (
+           SELECT 1 FROM subscriptions s
+           WHERE s.feed_id = a.feed_id AND s.user_id = :userId
+         ))`
+    )
+    .all({ userId, ids: JSON.stringify(ids) })
+  return Object.fromEntries(rows.map(row => [Number(row.id), toText(row.html)]))
+}
+
+/** Unread articles that have come in since the list was loaded. */
+export const countNewArticles = (
+  userId: number,
+  query: ArticleQuery,
+  since: number
+) => {
+  const feeds = getFeedCondition(query)
+  const row = getDb()
+    .prepare(
+      `SELECT COUNT(*) AS count
+       ${FROM_SUBSCRIBED}
+       WHERE ${feeds.sql} AND a.first_seen_at > :since
+         AND ${IS_VISIBLE} AND ${IS_UNREAD}`
+    )
+    .get({ userId, since, ...feeds.parameters })
+  return Number(row?.count)
+}
+
+export const getCategoryFilters = (userId: number): CategoryFilter[] =>
+  getDb()
+    .prepare(
+      `SELECT c.id, c.name, SUM((
+         SELECT COUNT(*) FROM articles a
+         ${JOIN_STATE}
+         WHERE a.feed_id = s.feed_id AND ${IS_VISIBLE} AND ${IS_UNREAD}
+       )) AS unread_count
+       FROM subscriptions s
+       LEFT JOIN categories c ON c.id = s.category_id
+       WHERE s.user_id = :userId
+       GROUP BY c.id
+       ORDER BY c.id IS NULL, c.position, c.name`
+    )
+    .all({ userId })
+    .map(row => ({
+      value: row.id === null ? 'none' : Number(row.id),
+      name: toText(row.name) ?? 'No category',
+      unreadCount: Number(row.unread_count),
+    }))

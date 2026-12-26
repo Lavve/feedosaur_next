@@ -1,0 +1,85 @@
+'use client'
+
+import { Box, Button, CircularProgress, List } from '@mui/material'
+import { useRouter } from 'next/navigation'
+import ArticleRow from '@/components/articles/ArticleRow'
+import ArticleToolbar from '@/components/articles/ArticleToolbar'
+import EmptyArticles from '@/components/articles/EmptyArticles'
+import NewArticlesButton from '@/components/articles/NewArticlesButton'
+import ShortcutsDialog from '@/components/articles/ShortcutsDialog'
+import { useArticleActions } from '@/hooks/articles/useArticleActions'
+import { useArticleContents } from '@/hooks/articles/useArticleContents'
+import { useArticlePages } from '@/hooks/articles/useArticlePages'
+import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
+import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
+import { useNewArticleCount } from '@/hooks/articles/useNewArticleCount'
+import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
+import { useReadAll } from '@/hooks/articles/useReadAll'
+import type { ArticleListProps } from '@/types/components'
+
+const ArticleList = ({
+  hasFeeds,
+  query,
+  initialPage,
+  loadedAt,
+  header,
+}: ArticleListProps) => {
+  const router = useRouter()
+  const { articles, setArticles, changeArticle, loadMore, hasMore, hasFailed } =
+    useArticlePages(query, initialPage)
+  const contents = useArticleContents(articles)
+  const { markRead, toggleRead, toggleSaved } = useArticleActions(changeArticle)
+  const { openId, openArticle, toggle, move } = useOpenArticle(
+    articles,
+    markRead
+  )
+  const readAll = useReadAll(query, loadedAt, articles, setArticles)
+  const newCount = useNewArticleCount(query, loadedAt)
+  const endRef = useLoadMoreOnScroll(loadMore)
+  const { isHelpOpen, closeHelp } = useArticleShortcuts({
+    openArticle,
+    move,
+    toggleRead,
+    toggleSaved,
+  })
+
+  return (
+    <>
+      <ArticleToolbar
+        query={query}
+        header={header}
+        canReadAll={articles.some(({ isRead }) => !isRead)}
+        onReadAll={readAll}
+      />
+      <NewArticlesButton count={newCount} onClick={() => router.refresh()} />
+      {articles.length === 0 && (
+        <EmptyArticles query={query} hasFeeds={hasFeeds} />
+      )}
+      <List component='div' disablePadding sx={{ maxWidth: 800, mx: 'auto' }}>
+        {articles.map(article => (
+          <ArticleRow
+            key={article.id}
+            article={article}
+            isOpen={article.id === openId}
+            html={contents[article.id]}
+            now={loadedAt}
+            onToggle={toggle}
+            onToggleRead={toggleRead}
+            onToggleSaved={toggleSaved}
+          />
+        ))}
+      </List>
+      <Box ref={endRef} sx={{ textAlign: 'center', py: 3 }}>
+        {hasMore &&
+          (hasFailed ? (
+            <Button onClick={loadMore}>Load more</Button>
+          ) : (
+            <CircularProgress size={24} aria-label='Loading more' />
+          ))}
+      </Box>
+      <ShortcutsDialog open={isHelpOpen} onClose={closeHelp} />
+    </>
+  )
+}
+
+export default ArticleList

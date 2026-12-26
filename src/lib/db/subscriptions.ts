@@ -1,4 +1,5 @@
 import { QUIET_AFTER_MS } from '@/constants/feeds'
+import { IS_UNREAD, IS_VISIBLE, JOIN_STATE } from '@/lib/db/articleSql'
 import { getOrCreateCategory } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getUserSettings } from '@/lib/db/userSettings'
@@ -124,20 +125,16 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
          f.last_fetched_at, f.last_article_at,
          f.error_count, f.error_message, f.failing_since,
          (SELECT COUNT(*) FROM articles a
-          LEFT JOIN article_states st
-            ON st.user_id = s.user_id AND st.article_id = a.id
-          WHERE a.feed_id = s.feed_id
-            AND CASE
-              WHEN st.is_read IS NOT NULL THEN st.is_read = 0
-              ELSE a.sort_at >= s.unread_from
-            END) AS unread_count
+          ${JOIN_STATE}
+          WHERE a.feed_id = s.feed_id AND ${IS_VISIBLE} AND ${IS_UNREAD}
+         ) AS unread_count
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        LEFT JOIN categories c ON c.id = s.category_id
-       WHERE s.user_id = ?
+       WHERE s.user_id = :userId
        ORDER BY c.id IS NULL, c.position, c.name, s.position, title COLLATE NOCASE`
     )
-    .all(userId)
+    .all({ userId })
 
   const groups = new Map<string | null, Subscription[]>()
   for (const row of rows) {
@@ -159,4 +156,30 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
     category,
     subscriptions,
   }))
+}
+
+/** Null when the subscription does not belong to the user. */
+export const getSubscriptionTitle = (
+  userId: number,
+  subscriptionId: number
+) => {
+  const row = getDb()
+    .prepare(
+      `SELECT COALESCE(s.title, f.title) AS title FROM subscriptions s
+       JOIN feeds f ON f.id = s.feed_id
+       WHERE s.user_id = ? AND s.id = ?`
+    )
+    .get(userId, subscriptionId)
+  return row ? String(row.title) : null
+}
+
+export const countFailingFeeds = (userId: number) => {
+  const row = getDb()
+    .prepare(
+      `SELECT COUNT(*) AS count FROM subscriptions s
+       JOIN feeds f ON f.id = s.feed_id
+       WHERE s.user_id = ? AND f.error_count > 0`
+    )
+    .get(userId)
+  return Number(row?.count)
 }
