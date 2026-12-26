@@ -17,9 +17,11 @@ import type {
   ArticleContents,
   ArticleOrder,
   ArticlePage,
+  ArticlePosition,
   ArticleQuery,
   CategoryFilter,
 } from '@/types/articles'
+import { createCursor, parseCursor } from '@/utils/articleCursor'
 import { removeEmptyBlocks } from '@/utils/removeEmptyBlocks'
 import { hideCredentials } from '@/utils/urls'
 import { getYouTubeId } from '@/utils/youTube'
@@ -83,20 +85,18 @@ export const getFeedCondition = ({
 const getDirection = (order: ArticleOrder) =>
   order === 'oldest' ? 'ASC' : 'DESC'
 
-const CURSOR = /^(\d+)_(\d+)$/
-
 const getCursorCondition = (
   cursor: string | null,
   column: string,
   order: ArticleOrder
 ): Condition => {
-  const match = CURSOR.exec(cursor ?? '')
-  return match
+  const position = parseCursor(cursor)
+  return position
     ? {
         sql: `(${column}, a.id) ${order === 'oldest' ? '>' : '<'} (:cursorTime, :cursorId)`,
         parameters: {
-          cursorTime: Number(match[1]),
-          cursorId: Number(match[2]),
+          cursorTime: position.time,
+          cursorId: position.id,
         },
       }
     : { sql: 'TRUE', parameters: {} }
@@ -112,10 +112,10 @@ const createPage = (
   const pluginData = getPluginData(page.map(({ id }) => Number(id)))
   return {
     articles: page.map(row => toArticle(row, pluginData.get(Number(row.id)))),
-    nextCursor:
-      rows.length > ARTICLES_PER_PAGE && last
-        ? `${last[column]}_${last.id}`
-        : null,
+    endCursor: last
+      ? createCursor(Number(last[column]), Number(last.id))
+      : null,
+    hasMore: rows.length > ARTICLES_PER_PAGE,
   }
 }
 
@@ -223,21 +223,21 @@ export const getArticleContents = (
 }
 
 /** Unread articles that have come in since the list was loaded. */
-export const countNewArticles = (
+export const getNewArticles = (
   userId: number,
   query: ArticleQuery,
   since: number
-) => {
+): ArticlePosition[] => {
   const feeds = getFeedCondition(query)
-  const row = getDb()
+  return getDb()
     .prepare(
-      `SELECT COUNT(*) AS count
+      `SELECT a.id, a.sort_at
        ${FROM_SUBSCRIBED}
        WHERE ${feeds.sql} AND a.first_seen_at > :since
          AND ${IS_VISIBLE} AND ${IS_UNREAD}`
     )
-    .get({ userId, since, ...feeds.parameters })
-  return Number(row?.count)
+    .all({ userId, since, ...feeds.parameters })
+    .map(row => ({ id: Number(row.id), sortAt: Number(row.sort_at) }))
 }
 
 export const getCategoryFilters = (userId: number): CategoryFilter[] =>

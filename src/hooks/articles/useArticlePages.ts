@@ -8,29 +8,33 @@ export const useArticlePages = (
   initialPage: ArticlePage
 ) => {
   const [articles, setArticles] = useState(initialPage.articles)
-  const [nextCursor, setNextCursor] = useState(initialPage.nextCursor)
+  const [endCursor, setEndCursor] = useState(initialPage.endCursor)
+  const [hasMore, setHasMore] = useState(initialPage.hasMore)
   const [hasFailed, setHasFailed] = useState(false)
   const isLoading = useRef(false)
 
   const loadMore = useCallback(async () => {
-    if (isLoading.current || !nextCursor) {
+    if (isLoading.current || !hasMore || !endCursor) {
       return
     }
     isLoading.current = true
     setHasFailed(false)
     try {
-      const page = await fetchArticlePage(query, nextCursor)
+      const page = await fetchArticlePage(query, endCursor)
       setArticles(current => {
         const known = new Set(current.map(({ id }) => id))
         return [...current, ...page.articles.filter(({ id }) => !known.has(id))]
       })
-      setNextCursor(page.nextCursor)
+      setEndCursor(page.endCursor ?? endCursor)
+      setHasMore(page.hasMore)
     } catch {
       setHasFailed(true)
     } finally {
       isLoading.current = false
     }
-  }, [query, nextCursor])
+  }, [query, endCursor, hasMore])
+
+  const allowMore = useCallback(() => setHasMore(true), [])
 
   const changeArticle = useCallback(
     (id: number, change: Partial<Article>) =>
@@ -47,7 +51,9 @@ export const useArticlePages = (
     setArticles,
     changeArticle,
     loadMore,
-    hasMore: nextCursor !== null,
+    endCursor,
+    hasMore,
+    allowMore,
     hasFailed,
   }
 }

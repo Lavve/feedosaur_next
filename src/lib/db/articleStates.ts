@@ -48,12 +48,14 @@ export const setSaved = (
 
 /**
  * Marks what the query shows. Articles that came in after the list was loaded
- * are left alone, since the user has not seen them.
+ * are left alone, since the user has not seen them, unless they have been added
+ * to the end of the list.
  */
 export const readAll = (
   userId: number,
   query: ArticleQuery,
-  loadedAt: number
+  loadedAt: number,
+  shownIds: number[]
 ): ReadAllResult => {
   const feeds = getFeedCondition(query)
   const batch = randomUUID()
@@ -63,13 +65,22 @@ export const readAll = (
          (user_id, article_id, is_read, read_at, read_batch)
        SELECT :userId, a.id, 1, :now, :batch
        ${FROM_SUBSCRIBED}
-       WHERE ${feeds.sql} AND a.first_seen_at <= :loadedAt
+       WHERE ${feeds.sql} 
+         AND (a.first_seen_at <= :loadedAt
+           OR a.id IN (SELECT value FROM json_each(:shownIds)))
          AND ${IS_VISIBLE} AND ${IS_UNREAD}
        ON CONFLICT (user_id, article_id) DO UPDATE SET
          is_read = 1, read_at = excluded.read_at,
          read_batch = excluded.read_batch`
     )
-    .run({ userId, now: Date.now(), batch, loadedAt, ...feeds.parameters })
+    .run({
+      userId,
+      now: Date.now(),
+      batch,
+      loadedAt,
+      shownIds: JSON.stringify(shownIds),
+      ...feeds.parameters,
+    })
   return { batch, count: Number(changes) }
 }
 

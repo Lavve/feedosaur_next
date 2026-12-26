@@ -5,7 +5,7 @@ import { useNotify } from '@/hooks/useNotify'
 import { useCounts } from '@/providers/CountsProvider'
 
 /** Shows what the worker has already fetched. No site is asked. */
-export const useReloadArticles = (checkForNew: () => Promise<number>) => {
+export const useReloadArticles = (countNew: () => Promise<number>) => {
   const t = useTranslations('articles')
   const router = useRouter()
   const { showError, showInfo } = useNotify()
@@ -15,7 +15,7 @@ export const useReloadArticles = (checkForNew: () => Promise<number>) => {
   const reload = () =>
     startTransition(async () => {
       try {
-        if ((await checkForNew()) === 0) {
+        if ((await countNew()) === 0) {
           showInfo(t('nothingNew'))
         }
       } catch {

@@ -3,6 +3,7 @@ import type {
   ArticleChange,
   ArticleContents,
   ArticlePage,
+  ArticlePosition,
   ArticleQuery,
   Counts,
   ReadAllResult,
@@ -54,13 +55,12 @@ export const fetchArticleContents = async (
 ): Promise<ArticleContents> =>
   (await request(`${API_ROUTES.articleContents}?ids=${ids.join()}`)).json()
 
-export const fetchNewArticleCount = async (
+export const fetchNewArticles = async (
   query: ArticleQuery,
   since: number
-): Promise<number> => {
+): Promise<ArticlePosition[]> => {
   const search = addParameter(query, 'since', String(since))
-  const response = await request(API_ROUTES.newArticleCount + search)
-  return (await response.json()).count
+  return (await request(API_ROUTES.newArticles + search)).json()
 }
 
 export const fetchCounts = async (): Promise<Counts> =>
@@ -77,10 +77,11 @@ export const sendArticleChange = (id: number, change: ArticleChange) =>
 
 export const sendReadAll = async (
   query: ArticleQuery,
-  loadedAt: number
+  loadedAt: number,
+  shownIds: number[]
 ): Promise<ReadAllResult> => {
   const url = API_ROUTES.readAll + toQueryString(query)
-  return (await sendJson('POST', url, { loadedAt })).json()
+  return (await sendJson('POST', url, { loadedAt, shownIds })).json()
 }
 
 export const sendUndoReadAll = (batch: string) =>

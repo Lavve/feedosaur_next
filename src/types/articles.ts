@@ -36,9 +36,13 @@ export type Article = {
 
 export type ArticlePage = {
   articles: Article[]
-  /** Null when there is nothing more. */
-  nextCursor: string | null
+  /** The last article. Null when there are none. */
+  endCursor: string | null
+  hasMore: boolean
 }
+
+/** Enough to know where in a list an article belongs. */
+export type ArticlePosition = Pick<Article, 'id' | 'sortAt'>
 
 export type ArticleContent = {
   /** Null for articles without text. */

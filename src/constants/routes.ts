@@ -40,7 +40,7 @@ export const API_ROUTES = {
   articles: '/api/articles',
   article: (id: number) => `/api/articles/${id}`,
   articleContents: '/api/articles/content',
-  newArticleCount: '/api/articles/new-count',
+  newArticles: '/api/articles/new',
   readAll: '/api/articles/read-all',
   undoReadAll: '/api/articles/undo-read-all',
 } as const

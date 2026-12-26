@@ -47,7 +47,9 @@ export const useReadAll = (
       current.map(article => ({ ...article, isRead: true }))
     )
     try {
-      const { batch, count } = await sendReadAll(query, loadedAt)
+      const { batch, count } = await sendReadAll(query, loadedAt, [
+        ...unreadIds,
+      ])
       refreshCounts()
       showSuccess(t('readAllDone', { count }), {
         visibleMs: UNDO_VISIBLE_MS,

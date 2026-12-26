@@ -14,7 +14,7 @@ import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
 import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
-import { useNewArticleCount } from '@/hooks/articles/useNewArticleCount'
+import { useNewArticles } from '@/hooks/articles/useNewArticles'
 import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
 import { useReadAll } from '@/hooks/articles/useReadAll'
 import { useReloadArticles } from '@/hooks/articles/useReloadArticles'
@@ -30,8 +30,16 @@ const ArticleList = ({
 }: ArticleListProps) => {
   const t = useTranslations('articles')
   const router = useRouter()
-  const { articles, setArticles, changeArticle, loadMore, hasMore, hasFailed } =
-    useArticlePages(query, initialPage)
+  const {
+    articles,
+    setArticles,
+    changeArticle,
+    loadMore,
+    endCursor,
+    hasMore,
+    allowMore,
+    hasFailed,
+  } = useArticlePages(query, initialPage)
   const contents = useArticleContents(articles)
   const { markRead, toggleRead, toggleSaved } = useArticleActions(changeArticle)
   const { openId, openArticle, toggle, move } = useOpenArticle(
@@ -41,8 +49,14 @@ const ArticleList = ({
   const canReadAll =
     query.view !== 'saved' && articles.some(({ isRead }) => !isRead)
   const readAll = useReadAll(query, loadedAt, articles, setArticles)
-  const { newCount, checkForNew } = useNewArticleCount(query, loadedAt)
-  const { reload, isReloading } = useReloadArticles(checkForNew)
+  const { missedCount, countNew } = useNewArticles({
+    query,
+    loadedAt,
+    articles,
+    endCursor,
+    onMoreAtEnd: allowMore,
+  })
+  const { reload, isReloading } = useReloadArticles(countNew)
   const endRef = useLoadMoreOnScroll(loadMore)
   const { isHelpOpen, closeHelp } = useArticleShortcuts({
     openArticle,
@@ -62,7 +76,7 @@ const ArticleList = ({
         isReloading={isReloading}
         onReload={reload}
       />
-      <NewArticlesButton count={newCount} onClick={() => router.refresh()} />
+      <NewArticlesButton count={missedCount} onClick={() => router.refresh()} />
       {articles.length === 0 && (
         <EmptyArticles query={query} hasFeeds={hasFeeds} />
       )}
@@ -90,6 +104,13 @@ const ArticleList = ({
           minHeight: openId === null ? undefined : '100dvh',
         }}
       >
+        {!hasMore && articles.length > 0 && (
+          <NewArticlesButton
+            count={missedCount}
+            onClick={() => router.refresh()}
+            isRepeated
+          />
+        )}
         {!hasMore && canReadAll && (
           <Button onClick={readAll} variant='outlined' startIcon={<DoneAll />}>
             {t('readAll')}

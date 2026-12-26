@@ -341,6 +341,8 @@ export type EmptyArticlesProps = {
 export type NewArticlesButtonProps = {
   count: number
   onClick: () => void
+  /** At the end of the list too, where screen readers need not say it again. */
+  isRepeated?: boolean
 }
 
 export type ShortcutsDialogProps = {

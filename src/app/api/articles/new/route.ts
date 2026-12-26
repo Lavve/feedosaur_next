@@ -1,5 +1,5 @@
 import { badRequest, withUser } from '@/lib/api/withUser'
-import { countNewArticles } from '@/lib/db/articleLists'
+import { getNewArticles } from '@/lib/db/articleLists'
 import { parseArticleQuery } from '@/utils/articleQuery'
 
 export const GET = withUser((request, user) => {
@@ -9,5 +9,5 @@ export const GET = withUser((request, user) => {
     return badRequest()
   }
   const query = parseArticleQuery(Object.fromEntries(params))
-  return Response.json({ count: countNewArticles(user.id, query, since) })
+  return Response.json(getNewArticles(user.id, query, since))
 })
