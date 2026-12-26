@@ -15,6 +15,7 @@ type TitleKey =
   | 'filters.newTitle'
   | 'filters.editTitle'
   | 'nav.saved'
+  | 'profile.title'
   | 'settings.title'
 
 /** Use as: export const generateMetadata = createPageTitle('feeds.title') */

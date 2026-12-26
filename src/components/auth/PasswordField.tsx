@@ -8,6 +8,10 @@ import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility'
 import type { PasswordFieldProps } from '@/types/components'
 
 const PasswordField = ({
+  name = 'password',
+  label,
+  value,
+  onChange,
   autoComplete,
   error,
   helperText,
@@ -16,8 +20,10 @@ const PasswordField = ({
   const { isVisible, toggle } = usePasswordVisibility()
   return (
     <TextField
-      name='password'
-      label={t('password')}
+      name={name}
+      label={label ?? t('password')}
+      value={value}
+      onChange={onChange}
       type={isVisible ? 'text' : 'password'}
       autoComplete={autoComplete}
       required

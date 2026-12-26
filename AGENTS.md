@@ -57,6 +57,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Feed HTML is untrusted: sanitize it before it is saved.
 - Links to other sites always have `rel='noopener noreferrer'`, and no tracking parameters: use `resolveLink()`.
 - The server fetches addresses that users enter: always use `feedAgent` and `assertAllowedUrl` from `src/lib/feeds/network.ts`, which block private networks. `ALLOWED_PRIVATE_HOSTS` lists the exceptions.
+- Ask for the password with `checkPassword()` before something changes how the user signs in. It limits the attempts.
 - Errors shown to users are a `FeedError`, with a reason that anyone can understand.
 - No personal domains, IP addresses or keys in the repo.
 

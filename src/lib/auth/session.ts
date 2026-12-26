@@ -3,13 +3,21 @@ import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import { SESSION_COOKIE, SESSION_COOKIE_MAX_AGE_S } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
-import { createSession, deleteSession, getSessionUser } from '@/lib/db/sessions'
+import {
+  createSession,
+  deleteOtherSessions,
+  deleteSession,
+  getSessionUser,
+  getUserDevices,
+} from '@/lib/db/sessions'
 import { hasUsers } from '@/lib/db/users'
 import { getDeviceName } from '@/utils/deviceName'
 
+const getToken = async () => (await cookies()).get(SESSION_COOKIE)?.value
+
 /** Returns null when nobody is signed in. Use it in actions and API routes. */
 export const getCurrentUser = cache(async () => {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value
+  const token = await getToken()
   return token ? getSessionUser(token) : null
 })
 
@@ -47,3 +55,9 @@ export const endSession = async () => {
   }
   cookieStore.delete(SESSION_COOKIE)
 }
+
+export const getDevices = async (userId: number) =>
+  getUserDevices(userId, (await getToken()) ?? '')
+
+export const endOtherSessions = async (userId: number) =>
+  deleteOtherSessions(userId, (await getToken()) ?? '')

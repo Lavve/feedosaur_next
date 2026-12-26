@@ -1,10 +1,10 @@
 'use server'
 
-import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import { LOGIN_WINDOW_MS, PASSWORD_MAX_LENGTH } from '@/constants/auth'
+import { LOGIN_WAIT_MINUTES, PASSWORD_MAX_LENGTH } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
+import { getClientAddress } from '@/lib/auth/clientAddress'
 import {
   clearLoginAttempts,
   registerLoginAttempt,
@@ -16,19 +16,7 @@ import type { AuthFormState } from '@/types/auth'
 import { getEmailError } from '@/utils/authValidation'
 import { getText } from '@/utils/formData'
 
-const WAIT_MINUTES = LOGIN_WINDOW_MS / 60_000
-
 let unknownUserHash: Promise<string> | undefined
-
-/** The last address is the one our own proxy added; the rest can be made up. */
-const getClientAddress = async () => {
-  const requestHeaders = await headers()
-  return (
-    requestHeaders.get('x-real-ip') ??
-    requestHeaders.get('x-forwarded-for')?.split(',').at(-1)?.trim() ??
-    'unknown'
-  )
-}
 
 export const signIn = async (
   _previous: AuthFormState,
@@ -48,7 +36,7 @@ export const signIn = async (
   const address = await getClientAddress()
   if (!registerLoginAttempt(email, address)) {
     return {
-      error: t('tooManyAttempts', { minutes: WAIT_MINUTES }),
+      error: t('tooManyAttempts', { minutes: LOGIN_WAIT_MINUTES }),
     }
   }
 

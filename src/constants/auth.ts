@@ -16,6 +16,7 @@ export const PASSWORD_MIN_LENGTH = 10
 export const PASSWORD_MAX_LENGTH = 200
 
 export const LOGIN_WINDOW_MS = 15 * MINUTE_MS
+export const LOGIN_WAIT_MINUTES = LOGIN_WINDOW_MS / MINUTE_MS
 /** Failed attempts per window, from one address to one account. */
 export const LOGIN_MAX_PER_CLIENT = 5
 /** Failed attempts per window to one account from all addresses together. */

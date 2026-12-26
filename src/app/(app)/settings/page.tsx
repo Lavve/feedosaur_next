@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import EditProfileButton from '@/components/profile/EditProfileButton'
 import AppearanceSettings from '@/components/settings/AppearanceSettings'
 import CleanupSettings from '@/components/settings/CleanupSettings'
 import ReadingSettings from '@/components/settings/ReadingSettings'
@@ -29,6 +30,7 @@ const SettingsPage = async () => {
             {user.email}
           </Typography>
         </Box>
+        <EditProfileButton />
         <SignOutButton />
       </Box>
       <Divider sx={{ my: 2 }} />

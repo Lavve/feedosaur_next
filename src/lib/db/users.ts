@@ -37,3 +37,18 @@ export const createFirstAdmin = (
     .get(user.email, user.name, user.passwordHash, role, Date.now())
   return row ? Number(row.id) : null
 }
+
+/** Returns false when someone else has the email. */
+export const changeUser = (
+  id: number,
+  { name, email }: Pick<User, 'name' | 'email'>
+) =>
+  getDb()
+    .prepare('UPDATE OR IGNORE users SET name = ?, email = ? WHERE id = ?')
+    .run(name, email, id).changes > 0
+
+export const changePasswordHash = (id: number, passwordHash: string) => {
+  getDb()
+    .prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+    .run(passwordHash, id)
+}

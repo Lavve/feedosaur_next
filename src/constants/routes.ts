@@ -4,6 +4,7 @@ export const ROUTES = {
   setup: '/setup',
   saved: '/saved',
   settings: '/settings',
+  profile: '/settings/profile',
   feeds: '/feeds',
   addFeed: '/feeds/add',
   importFeeds: '/feeds/import',

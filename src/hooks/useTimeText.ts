@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from 'next-intl'
+import { useFormatter, useLocale, useTranslations } from 'next-intl'
 import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/constants/time'
 import { getDateFormat } from '@/utils/dateFormat'
 
@@ -6,6 +6,7 @@ import { getDateFormat } from '@/utils/dateFormat'
 export const useTimeText = () => {
   const t = useTranslations('time')
   const locale = useLocale()
+  const format = useFormatter()
 
   /** Short, for lists: "5 min", "3 h", "2 d" or "4 Dec 2026". */
   const formatAge = (time: number, now: number) => {
@@ -43,5 +44,18 @@ export const useTimeText = () => {
       ? t('everyMinutes', { count: minutes })
       : t('everyHours', { count: minutes / 60 })
 
-  return { formatAge, formatDuration, formatInterval }
+  /** For example "3 hours ago". */
+  const formatTimeSince = (time: number, now: number) =>
+    format.relativeTime(time, now)
+
+  /** For example "4 Dec 2026". */
+  const formatDate = (time: number) => getDateFormat(locale).format(time)
+
+  return {
+    formatAge,
+    formatDate,
+    formatDuration,
+    formatInterval,
+    formatTimeSince,
+  }
 }

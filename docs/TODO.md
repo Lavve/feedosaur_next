@@ -16,7 +16,7 @@
 - [x] Icons of feeds, fetched by the worker
 - [x] Attachments: video, sound, images and other files
 - [x] Filters
-- [ ] Settings and profile
+- [x] Settings and profile
 - [x] PWA: installable, share a site to find its feed
 - [ ] Article search, as the first bundled plugin
 

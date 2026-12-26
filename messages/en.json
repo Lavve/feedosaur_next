@@ -43,6 +43,8 @@
       "passwordMissing": "Enter your password",
       "passwordTooShort": "Use at least {min, number} characters",
       "passwordTooLong": "The password is too long",
+      "wrongPassword": "Wrong password",
+      "emailTaken": "Someone else has this email",
       "wrongCredentials": "Wrong email or password",
       "tooManyAttempts": "Too many attempts. Wait {minutes, plural, one {# minute} other {# minutes}} and try again."
     }
@@ -296,6 +298,29 @@
     },
     "categories": "Categories",
     "feeds": "Feeds"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit profile",
+    "save": "Save",
+    "saved": "Profile saved",
+    "currentPassword": "Current password",
+    "emailNeedsPassword": "Needed to change the email, since you sign in with it.",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "changePasswordHelp": "This also signs you out on all other devices.",
+    "passwordChanged": "Password changed. Other devices are signed out.",
+    "devices": "Signed in on",
+    "thisDevice": "This device",
+    "unknownDevice": "Unknown device",
+    "signedIn": "Signed in {date}",
+    "usedRecently": "Used within the last hour. Signed in {date}.",
+    "lastUsed": "Last used {time}. Signed in {date}.",
+    "signOut": "Sign out",
+    "signOutNamed": "Sign out {name}",
+    "signOutOthers": "Sign out all other devices",
+    "deviceSignedOut": "The device is signed out",
+    "othersSignedOut": "All other devices are signed out"
   },
   "settings": {
     "title": "Settings",

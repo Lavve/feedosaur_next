@@ -1,4 +1,4 @@
-import type { ReactNode, SyntheticEvent } from 'react'
+import type { ChangeEvent, ReactNode, SyntheticEvent } from 'react'
 import type {
   Article,
   ArticleContent,
@@ -7,6 +7,7 @@ import type {
   Counts,
 } from '@/types/articles'
 import type { Attachment } from '@/types/attachments'
+import type { Device, User } from '@/types/auth'
 import type {
   Category,
   CategoryDraft,
@@ -45,9 +46,34 @@ export type AuthCardProps = ChildrenProps & {
 }
 
 export type PasswordFieldProps = {
+  /** The usual password when left out. */
+  name?: string
+  label?: string
+  value?: string
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void
   autoComplete: 'current-password' | 'new-password'
   error?: string
   helperText?: string
+}
+
+export type ProfileFormProps = {
+  user: User
+}
+
+export type PasswordFormProps = {
+  email: string
+}
+
+export type DeviceListProps = {
+  devices: Device[]
+  now: number
+}
+
+export type DeviceRowProps = {
+  device: Device
+  now: number
+  isPending: boolean
+  onSignOut: (id: string) => void
 }
 
 export type PageHeaderProps = {

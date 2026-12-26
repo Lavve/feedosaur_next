@@ -4,7 +4,7 @@ import {
   SESSION_TOUCH_INTERVAL_MS,
 } from '@/constants/auth'
 import { getDb } from '@/lib/db/client'
-import type { User, UserRole } from '@/types/auth'
+import type { Device, User, UserRole } from '@/types/auth'
 
 const TOKEN_LENGTH = 32
 
@@ -64,4 +64,39 @@ export const deleteSession = (token: string) => {
   getDb()
     .prepare('DELETE FROM sessions WHERE token_hash = ?')
     .run(hashToken(token))
+}
+
+/** The most recently used first, after the one that asks. */
+export const getUserDevices = (
+  userId: number,
+  currentToken: string
+): Device[] => {
+  const currentHash = hashToken(currentToken)
+  return getDb()
+    .prepare(
+      `SELECT token_hash, device_name, created_at, last_seen_at
+       FROM sessions WHERE user_id = ? AND expires_at > ?
+       ORDER BY token_hash = ? DESC, last_seen_at DESC`
+    )
+    .all(userId, Date.now(), currentHash)
+    .map(row => ({
+      // Safe to show: nobody can sign in with the hash
+      id: String(row.token_hash),
+      name: row.device_name === null ? null : String(row.device_name),
+      createdAt: Number(row.created_at),
+      lastSeenAt: Number(row.last_seen_at),
+      isCurrent: row.token_hash === currentHash,
+    }))
+}
+
+export const deleteUserSession = (userId: number, id: string) => {
+  getDb()
+    .prepare('DELETE FROM sessions WHERE token_hash = ? AND user_id = ?')
+    .run(id, userId)
+}
+
+export const deleteOtherSessions = (userId: number, currentToken: string) => {
+  getDb()
+    .prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?')
+    .run(userId, hashToken(currentToken))
 }
