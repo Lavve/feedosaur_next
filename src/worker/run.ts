@@ -12,6 +12,7 @@ import { refreshFeed } from '@/lib/feeds/refreshFeed'
 import type { FeedToFetch } from '@/types/feeds'
 import { hideCredentials } from '@/utils/urls'
 import { cleanUpIfDue } from '@/worker/cleanUp'
+import { refreshIcons } from '@/worker/icons'
 
 const BATCH_SIZE = 1000
 
@@ -47,6 +48,8 @@ export const runForever = async (signal: AbortSignal) => {
   console.log('The worker is running')
   let lastHeartbeat = 0
   let nextCleanupCheck = 0
+  /** Beside the feeds, which should never have to wait for an icon. */
+  let icons: Promise<void> | null = null
   while (!signal.aborted) {
     let pause = WORKER_POLL_MS
     try {
@@ -55,6 +58,11 @@ export const runForever = async (signal: AbortSignal) => {
         setAppSetting(WORKER_HEARTBEAT_KEY, lastHeartbeat)
       }
       await runDueFeeds(signal)
+      icons ??= refreshIcons(signal)
+        .catch(error => console.error('The icons could not be fetched', error))
+        .finally(() => {
+          icons = null
+        })
       if (Date.now() >= nextCleanupCheck) {
         // Set first, so that an error does not repeat every few seconds
         nextCleanupCheck = Date.now() + CLEANUP_CHECK_MS
@@ -66,5 +74,6 @@ export const runForever = async (signal: AbortSignal) => {
     }
     await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
+  await icons
   console.log('The worker has stopped')
 }

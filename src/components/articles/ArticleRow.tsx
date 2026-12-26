@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
 import ArticleImage from '@/components/articles/ArticleImage'
+import FeedIcon from '@/components/feeds/FeedIcon'
 import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { ArticleRowProps } from '@/types/components'
@@ -21,8 +22,16 @@ const ArticleRow = ({
   const tCommon = useTranslations('common')
   const { formatAge } = useTimeText()
   const rowRef = useScrollToOpen(isOpen)
-  const { title, author, feedTitle, imageUrl, sortAt, isRead, isSaved } =
-    article
+  const {
+    title,
+    author,
+    feedTitle,
+    feedIcon,
+    imageUrl,
+    sortAt,
+    isRead,
+    isSaved,
+  } = article
   return (
     <ListItem
       ref={rowRef}
@@ -62,7 +71,7 @@ const ArticleRow = ({
           <Typography
             variant='body2'
             color='secondary'
-            sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.25 }}
+            sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mt: 0.25 }}
           >
             {isSaved && (
               <Star
@@ -71,6 +80,7 @@ const ArticleRow = ({
                 sx={{ fontSize: 16 }}
               />
             )}
+            <FeedIcon src={feedIcon} title={feedTitle} />
             <span>
               {feedTitle} · {formatAge(sortAt, now)}
             </span>

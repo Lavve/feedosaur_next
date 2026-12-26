@@ -60,6 +60,14 @@ export type FeedRowProps = {
   now: number
 }
 
+export type FeedIconProps = {
+  /** Null when the site has none. */
+  src: string | null
+  title: string
+  /** In pixels. */
+  size?: number
+}
+
 export type FailingFeedsProps = {
   feeds: Subscription[]
   now: number

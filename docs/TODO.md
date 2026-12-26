@@ -13,7 +13,7 @@
 - [x] First deploy to an LXC
 - [x] Edit and remove feeds
 - [x] Edit categories: name, color, icon and feeds
-- [ ] Icons of feeds, fetched once by the worker
+- [x] Icons of feeds, fetched by the worker
 - [x] Filters
 - [ ] Settings and profile
 - [x] PWA: installable, share a site to find its feed

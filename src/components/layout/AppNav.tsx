@@ -60,6 +60,7 @@ const AppNav = () => {
         flexShrink: 0,
         boxSizing: 'content-box',
         height: { xs: 64, md: 'auto' },
+        pt: { xs: 0, md: 1 },
         pb: 'env(safe-area-inset-bottom)',
         width: { md: 88 },
         flexDirection: { md: 'column' },

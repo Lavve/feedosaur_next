@@ -20,6 +20,8 @@ export type Article = {
   url: string | null
   author: string | null
   feedTitle: string
+  /** The address of the feed's icon. */
+  feedIcon: string | null
   /** Null for a saved article whose feed the user no longer follows. */
   category: number | 'none' | null
   imageUrl: string | null

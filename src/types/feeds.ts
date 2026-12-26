@@ -87,6 +87,7 @@ export type FeedStatus = 'failing' | 'waiting' | 'quiet' | 'ok'
 export type Subscription = {
   id: number
   title: string
+  icon: string | null
   status: FeedStatus
   /** Why the feed is failing. Shown with getFeedErrorText(). */
   errorCode: string | null

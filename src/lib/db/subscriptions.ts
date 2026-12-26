@@ -8,6 +8,7 @@ import {
   toCategoryLook,
 } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
+import { forgetFeedIcon, getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
 import { filterFeedForUser } from '@/lib/db/filterMatches'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type {
@@ -142,7 +143,8 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
   const rows = getDb()
     .prepare(
       `SELECT
-         s.id, COALESCE(s.title, f.title) AS title, c.id AS category_id, c.name AS category, c.color, c.icon,
+         s.id, COALESCE(s.title, f.title) AS title,
+         f.id AS feed_id, fic.changed_at AS icon_version, c.id AS category_id, c.name AS category, c.color, c.icon,
          f.last_fetched_at, f.last_article_at,
          f.error_count, f.error_code, f.failing_since,
          (SELECT COUNT(*) FROM articles a
@@ -152,6 +154,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        LEFT JOIN categories c ON c.id = s.category_id
+       ${JOIN_ICON}
        WHERE s.user_id = :userId
        ORDER BY c.id IS NULL, c.name, title COLLATE NOCASE`
     )
@@ -169,6 +172,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
     group.subscriptions.push({
       id: Number(row.id),
       title: String(row.title),
+      icon: getIconAddress(row),
       status: getStatus(row, now),
       errorCode: row.error_code === null ? null : String(row.error_code),
       failingSince: toNumberOrNull(row.failing_since),
@@ -287,6 +291,7 @@ export const moveSubscription = (
          next_fetch_at = 0
        WHERE id = ?`
     ).run(url, feedId)
+    forgetFeedIcon(feedId)
     return true
   }
   const newFeedId = getOrCreateFeed(url, title)

@@ -8,6 +8,7 @@ import {
 } from '@/lib/db/articleSql'
 import { toCategoryLook } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
+import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
 import type {
   Article,
   ArticleContents,
@@ -24,6 +25,7 @@ type Condition = {
 
 const COLUMNS = `a.id, a.title, a.url, a.author, a.image_url, a.sort_at,
   COALESCE(s.title, f.title) AS feed_title,
+  f.id AS feed_id, fic.changed_at AS icon_version,
   s.id AS subscription_id, s.category_id,
   st.saved_at, ${IS_UNREAD} AS is_unread`
 
@@ -43,6 +45,7 @@ const toArticle = (row: Record<string, SQLOutputValue>): Article => ({
   url: toText(row.url),
   author: toText(row.author),
   feedTitle: String(row.feed_title),
+  feedIcon: getIconAddress(row),
   category: getCategory(row),
   imageUrl: toText(row.image_url),
   sortAt: Number(row.sort_at),
@@ -119,6 +122,7 @@ const getSavedPage = (
        FROM article_states st
        JOIN articles a ON a.id = st.article_id
        JOIN feeds f ON f.id = a.feed_id
+       ${JOIN_ICON}
        LEFT JOIN subscriptions s
          ON s.feed_id = a.feed_id AND s.user_id = :userId
        WHERE st.user_id = :userId AND st.saved_at IS NOT NULL AND ${after.sql}
@@ -144,6 +148,7 @@ export const getArticlePage = (
     .prepare(
       `SELECT ${COLUMNS}
        ${FROM_SUBSCRIBED}
+       ${JOIN_ICON}
        WHERE ${feeds.sql} AND ${after.sql} AND ${IS_VISIBLE}
          AND ${query.view === 'unread' ? IS_UNREAD : 'TRUE'}
        ORDER BY a.sort_at ${direction}, a.id ${direction}

@@ -1,0 +1,155 @@
+import { fetch, type Response } from 'undici'
+import { FETCH_MAX_REDIRECTS, FETCH_TIMEOUT_MS } from '@/constants/feeds'
+import { createHttpError, FeedError, toFeedError } from '@/lib/feeds/errors'
+import { assertAllowedUrl, feedAgent } from '@/lib/feeds/network'
+
+const REDIRECTS = [301, 302, 303, 307, 308]
+const PERMANENT_REDIRECTS = [301, 308]
+
+const USER_AGENT = 'Mozilla/5.0 (compatible; Feedosaur/0.1; RSS reader)'
+
+/**
+ * Not a list of feed formats: some firewalls turn away requests that have one,
+ * and sites give the feed anyway.
+ */
+const ACCEPT = '*/*'
+
+type Options = {
+  maxBytes: number
+  headers?: Record<string, string>
+}
+
+type Answer = {
+  body: Buffer
+  headers: Response['headers']
+  /** After redirects. */
+  url: URL
+  /** True when every redirect on the way was permanent, or there was none. */
+  isPermanent: boolean
+  usedPassword: boolean
+}
+
+const getRetryAfter = (response: Response) => {
+  const value = response.headers.get('retry-after')
+  if (!value) {
+    return null
+  }
+  const seconds = Number(value)
+  const waitMs = Number.isNaN(seconds)
+    ? Date.parse(value) - Date.now()
+    : seconds * 1000
+  return waitMs > 0 ? waitMs : null
+}
+
+/** fetch refuses addresses such as https://user:password@example.com/feed */
+const splitCredentials = (url: URL) => {
+  if (!url.username && !url.password) {
+    return { url, authorization: null }
+  }
+  const credentials = `${decodeURIComponent(url.username)}:${decodeURIComponent(url.password)}`
+  const clean = new URL(url)
+  clean.username = ''
+  clean.password = ''
+  return {
+    url: clean,
+    authorization: `Basic ${Buffer.from(credentials).toString('base64')}`,
+  }
+}
+
+const readBody = async (response: Response, maxBytes: number) => {
+  const chunks: Uint8Array[] = []
+  let size = 0
+  for await (const chunk of response.body ?? []) {
+    size += chunk.byteLength
+    if (size > maxBytes) {
+      throw new FeedError('too_large', 'The feed is too large')
+    }
+    chunks.push(chunk)
+  }
+  return Buffer.concat(chunks)
+}
+
+/** Sites send programs that they do not want to addresses such as 127.0.0.1. */
+const assertAllowedRedirect = (url: URL) => {
+  try {
+    assertAllowedUrl(url)
+  } catch (cause) {
+    if (toFeedError(cause).code === 'blocked_address') {
+      throw new FeedError(
+        'turned_away',
+        `The site redirects to a private address, ${url.host}`
+      )
+    }
+    throw cause
+  }
+}
+
+/**
+ * Everything that is fetched from other sites goes through here, so that the
+ * server never opens an address that is not allowed. Returns null when nothing
+ * has changed since the last time.
+ */
+export const requestUrl = async (
+  address: string,
+  { maxBytes, headers: extraHeaders }: Options
+): Promise<Answer | null> => {
+  const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS)
+  if (!URL.canParse(address)) {
+    throw new FeedError('invalid_url', 'The address is not valid')
+  }
+  const start = splitCredentials(new URL(address))
+  let { url } = start
+  let isPermanent = true
+
+  for (let hop = 0; hop <= FETCH_MAX_REDIRECTS; hop++) {
+    if (hop === 0) {
+      assertAllowedUrl(url)
+    } else {
+      assertAllowedRedirect(url)
+    }
+    const headers: Record<string, string> = {
+      'user-agent': USER_AGENT,
+      accept: ACCEPT,
+      ...extraHeaders,
+    }
+    // The password must not follow a redirect to another site
+    if (start.authorization && url.origin === start.url.origin) {
+      headers.authorization = start.authorization
+    }
+
+    const response = await fetch(url, {
+      dispatcher: feedAgent,
+      redirect: 'manual',
+      headers,
+      signal,
+    })
+    if (response.status === 304) {
+      return null
+    }
+    const location = response.headers.get('location')
+    if (REDIRECTS.includes(response.status) && location) {
+      await response.body?.cancel()
+      if (!URL.canParse(location, url)) {
+        throw new FeedError(
+          'invalid_url',
+          'The site redirects to a bad address'
+        )
+      }
+      url = new URL(location, url)
+      isPermanent &&= PERMANENT_REDIRECTS.includes(response.status)
+      continue
+    }
+    if (!response.ok) {
+      await response.body?.cancel()
+      throw createHttpError(response.status, getRetryAfter(response))
+    }
+    return {
+      body: await readBody(response, maxBytes),
+      headers: response.headers,
+      url,
+      isPermanent,
+      usedPassword: start.authorization !== null,
+    }
+  }
+  throw new FeedError('redirects', 'The site redirects too many times')
+}
