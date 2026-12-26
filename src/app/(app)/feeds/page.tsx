@@ -3,7 +3,7 @@ import { Alert, Button } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import EmptyFeeds from '@/components/feeds/EmptyFeeds'
 import FailingFeeds from '@/components/feeds/FailingFeeds'
-import FeedGroup from '@/components/feeds/FeedGroup'
+import FeedList from '@/components/feeds/FeedList'
 import FeedTools from '@/components/feeds/FeedTools'
 import FetchFeeds from '@/components/feeds/FetchFeeds'
 import RefreshWhileWaiting from '@/components/feeds/RefreshWhileWaiting'
@@ -20,7 +20,6 @@ export const generateMetadata = createPageTitle('feeds.title')
 const FeedsPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('feeds')
-  const tCommon = await getTranslations('common')
   const groups = getSubscriptionGroups(user.id)
   const all = groups.flatMap(({ subscriptions }) => subscriptions)
   const failing = all.filter(({ status }) => status === 'failing')
@@ -49,16 +48,7 @@ const FeedsPage = async () => {
       )}
       {waiting > 0 && <RefreshWhileWaiting count={waiting} />}
       {failing.length > 0 && <FailingFeeds feeds={failing} now={Date.now()} />}
-      {groups.map(group => (
-        <FeedGroup
-          key={group.category}
-          group={group}
-          title={
-            group.name ?? (groups.length > 1 ? tCommon('noCategory') : null)
-          }
-          now={Date.now()}
-        />
-      ))}
+      {all.length > 0 && <FeedList groups={groups} now={Date.now()} />}
     </PageContent>
   )
 }

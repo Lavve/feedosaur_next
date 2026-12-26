@@ -1,4 +1,9 @@
-import type { ChangeEvent, ReactNode, SyntheticEvent } from 'react'
+import type {
+  ChangeEvent,
+  KeyboardEvent,
+  ReactNode,
+  SyntheticEvent,
+} from 'react'
 import type {
   Article,
   ArticleContent,
@@ -175,6 +180,18 @@ export type PageHeaderProps = {
   phoneBackHref?: string
   /** Buttons on the right. */
   children?: ReactNode
+}
+
+export type FeedListProps = {
+  groups: SubscriptionGroup[]
+  now: number
+}
+
+export type FindFeedFieldProps = {
+  value: string
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void
+  onKeyDown: (event: KeyboardEvent) => void
+  onClear: () => void
 }
 
 export type FeedGroupProps = {

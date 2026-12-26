@@ -21,6 +21,7 @@
 - [x] PWA: installable, share a site to find its feed
 - [x] Plugins, with reading time as the first one
 - [x] Install plugins from other repositories
+- [x] Find a feed on the page with feeds
 
 ## Settings
 

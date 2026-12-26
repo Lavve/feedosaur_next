@@ -35,6 +35,9 @@ export const FETCH_INTERVALS_MINUTES = [15, 30, 60, 180, 360, 720, 1440]
 export const ERROR_BASE_INTERVAL_MS = 15 * MINUTE_MS
 export const MAX_INTERVAL_MS = DAY_MS
 
+/** With fewer, it is quicker to look than to type. */
+export const MIN_FEEDS_TO_FIND = 8
+
 /** A feed that has been silent for this long may have been abandoned. */
 export const QUIET_AFTER_MS = 90 * DAY_MS
 
