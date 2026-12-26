@@ -1,3 +1,5 @@
+import type { CategoryLook } from '@/types/categories'
+
 export type ArticleView = 'unread' | 'all' | 'saved'
 
 export type ArticleOrder = 'newest' | 'oldest'
@@ -46,7 +48,7 @@ export type ReadAllResult = {
   count: number
 }
 
-export type CategoryFilter = {
+export type CategoryFilter = CategoryLook & {
   value: number | 'none'
   /** Null for feeds without a category. */
   name: string | null

@@ -4,12 +4,11 @@ import { getTranslations } from 'next-intl/server'
 import EmptyFeeds from '@/components/feeds/EmptyFeeds'
 import FailingFeeds from '@/components/feeds/FailingFeeds'
 import FeedGroup from '@/components/feeds/FeedGroup'
+import FeedTools from '@/components/feeds/FeedTools'
 import FetchFeeds from '@/components/feeds/FetchFeeds'
 import RefreshWhileWaiting from '@/components/feeds/RefreshWhileWaiting'
-import FiltersButton from '@/components/filters/FiltersButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
-import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
@@ -32,12 +31,7 @@ const FeedsPage = async () => {
         {all.length > 0 && (
           <>
             <FetchFeeds />
-            <FiltersButton />
-            <Button component={NextLink} href={ROUTES.importFeeds}>
-              {t('import')}
-            </Button>
             <Button
-              component={NextLink}
               href={ROUTES.addFeed}
               variant='contained'
               startIcon={<Add />}
@@ -47,7 +41,7 @@ const FeedsPage = async () => {
           </>
         )}
       </PageHeader>
-      {all.length === 0 && <EmptyFeeds />}
+      {all.length === 0 ? <EmptyFeeds /> : <FeedTools />}
       {all.length > 0 && !isWorkerRunning() && (
         <Alert severity='warning' variant='outlined'>
           {t('workerStopped')}
@@ -55,12 +49,13 @@ const FeedsPage = async () => {
       )}
       {waiting > 0 && <RefreshWhileWaiting count={waiting} />}
       {failing.length > 0 && <FailingFeeds feeds={failing} now={Date.now()} />}
-      {groups.map(({ category, name, subscriptions }) => (
+      {groups.map(group => (
         <FeedGroup
-          key={category}
-          category={category}
-          title={name ?? (groups.length > 1 ? tCommon('noCategory') : null)}
-          subscriptions={subscriptions}
+          key={group.category}
+          group={group}
+          title={
+            group.name ?? (groups.length > 1 ? tCommon('noCategory') : null)
+          }
           now={Date.now()}
         />
       ))}

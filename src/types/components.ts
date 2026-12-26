@@ -5,6 +5,12 @@ import type {
   ArticleQuery,
   Counts,
 } from '@/types/articles'
+import type {
+  Category,
+  CategoryDraft,
+  CategoryFeed,
+  CategoryLook,
+} from '@/types/categories'
 import type { CleanupSettings } from '@/types/cleanup'
 import type {
   FeedCandidate,
@@ -16,7 +22,7 @@ import type {
   Filter,
   FilterCondition,
   FilterDraft,
-  FilterFeed,
+  FilterPlaces,
 } from '@/types/filters'
 import type { UserSettings } from '@/types/userSettings'
 
@@ -43,9 +49,9 @@ export type PageHeaderProps = {
 }
 
 export type FeedGroupProps = {
-  category: SubscriptionGroup['category']
+  group: SubscriptionGroup
+  /** Null when no feed has a category. */
   title: string | null
-  subscriptions: Subscription[]
   now: number
 }
 
@@ -232,7 +238,7 @@ export type FilterFormProps = {
   /** Null for a new filter. */
   id: number | null
   draft: FilterDraft
-  feeds: FilterFeed[]
+  places: FilterPlaces
   returnTo: string
 }
 
@@ -249,6 +255,54 @@ export type FilterPreviewListProps = {
 }
 
 export type CreateFilterButtonProps = {
-  from: 'article' | 'feed'
+  from: 'article' | 'category' | 'feed'
   id: number
+}
+
+type FilterPlace = Pick<FilterDraft, 'subscriptionId' | 'categoryId'>
+
+export type PlaceFieldProps = FilterPlace & {
+  places: FilterPlaces
+  onChange: (place: FilterPlace) => void
+}
+
+export type CategoryIconProps = CategoryLook & {
+  /** In pixels. */
+  size?: number
+}
+
+export type CategoryRowProps = {
+  category: Category
+}
+
+export type RemoveCategoryProps = {
+  category: Category
+}
+
+export type CategoryFormProps = {
+  /** Null for a new category. */
+  id: number | null
+  draft: CategoryDraft
+  feeds: CategoryFeed[]
+  /** To see when two become one, and where a feed is now. */
+  categories: Category[]
+}
+
+export type ColorPickerProps = {
+  value: CategoryLook['color']
+  onChange: (color: CategoryLook['color']) => void
+}
+
+export type IconPickerProps = {
+  value: CategoryLook['icon']
+  color: CategoryLook['color']
+  onChange: (icon: CategoryLook['icon']) => void
+}
+
+export type FeedPickerProps = {
+  feeds: CategoryFeed[]
+  /** The name of the other category that a feed is in now. */
+  getOtherCategory: (feed: CategoryFeed) => string | undefined
+  chosen: number[]
+  onToggle: (id: number) => void
 }

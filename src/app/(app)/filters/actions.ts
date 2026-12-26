@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
+import { getCategory } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import {
   changeFilter,
@@ -36,11 +37,13 @@ export const saveFilter = async (
   if (!draft) {
     return { error: t('invalid') }
   }
+  const { subscriptionId, categoryId } = draft
   if (
-    draft.subscriptionId !== null &&
-    !getSubscriptionDetails(user.id, draft.subscriptionId)
+    (subscriptionId !== null &&
+      !getSubscriptionDetails(user.id, subscriptionId)) ||
+    (categoryId !== null && !getCategory(user.id, categoryId))
   ) {
-    return { error: t('feedNotFound') }
+    return { error: t('placeNotFound') }
   }
   const filter = id === null ? null : getFilter(user.id, Number(id))
   if (id !== null && !filter) {

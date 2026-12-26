@@ -1,16 +1,17 @@
 import type { SQLOutputValue } from 'node:sqlite'
+import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { applyFilter } from '@/lib/db/filterMatches'
 import type {
   Filter,
   FilterAction,
   FilterDraft,
-  FilterFeed,
+  FilterPlaces,
 } from '@/types/filters'
 
-const SELECT_FILTERS = `SELECT fi.id, fi.subscription_id, fi.match,
+const SELECT_FILTERS = `SELECT fi.id, fi.subscription_id, fi.category_id, fi.match,
   fi.conditions, fi.action, fi.enabled,
-  COALESCE(s.title, f.title) AS feed_title,
+  COALESCE(c.name, s.title, f.title) AS place_name,
   (SELECT COUNT(*) FROM filter_matches fm
    JOIN articles a ON a.id = fm.article_id
    JOIN subscriptions mine
@@ -18,17 +19,19 @@ const SELECT_FILTERS = `SELECT fi.id, fi.subscription_id, fi.match,
    WHERE fm.filter_id = fi.id) AS match_count
 FROM filters fi
 LEFT JOIN subscriptions s ON s.id = fi.subscription_id
-LEFT JOIN feeds f ON f.id = s.feed_id`
+LEFT JOIN feeds f ON f.id = s.feed_id
+LEFT JOIN categories c ON c.id = fi.category_id`
 
 const toFilter = (row: Record<string, SQLOutputValue>): Filter => ({
   id: Number(row.id),
   subscriptionId:
     row.subscription_id === null ? null : Number(row.subscription_id),
+  categoryId: row.category_id === null ? null : Number(row.category_id),
   match: row.match as FilterDraft['match'],
   conditions: JSON.parse(String(row.conditions)),
   action: row.action as FilterAction,
   isEnabled: row.enabled === 1,
-  feedTitle: row.feed_title === null ? null : String(row.feed_title),
+  placeName: row.place_name === null ? null : String(row.place_name),
   matchCount: Number(row.match_count),
 })
 
@@ -46,17 +49,11 @@ export const getFilter = (userId: number, id: number) => {
   return row ? toFilter(row) : null
 }
 
-/** The feeds that a filter can be for, in alphabetical order. */
-export const getFilterFeeds = (userId: number): FilterFeed[] =>
-  getDb()
-    .prepare(
-      `SELECT s.id, COALESCE(s.title, f.title) AS title FROM subscriptions s
-       JOIN feeds f ON f.id = s.feed_id
-       WHERE s.user_id = ?
-       ORDER BY title COLLATE NOCASE`
-    )
-    .all(userId)
-    .map(row => ({ id: Number(row.id), title: String(row.title) }))
+/** In alphabetical order. */
+export const getFilterPlaces = (userId: number): FilterPlaces => ({
+  feeds: getCategoryFeeds(userId).map(({ id, title }) => ({ id, title })),
+  categories: getCategories(userId).map(({ id, name }) => ({ id, name })),
+})
 
 /** The article that a new filter starts from. */
 export const getArticleForFilter = (userId: number, articleId: number) => {
@@ -92,13 +89,14 @@ export const createFilter = (userId: number, draft: FilterDraft) => {
   const { lastInsertRowid } = getDb()
     .prepare(
       `INSERT INTO filters
-         (user_id, subscription_id, match, conditions, action,
+         (user_id, subscription_id, category_id, match, conditions, action,
           created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       userId,
       draft.subscriptionId,
+      draft.categoryId,
       draft.match,
       JSON.stringify(draft.conditions),
       draft.action,
@@ -116,12 +114,13 @@ export const changeFilter = (
 ) => {
   getDb()
     .prepare(
-      `UPDATE filters SET subscription_id = ?, match = ?, conditions = ?,
+      `UPDATE filters SET subscription_id = ?, category_id = ?, match = ?, conditions = ?,
          action = ?, enabled = 1, updated_at = ?
        WHERE user_id = ? AND id = ?`
     )
     .run(
       draft.subscriptionId,
+      draft.categoryId,
       draft.match,
       JSON.stringify(draft.conditions),
       draft.action,

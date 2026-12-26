@@ -6,7 +6,6 @@ import {
 } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import EditFeedButton from '@/components/feeds/EditFeedButton'
-import NextLink from '@/components/ui/NextLink'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { FeedRowProps } from '@/types/components'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
@@ -38,7 +37,6 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
       }
     >
       <ListItemButton
-        component={NextLink}
         href={getFeedArticlesPath(subscription.id)}
         disableGutters
         sx={{ minHeight: 48, gap: 2, px: 1 }}

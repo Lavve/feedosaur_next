@@ -7,9 +7,15 @@ import type { FilterDraft, FilterPreview } from '@/types/filters'
 export const useFilterPreview = (draft: FilterDraft, isComplete: boolean) => {
   const [preview, setPreview] = useState<FilterPreview | null>(null)
   // The action does not change what is found
-  const { subscriptionId, match, conditions } = draft
+  const { subscriptionId, categoryId, match, conditions } = draft
   const search = isComplete
-    ? JSON.stringify({ subscriptionId, match, conditions, action: 'hide' })
+    ? JSON.stringify({
+        subscriptionId,
+        categoryId,
+        match,
+        conditions,
+        action: 'hide',
+      })
     : null
 
   useEffect(() => {

@@ -2,7 +2,11 @@ import { QUIET_AFTER_MS } from '@/constants/feeds'
 import { DAY_MS, MINUTE_MS } from '@/constants/time'
 import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { IS_UNREAD, IS_VISIBLE, JOIN_STATE } from '@/lib/db/articleSql'
-import { getOrCreateCategory, removeEmptyCategories } from '@/lib/db/categories'
+import {
+  getOrCreateCategory,
+  setSubscriptionCategory,
+  toCategoryLook,
+} from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { filterFeedForUser } from '@/lib/db/filterMatches'
 import { getUserSettings } from '@/lib/db/userSettings'
@@ -138,7 +142,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
   const rows = getDb()
     .prepare(
       `SELECT
-         s.id, COALESCE(s.title, f.title) AS title, c.id AS category_id, c.name AS category,
+         s.id, COALESCE(s.title, f.title) AS title, c.id AS category_id, c.name AS category, c.color, c.icon,
          f.last_fetched_at, f.last_article_at,
          f.error_count, f.error_code, f.failing_since,
          (SELECT COUNT(*) FROM articles a
@@ -149,7 +153,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
        JOIN feeds f ON f.id = s.feed_id
        LEFT JOIN categories c ON c.id = s.category_id
        WHERE s.user_id = :userId
-       ORDER BY c.id IS NULL, c.position, c.name, s.position, title COLLATE NOCASE`
+       ORDER BY c.id IS NULL, c.name, title COLLATE NOCASE`
     )
     .all({ userId })
 
@@ -159,6 +163,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
     const group = groups.get(category) ?? {
       category,
       name: row.category === null ? null : String(row.category),
+      ...toCategoryLook(row),
       subscriptions: [],
     }
     group.subscriptions.push({
@@ -241,17 +246,14 @@ export const changeSubscription = (
 ) => {
   const db = getDb()
   db.prepare(
-    `UPDATE subscriptions
-     SET title = ?, category_id = ?, interval_minutes = ?
+    `UPDATE subscriptions SET title = ?, interval_minutes = ?
      WHERE user_id = ? AND id = ?`
-  ).run(
-    customTitle,
-    category ? getOrCreateCategory(userId, category) : null,
-    intervalMinutes,
+  ).run(customTitle, intervalMinutes, userId, subscriptionId)
+  setSubscriptionCategory(
     userId,
-    subscriptionId
+    subscriptionId,
+    category ? getOrCreateCategory(userId, category) : null
   )
-  removeEmptyCategories(userId)
   if (intervalMinutes !== null) {
     // Otherwise a shorter interval would not start until the next fetch
     db.prepare(
@@ -306,6 +308,5 @@ export const removeSubscription = (userId: number, subscriptionId: number) => {
   getDb()
     .prepare('DELETE FROM subscriptions WHERE user_id = ? AND id = ?')
     .run(userId, subscriptionId)
-  removeEmptyCategories(userId)
   removeAbandonedFeeds()
 }

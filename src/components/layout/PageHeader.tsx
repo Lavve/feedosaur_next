@@ -1,7 +1,6 @@
 import ArrowBack from '@mui/icons-material/ArrowBack'
 import { Box, IconButton, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import NextLink from '@/components/ui/NextLink'
 import type { PageHeaderProps } from '@/types/components'
 
 const PageHeader = ({ title, backHref, children }: PageHeaderProps) => {
@@ -9,12 +8,7 @@ const PageHeader = ({ title, backHref, children }: PageHeaderProps) => {
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 48 }}>
       {backHref && (
-        <IconButton
-          component={NextLink}
-          href={backHref}
-          aria-label={t('back')}
-          edge='start'
-        >
+        <IconButton href={backHref} aria-label={t('back')} edge='start'>
           <ArrowBack />
         </IconButton>
       )}

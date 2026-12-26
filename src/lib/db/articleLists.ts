@@ -6,6 +6,7 @@ import {
   IS_VISIBLE,
   JOIN_STATE,
 } from '@/lib/db/articleSql'
+import { toCategoryLook } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import type {
   Article,
@@ -198,7 +199,7 @@ export const countNewArticles = (
 export const getCategoryFilters = (userId: number): CategoryFilter[] =>
   getDb()
     .prepare(
-      `SELECT c.id, c.name, SUM((
+      `SELECT c.id, c.name, c.color, c.icon, SUM((
          SELECT COUNT(*) FROM articles a
          ${JOIN_STATE}
          WHERE a.feed_id = s.feed_id AND ${IS_VISIBLE} AND ${IS_UNREAD}
@@ -207,11 +208,12 @@ export const getCategoryFilters = (userId: number): CategoryFilter[] =>
        LEFT JOIN categories c ON c.id = s.category_id
        WHERE s.user_id = :userId
        GROUP BY c.id
-       ORDER BY c.id IS NULL, c.position, c.name`
+       ORDER BY c.id IS NULL, c.name`
     )
     .all({ userId })
     .map(row => ({
       value: row.id === null ? 'none' : Number(row.id),
       name: toText(row.name),
+      ...toCategoryLook(row),
       unreadCount: Number(row.unread_count),
     }))

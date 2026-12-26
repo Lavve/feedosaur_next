@@ -7,7 +7,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
-import { getFilter, getFilterFeeds } from '@/lib/db/filters'
+import { getFilter, getFilterPlaces } from '@/lib/db/filters'
 import type { IdPageProps } from '@/types/components'
 
 export const generateMetadata = createPageTitle('filters.editTitle')
@@ -19,14 +19,14 @@ const EditFilterPage = async ({ params }: IdPageProps) => {
   if (!filter) {
     redirect(ROUTES.filters)
   }
-  const { id, subscriptionId, match, conditions, action } = filter
+  const { id, subscriptionId, categoryId, match, conditions, action } = filter
   return (
     <PageContent>
       <PageHeader title={t('editTitle')} backHref={ROUTES.filters} />
       <FilterForm
         id={id}
-        draft={{ subscriptionId, match, conditions, action }}
-        feeds={getFilterFeeds(user.id)}
+        draft={{ subscriptionId, categoryId, match, conditions, action }}
+        places={getFilterPlaces(user.id)}
         returnTo={ROUTES.filters}
       />
       <RemoveFilter id={id} />

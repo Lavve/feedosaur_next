@@ -1,3 +1,5 @@
+import type { CategoryLook } from '@/types/categories'
+
 /** A row that the worker needs to fetch a feed. */
 export type FeedToFetch = {
   id: number
@@ -93,7 +95,7 @@ export type Subscription = {
   unreadCount: number
 }
 
-export type SubscriptionGroup = {
+export type SubscriptionGroup = CategoryLook & {
   category: number | 'none'
   /** Null for feeds without a category. */
   name: string | null

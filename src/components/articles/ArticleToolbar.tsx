@@ -4,7 +4,6 @@ import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
 import { Box, IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import FetchNowButton from '@/components/feeds/FetchNowButton'
-import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleToolbarProps } from '@/types/components'
 import { toQueryString } from '@/utils/articleQuery'
@@ -39,7 +38,6 @@ const ArticleToolbar = ({
           <FetchNowButton isFetching={isFetching} onClick={onFetchNow} />
           <Tooltip title={viewLabel}>
             <IconButton
-              component={NextLink}
               href={
                 ROUTES.home +
                 toQueryString({ ...query, view: isAll ? 'unread' : 'all' })

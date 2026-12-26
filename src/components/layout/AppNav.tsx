@@ -1,14 +1,13 @@
 'use client'
 
-import ArticleOutlined from '@mui/icons-material/ArticleOutlined'
-import RssFeed from '@mui/icons-material/RssFeed'
+import SellOutlined from '@mui/icons-material/SellOutlined'
 import Settings from '@mui/icons-material/SettingsOutlined'
 import StarBorder from '@mui/icons-material/StarBorder'
 import { BottomNavigation, BottomNavigationAction } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import NavIcon from '@/components/layout/NavIcon'
-import NextLink from '@/components/ui/NextLink'
+import Logo from '@/components/ui/Logo'
 import { ROUTES } from '@/constants/routes'
 import { useCounts } from '@/providers/CountsProvider'
 import { getUnreadTotal } from '@/utils/counts'
@@ -21,7 +20,7 @@ const AppNav = () => {
     {
       label: t('unread'),
       href: ROUTES.home,
-      icon: <ArticleOutlined />,
+      icon: <Logo />,
       count: getUnreadTotal(counts),
     },
     {
@@ -33,7 +32,7 @@ const AppNav = () => {
     {
       label: t('feeds'),
       href: ROUTES.feeds,
-      icon: <RssFeed />,
+      icon: <SellOutlined />,
       count: counts.failingFeeds,
       isError: true,
     },
@@ -44,8 +43,12 @@ const AppNav = () => {
       count: 0,
     },
   ]
-  // Filters are reached from the feeds
-  const section = pathname.startsWith(ROUTES.filters) ? ROUTES.feeds : pathname
+  // These are reached from the feeds
+  const section = [ROUTES.filters, ROUTES.categories].some(route =>
+    pathname.startsWith(route)
+  )
+    ? ROUTES.feeds
+    : pathname
   const current = items.findLast(({ href }) => section.startsWith(href))
   return (
     <BottomNavigation
@@ -69,7 +72,6 @@ const AppNav = () => {
       {items.map(({ label, href, icon, count, isError }) => (
         <BottomNavigationAction
           key={href}
-          component={NextLink}
           href={href}
           value={href}
           label={label}

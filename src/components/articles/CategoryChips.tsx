@@ -1,8 +1,9 @@
 'use client'
 
 import { Box, Chip } from '@mui/material'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import NextLink from '@/components/ui/NextLink'
+import CategoryIcon from '@/components/categories/CategoryIcon'
 import { ROUTES } from '@/constants/routes'
 import { useCounts } from '@/providers/CountsProvider'
 import type { CategoryChipsProps } from '@/types/components'
@@ -17,6 +18,8 @@ const CategoryChips = ({ query }: CategoryChipsProps) => {
     value: null,
     name: t('all'),
     unreadCount: getUnreadTotal(counts),
+    color: null,
+    icon: null,
   }
   return (
     <Box
@@ -30,16 +33,21 @@ const CategoryChips = ({ query }: CategoryChipsProps) => {
       }}
     >
       {[all, ...counts.categories].map(item => {
-        const { value, unreadCount } = item
+        const { value, unreadCount, color, icon } = item
         const name = item.name ?? tCommon('noCategory')
         const isCurrent = value === query.category
         return (
           <Chip
             key={value}
-            component={NextLink}
+            component={Link}
             href={ROUTES.home + toQueryString({ ...query, category: value })}
             clickable
             size='small'
+            icon={
+              color || icon ? (
+                <CategoryIcon color={color} icon={icon} size={16} />
+              ) : undefined
+            }
             label={
               unreadCount > 0
                 ? t('categoryWithCount', { name, count: unreadCount })
@@ -47,7 +55,7 @@ const CategoryChips = ({ query }: CategoryChipsProps) => {
             }
             color={isCurrent ? 'primary' : 'default'}
             aria-current={isCurrent ? 'page' : undefined}
-            sx={{ flexShrink: 0 }}
+            sx={{ flexShrink: 0, '& > svg': { ml: 0.75, mr: -0.5 } }}
           />
         )
       })}

@@ -176,6 +176,71 @@
     "http_server": "The site has a problem ({status})",
     "http_other": "The site answered with an error ({status})"
   },
+  "categories": {
+    "title": "Categories",
+    "newTitle": "New category",
+    "editTitle": "Edit category",
+    "create": "New",
+    "empty": "No categories yet. They group your feeds, here and among the unread articles.",
+    "feedCount": "{count, plural, =0 {No feeds} one {# feed} other {# feeds}}",
+    "editNamed": "Edit {name}",
+    "name": "Name",
+    "willMerge": "You already have a category with this name. They become one, and it keeps this icon and color.",
+    "color": "Color",
+    "noColor": "No color",
+    "colors": {
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink",
+      "orange": "Orange",
+      "yellow": "Yellow"
+    },
+    "icon": "Icon",
+    "noIcon": "Default",
+    "icons": {
+      "home": "Home",
+      "news": "News",
+      "world": "World",
+      "code": "Code",
+      "design": "Design",
+      "devices": "Devices",
+      "security": "Security",
+      "build": "Build",
+      "science": "Science",
+      "school": "School",
+      "books": "Books",
+      "work": "Work",
+      "money": "Money",
+      "shopping": "Shopping",
+      "food": "Food",
+      "health": "Health",
+      "sport": "Sport",
+      "games": "Games",
+      "music": "Music",
+      "podcasts": "Podcasts",
+      "movies": "Movies",
+      "video": "Video",
+      "photo": "Photo",
+      "travel": "Travel",
+      "cars": "Cars",
+      "nature": "Nature",
+      "pets": "Pets",
+      "weather": "Weather",
+      "fun": "Fun"
+    },
+    "feeds": "Feeds",
+    "movesFrom": "Now in {name}",
+    "save": "Save category",
+    "delete": "Delete category",
+    "deleteTitle": "Delete {name}?",
+    "deleteText": "Its feeds are kept, without a category. Filters for this category are deleted.",
+    "errors": {
+      "nameMissing": "Enter a name",
+      "notFound": "The category was not found"
+    }
+  },
   "filters": {
     "title": "Filters",
     "newTitle": "New filter",
@@ -183,7 +248,7 @@
     "create": "New",
     "createFrom": "Create filter",
     "empty": "No filters yet. A filter can hide articles, mark them as read or save them, as soon as they come in.",
-    "feed": "Feed",
+    "feed": "Applies to",
     "allFeeds": "All feeds",
     "field": "Look in",
     "operator": "Condition",
@@ -224,9 +289,11 @@
     "deleteText": "Articles that it has hidden come back. Articles that it has saved stay saved.",
     "errors": {
       "invalid": "Fill in every condition",
-      "feedNotFound": "The feed was not found",
-      "notFound": "The filter was not found"
-    }
+      "notFound": "The filter was not found",
+      "placeNotFound": "The feed or the category was not found"
+    },
+    "categories": "Categories",
+    "feeds": "Feeds"
   },
   "settings": {
     "title": "Settings",

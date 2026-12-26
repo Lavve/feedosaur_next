@@ -64,7 +64,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Use MUI components first
 - Clear TypeScript types, **never** `any`
 - Style with `sx`, inside the component. In Server Components `sx` must be an object, not a function; use theme variables such as `var(--mui-palette-error-main)`
-- Server Components link with `component={NextLink}` from `src/components/ui/NextLink.tsx`
+- Links: give the MUI button an `href`. The theme makes it a `next/link`. A `Chip` needs `component={Link}`, in a Client Component
 - Grey text on Typography: `color='secondary'` (not `'text.secondary'`)
 - Colors come from the theme, and must work in both light and dark mode
 - Muted colors: buttons and chips use the `container` tone, never a large area of `main`. Errors must stand out clearly

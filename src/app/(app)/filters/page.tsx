@@ -4,7 +4,6 @@ import { getTranslations } from 'next-intl/server'
 import FilterRow from '@/components/filters/FilterRow'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
-import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
@@ -19,12 +18,7 @@ const FiltersPage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('title')} backHref={ROUTES.feeds}>
-        <Button
-          component={NextLink}
-          href={ROUTES.newFilter}
-          variant='contained'
-          startIcon={<Add />}
-        >
+        <Button href={ROUTES.newFilter} variant='contained' startIcon={<Add />}>
           {t('create')}
         </Button>
       </PageHeader>

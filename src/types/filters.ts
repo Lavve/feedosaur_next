@@ -16,8 +16,9 @@ export type FilterCondition = {
 
 /** What the user decides. */
 export type FilterDraft = {
-  /** Null = all feeds. */
+  /** For one feed or one category. Both are null for all feeds. */
   subscriptionId: number | null
+  categoryId: number | null
   /** Whether every condition must be met, or one is enough. */
   match: 'all' | 'any'
   conditions: FilterCondition[]
@@ -27,8 +28,8 @@ export type FilterDraft = {
 export type Filter = FilterDraft & {
   id: number
   isEnabled: boolean
-  /** Null for all feeds. */
-  feedTitle: string | null
+  /** The feed or the category that it is for. Null for all feeds. */
+  placeName: string | null
   matchCount: number
 }
 
@@ -46,10 +47,10 @@ export type FilterPreview = {
   latest: { id: number; title: string; feedTitle: string; sortAt: number }[]
 }
 
-/** Where a new filter starts from. */
-export type FilterFeed = {
-  id: number
-  title: string
+/** What a filter can be for, besides all feeds. */
+export type FilterPlaces = {
+  feeds: { id: number; title: string }[]
+  categories: { id: number; name: string }[]
 }
 
 export type SaveFilterResult = { error: string } | { count: number }

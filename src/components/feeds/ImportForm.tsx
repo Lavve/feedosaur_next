@@ -3,7 +3,6 @@
 import UploadFile from '@mui/icons-material/UploadFile'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import { useImportFeeds } from '@/hooks/feeds/useImportFeeds'
 
@@ -46,9 +45,7 @@ const ImportForm = () => {
               .filter(Boolean)
               .join(' ')}
           </Alert>
-          <Button component={NextLink} href={ROUTES.feeds}>
-            {t('showFeeds')}
-          </Button>
+          <Button href={ROUTES.feeds}>{t('showFeeds')}</Button>
         </>
       )}
     </Stack>

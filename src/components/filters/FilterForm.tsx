@@ -5,9 +5,7 @@ import {
   Alert,
   Box,
   Button,
-  MenuItem,
   Stack,
-  TextField,
   ToggleButton,
   ToggleButtonGroup,
   Typography,
@@ -15,11 +13,10 @@ import {
 import { useTranslations } from 'next-intl'
 import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
+import PlaceField from '@/components/filters/PlaceField'
 import { FILTER_ACTIONS, FILTER_MAX_CONDITIONS } from '@/constants/filters'
 import { useFilterForm } from '@/hooks/filters/useFilterForm'
 import type { FilterFormProps } from '@/types/components'
-
-const ALL_FEEDS = 'all'
 
 const FilterForm = (props: FilterFormProps) => {
   const t = useTranslations('filters')
@@ -39,24 +36,12 @@ const FilterForm = (props: FilterFormProps) => {
   return (
     <Stack component='form' action={save} spacing={2.5}>
       {error && <Alert severity='error'>{error}</Alert>}
-      <TextField
-        select
-        label={t('feed')}
-        value={draft.subscriptionId ?? ALL_FEEDS}
-        onChange={({ target }) =>
-          change({
-            subscriptionId:
-              target.value === ALL_FEEDS ? null : Number(target.value),
-          })
-        }
-      >
-        <MenuItem value={ALL_FEEDS}>{t('allFeeds')}</MenuItem>
-        {props.feeds.map(({ id, title }) => (
-          <MenuItem key={id} value={id}>
-            {title}
-          </MenuItem>
-        ))}
-      </TextField>
+      <PlaceField
+        places={props.places}
+        subscriptionId={draft.subscriptionId}
+        categoryId={draft.categoryId}
+        onChange={change}
+      />
       {rows.map(row => (
         <ConditionFields
           key={row.key}

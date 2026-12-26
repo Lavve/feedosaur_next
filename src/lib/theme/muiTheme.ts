@@ -1,4 +1,5 @@
 import { createTheme } from '@mui/material/styles'
+import Link from 'next/link'
 import {
   APP_FONT_FAMILY,
   DARK_COLORS,
@@ -38,6 +39,10 @@ export const createAppTheme = (primaryColor: PrimaryColor) => {
       h6: { fontWeight: 600 },
     },
     components: {
+      MuiButtonBase: {
+        // Everything that can be pressed and has an href becomes a link in the app
+        defaultProps: { LinkComponent: Link },
+      },
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: {

@@ -35,10 +35,15 @@ const readArticles = (userId: number, draft: FilterDraft) =>
        FROM articles a
        JOIN subscriptions s ON s.feed_id = a.feed_id AND s.user_id = :userId
        JOIN feeds f ON f.id = a.feed_id
-       WHERE :subscriptionId IS NULL OR s.id = :subscriptionId
+       WHERE (:subscriptionId IS NULL OR s.id = :subscriptionId)
+         AND (:categoryId IS NULL OR s.category_id = :categoryId)
        ORDER BY a.sort_at DESC, a.id DESC`
     )
-    .iterate({ userId, subscriptionId: draft.subscriptionId })
+    .iterate({
+      userId,
+      subscriptionId: draft.subscriptionId,
+      categoryId: draft.categoryId,
+    })
 
 export const previewFilter = (
   userId: number,
@@ -136,6 +141,7 @@ const getActiveFilters = (feedId: number, userId: number | null) =>
        JOIN subscriptions s ON s.user_id = fi.user_id AND s.feed_id = :feedId
        WHERE fi.enabled = 1
          AND (fi.subscription_id IS NULL OR fi.subscription_id = s.id)
+         AND (fi.category_id IS NULL OR fi.category_id = s.category_id)
          AND (:userId IS NULL OR fi.user_id = :userId)`
     )
     .all({ feedId, userId })
@@ -153,7 +159,26 @@ export const filterArticles = (feedId: number, articleIds: number[]) => {
   runFilters(filters, articleIds)
 }
 
-/** For a user who starts to follow a feed that others already have. */
+/** For a feed that has left the category that some filters are for. */
+export const forgetCategoryMatches = (
+  feedId: number,
+  userId: number,
+  newCategoryId: number | null
+) => {
+  getDb()
+    .prepare(
+      `DELETE FROM filter_matches
+       WHERE filter_id IN (
+           SELECT id FROM filters
+           WHERE user_id = :userId AND category_id IS NOT NULL
+             AND category_id IS NOT :newCategoryId
+         )
+         AND article_id IN (SELECT id FROM articles WHERE feed_id = :feedId)`
+    )
+    .run({ userId, feedId, newCategoryId })
+}
+
+/** For a feed that is new to the user, or that has changed category. */
 export const filterFeedForUser = (feedId: number, userId: number) => {
   const filters = getActiveFilters(feedId, userId)
   if (filters.length === 0) {

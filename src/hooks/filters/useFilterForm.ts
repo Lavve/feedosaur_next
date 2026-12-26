@@ -30,12 +30,14 @@ export const useFilterForm = ({
   )
   const [rest, setRest] = useState({
     subscriptionId: initialDraft.subscriptionId,
+    categoryId: initialDraft.categoryId,
     match: initialDraft.match,
     action: initialDraft.action,
   })
 
   const draft: FilterDraft = {
     subscriptionId: rest.subscriptionId,
+    categoryId: rest.categoryId,
     match: rest.match,
     conditions: rows.map(({ field, op, value }) => ({
       field,

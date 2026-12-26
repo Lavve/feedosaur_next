@@ -12,6 +12,9 @@ const isOneOf = <T extends string>(
   value: unknown
 ): value is T => values.some(item => item === value)
 
+const isIdOrNull = (value: unknown): value is number | null =>
+  value === null || Number.isSafeInteger(value)
+
 const parseCondition = (value: unknown): FilterCondition | null => {
   if (typeof value !== 'object' || value === null) {
     return null
@@ -31,12 +34,12 @@ export const parseFilterDraft = (body: unknown): FilterDraft | null => {
   if (typeof body !== 'object' || body === null) {
     return null
   }
-  const { subscriptionId, match, conditions, action } = body as Record<
-    string,
-    unknown
-  >
+  const { subscriptionId, categoryId, match, conditions, action } =
+    body as Record<string, unknown>
   if (
-    !(subscriptionId === null || Number.isSafeInteger(subscriptionId)) ||
+    !isIdOrNull(subscriptionId) ||
+    !isIdOrNull(categoryId) ||
+    (subscriptionId !== null && categoryId !== null) ||
     !isOneOf(['all', 'any'], match) ||
     !isOneOf(FILTER_ACTIONS, action) ||
     !Array.isArray(conditions) ||
@@ -48,7 +51,8 @@ export const parseFilterDraft = (body: unknown): FilterDraft | null => {
   const parsed = conditions.map(parseCondition)
   return parsed.every(condition => condition !== null)
     ? {
-        subscriptionId: subscriptionId as number | null,
+        subscriptionId,
+        categoryId,
         match,
         conditions: parsed,
         action,
