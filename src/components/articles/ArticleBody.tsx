@@ -18,15 +18,10 @@ const ArticleBody = ({
 }: ArticleBodyProps) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
-  const { url, author, imageUrl, isRead, isSaved } = article
+  const { url, imageUrl, isRead, isSaved } = article
   const needsImage = html !== undefined && !HAS_MEDIA.test(html ?? '')
   return (
-    <Box sx={{ px: 2, pb: 2 }}>
-      {author && (
-        <Typography variant='body2' color='secondary' sx={{ mb: 1 }}>
-          {t('by', { author })}
-        </Typography>
-      )}
+    <Box sx={{ px: 2, pb: 1 }}>
       {imageUrl && needsImage && <ArticleLeadImage src={imageUrl} />}
       {html === undefined && <Skeleton variant='rounded' height={120} />}
       {html === null && (
@@ -41,7 +36,15 @@ const ArticleBody = ({
       )}
       <Stack
         direction='row'
-        sx={{ mt: 2, gap: 1, flexWrap: 'wrap', alignItems: 'center' }}
+        sx={{
+          mt: 2,
+          gap: 1,
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          borderTop: 1,
+          borderColor: 'divider',
+          pt: 1,
+        }}
       >
         <Button
           onClick={() => onToggleSaved(article)}

@@ -17,10 +17,12 @@ const ArticleRow = ({
   onToggleRead,
   onToggleSaved,
 }: ArticleRowProps) => {
-  const t = useTranslations('common')
+  const t = useTranslations('articles')
+  const tCommon = useTranslations('common')
   const { formatAge } = useTimeText()
   const rowRef = useScrollToOpen(isOpen)
-  const { title, feedTitle, imageUrl, sortAt, isRead, isSaved } = article
+  const { title, author, feedTitle, imageUrl, sortAt, isRead, isSaved } =
+    article
   return (
     <ListItem
       ref={rowRef}
@@ -64,7 +66,7 @@ const ArticleRow = ({
           >
             {isSaved && (
               <Star
-                titleAccess={t('saved')}
+                titleAccess={tCommon('saved')}
                 color='primary'
                 sx={{ fontSize: 16 }}
               />
@@ -72,6 +74,22 @@ const ArticleRow = ({
             <span>
               {feedTitle} · {formatAge(sortAt, now)}
             </span>
+            {isOpen && author && (
+              <Box
+                component='span'
+                sx={{
+                  ml: 'auto',
+                  pl: 1,
+                  maxWidth: '50%',
+                  flexShrink: 0,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {t('by', { author })}
+              </Box>
+            )}
           </Typography>
         </Box>
         {imageUrl && !isOpen && <ArticleImage src={imageUrl} />}

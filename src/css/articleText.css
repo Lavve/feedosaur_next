@@ -1,0 +1,161 @@
+/*
+ * The text of an article comes from the feed, so it cannot be styled with sx.
+ * Feeds often wrap the text in a div or two. The margins are therefore on the
+ * paragraphs themselves, where they work however deep the paragraphs are.
+ */
+.article-text {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.article-text
+  :is(p, ul, ol, dl, pre, table, figure, blockquote, details, iframe, video) {
+  margin-block: 1em;
+}
+
+/* Some feeds use these instead of paragraphs */
+.article-text
+  :is(div, section, article, aside)
+  + :is(div, section, article, aside) {
+  margin-top: 1em;
+}
+
+/* Closer to the text below than to the text above */
+.article-text :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.6em 0.5em;
+  font-size: 1em;
+  line-height: 1.35;
+}
+
+.article-text :is(h1, h2) {
+  font-size: 1.25em;
+}
+
+.article-text h3 {
+  font-size: 1.125em;
+}
+
+.article-text :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) {
+  margin-top: 0.75em;
+}
+
+/* No extra space at the start and the end, also inside a wrapper or two */
+.article-text > :first-child,
+.article-text > :first-child > :first-child,
+.article-text > :first-child > :first-child > :first-child,
+.article-text :is(blockquote, details, li, td, th) > :first-child {
+  margin-top: 0;
+}
+
+.article-text > :last-child,
+.article-text > :last-child > :last-child,
+.article-text > :last-child > :last-child > :last-child,
+.article-text :is(blockquote, details, li, td, th) > :last-child {
+  margin-bottom: 0;
+}
+
+.article-text p:empty {
+  display: none;
+}
+
+.article-text a {
+  color: var(--mui-palette-primary-main);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.article-text :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.article-text li + li {
+  margin-top: 0.4em;
+}
+
+.article-text li > :is(ul, ol) {
+  margin-block: 0.4em 0;
+}
+
+.article-text :is(img, video) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Not every image, since some are smileys in the middle of a sentence */
+.article-text > img,
+.article-text figure img {
+  display: block;
+}
+
+.article-text > img {
+  margin-block: 1em;
+}
+
+.article-text figcaption {
+  margin-top: 0.5em;
+  font-size: 0.875em;
+  line-height: 1.45;
+  color: var(--mui-palette-text-secondary);
+}
+
+.article-text iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+}
+
+.article-text blockquote {
+  padding-left: 1em;
+  color: var(--mui-palette-text-secondary);
+  border-left: 3px solid var(--mui-palette-primary-main);
+}
+
+.article-text hr {
+  margin-block: 2em;
+  border: 0;
+  border-top: 1px solid var(--mui-palette-divider);
+}
+
+.article-text :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.article-text :is(code, kbd) {
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+  background-color: var(--mui-palette-background-default);
+  border-radius: 4px;
+}
+
+.article-text pre {
+  padding: 12px;
+  line-height: 1.5;
+  background-color: var(--mui-palette-background-default);
+  border-radius: 8px;
+}
+
+.article-text pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.article-text table {
+  border-collapse: collapse;
+}
+
+.article-text :is(td, th) {
+  padding: 6px 10px;
+  text-align: left;
+  border: 1px solid var(--mui-palette-divider);
+}
+
+.article-text summary {
+  font-weight: 600;
+  cursor: pointer;
+}
