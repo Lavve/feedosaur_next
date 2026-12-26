@@ -3,7 +3,27 @@
 **Dinosaurs died out. RSS didn't.**
 A self-hosted RSS reader with powerful features.
 
-> Early development. Nothing to install yet.
+> Early development. Expect changes.
+
+## Installation
+
+For Debian 12 or later, for example in an LXC with 1 GB of memory and 8 GB of disk. Run as root:
+
+```sh
+apt-get update && apt-get install -y git
+git clone https://github.com/Lavve/feedosaur_next.git /opt/feedosaur/app
+bash /opt/feedosaur/app/deploy/install.sh
+```
+
+Open the address that is shown and create your account before you make the app reachable from the internet: the first visitor becomes the administrator.
+
+| | |
+| --- | --- |
+| Update | `bash /opt/feedosaur/app/deploy/deploy.sh` |
+| Go back to the previous version | `bash /opt/feedosaur/app/deploy/deploy.sh --rollback` |
+| Settings | `/etc/feedosaur.env` |
+| Database and its backups | `/var/lib/feedosaur` |
+| Logs | `journalctl -u feedosaur -u feedosaur-worker` |
 
 ## Development
 
@@ -32,7 +52,7 @@ pnpm feed:check "https://example.com/feed"
 
 ## Configuration
 
-In development, put these in `.env.local`. In production, both the app and the worker need them.
+In development, put these in `.env.local`. On a server they are in `/etc/feedosaur.env`.
 
 | Variable | Description |
 | --- | --- |
@@ -41,10 +61,11 @@ In development, put these in `.env.local`. In production, both the app and the w
 
 ## Forgotten password
 
-Run this in the project folder on the server. It asks for a new password and signs the user out everywhere.
+Run this on the server. It asks for a new password and signs the user out everywhere.
 
 ```sh
-DATA_DIR=/path/to/data pnpm user:password you@example.com
+cd /opt/feedosaur/app
+runuser -u feedosaur -- env NODE_NO_WARNINGS=1 DATA_DIR=/var/lib/feedosaur node scripts/reset-password.mjs you@example.com
 ```
 
 ## Languages

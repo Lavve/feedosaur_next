@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { NEW_ARTICLES_POLL_MS } from '@/constants/articles'
 import { fetchNewArticleCount } from '@/lib/api/client'
 import type { ArticleQuery } from '@/types/articles'
 
 /** Also checks when the user comes back to the app. */
 export const useNewArticleCount = (query: ArticleQuery, loadedAt: number) => {
-  const [count, setCount] = useState(0)
+  const [newCount, setNewCount] = useState(0)
+
+  const checkForNew = useCallback(async () => {
+    const count = await fetchNewArticleCount(query, loadedAt)
+    setNewCount(count)
+    return count
+  }, [query, loadedAt])
 
   useEffect(() => {
     if (query.view === 'saved') {
@@ -14,7 +20,7 @@ export const useNewArticleCount = (query: ArticleQuery, loadedAt: number) => {
     const check = () => {
       if (document.visibilityState === 'visible') {
         // Not worth a message: it is tried again in a minute
-        fetchNewArticleCount(query, loadedAt).then(setCount, () => undefined)
+        checkForNew().catch(() => undefined)
       }
     }
     const timer = setInterval(check, NEW_ARTICLES_POLL_MS)
@@ -23,7 +29,7 @@ export const useNewArticleCount = (query: ArticleQuery, loadedAt: number) => {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', check)
     }
-  }, [query, loadedAt])
+  }, [query.view, checkForNew])
 
-  return count
+  return { newCount, checkForNew }
 }

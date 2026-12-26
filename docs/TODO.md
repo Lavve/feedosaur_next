@@ -9,6 +9,7 @@
 - [x] Article list: read, save, undo, keyboard shortcuts
 - [x] Support for more languages. English only for now
 - [x] Remove old articles that nobody has saved
+- [x] Fetch new articles now, with a button or R
 - [ ] First deploy to an LXC
 - [ ] Edit and remove feeds. Feed health is shown in the list already
 - [ ] Filters

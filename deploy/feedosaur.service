@@ -1,0 +1,21 @@
+[Unit]
+Description=Feedosaur
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=feedosaur
+WorkingDirectory=/opt/feedosaur/current
+EnvironmentFile=/etc/feedosaur.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server.js
+Restart=always
+RestartSec=5
+StateDirectory=feedosaur
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import EmptyFeeds from '@/components/feeds/EmptyFeeds'
 import FailingFeeds from '@/components/feeds/FailingFeeds'
 import FeedGroup from '@/components/feeds/FeedGroup'
+import FetchFeeds from '@/components/feeds/FetchFeeds'
 import RefreshWhileWaiting from '@/components/feeds/RefreshWhileWaiting'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -29,6 +30,7 @@ const FeedsPage = async () => {
       <PageHeader title={t('title')}>
         {all.length > 0 && (
           <>
+            <FetchFeeds />
             <Button component={NextLink} href={ROUTES.importFeeds}>
               {t('import')}
             </Button>

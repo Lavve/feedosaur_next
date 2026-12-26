@@ -3,6 +3,7 @@ import Visibility from '@mui/icons-material/Visibility'
 import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
 import { Box, IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import FetchNowButton from '@/components/feeds/FetchNowButton'
 import NextLink from '@/components/ui/NextLink'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleToolbarProps } from '@/types/components'
@@ -14,6 +15,8 @@ const ArticleToolbar = ({
   header,
   canReadAll,
   onReadAll,
+  isFetching,
+  onFetchNow,
 }: ArticleToolbarProps) => {
   const t = useTranslations('articles')
   const isAll = query.view === 'all'
@@ -33,6 +36,7 @@ const ArticleToolbar = ({
       <Box sx={{ flex: 1, minWidth: 0 }}>{header}</Box>
       {query.view !== 'saved' && (
         <>
+          <FetchNowButton isFetching={isFetching} onClick={onFetchNow} />
           <Tooltip title={viewLabel}>
             <IconButton
               component={NextLink}

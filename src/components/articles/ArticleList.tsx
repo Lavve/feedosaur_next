@@ -12,6 +12,7 @@ import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
+import { useFetchNewArticles } from '@/hooks/articles/useFetchNewArticles'
 import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
 import { useNewArticleCount } from '@/hooks/articles/useNewArticleCount'
 import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
@@ -36,13 +37,18 @@ const ArticleList = ({
     markRead
   )
   const readAll = useReadAll(query, loadedAt, articles, setArticles)
-  const newCount = useNewArticleCount(query, loadedAt)
+  const { newCount, checkForNew } = useNewArticleCount(query, loadedAt)
+  const { fetchNow, isFetching } = useFetchNewArticles(
+    checkForNew,
+    openId !== null
+  )
   const endRef = useLoadMoreOnScroll(loadMore)
   const { isHelpOpen, closeHelp } = useArticleShortcuts({
     openArticle,
     move,
     toggleRead,
     toggleSaved,
+    fetchNow: query.view === 'saved' ? undefined : fetchNow,
   })
 
   return (
@@ -52,6 +58,8 @@ const ArticleList = ({
         header={header}
         canReadAll={articles.some(({ isRead }) => !isRead)}
         onReadAll={readAll}
+        isFetching={isFetching}
+        onFetchNow={fetchNow}
       />
       <NewArticlesButton count={newCount} onClick={() => router.refresh()} />
       {articles.length === 0 && (

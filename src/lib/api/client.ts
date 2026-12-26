@@ -8,6 +8,7 @@ import type {
   ReadAllResult,
 } from '@/types/articles'
 import type { CleanupSettings } from '@/types/cleanup'
+import type { FetchStatus } from '@/types/feeds'
 import type { UserSettings } from '@/types/userSettings'
 import { toQueryString } from '@/utils/articleQuery'
 
@@ -62,6 +63,12 @@ export const fetchNewArticleCount = async (
 
 export const fetchCounts = async (): Promise<Counts> =>
   (await request(API_ROUTES.counts)).json()
+
+export const sendFetchNow = async (): Promise<FetchStatus> =>
+  (await sendJson('POST', API_ROUTES.fetchFeeds, {})).json()
+
+export const fetchFetchStatus = async (): Promise<FetchStatus> =>
+  (await request(API_ROUTES.fetchFeeds)).json()
 
 export const sendArticleChange = (id: number, change: ArticleChange) =>
   sendJson('PATCH', API_ROUTES.article(id), change)

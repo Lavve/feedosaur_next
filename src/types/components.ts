@@ -99,6 +99,13 @@ export type ArticleToolbarProps = {
   header: ReactNode
   canReadAll: boolean
   onReadAll: () => void
+  isFetching: boolean
+  onFetchNow: () => void
+}
+
+export type FetchNowButtonProps = {
+  isFetching: boolean
+  onClick: () => void
 }
 
 export type ArticleRowProps = {

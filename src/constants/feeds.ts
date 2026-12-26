@@ -5,8 +5,17 @@ export const FETCH_MAX_BYTES = 10 * 1024 * 1024
 export const FETCH_MAX_REDIRECTS = 5
 export const MAX_ARTICLES_PER_FETCH = 500
 
-/** How often the worker looks for feeds that are due. */
-export const WORKER_POLL_MS = 15_000
+/**
+ * How often the worker looks for feeds that are due. Short, since the user may
+ * be waiting for "Fetch new articles". It only reads, so it wears no disk.
+ */
+export const WORKER_POLL_MS = 2000
+export const WORKER_PAUSE_AFTER_ERROR_MS = 15_000
+
+/** "Fetch new articles" skips feeds that were fetched more recently than this. */
+export const FETCH_NOW_MIN_AGE_MS = MINUTE_MS
+export const FETCH_NOW_POLL_MS = 1000
+export const FETCH_NOW_MAX_WAIT_MS = 45_000
 export const WORKER_CONCURRENCY = 5
 export const WORKER_HEARTBEAT_MS = 5 * MINUTE_MS
 

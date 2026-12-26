@@ -1,3 +1,5 @@
 # Applied migrations are compared by checksum, and shell scripts must run on Linux
 *.sql text eol=lf
 *.sh text eol=lf
+*.service text eol=lf
+*.env.example text eol=lf

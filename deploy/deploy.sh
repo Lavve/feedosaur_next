@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Updates Feedosaur to the latest version. Run as root:
+#
+#   bash /opt/feedosaur/app/deploy/deploy.sh
+#   bash /opt/feedosaur/app/deploy/deploy.sh --rollback
+#
+# Builds beside the version that is running, so a failed build changes nothing.
+# The previous version is kept for --rollback. The database is never touched
+# here; it is backed up in DATA_DIR/backups before it is upgraded.
+set -euo pipefail
+
+BASE_DIR=/opt/feedosaur
+APP_DIR="$BASE_DIR/app"
+RELEASE_DIR="$BASE_DIR/current"
+APP_USER=feedosaur
+SERVICES=(feedosaur feedosaur-worker)
+
+as_app() {
+  runuser -u "$APP_USER" -- env HOME="$BASE_DIR" CI=true \
+    bash -c "cd '$APP_DIR' && $1"
+}
+
+is_healthy() {
+  local port
+  port="$(sed -n 's/^PORT=//p' /etc/feedosaur.env)"
+  for _ in $(seq 1 30); do
+    if curl -fs -o /dev/null "http://localhost:${port:-3000}/api/health"; then
+      # The worker stops at once if something is wrong
+      sleep 2
+      systemctl is-active --quiet "${SERVICES[@]}"
+      return
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+restart_and_check() {
+  echo "==> Restarting"
+  systemctl restart "${SERVICES[@]}"
+  if is_healthy; then
+    echo "✔ Feedosaur is running"
+    return
+  fi
+  echo "✖ Feedosaur did not start. See why:" >&2
+  echo "    journalctl -u feedosaur -u feedosaur-worker -n 50 --no-pager" >&2
+  if [ -d "$RELEASE_DIR.old" ]; then
+    echo "  Go back to the previous version:" >&2
+    echo "    bash $APP_DIR/deploy/deploy.sh --rollback" >&2
+  fi
+  exit 1
+}
+
+rollback() {
+  if [ ! -d "$RELEASE_DIR.old" ]; then
+    echo "There is no previous version" >&2
+    exit 1
+  fi
+  echo "==> Going back to the previous version"
+  rm -rf "$RELEASE_DIR.failed"
+  mv "$RELEASE_DIR" "$RELEASE_DIR.failed"
+  mv "$RELEASE_DIR.old" "$RELEASE_DIR"
+  restart_and_check
+}
+
+update() {
+  echo "==> Getting the latest version"
+  as_app "git pull --ff-only"
+  echo "==> Installing packages"
+  as_app "pnpm install --frozen-lockfile"
+  echo "==> Building"
+  as_app "pnpm build"
+
+  as_app "rm -rf '$RELEASE_DIR.new' \
+    && cp -a .next/standalone '$RELEASE_DIR.new' \
+    && cp -a .next/static '$RELEASE_DIR.new/.next/static' \
+    && cp dist/worker.cjs '$RELEASE_DIR.new/worker.cjs' \
+    && if [ -d public ]; then cp -a public '$RELEASE_DIR.new/public'; fi"
+
+  for service in "${SERVICES[@]}"; do
+    install -m 644 "$APP_DIR/deploy/$service.service" /etc/systemd/system/
+  done
+  systemctl daemon-reload
+
+  rm -rf "$RELEASE_DIR.old"
+  if [ -d "$RELEASE_DIR" ]; then
+    mv "$RELEASE_DIR" "$RELEASE_DIR.old"
+  fi
+  mv "$RELEASE_DIR.new" "$RELEASE_DIR"
+  restart_and_check
+}
+
+# In a function, since git may replace this file while it runs
+main() {
+  if [ "$(id -u)" -ne 0 ]; then
+    echo "Run this as root" >&2
+    exit 1
+  fi
+  cd /
+  if [ "${1:-}" = "--rollback" ]; then
+    rollback
+  else
+    update
+  fi
+  exit
+}
+
+main "$@"

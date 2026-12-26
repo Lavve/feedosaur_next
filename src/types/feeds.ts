@@ -119,3 +119,9 @@ export type ImportState = {
   error?: string
   result?: { added: number; existing: number; invalid: number }
 }
+
+export type FetchStatus = {
+  /** Feeds that the worker has not fetched yet. */
+  pending: number
+  isWorkerRunning: boolean
+}

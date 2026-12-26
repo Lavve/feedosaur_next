@@ -1,4 +1,7 @@
-import { AUTO_INTERVAL_WINDOW_MS } from '@/constants/feeds'
+import {
+  AUTO_INTERVAL_WINDOW_MS,
+  FETCH_NOW_MIN_AGE_MS,
+} from '@/constants/feeds'
 import { getDb } from '@/lib/db/client'
 import type { FeedError } from '@/lib/feeds/errors'
 import { getErrorInterval, getNextInterval } from '@/lib/feeds/schedule'
@@ -32,6 +35,34 @@ export const getDueFeeds = (limit: number): FeedToFetch[] =>
         row.last_modified === null ? null : String(row.last_modified),
       errorCount: Number(row.error_count),
     }))
+
+/**
+ * Makes the user's feeds due, also the failing ones. Leaves out those that were
+ * fetched a moment ago, and sites that have asked us to wait.
+ */
+export const requestFetch = (userId: number) => {
+  const now = Date.now()
+  getDb()
+    .prepare(
+      `UPDATE feeds SET next_fetch_at = 0
+       WHERE id IN (SELECT feed_id FROM subscriptions WHERE user_id = :userId)
+         AND (last_fetched_at IS NULL OR last_fetched_at < :recently)
+         AND NOT (error_code IS 'http_429' AND next_fetch_at > :now)`
+    )
+    .run({ userId, now, recently: now - FETCH_NOW_MIN_AGE_MS })
+}
+
+/** Feeds that have been asked for and are not fetched yet. */
+export const countPendingFeeds = (userId: number) => {
+  const row = getDb()
+    .prepare(
+      `SELECT COUNT(*) AS count FROM subscriptions s
+       JOIN feeds f ON f.id = s.feed_id
+       WHERE s.user_id = ? AND f.next_fetch_at = 0`
+    )
+    .get(userId)
+  return Number(row?.count)
+}
 
 const getInterval = (feedId: number, now: number) => {
   const row = getDb()

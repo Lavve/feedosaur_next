@@ -3,6 +3,7 @@ import { CLEANUP_CHECK_MS } from '@/constants/cleanup'
 import {
   WORKER_CONCURRENCY,
   WORKER_HEARTBEAT_MS,
+  WORKER_PAUSE_AFTER_ERROR_MS,
   WORKER_POLL_MS,
 } from '@/constants/feeds'
 import { setAppSetting, WORKER_HEARTBEAT_KEY } from '@/lib/db/appSettings'
@@ -47,6 +48,7 @@ export const runForever = async (signal: AbortSignal) => {
   let lastHeartbeat = 0
   let nextCleanupCheck = 0
   while (!signal.aborted) {
+    let pause = WORKER_POLL_MS
     try {
       if (Date.now() - lastHeartbeat >= WORKER_HEARTBEAT_MS) {
         lastHeartbeat = Date.now()
@@ -60,8 +62,9 @@ export const runForever = async (signal: AbortSignal) => {
       }
     } catch (error) {
       console.error('Something went wrong, trying again soon', error)
+      pause = WORKER_PAUSE_AFTER_ERROR_MS
     }
-    await sleep(WORKER_POLL_MS, undefined, { signal }).catch(() => undefined)
+    await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
   console.log('The worker has stopped')
 }

@@ -56,6 +56,7 @@
     "readAll": "Mark all as read",
     "readAllDone": "{count, plural, one {# article} other {# articles}} marked as read",
     "newArticles": "{count, plural, one {# new article} other {# new articles}}",
+    "nothingNew": "No new articles",
     "loadMore": "Load more",
     "loadingMore": "Loading more",
     "by": "By {author}",
@@ -88,6 +89,7 @@
     "save": "Save",
     "open": "Open the original",
     "toggleRead": "Mark as read or unread",
+    "fetchNow": "Fetch new articles",
     "help": "Show this list"
   },
   "feeds": {
@@ -95,6 +97,8 @@
     "add": "Add",
     "addFeed": "Add feed",
     "import": "Import",
+    "fetchNow": "Fetch new articles",
+    "stillFetching": "{count, plural, one {# feed is slow, so its articles will show up later} other {# feeds are slow, so their articles will show up later}}.",
     "workerStopped": "The worker is not running, so nothing new is fetched.",
     "fetchingFirst": "Fetching {count, plural, one {# feed} other {# feeds}} for the first time…",
     "failingCount": "{count, plural, one {# feed is failing} other {# feeds are failing}}",
@@ -127,6 +131,7 @@
       "addressMissing": "Enter the address of a site or a feed",
       "notChosen": "Choose a feed",
       "notFound": "The feed was not found",
+      "fetchNow": "Could not fetch new articles",
       "fileMissing": "Choose an OPML file",
       "fileTooLarge": "The file is too large",
       "notOpml": "The file is not an OPML file",

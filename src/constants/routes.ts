@@ -11,6 +11,7 @@ export const ROUTES = {
 
 export const API_ROUTES = {
   counts: '/api/counts',
+  fetchFeeds: '/api/feeds/fetch',
   settings: '/api/settings',
   cleanupSettings: '/api/settings/cleanup',
   articles: '/api/articles',
