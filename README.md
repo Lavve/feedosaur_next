@@ -29,9 +29,12 @@ Open the address that is shown and create your account before you make the app r
 
 ## On the phone
 
-Open the app in Chrome on Android and choose **Add to home screen**, then **Install**. It then opens without the browser around it, and shows up when you share a site from another app, to find its feed.
+Feedosaur can be installed as an app, and then opens without the browser around it.
 
-The browser only allows this over HTTPS, so put the app behind a reverse proxy with a certificate.
+- **Android:** open it in Chrome and choose **Add to home screen** in the menu, then **Install**. Feedosaur also shows up when you share a site from another app, to find its feed.
+- **iPhone and iPad:** open it in Safari, press **Share** and choose **Add to Home Screen**. Safari does not let web apps show up when you share, so copy the address of the site and paste it under **Feeds → Add**.
+
+Put the app behind a reverse proxy with a certificate first. Android only installs apps over HTTPS, and it keeps your password safe on every phone.
 
 ## Development
 
@@ -76,14 +79,9 @@ cd /opt/feedosaur/app
 runuser -u feedosaur -- env NODE_NO_WARNINGS=1 DATA_DIR=/var/lib/feedosaur node scripts/reset-password.mjs you@example.com
 ```
 
-## Languages
+## Contributing
 
-The texts are in `messages/`, one file for every language. To add a language:
-
-1. Copy `messages/en.json` to a file named after the language, such as `messages/sv.json`, and translate it. Texts that you leave out are shown in English.
-2. Add the language to `LOCALES` in `src/i18n/locales.ts`.
-
-The app follows the language of the browser until the user chooses another one in the settings.
+Bug reports, ideas and code are welcome, and so are translations, which need no coding. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
