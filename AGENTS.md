@@ -1,6 +1,6 @@
 # Feedosaur
 
-A self-hosted RSS reader for one or more users. This file is the single source of truth for the project's rules.
+A self-hosted RSS reader for one or more users. This file is the single source of truth for the project's rules. Planned work: `docs/TODO.md`.
 
 ## Tech stack
 
@@ -31,8 +31,19 @@ Mutations use Server Actions; data is read in Server Components. External tools 
 - User settings are JSON with defaults in code. Text size is stored on the device.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.
 
+## Performance
+
+The app must feel fast and be easy to move around in. This comes before new features.
+
+- Navigation responds at once: use `next/link`, and show a `loading.tsx` or the list that is already there instead of a blank page.
+- Marking as read, saving and similar actions update the UI right away and are undone if the server says no.
+- Keep components on the server unless they need interaction. Import MUI icons one by one (`@mui/icons-material/Close`).
+- Lists load in pages, and images load lazily with a fixed size so that nothing jumps.
+- No request may wait for a feed or another site, except when the user adds a feed or asks for a retry.
+
 ## Security
 
+- Pages call `requireUser()` from `src/lib/auth/session.ts`. Server Actions and API routes call `getCurrentUser()` and handle `null` themselves.
 - Check access in every Server Action and API route; never trust the client.
 - Feed HTML is untrusted: sanitize it before it is saved.
 - The server fetches addresses that users enter: block private networks unless the admin has allowed the host.

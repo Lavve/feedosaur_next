@@ -1,0 +1,30 @@
+# To do
+
+## Next
+
+- [x] Project setup, database and theme
+- [x] Sign-in
+- [ ] Worker: fetch and parse feeds
+- [ ] Add feeds, import OPML
+- [ ] Article list: read, save, undo, keyboard shortcuts
+- [ ] First deploy to an LXC
+- [ ] Edit feeds, feed health
+- [ ] Filters
+- [ ] Settings and profile
+- [ ] PWA: full screen, share a site to find its feed
+- [ ] Article search, as the first bundled plugin
+
+## Settings
+
+- [ ] Theme mode and primary color
+- [ ] Font: 4 or 5 to choose from. Load only the chosen one
+- [ ] Text size for the app and for articles, per device
+- [ ] How many days back a new feed counts as unread (3 by default)
+
+## Later
+
+- [ ] Fine-tune the colors
+- [ ] Find duplicates across feeds
+- [ ] Logo and icon
+- [ ] Docker image
+- [ ] Before the repo goes public: check the history for private data

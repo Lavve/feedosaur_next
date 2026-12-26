@@ -1,31 +1,30 @@
 import { Stack, Typography } from '@mui/material'
-import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '@/constants/app'
+import SignOutButton from '@/components/auth/SignOutButton'
+import { APP_NAME } from '@/constants/app'
+import { requireUser } from '@/lib/auth/session'
 
-const HomePage = () => (
-  <Stack
-    component='main'
-    spacing={1}
-    sx={{
-      minHeight: '100dvh',
-      alignItems: 'center',
-      justifyContent: 'center',
-      textAlign: 'center',
-      p: 3,
-    }}
-  >
-    <Typography
-      component='h1'
-      variant='h3'
-      color='primary'
-      sx={{ fontWeight: 600 }}
+const HomePage = async () => {
+  const user = await requireUser()
+  return (
+    <Stack
+      component='main'
+      spacing={2}
+      sx={{
+        minHeight: '100dvh',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        p: 3,
+      }}
     >
-      {APP_NAME}
-    </Typography>
-    <Typography variant='h6' component='p'>
-      {APP_TAGLINE}
-    </Typography>
-    <Typography color='secondary'>{APP_DESCRIPTION}</Typography>
-  </Stack>
-)
+      <Typography component='h1' variant='h4' color='primary'>
+        {APP_NAME}
+      </Typography>
+      <Typography>Signed in as {user.name}</Typography>
+      <Typography color='secondary'>Nothing to eat yet.</Typography>
+      <SignOutButton />
+    </Stack>
+  )
+}
 
 export default HomePage
