@@ -83,8 +83,8 @@
       "savedText": "Articles that you save end up here.",
       "noFeedsTitle": "{appName} is hungry",
       "noFeedsText": "Add a feed to get something to read.",
-      "unreadTitle": "All eaten. {appName} is full.",
-      "unreadText": "New articles show up here.",
+      "unreadTitle": "All eaten. {appName} is full",
+      "unreadText": "New articles show up here",
       "allTitle": "Nothing here yet",
       "allText": "The feeds have no articles."
     },
@@ -96,6 +96,11 @@
       "reload": "Could not reload the list",
       "undo": "Could not undo"
     }
+  },
+  "notFound": {
+    "title": "This page is extinct",
+    "text": "There is nothing at this address",
+    "back": "Back to the articles"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
