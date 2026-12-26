@@ -32,7 +32,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - An article counts as unread from the start when `sort_at >= subscriptions.unread_from`.
 - Saved articles are never removed by cleanup or by an unsubscribe.
 - Installation and updates: `deploy/`. The server runs a copy of the build in `/opt/feedosaur/current`, so the app may only read files that are in the standalone build.
-- Always remove articles with `removeOldArticles()` in `src/lib/db/cleanup.ts`. It remembers them, or they would come back as new while the feed still lists them.
+- Always remove articles with `removeOldArticles()` in `src/lib/db/cleanup.ts`. It remembers them, or they would come back as new while the feed still lists them. The exception is a feed without subscribers, see `src/lib/db/abandonedFeeds.ts`.
 - Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route, not only in the page.
 - User settings are JSON with defaults in code. Text size is stored on the device.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.

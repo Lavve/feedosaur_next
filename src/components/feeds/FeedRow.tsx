@@ -5,11 +5,11 @@ import {
   Typography,
 } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import EditFeedButton from '@/components/feeds/EditFeedButton'
 import NextLink from '@/components/ui/NextLink'
-import { ROUTES } from '@/constants/routes'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { FeedRowProps } from '@/types/components'
-import { toQueryString } from '@/utils/articleQuery'
+import { getFeedArticlesPath } from '@/utils/articleQuery'
 
 const COLORS = {
   failing: 'error',
@@ -30,17 +30,16 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
     ok: () => (unreadCount > 0 ? t('unreadCount', { count: unreadCount }) : ''),
   }
   return (
-    <ListItem divider disablePadding>
+    <ListItem
+      divider
+      disablePadding
+      secondaryAction={
+        <EditFeedButton id={subscription.id} title={subscription.title} />
+      }
+    >
       <ListItemButton
         component={NextLink}
-        href={
-          ROUTES.home +
-          toQueryString({
-            view: 'all',
-            category: null,
-            subscriptionId: subscription.id,
-          })
-        }
+        href={getFeedArticlesPath(subscription.id)}
         disableGutters
         sx={{ minHeight: 48, gap: 2, px: 1 }}
       >

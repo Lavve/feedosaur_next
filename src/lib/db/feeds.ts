@@ -70,14 +70,18 @@ const getInterval = (feedId: number, now: number) => {
       `SELECT
          (SELECT MIN(interval_minutes) FROM subscriptions WHERE feed_id = :id)
            AS chosen,
+         EXISTS (SELECT 1 FROM subscriptions
+                 WHERE feed_id = :id AND interval_minutes IS NULL)
+           AS has_automatic,
          (SELECT COUNT(*) FROM articles WHERE feed_id = :id AND sort_at > :since)
            AS recent`
     )
     .get({ id: feedId, since: now - AUTO_INTERVAL_WINDOW_MS })
-  return getNextInterval(
-    typeof row?.chosen === 'number' ? row.chosen : null,
-    Number(row?.recent)
-  )
+  return getNextInterval({
+    chosenMinutes: typeof row?.chosen === 'number' ? row.chosen : null,
+    hasAutomatic: row?.has_automatic === 1,
+    articlesPerWeek: Number(row?.recent),
+  })
 }
 
 /** Details are null when the site said that nothing has changed. */

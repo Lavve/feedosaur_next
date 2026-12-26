@@ -1,11 +1,17 @@
 import { QUIET_AFTER_MS } from '@/constants/feeds'
+import { DAY_MS, MINUTE_MS } from '@/constants/time'
+import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { IS_UNREAD, IS_VISIBLE, JOIN_STATE } from '@/lib/db/articleSql'
-import { getOrCreateCategory } from '@/lib/db/categories'
+import { getOrCreateCategory, removeEmptyCategories } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getUserSettings } from '@/lib/db/userSettings'
-import type { FeedStatus, FeedToFetch, SubscriptionGroup } from '@/types/feeds'
-
-const DAY_MS = 24 * 60 * 60 * 1000
+import type {
+  FeedStatus,
+  FeedToFetch,
+  SubscriptionChanges,
+  SubscriptionDetails,
+  SubscriptionGroup,
+} from '@/types/feeds'
 
 type NewSubscription = {
   url: string
@@ -14,6 +20,33 @@ type NewSubscription = {
   /** The name that the user has given the feed. */
   customTitle: string | null
   category: string | null
+}
+
+const getOrCreateFeed = (url: string, title: string) => {
+  const db = getDb()
+  db.prepare(
+    `INSERT INTO feeds (url, title, created_at) VALUES (?, ?, ?)
+     ON CONFLICT (url) DO NOTHING`
+  ).run(url, title, Date.now())
+  return Number(db.prepare('SELECT id FROM feeds WHERE url = ?').get(url)?.id)
+}
+
+const isSubscribedTo = (userId: number, feedId: number) =>
+  getDb()
+    .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? AND feed_id = ?')
+    .get(userId, feedId) !== undefined
+
+/** Older articles in a new feed count as read. */
+const getUnreadFrom = (userId: number) =>
+  Date.now() - getUserSettings(userId).newFeedUnreadDays * DAY_MS
+
+/** The feed may have rested without subscribers. */
+const fetchSoon = (feedId: number) => {
+  getDb()
+    .prepare(
+      'UPDATE feeds SET next_fetch_at = MIN(next_fetch_at, ?) WHERE id = ?'
+    )
+    .run(Date.now(), feedId)
 }
 
 /**
@@ -26,21 +59,11 @@ export const addSubscription = (
 ): number | null => {
   const db = getDb()
   const now = Date.now()
-  db.prepare(
-    `INSERT INTO feeds (url, title, created_at) VALUES (?, ?, ?)
-     ON CONFLICT (url) DO NOTHING`
-  ).run(url, title, now)
-  const feedId = Number(
-    db.prepare('SELECT id FROM feeds WHERE url = ?').get(url)?.id
-  )
-  const isSubscribed = db
-    .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? AND feed_id = ?')
-    .get(userId, feedId)
-  if (isSubscribed) {
+  const feedId = getOrCreateFeed(url, title)
+  if (isSubscribedTo(userId, feedId)) {
     return null
   }
 
-  const { newFeedUnreadDays } = getUserSettings(userId)
   db.prepare(
     `INSERT INTO subscriptions
        (user_id, feed_id, category_id, title, unread_from, created_at)
@@ -50,13 +73,10 @@ export const addSubscription = (
     feedId,
     category ? getOrCreateCategory(userId, category) : null,
     customTitle,
-    now - newFeedUnreadDays * DAY_MS,
+    getUnreadFrom(userId),
     now
   )
-  // It may have rested without subscribers, so it is fetched soon
-  db.prepare(
-    'UPDATE feeds SET next_fetch_at = MIN(next_fetch_at, ?) WHERE id = ?'
-  ).run(now, feedId)
+  fetchSoon(feedId)
   return feedId
 }
 
@@ -183,3 +203,106 @@ export const hasSubscriptions = (userId: number) =>
   getDb()
     .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? LIMIT 1')
     .get(userId) !== undefined
+
+/** Null when the subscription does not belong to the user. */
+export const getSubscriptionDetails = (
+  userId: number,
+  subscriptionId: number
+): SubscriptionDetails | null => {
+  const row = getDb()
+    .prepare(
+      `SELECT s.id, f.url, f.title AS feed_title, s.title, c.name AS category,
+         s.interval_minutes
+       FROM subscriptions s
+       JOIN feeds f ON f.id = s.feed_id
+       LEFT JOIN categories c ON c.id = s.category_id
+       WHERE s.user_id = ? AND s.id = ?`
+    )
+    .get(userId, subscriptionId)
+  return row
+    ? {
+        id: Number(row.id),
+        url: String(row.url),
+        feedTitle: String(row.feed_title),
+        customTitle: row.title === null ? null : String(row.title),
+        category: row.category === null ? null : String(row.category),
+        intervalMinutes: toNumberOrNull(row.interval_minutes),
+      }
+    : null
+}
+
+/** Must run in a transaction. */
+export const changeSubscription = (
+  userId: number,
+  subscriptionId: number,
+  { customTitle, category, intervalMinutes }: SubscriptionChanges
+) => {
+  const db = getDb()
+  db.prepare(
+    `UPDATE subscriptions
+     SET title = ?, category_id = ?, interval_minutes = ?
+     WHERE user_id = ? AND id = ?`
+  ).run(
+    customTitle,
+    category ? getOrCreateCategory(userId, category) : null,
+    intervalMinutes,
+    userId,
+    subscriptionId
+  )
+  removeEmptyCategories(userId)
+  if (intervalMinutes !== null) {
+    // Otherwise a shorter interval would not start until the next fetch
+    db.prepare(
+      `UPDATE feeds
+       SET next_fetch_at = MIN(next_fetch_at, last_fetched_at + ?)
+       WHERE error_count = 0 AND last_fetched_at IS NOT NULL
+         AND id = (SELECT feed_id FROM subscriptions WHERE id = ?)`
+    ).run(intervalMinutes * MINUTE_MS, subscriptionId)
+  }
+}
+
+/**
+ * Follows a feed that has moved. The articles stay when the user is the only
+ * subscriber; otherwise the others keep the old feed. Returns false when the
+ * user already has a feed with the new address. Must run in a transaction.
+ */
+export const moveSubscription = (
+  userId: number,
+  subscriptionId: number,
+  { id: feedId }: FeedToFetch,
+  { url, title }: { url: string; title: string }
+) => {
+  const db = getDb()
+  const existing = db.prepare('SELECT id FROM feeds WHERE url = ?').get(url)
+  const isShared = db
+    .prepare('SELECT 1 FROM subscriptions WHERE feed_id = ? AND id <> ?')
+    .get(feedId, subscriptionId)
+  if (!existing && !isShared) {
+    db.prepare(
+      `UPDATE feeds SET url = ?, etag = NULL, last_modified = NULL,
+         next_fetch_at = 0
+       WHERE id = ?`
+    ).run(url, feedId)
+    return true
+  }
+  const newFeedId = getOrCreateFeed(url, title)
+  if (isSubscribedTo(userId, newFeedId)) {
+    return false
+  }
+  db.prepare(
+    `UPDATE subscriptions SET feed_id = ?, unread_from = ?
+     WHERE user_id = ? AND id = ?`
+  ).run(newFeedId, getUnreadFrom(userId), userId, subscriptionId)
+  fetchSoon(newFeedId)
+  removeAbandonedFeeds()
+  return true
+}
+
+/** Must run in a transaction. */
+export const removeSubscription = (userId: number, subscriptionId: number) => {
+  getDb()
+    .prepare('DELETE FROM subscriptions WHERE user_id = ? AND id = ?')
+    .run(userId, subscriptionId)
+  removeEmptyCategories(userId)
+  removeAbandonedFeeds()
+}

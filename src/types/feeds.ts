@@ -125,3 +125,24 @@ export type FetchStatus = {
   pending: number
   isWorkerRunning: boolean
 }
+
+export type SubscriptionDetails = {
+  id: number
+  url: string
+  /** The name from the feed itself. */
+  feedTitle: string
+  /** The user's own name for it. */
+  customTitle: string | null
+  category: string | null
+  /** Null = automatic. */
+  intervalMinutes: number | null
+}
+
+export type EditFeedState = {
+  error?: string
+}
+
+export type SubscriptionChanges = Pick<
+  SubscriptionDetails,
+  'customTitle' | 'category' | 'intervalMinutes'
+>

@@ -28,6 +28,9 @@ export const AUTO_INTERVALS = [
 ] as const
 export const AUTO_INTERVAL_WINDOW_MS = 7 * DAY_MS
 
+/** What the user can choose instead of the automatic interval. */
+export const FETCH_INTERVALS_MINUTES = [15, 30, 60, 180, 360, 720, 1440]
+
 /** A failing feed is tried less and less often, but at least once a day. */
 export const ERROR_BASE_INTERVAL_MS = 15 * MINUTE_MS
 export const MAX_INTERVAL_MS = DAY_MS

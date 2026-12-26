@@ -6,6 +6,7 @@ type TitleKey =
   | 'auth.setupPageTitle'
   | 'feeds.title'
   | 'feeds.addFeed'
+  | 'feeds.editFeed'
   | 'feeds.importTitle'
   | 'nav.saved'
   | 'settings.title'

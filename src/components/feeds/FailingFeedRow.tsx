@@ -2,6 +2,7 @@
 
 import { Button, ListItem, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import EditFeedButton from '@/components/feeds/EditFeedButton'
 import { useRetryFeed } from '@/hooks/feeds/useRetryFeed'
 import { useTimeText } from '@/hooks/useTimeText'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
@@ -14,7 +15,7 @@ const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
   const { retry, isPending } = useRetryFeed(feed)
   const duration = formatDuration(now - (feed.failingSince ?? now))
   return (
-    <ListItem disableGutters sx={{ gap: 2 }}>
+    <ListItem disableGutters sx={{ gap: 1 }}>
       <ListItemText
         primary={feed.title}
         secondary={t('failingFor', {
@@ -31,6 +32,7 @@ const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
       >
         {t('retry')}
       </Button>
+      <EditFeedButton id={feed.id} title={feed.title} />
     </ListItem>
   )
 }

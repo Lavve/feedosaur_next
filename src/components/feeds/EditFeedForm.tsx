@@ -1,0 +1,82 @@
+'use client'
+
+import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
+import { useTranslations } from 'next-intl'
+import CategoryField from '@/components/feeds/CategoryField'
+import { FETCH_INTERVALS_MINUTES } from '@/constants/feeds'
+import { useEditFeed } from '@/hooks/feeds/useEditFeed'
+import { useTimeText } from '@/hooks/useTimeText'
+import type { EditFeedFormProps } from '@/types/components'
+
+const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
+  const t = useTranslations('feeds')
+  const { formatInterval } = useTimeText()
+  const {
+    state,
+    formAction,
+    isPending,
+    values,
+    handleChange,
+    handleCategoryChange,
+  } = useEditFeed(feed)
+  return (
+    <Stack component='form' action={formAction} spacing={2.5}>
+      {state.error && <Alert severity='error'>{state.error}</Alert>}
+      <input type='hidden' name='id' value={feed.id} />
+      <input type='hidden' name='returnTo' value={returnTo} />
+      <TextField
+        name='title'
+        label={t('name')}
+        value={values.title}
+        onChange={handleChange}
+        placeholder={feed.feedTitle}
+        helperText={t('nameHelp')}
+        autoComplete='off'
+        slotProps={{ inputLabel: { shrink: true } }}
+      />
+      <TextField
+        name='address'
+        label={t('address')}
+        value={values.address}
+        onChange={handleChange}
+        helperText={t('addressHelp')}
+        autoComplete='off'
+        slotProps={{ htmlInput: { inputMode: 'url', autoCapitalize: 'none' } }}
+      />
+      <CategoryField
+        categories={categories}
+        value={values.category}
+        onChange={handleCategoryChange}
+      />
+      <TextField
+        select
+        name='interval'
+        label={t('interval')}
+        value={values.interval}
+        onChange={handleChange}
+        helperText={t('intervalHelp')}
+        slotProps={{
+          inputLabel: { shrink: true },
+          select: { displayEmpty: true },
+        }}
+      >
+        <MenuItem value=''>{t('automatic')}</MenuItem>
+        {FETCH_INTERVALS_MINUTES.map(minutes => (
+          <MenuItem key={minutes} value={String(minutes)}>
+            {formatInterval(minutes)}
+          </MenuItem>
+        ))}
+      </TextField>
+      <Button
+        type='submit'
+        variant='contained'
+        loading={isPending}
+        sx={{ alignSelf: { sm: 'flex-start' } }}
+      >
+        {t('saveFeed')}
+      </Button>
+    </Stack>
+  )
+}
+
+export default EditFeedForm

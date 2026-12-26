@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, SyntheticEvent } from 'react'
 import type {
   Article,
   ArticlePage,
@@ -9,6 +9,7 @@ import type { CleanupSettings } from '@/types/cleanup'
 import type {
   FeedCandidate,
   Subscription,
+  SubscriptionDetails,
   SubscriptionGroup,
 } from '@/types/feeds'
 import type { UserSettings } from '@/types/userSettings'
@@ -147,6 +148,33 @@ export type NewArticlesButtonProps = {
 export type ShortcutsDialogProps = {
   open: boolean
   onClose: () => void
+}
+
+export type CategoryFieldProps = {
+  categories: string[]
+  value: string
+  onChange: (event: SyntheticEvent | null, value: string) => void
+}
+
+export type EditFeedButtonProps = {
+  id: number
+  title: string
+  /** Where to go back to. The list of feeds if it is left out. */
+  from?: 'articles'
+}
+
+export type EditFeedFormProps = {
+  feed: SubscriptionDetails
+  categories: string[]
+  returnTo: 'articles' | 'feeds'
+}
+
+export type RemoveFeedProps = {
+  feed: SubscriptionDetails
+}
+
+export type EditFeedPageProps = SearchParamsProps & {
+  params: Promise<{ id: string }>
 }
 
 export type SearchParamsProps = {

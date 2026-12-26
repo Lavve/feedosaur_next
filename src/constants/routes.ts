@@ -7,6 +7,7 @@ export const ROUTES = {
   feeds: '/feeds',
   addFeed: '/feeds/add',
   importFeeds: '/feeds/import',
+  editFeed: (id: number) => `/feeds/${id}`,
 } as const
 
 export const API_ROUTES = {

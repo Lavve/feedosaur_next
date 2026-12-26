@@ -1,3 +1,4 @@
+import { ROUTES } from '@/constants/routes'
 import type { ArticleQuery } from '@/types/articles'
 
 type SearchParams = Record<string, string | string[] | undefined>
@@ -34,3 +35,6 @@ export const toQueryString = ({
   const text = params.toString()
   return text && `?${text}`
 }
+
+export const getFeedArticlesPath = (subscriptionId: number) =>
+  ROUTES.home + toQueryString({ view: 'all', category: null, subscriptionId })

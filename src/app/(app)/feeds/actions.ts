@@ -3,15 +3,22 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import { OPML_MAX_BYTES, OPML_MAX_FEEDS } from '@/constants/feeds'
+import {
+  FETCH_INTERVALS_MINUTES,
+  OPML_MAX_BYTES,
+  OPML_MAX_FEEDS,
+} from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
 import { getCurrentUser } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import {
   addSubscription,
+  changeSubscription,
   getSubscribedFeed,
   getSubscribedUrls,
+  moveSubscription,
+  removeSubscription,
 } from '@/lib/db/subscriptions'
 import { discoverFeeds } from '@/lib/feeds/discoverFeeds'
 import { toFeedError } from '@/lib/feeds/errors'
@@ -19,14 +26,17 @@ import { parseOpml } from '@/lib/feeds/parseOpml'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
 import type {
   AddFeedState,
+  EditFeedState,
+  FeedToFetch,
   FindFeedState,
   ImportState,
   OpmlFeed,
 } from '@/types/feeds'
+import { getFeedArticlesPath } from '@/utils/articleQuery'
 import { getText } from '@/utils/formData'
 import { resolveUrl } from '@/utils/urls'
 
-const CATEGORY_MAX_LENGTH = 100
+const NAME_MAX_LENGTH = 100
 
 const getSignedOutText = async () =>
   (await getTranslations('common'))('signedOut')
@@ -37,8 +47,12 @@ const getReason = async (error: unknown) =>
 /** Also the menu, which shows how many feeds are failing. */
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
-const cleanCategory = (name: string | null) =>
-  name?.trim().slice(0, CATEGORY_MAX_LENGTH) || null
+const cleanName = (name: string | null) =>
+  name?.trim().slice(0, NAME_MAX_LENGTH) || null
+
+/** The reason is saved and shown in the list, and the worker tries again. */
+const refreshQuietly = (feed: FeedToFetch) =>
+  refreshFeed(feed).catch(() => undefined)
 
 export const findFeeds = async (
   _previous: FindFeedState,
@@ -85,23 +99,19 @@ export const addFeed = async (
       url,
       title: new URL(url).hostname,
       customTitle: null,
-      category: cleanCategory(getText(formData, 'category')),
+      category: cleanName(getText(formData, 'category')),
     })
   )
   if (feedId === null) {
     return { error: (await getTranslations('feeds'))('alreadyAdded') }
   }
-  try {
-    await refreshFeed({
-      id: feedId,
-      url,
-      etag: null,
-      lastModified: null,
-      errorCount: 0,
-    })
-  } catch {
-    // The reason is saved and shown in the list, and the worker tries again
-  }
+  await refreshQuietly({
+    id: feedId,
+    url,
+    etag: null,
+    lastModified: null,
+    errorCount: 0,
+  })
   revalidateAll()
   redirect(ROUTES.feeds)
 }
@@ -118,7 +128,7 @@ const importAll = (userId: number, feeds: OpmlFeed[]) =>
         url,
         title: title ?? new URL(url).hostname,
         customTitle: title,
-        category: cleanCategory(category),
+        category: cleanName(category),
       })
       if (feedId === null) {
         result.existing++
@@ -180,4 +190,85 @@ export const retryFeed = async (
   } finally {
     revalidateAll()
   }
+}
+
+/** Accepts the address of a site too, as long as it has only one feed. */
+const findNewAddress = async (address: string) => {
+  const feeds = await discoverFeeds(address)
+  return feeds.length === 1 ? feeds[0] : null
+}
+
+const toInterval = (value: string) => {
+  const minutes = Number(value)
+  return FETCH_INTERVALS_MINUTES.includes(minutes) ? minutes : null
+}
+
+export const editFeed = async (
+  _previous: EditFeedState,
+  formData: FormData
+): Promise<EditFeedState> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { error: await getSignedOutText() }
+  }
+  const t = await getTranslations('feeds.errors')
+  const id = Number(getText(formData, 'id'))
+  const feed = getSubscribedFeed(user.id, id)
+  if (!feed) {
+    return { error: t('notFound') }
+  }
+  const address = getText(formData, 'address').trim()
+  if (!address) {
+    return { error: t('addressMissing') }
+  }
+
+  let moved: { url: string; title: string } | null = null
+  if (address !== feed.url) {
+    try {
+      moved = await findNewAddress(address)
+    } catch (error) {
+      return { error: await getReason(error) }
+    }
+    if (!moved) {
+      return { error: t('severalFeeds') }
+    }
+  }
+  const newFeed = moved && moved.url !== feed.url ? moved : null
+  const isSaved = transaction(() => {
+    if (newFeed && !moveSubscription(user.id, id, feed, newFeed)) {
+      return false
+    }
+    changeSubscription(user.id, id, {
+      customTitle: cleanName(getText(formData, 'title')),
+      category: cleanName(getText(formData, 'category')),
+      intervalMinutes: toInterval(getText(formData, 'interval')),
+    })
+    return true
+  })
+  if (!isSaved) {
+    return { error: (await getTranslations('feeds'))('alreadyAdded') }
+  }
+  const movedFeed = newFeed && getSubscribedFeed(user.id, id)
+  if (movedFeed) {
+    await refreshQuietly(movedFeed)
+  }
+  revalidateAll()
+  redirect(
+    getText(formData, 'returnTo') === 'articles'
+      ? getFeedArticlesPath(id)
+      : ROUTES.feeds
+  )
+}
+
+/** Goes to the list of feeds, and returns only when something is wrong. */
+export const removeFeed = async (
+  subscriptionId: number
+): Promise<{ error: string }> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { error: await getSignedOutText() }
+  }
+  transaction(() => removeSubscription(user.id, Number(subscriptionId)))
+  revalidateAll()
+  redirect(ROUTES.feeds)
 }

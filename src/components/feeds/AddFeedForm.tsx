@@ -1,14 +1,8 @@
 'use client'
 
-import {
-  Alert,
-  Autocomplete,
-  Button,
-  RadioGroup,
-  Stack,
-  TextField,
-} from '@mui/material'
+import { Alert, Button, RadioGroup, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import CategoryField from '@/components/feeds/CategoryField'
 import FeedCandidateOption from '@/components/feeds/FeedCandidateOption'
 import { useAddFeed } from '@/hooks/feeds/useAddFeed'
 import type { AddFeedFormProps } from '@/types/components'
@@ -28,7 +22,6 @@ const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
     <Stack component='form' action={formAction} spacing={2}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <input type='hidden' name='url' value={url} />
-      <input type='hidden' name='category' value={category} />
       <RadioGroup
         aria-label={t('foundFeeds')}
         value={url}
@@ -44,18 +37,10 @@ const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
       </RadioGroup>
       {url && (
         <>
-          <Autocomplete
-            freeSolo
-            options={categories}
-            inputValue={category}
-            onInputChange={handleCategoryChange}
-            renderInput={params => (
-              <TextField
-                {...params}
-                label={t('category')}
-                helperText={t('categoryHelp')}
-              />
-            )}
+          <CategoryField
+            categories={categories}
+            value={category}
+            onChange={handleCategoryChange}
           />
           <Button type='submit' variant='contained' loading={isPending}>
             {t('addFeed')}

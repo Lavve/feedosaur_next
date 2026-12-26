@@ -10,8 +10,9 @@
 - [x] Support for more languages. English only for now
 - [x] Remove old articles that nobody has saved
 - [x] Fetch new articles now, with a button or R
-- [ ] First deploy to an LXC
-- [ ] Edit and remove feeds. Feed health is shown in the list already
+- [x] First deploy to an LXC
+- [x] Edit and remove feeds
+- [ ] Edit categories: name and order
 - [ ] Filters
 - [ ] Settings and profile
 - [ ] PWA: full screen, share a site to find its feed

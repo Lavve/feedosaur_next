@@ -38,5 +38,10 @@ export const useTimeText = () => {
       : t('months', { count: Math.floor(days / 30) })
   }
 
-  return { formatAge, formatDuration }
+  const formatInterval = (minutes: number) =>
+    minutes < 60
+      ? t('everyMinutes', { count: minutes })
+      : t('everyHours', { count: minutes / 60 })
+
+  return { formatAge, formatDuration, formatInterval }
 }
