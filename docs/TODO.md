@@ -36,8 +36,8 @@
 
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
-- [ ] An expanded list, where every article is open
 - [ ] Statistics for administrators, such as articles per day, the slowest feeds and the size of the database
+- [x] An expanded list, where every article is open
 - [x] Choose how much the list of articles shows: compact, cozy or detailed
 - [x] A setting that marks articles as read when scrolling past them
 - [x] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed

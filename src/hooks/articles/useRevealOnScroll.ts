@@ -1,18 +1,24 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { REVEAL_AFTER_PX } from '@/constants/articles'
 import { useIsJumping } from '@/hooks/articles/useIsJumping'
+import type { ArticleJump } from '@/types/articles'
+import type { ListDensity } from '@/types/userSettings'
 
-export const useRevealOnScroll = (openId: number | null, isSmooth: boolean) => {
+export const useRevealOnScroll = (
+  jump: ArticleJump | null,
+  isSmooth: boolean,
+  density: ListDensity
+) => {
   const ref = useRef<HTMLDivElement>(null)
-  const isJumping = useIsJumping(openId, isSmooth)
+  const isJumping = useIsJumping(jump, isSmooth, density)
   const turnedAt = useRef(0)
   const [isHidden, setIsHidden] = useState(false)
 
   useLayoutEffect(() => {
-    if (openId !== null) {
+    if (jump) {
       setIsHidden(true)
     }
-  }, [openId])
+  }, [jump])
 
   useEffect(() => {
     const bar = ref.current

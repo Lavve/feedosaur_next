@@ -78,7 +78,8 @@
     "density": {
       "compact": "Kompakt lista",
       "cozy": "Bekväm lista",
-      "detailed": "Detaljerad lista"
+      "detailed": "Detaljerad lista",
+      "expanded": "Utfälld lista"
     },
     "readAllDone": "{count, plural, one {# artikel} other {# artiklar}} markerade som lästa",
     "newArticles": "{count, plural, one {# ny artikel} other {# nya artiklar}}",

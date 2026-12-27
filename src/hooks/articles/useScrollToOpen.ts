@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
+import type { ArticleJump } from '@/types/articles'
 
 const findRow = (list: HTMLElement | null, id: number) =>
   list?.querySelector<HTMLElement>(`[data-article-id="${id}"]`)
@@ -19,7 +20,10 @@ const restorePlace = (row: HTMLElement, top: number) => {
   }
 }
 
-export const useScrollToOpen = (openId: number | null, isSmooth: boolean) => {
+export const useScrollToOpen = (
+  jump: ArticleJump | null,
+  isSmooth: boolean
+) => {
   const listRef = useRef<HTMLDivElement>(null)
   const topBefore = useRef(0)
 
@@ -29,7 +33,7 @@ export const useScrollToOpen = (openId: number | null, isSmooth: boolean) => {
   }, [])
 
   useLayoutEffect(() => {
-    const row = openId === null ? null : findRow(listRef.current, openId)
+    const row = jump && findRow(listRef.current, jump.id)
     if (!row) {
       return
     }
@@ -42,7 +46,7 @@ export const useScrollToOpen = (openId: number | null, isSmooth: boolean) => {
       block: 'start',
       behavior: glides ? 'smooth' : 'instant',
     })
-  }, [openId, isSmooth])
+  }, [jump, isSmooth])
 
   return { listRef, rememberPlace }
 }

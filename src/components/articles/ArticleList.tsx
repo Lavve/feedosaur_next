@@ -54,24 +54,22 @@ const ArticleList = ({
   const contents = useArticleContents(articles)
   const { markRead, markManyRead, toggleRead, toggleSaved } =
     useArticleActions(changeArticle)
-  const { listRef, openId, openArticle, toggle, move } = useOpenArticle(
-    articles,
-    markRead,
-    isSmooth
-  )
+  const { listRef, openId, jump, openArticle, toggle, move, switchDensity } =
+    useOpenArticle({ articles, markRead, isSmooth, density, changeDensity })
   useReadOnScroll({
     isOn: marksReadOnScroll,
     listRef,
     articles,
-    openId,
+    jump,
     isSmooth,
     density,
     onRead: markManyRead,
   })
   const canReadAll =
     getsNewArticles(query) && articles.some(({ isRead }) => !isRead)
+  const isExpanded = density === 'expanded' && articles.length > 0
   const hasSpaceAtEnd =
-    openId !== null || (marksReadOnScroll && articles.length > 0)
+    openId !== null || isExpanded || (marksReadOnScroll && articles.length > 0)
   const readAll = useReadAll(query, loadedAt, articles, setArticles)
   const { missedCount, countNew } = useNewArticles({
     query,
@@ -99,10 +97,10 @@ const ArticleList = ({
         <ArticleToolbar
           query={query}
           header={header}
-          openId={openId}
+          jump={jump}
           isSmooth={isSmooth}
           density={density}
-          onChangeDensity={changeDensity}
+          onChangeDensity={switchDensity}
           canReadAll={canReadAll}
           onReadAll={readAll}
           isReloading={isReloading}
@@ -158,10 +156,10 @@ const ArticleList = ({
             <CircularProgress size={24} aria-label={t('loadingMore')} />
           ))}
       </Box>
-      {stepButtons !== 'off' && openArticle && (
+      {stepButtons !== 'off' && (openArticle || isExpanded) && (
         <ArticleStepButtons
           isTouchOnly={stepButtons === 'touch'}
-          hasPrevious={openArticle !== articles[0]}
+          hasPrevious={!!openArticle && openArticle !== articles[0]}
           hasNext={openArticle !== articles.at(-1)}
           onMove={move}
         />

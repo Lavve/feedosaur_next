@@ -12,6 +12,7 @@ const ArticleLeadImage = ({ src }: ArticleImageProps) => {
     <Box
       component='img'
       {...imageProps}
+      loading='lazy'
       src={src}
       alt=''
       referrerPolicy='no-referrer'

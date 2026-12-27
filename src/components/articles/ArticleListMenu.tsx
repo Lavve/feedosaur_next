@@ -5,6 +5,7 @@ import {
   MoreVert,
   Search,
   ViewAgendaOutlined,
+  ViewDayOutlined,
   ViewHeadline,
   ViewListOutlined,
   VisibilityOffOutlined,
@@ -39,6 +40,7 @@ const DENSITY_ICONS = {
   compact: <ViewHeadline />,
   cozy: <ViewListOutlined />,
   detailed: <ViewAgendaOutlined />,
+  expanded: <ViewDayOutlined />,
 }
 
 const ArticleListMenu = ({

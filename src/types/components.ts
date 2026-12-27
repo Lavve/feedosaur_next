@@ -11,6 +11,7 @@ import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
 import type {
   Article,
   ArticleContent,
+  ArticleJump,
   ArticlePage,
   ArticleQuery,
   Counts,
@@ -340,7 +341,7 @@ export type ArticleStepButtonsProps = {
 }
 
 export type ArticleToolbarProps = ArticleListMenuProps & {
-  openId: number | null
+  jump: ArticleJump | null
   isSmooth: boolean
   header: ReactNode
   isReloading: boolean

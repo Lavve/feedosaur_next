@@ -1,12 +1,13 @@
 import { type RefObject, useLayoutEffect, useRef } from 'react'
 import { SMOOTH_SCROLL_MAX_MS } from '@/constants/articles'
+import type { ArticleJump } from '@/types/articles'
 
 /**
  * Tells the user's own scrolling from when the page moves by itself, since an
  * article opens or closes or the list changes its look.
  */
 export const useIsJumping = (
-  openId: number | null,
+  jump: ArticleJump | null,
   isSmooth: boolean,
   look?: string
 ): RefObject<boolean> => {
@@ -18,13 +19,13 @@ export const useIsJumping = (
     const stop = () => {
       isJumping.current = false
     }
-    if (isSmooth && openId !== null) {
+    if (isSmooth && jump !== null) {
       const timer = setTimeout(stop, SMOOTH_SCROLL_MAX_MS)
       return () => clearTimeout(timer)
     }
     const frame = requestAnimationFrame(stop)
     return () => cancelAnimationFrame(frame)
-  }, [openId, isSmooth, look])
+  }, [jump, isSmooth, look])
 
   return isJumping
 }

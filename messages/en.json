@@ -78,7 +78,8 @@
     "density": {
       "compact": "Compact list",
       "cozy": "Cozy list",
-      "detailed": "Detailed list"
+      "detailed": "Detailed list",
+      "expanded": "Expanded list"
     },
     "readAllDone": "{count, plural, one {# article} other {# articles}} marked as read",
     "newArticles": "{count, plural, one {# new article} other {# new articles}}",

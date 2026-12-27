@@ -9,7 +9,7 @@ import { getsNewArticles } from '@/utils/articleQuery'
 const ArticleToolbar = ({
   query,
   header,
-  openId,
+  jump,
   isSmooth,
   density,
   onChangeDensity,
@@ -19,7 +19,7 @@ const ArticleToolbar = ({
   onReload,
 }: ArticleToolbarProps) => {
   const t = useTranslations('articles')
-  const { ref, isHidden } = useRevealOnScroll(openId, isSmooth)
+  const { ref, isHidden } = useRevealOnScroll(jump, isSmooth, density)
 
   return (
     <Box

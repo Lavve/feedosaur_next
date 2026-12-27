@@ -51,6 +51,8 @@ const ArticleRow = ({
     isRead,
     isSaved,
   } = article
+  const isExpanded = density === 'expanded'
+  const isFull = isOpen || isExpanded
   const isLine = density === 'compact' && !isOpen
   const isDetailed = density === 'detailed' && !isOpen
 
@@ -66,7 +68,7 @@ const ArticleRow = ({
         transition: theme => theme.transitions.create('background-color'),
         '@media (hover: hover)': {
           '&:hover': {
-            backgroundColor: isOpen
+            backgroundColor: isFull
               ? undefined
               : 'color-mix(in srgb, var(--mui-palette-primary-main) 6%, transparent)',
           },
@@ -76,7 +78,7 @@ const ArticleRow = ({
       <SwipeArea {...swipeSides}>
         <ButtonBase
           onClick={() => onToggle(article)}
-          aria-expanded={isOpen}
+          aria-expanded={isExpanded ? undefined : isOpen}
           sx={{
             width: '100%',
             display: 'flex',
@@ -86,7 +88,7 @@ const ArticleRow = ({
             textAlign: 'left',
           }}
         >
-          {imageUrl && !isOpen && !isLine && (
+          {imageUrl && !isFull && !isLine && (
             <ArticleImage src={imageUrl} isLarge={isDetailed} />
           )}
           {isLine ? (
@@ -105,8 +107,8 @@ const ArticleRow = ({
                   component='h2'
                   color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
                   sx={{
-                    fontWeight: isRead && !isOpen ? 400 : 600,
-                    fontSize: isOpen ? '1.375rem' : '1.125rem',
+                    fontWeight: isRead && !isFull ? 400 : 600,
+                    fontSize: isFull ? '1.375rem' : '1.125rem',
                     lineHeight: 1.3,
                     overflowWrap: 'anywhere',
                   }}
@@ -157,7 +159,7 @@ const ArticleRow = ({
                     separator=' · '
                   />
                 </span>
-                {isOpen && author && (
+                {isFull && author && (
                   <Box
                     component='span'
                     sx={{
@@ -194,7 +196,7 @@ const ArticleRow = ({
           )}
         </ButtonBase>
       </SwipeArea>
-      {isOpen && (
+      {isFull && (
         <ArticleBody
           article={article}
           content={content}

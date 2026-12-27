@@ -1,36 +1,29 @@
 import { type RefObject, useEffect, useRef } from 'react'
 import { useIsJumping } from '@/hooks/articles/useIsJumping'
-import type { Article } from '@/types/articles'
+import type { Article, ArticleJump } from '@/types/articles'
 import type { ListDensity } from '@/types/userSettings'
-import { countPassed } from '@/utils/countPassed'
+import { countPassedRows } from '@/utils/articleRows'
 
 type Options = {
   isOn: boolean
   listRef: RefObject<HTMLElement | null>
   articles: Article[]
-  openId: number | null
+  jump: ArticleJump | null
   isSmooth: boolean
   density: ListDensity
   onRead: (articles: Article[]) => void
 }
 
-const countPassedRows = (list: HTMLElement, page: HTMLElement) =>
-  countPassed(
-    list.children.length,
-    index => list.children[index].getBoundingClientRect().bottom,
-    page.getBoundingClientRect().top
-  )
-
 export const useReadOnScroll = ({
   isOn,
   listRef,
   articles,
-  openId,
+  jump,
   isSmooth,
   density,
   onRead,
 }: Options) => {
-  const isJumping = useIsJumping(openId, isSmooth, density)
+  const isJumping = useIsJumping(jump, isSmooth, density)
   const passed = useRef(0)
   /** An article that the user marks as unread again is left alone. */
   const readIds = useRef(new Set<number>())
@@ -79,5 +72,5 @@ export const useReadOnScroll = ({
     if (list && page) {
       passed.current = countPassedRows(list, page)
     }
-  }, [listRef, openId, density])
+  }, [listRef, jump, density])
 }

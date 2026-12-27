@@ -1,33 +1,63 @@
 import { useCallback, useState } from 'react'
+import { useCurrentOnScroll } from '@/hooks/articles/useCurrentOnScroll'
+import { useIsJumping } from '@/hooks/articles/useIsJumping'
+import { useKeepPlace } from '@/hooks/articles/useKeepPlace'
 import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
-import type { Article } from '@/types/articles'
+import type { Article, ArticleJump } from '@/types/articles'
+import type { ListDensity } from '@/types/userSettings'
 
-export const useOpenArticle = (
-  articles: Article[],
-  markRead: (article: Article) => void,
+type Options = {
+  articles: Article[]
+  markRead: (article: Article) => void
   isSmooth: boolean
-) => {
+  density: ListDensity
+  changeDensity: (density: ListDensity) => void
+}
+
+export const useOpenArticle = ({
+  articles,
+  markRead,
+  isSmooth,
+  density,
+  changeDensity,
+}: Options) => {
+  const isExpanded = density === 'expanded'
   const [openId, setOpenId] = useState<number | null>(null)
-  const { listRef, rememberPlace } = useScrollToOpen(openId, isSmooth)
+  const [jump, setJump] = useState<ArticleJump | null>(null)
+  const { listRef, rememberPlace } = useScrollToOpen(jump, isSmooth)
+  const rememberTop = useKeepPlace(listRef, density)
+  const isJumping = useIsJumping(jump, isSmooth, density)
+  useCurrentOnScroll({
+    isOn: isExpanded,
+    listRef,
+    isJumping,
+    onChange: setOpenId,
+  })
 
   const open = useCallback(
     (article: Article) => {
       rememberPlace(article.id)
       setOpenId(article.id)
+      setJump({ id: article.id })
       markRead(article)
     },
     [markRead, rememberPlace]
   )
 
+  const close = useCallback(() => {
+    setOpenId(null)
+    setJump(null)
+  }, [])
+
   const toggle = useCallback(
     (article: Article) => {
-      if (article.id === openId) {
-        setOpenId(null)
+      if (article.id === openId && !isExpanded) {
+        close()
       } else {
         open(article)
       }
     },
-    [openId, open]
+    [openId, isExpanded, open, close]
   )
 
   const move = useCallback(
@@ -41,11 +71,21 @@ export const useOpenArticle = (
     [articles, openId, open]
   )
 
+  const switchDensity = (next: ListDensity) => {
+    rememberTop()
+    if (isExpanded || next === 'expanded') {
+      close()
+    }
+    changeDensity(next)
+  }
+
   return {
     listRef,
     openId,
+    jump,
     openArticle: articles.find(({ id }) => id === openId),
     toggle,
     move,
+    switchDensity,
   }
 }

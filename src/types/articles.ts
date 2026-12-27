@@ -30,6 +30,9 @@ export type Article = {
   pluginData: Record<string, JsonValue>
 }
 
+/** A new object every time, so that going to the same article again counts. */
+export type ArticleJump = Pick<Article, 'id'>
+
 export type ArticlePage = {
   articles: Article[]
   endCursor: string | null
