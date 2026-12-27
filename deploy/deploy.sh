@@ -40,7 +40,7 @@ restart_and_check() {
   echo "==> Restarting"
   systemctl restart "${SERVICES[@]}"
   if is_healthy; then
-    echo "✔ Feedosaur is running"
+    echo "✔ Feedosaur $(node -p "require('$RELEASE_DIR/package.json').version") is running"
     return
   fi
   echo "✖ Feedosaur did not start. See why:" >&2
