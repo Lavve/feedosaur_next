@@ -19,6 +19,7 @@ import { getCleanupSettings } from '@/lib/db/cleanup'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { countUsers } from '@/lib/db/users'
+import { getVersionText } from '@/lib/updates/getVersionText'
 import type { ChildrenProps } from '@/types/components'
 import type { SettingsGroup } from '@/types/settingsNav'
 
@@ -90,7 +91,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
         label: tUpdates('title'),
         text: newVersion
           ? tUpdates('newVersion', { version: newVersion })
-          : tUpdates('installed', { version: APP_VERSION }),
+          : await getVersionText(),
         icon: <SystemUpdateAlt />,
         hasDot: newVersion !== null,
       },

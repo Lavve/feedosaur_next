@@ -484,6 +484,11 @@ export type LanguageSettingProps = {
   onChange: (language: UserSettings['language']) => void
 }
 
+export type UpdateCheckProps = {
+  text: string
+  waitMs: number
+}
+
 export type UpdateSettingsProps = {
   settings: UpdateSettings
 }

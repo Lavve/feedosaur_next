@@ -1,5 +1,10 @@
 import { badRequest, forbidden, readJson, withUser } from '@/lib/api/withUser'
-import { saveUpdateSettings } from '@/lib/db/appUpdates'
+import {
+  getAvailableUpdate,
+  getUpdateCheckWait,
+  saveUpdateSettings,
+} from '@/lib/db/appUpdates'
+import { checkForAppUpdate } from '@/lib/updates/checkForAppUpdate'
 
 export const PATCH = withUser(async (request, user) => {
   if (user.role !== 'admin') {
@@ -11,4 +16,14 @@ export const PATCH = withUser(async (request, user) => {
   }
   saveUpdateSettings({ isAutomatic })
   return new Response(null, { status: 204 })
+})
+
+export const POST = withUser(async (_request, user) => {
+  if (user.role !== 'admin') {
+    return forbidden()
+  }
+  if (getUpdateCheckWait() === 0 && !(await checkForAppUpdate())) {
+    return Response.json({ error: 'No answer from GitHub' }, { status: 502 })
+  }
+  return Response.json({ hasUpdate: getAvailableUpdate() !== null })
 })

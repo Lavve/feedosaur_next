@@ -1,27 +1,42 @@
 import { Box, Link, Typography } from '@mui/material'
-import { getTranslations } from 'next-intl/server'
+import { getFormatter, getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import UpdateCheck from '@/components/settings/UpdateCheck'
 import UpdateSettings from '@/components/settings/UpdateSettings'
 import { RELEASES_URL, UPDATE_GUIDE_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { SET_UP_UPDATES_COMMAND } from '@/constants/updates'
-import { APP_VERSION } from '@/constants/version'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
 import {
   getAvailableUpdate,
+  getLatestVersion,
+  getUpdateCheckWait,
   getUpdateSettings,
   getUpdateSupport,
 } from '@/lib/db/appUpdates'
+import { getVersionText } from '@/lib/updates/getVersionText'
 
 export const generateMetadata = createPageTitle('updates.title')
 
 const UpdatesPage = async () => {
   await requireAdmin()
   const t = await getTranslations('updates')
+  const format = await getFormatter()
   const newVersion = getAvailableUpdate()
   const support = getUpdateSupport()
+  const latest = getLatestVersion()
+  const getCheckText = () => {
+    if (!latest) {
+      return t('neverChecked')
+    }
+    return latest.hasFailed
+      ? t('checkFailed')
+      : t('checked', {
+          time: format.relativeTime(latest.checkedAt, new Date()),
+        })
+  }
 
   return (
     <PageContent>
@@ -33,7 +48,7 @@ const UpdatesPage = async () => {
         underline='hover'
         sx={{ alignSelf: 'flex-start' }}
       >
-        {t('installed', { version: APP_VERSION })}
+        {await getVersionText()}
       </Link>
       {newVersion && (
         <Typography>
@@ -51,6 +66,7 @@ const UpdatesPage = async () => {
           })}
         </Typography>
       )}
+      <UpdateCheck text={getCheckText()} waitMs={getUpdateCheckWait()} />
       {support === 'ready' && <UpdateSettings settings={getUpdateSettings()} />}
       {support === 'notSetUp' && (
         <>

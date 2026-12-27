@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs'
+import { DAY_MS } from '@/constants/time'
 import {
   SERVICE_FILE,
   UPDATE_CHECK_INTERVAL_MS,
+  UPDATE_CHECK_PAUSE_MS,
   UPDATE_TIMER_FILE,
 } from '@/constants/updates'
 import { APP_VERSION } from '@/constants/version'
@@ -9,27 +11,49 @@ import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import type { UpdateSettings } from '@/types/updates'
 import { isNewerVersion } from '@/utils/isNewerVersion'
 
-type LatestVersion = { version: string | null; checkedAt: number }
+type LatestVersion = {
+  version: string | null
+  checkedAt: number
+  hasFailed?: boolean
+}
 
 const KEY = 'app.latestVersion'
 /** Also read by deploy/auto-update.sh. */
 const SETTINGS_KEY = 'app.updates'
 
-const getLatestVersion = () => getAppSetting<LatestVersion>(KEY)
+export const getLatestVersion = () => getAppSetting<LatestVersion>(KEY)
 
 export const isUpdateCheckDue = () =>
   Date.now() - (getLatestVersion()?.checkedAt ?? 0) >= UPDATE_CHECK_INTERVAL_MS
+
+export const getUpdateCheckWait = () => {
+  const latest = getLatestVersion()
+  return latest && !latest.hasFailed
+    ? Math.max(0, latest.checkedAt + UPDATE_CHECK_PAUSE_MS - Date.now())
+    : 0
+}
 
 export const saveUpdateCheck = (version: string | null) => {
   setAppSetting(KEY, {
     version: version ?? getLatestVersion()?.version ?? null,
     checkedAt: Date.now(),
+    hasFailed: version === null,
   } satisfies LatestVersion)
 }
 
 export const getAvailableUpdate = () => {
   const version = getLatestVersion()?.version
   return version && isNewerVersion(version, APP_VERSION) ? version : null
+}
+
+export const isKnownToBeLatest = () => {
+  const latest = getLatestVersion()
+  return (
+    latest !== undefined &&
+    !latest.hasFailed &&
+    Date.now() - latest.checkedAt < DAY_MS &&
+    getAvailableUpdate() === null
+  )
 }
 
 export const getUpdateSupport = () => {
