@@ -9,6 +9,7 @@ import type { FeedButtonProps } from '@/types/components'
 const RefetchFeedButton = ({ id, title }: FeedButtonProps) => {
   const t = useTranslations('feeds')
   const { refetch, isPending } = useRefetchFeed({ id, title })
+
   return (
     <Tooltip title={t('refetch')}>
       <span>

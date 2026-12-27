@@ -11,6 +11,7 @@ const PluginRow = ({ plugin }: PluginRowProps) => {
   const nameId = useId()
   const { isEnabled, settings, setEnabled, changeSetting } =
     usePluginSettings(plugin)
+
   return (
     <ListItem divider disableGutters sx={{ display: 'block', py: 2 }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>

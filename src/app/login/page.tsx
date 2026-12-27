@@ -18,6 +18,7 @@ const LoginPage = async () => {
     redirect(ROUTES.setup)
   }
   const t = await getTranslations('app')
+
   return (
     <AuthCard title={APP_NAME} description={t('tagline')}>
       <LoginForm />

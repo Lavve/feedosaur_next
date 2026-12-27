@@ -5,7 +5,6 @@ import ArticleListMenu from '@/components/articles/ArticleListMenu'
 import type { ArticleToolbarProps } from '@/types/components'
 import { getsNewArticles } from '@/utils/articleQuery'
 
-/** Scrolls away with the list, so that an open article gets all the space. */
 const ArticleToolbar = ({
   query,
   header,
@@ -15,6 +14,7 @@ const ArticleToolbar = ({
   onReload,
 }: ArticleToolbarProps) => {
   const t = useTranslations('articles')
+
   return (
     <Box
       sx={{
@@ -31,7 +31,6 @@ const ArticleToolbar = ({
     >
       <Box
         sx={{
-          // A feed has a name, a site and buttons of its own
           flex: { xs: query.subscriptionId ? '1 0 100%' : 1, sm: 1 },
           minWidth: 0,
         }}

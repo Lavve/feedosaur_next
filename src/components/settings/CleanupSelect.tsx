@@ -11,6 +11,7 @@ const CleanupSelect = ({
   onChange,
 }: CleanupSelectProps) => {
   const t = useTranslations('settings')
+
   return (
     <TextField
       select

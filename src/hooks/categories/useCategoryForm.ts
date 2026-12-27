@@ -3,7 +3,6 @@ import { submitCategory } from '@/app/(app)/categories/actions'
 import type { CategoryDraft, CategoryFeed } from '@/types/categories'
 import type { CategoryFormProps } from '@/types/components'
 
-/** The order in which feeds were chosen does not matter. */
 const toComparable = (draft: CategoryDraft) =>
   JSON.stringify({
     ...draft,
@@ -32,7 +31,6 @@ export const useCategoryForm = ({
     willMerge: categories.some(
       category => category.id !== id && category.name.toLowerCase() === name
     ),
-    // Leaves the page when it works
     save: () =>
       startTransition(async () => {
         const result = await submitCategory(id, draft)

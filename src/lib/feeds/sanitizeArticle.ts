@@ -12,7 +12,6 @@ const keep = (attributes: Record<string, string | null | undefined>) =>
     Object.entries(attributes).filter(([, value]) => value)
   ) as Attributes
 
-/** Sites that load images with a script keep the address in another place. */
 const getImageUrl = (attributes: Attributes, baseUrl: string) => {
   const srcset = attributes['data-srcset'] ?? attributes.srcset
   const candidates = [
@@ -31,14 +30,12 @@ const getImageUrl = (attributes: Attributes, baseUrl: string) => {
   return null
 }
 
-/** The address may be in a tag inside the player. The first one is enough. */
 const moveSourceToPlayer = (html: string) =>
   html.replace(
     /<(video|audio)\b((?:(?!\ssrc=)[^>])*)>\s*<source\b[^>]*?\ssrc=(["'])(.*?)\3/gi,
     '<$1 src=$3$4$3$2><source'
   )
 
-/** Removes scripts, styles and trackers, and makes every address complete. */
 export const sanitizeArticle = (html: string, baseUrl: string) =>
   sanitizeHtml(moveSourceToPlayer(html), {
     allowedTags: [

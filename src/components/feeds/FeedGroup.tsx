@@ -10,10 +10,10 @@ import { toQueryString } from '@/utils/articleQuery'
 const FeedGroup = ({ group, title, now }: FeedGroupProps) => {
   const t = useTranslations('categories')
   const { category, color, icon, subscriptions } = group
+
   return (
     <section>
       {title && (
-        // The button is in line with the ones of the feeds below
         <Box sx={{ display: 'flex', alignItems: 'center', pr: 0.5 }}>
           <Typography
             component='h2'

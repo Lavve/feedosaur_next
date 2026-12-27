@@ -1,7 +1,6 @@
 import { WORKER_MISSING_AFTER_MS } from '@/constants/feeds'
 import { getDb } from '@/lib/db/client'
 
-/** The app can warn when the worker has not been heard from for a while. */
 export const WORKER_HEARTBEAT_KEY = 'worker.lastSeenAt'
 
 export const setAppSetting = (key: string, value: unknown) => {
@@ -14,7 +13,6 @@ export const setAppSetting = (key: string, value: unknown) => {
     .run(key, JSON.stringify(value), Date.now())
 }
 
-/** Undefined when it has never been changed. The default lives in the code. */
 export const getAppSetting = <T>(key: string): T | undefined => {
   const row = getDb()
     .prepare('SELECT value FROM app_settings WHERE key = ?')

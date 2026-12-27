@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl'
 import { useNumberField } from '@/hooks/settings/useNumberField'
 import type { NumberSettingProps } from '@/types/components'
 
-/** Saved when the user leaves the field or presses Enter. */
 const NumberSetting = ({ label, min, max, ...props }: NumberSettingProps) => {
   const t = useTranslations('settings')
   const { text, hasError, handleChange, handleKeyDown, save } = useNumberField({
@@ -11,6 +10,7 @@ const NumberSetting = ({ label, min, max, ...props }: NumberSettingProps) => {
     max,
     ...props,
   })
+
   return (
     <TextField
       label={label}

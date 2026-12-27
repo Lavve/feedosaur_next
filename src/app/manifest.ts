@@ -4,7 +4,6 @@ import { APP_NAME } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { DARK_COLORS } from '@/constants/theme'
 
-/** Lets the app be installed, and shows it when the user shares a site. */
 const manifest = async (): Promise<MetadataRoute.Manifest> => {
   const t = await getTranslations('app')
   return {

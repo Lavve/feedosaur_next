@@ -15,13 +15,11 @@ import { getDeviceName } from '@/utils/deviceName'
 
 const getToken = async () => (await cookies()).get(SESSION_COOKIE)?.value
 
-/** Returns null when nobody is signed in. Use it in actions and API routes. */
 export const getCurrentUser = cache(async () => {
   const token = await getToken()
   return token ? getSessionUser(token) : null
 })
 
-/** For pages: sends visitors to sign-in, or to setup on a new installation. */
 export const requireUser = async () => {
   const user = await getCurrentUser()
   if (!user) {
@@ -30,7 +28,6 @@ export const requireUser = async () => {
   return user
 }
 
-/** For pages that only administrators may see. */
 export const requireAdmin = async () => {
   const user = await requireUser()
   if (user.role !== 'admin') {

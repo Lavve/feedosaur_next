@@ -11,10 +11,6 @@ const FEED_TYPES = [
 const FEED_ADDRESS = /(?:^|[/.?&=_-])(?:rss|atom|rdf|feeds?)(?:[/.?&=_-]|$)/i
 const FEED_TEXT = /\b(?:rss|atom)\b/i
 
-/**
- * declared: the links that a page gives to its own feeds, for programs.
- * visible: links for people that look like they lead to a feed.
- */
 export const findFeedLinks = (html: string, pageUrl: string) => {
   const declared = new Set<string>()
   const visible = new Set<string>()
@@ -31,7 +27,6 @@ export const findFeedLinks = (html: string, pageUrl: string) => {
       if (name === 'a' && url) {
         link = { url, text: `${title ?? ''} ${label ?? ''}` }
       } else if (link) {
-        // The icon in a link often has the only text
         link.text += ` ${title ?? ''} ${alt ?? ''} ${label ?? ''}`
       }
       const isFeed =

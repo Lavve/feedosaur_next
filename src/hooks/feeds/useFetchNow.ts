@@ -6,10 +6,6 @@ import { fetchFetchStatus, sendFetchNow } from '@/lib/api/client'
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-/**
- * The worker does the fetching, so this asks for it and waits until it is
- * done. Slow sites may take longer; their articles come in later.
- */
 export const useFetchNow = (
   onDone: (isComplete: boolean) => void | Promise<void>
 ) => {

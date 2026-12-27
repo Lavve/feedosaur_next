@@ -29,7 +29,6 @@ const turnOff = (plugin: PluginInfo, id: number, reason: string) => {
   })
 }
 
-/** Returns "stopped" when the plugin has failed too many times. */
 export const createInstalledRunner = (plugin: PluginInfo, id: number) => {
   const code = getInstalledCode(id)
   const { settings } = getPluginState(plugin)
@@ -40,7 +39,6 @@ export const createInstalledRunner = (plugin: PluginInfo, id: number) => {
     if (code === null) {
       return 'stopped'
     }
-    // A slow plugin must not keep the feeds waiting
     await pause()
     try {
       box ??= await openPluginBox(code)
@@ -63,7 +61,6 @@ export const createInstalledRunner = (plugin: PluginInfo, id: number) => {
   }
 }
 
-/** Only looks: an administrator decides when to update. */
 export const checkForUpdates = async (signal: AbortSignal) => {
   for (const { id, repository } of getPluginsToCheck()) {
     if (signal.aborted) {

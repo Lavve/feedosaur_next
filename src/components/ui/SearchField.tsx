@@ -14,6 +14,7 @@ const SearchField = ({
   maxLength,
 }: SearchFieldProps) => {
   const t = useTranslations('common')
+
   return (
     <TextField
       value={value}

@@ -6,6 +6,7 @@ export const generateMetadata = createPageTitle('feeds.importTitle')
 
 const ImportFeedsPage = async () => {
   await requireUser()
+
   return <ImportForm />
 }
 

@@ -14,6 +14,7 @@ const AddFeedPanel = ({
   const t = useTranslations('feeds')
   const { state, formAction, isPending, address, handleAddressChange } =
     useFindFeeds(sharedAddress)
+
   return (
     <Stack spacing={3}>
       <Stack component='form' action={formAction} noValidate spacing={2}>

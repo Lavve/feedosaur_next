@@ -15,6 +15,7 @@ const PluginsPage = async () => {
   await requireAdmin()
   const t = await getTranslations('plugins')
   const plugins = await getManagedPlugins()
+
   return (
     <PageContent>
       <PageHeader title={t('title')} phoneBackHref={ROUTES.settings}>

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-/** Starts well before the end is reached, so that the user need not wait. */
 const MARGIN = '1200px 0px'
 
 export const useLoadMoreOnScroll = (loadMore: () => void) => {

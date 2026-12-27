@@ -6,10 +6,10 @@ import { useTranslations } from 'next-intl'
 import { usePauseFeed } from '@/hooks/feeds/usePauseFeed'
 import type { FeedButtonProps } from '@/types/components'
 
-/** Takes the place of the button that fetches the feed. */
 const ResumeFeedButton = ({ id, title }: FeedButtonProps) => {
   const t = useTranslations('feeds')
   const { setPaused, isPending } = usePauseFeed({ id, title })
+
   return (
     <Tooltip title={t('resume')}>
       <span>

@@ -26,6 +26,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
   }
   const returnTo =
     (await searchParams).from === 'articles' ? 'articles' : 'feeds'
+
   return (
     <PageContent>
       <PageHeader

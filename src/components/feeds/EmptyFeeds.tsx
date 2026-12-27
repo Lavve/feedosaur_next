@@ -5,6 +5,7 @@ import { ROUTES } from '@/constants/routes'
 
 const EmptyFeeds = () => {
   const t = useTranslations('feeds')
+
   return (
     <Stack
       spacing={2}

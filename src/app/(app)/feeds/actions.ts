@@ -48,13 +48,11 @@ const getSignedOutText = async () =>
 const getReason = async (error: unknown) =>
   getFeedErrorText(await getTranslations('feedErrors'), toFeedError(error).code)
 
-/** Also the menu, which shows how many feeds are failing. */
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
 const cleanName = (name: string | null) =>
   name?.trim().slice(0, NAME_MAX_LENGTH) || null
 
-/** The reason is saved and shown in the list, and the worker tries again. */
 const refreshQuietly = (feed: FeedToFetch) =>
   refreshFeed(feed).catch(() => undefined)
 
@@ -196,7 +194,6 @@ export const refetchFeed = async (
   }
 }
 
-/** Accepts the address of a site too, as long as it has only one feed. */
 const findNewAddress = async (address: string) => {
   const feeds = await discoverFeeds(address)
   return feeds.length === 1 ? feeds[0] : null
@@ -273,7 +270,6 @@ export const editFeed = async (
   )
 }
 
-/** Goes to the list of feeds, and returns only when something is wrong. */
 export const removeFeed = async (
   subscriptionId: number
 ): Promise<{ error: string }> => {

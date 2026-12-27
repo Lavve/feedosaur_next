@@ -11,6 +11,7 @@ import type { CategoryRowProps } from '@/types/components'
 
 const CategoryRow = ({ category }: CategoryRowProps) => {
   const t = useTranslations('categories')
+
   return (
     <ListItem divider disablePadding>
       <ListItemButton href={ROUTES.editCategory(category.id)} sx={{ px: 1 }}>

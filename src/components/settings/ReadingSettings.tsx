@@ -11,6 +11,7 @@ import type { ReadingSettingsProps } from '@/types/components'
 const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
+
   return (
     <Stack sx={{ gap: 2 }}>
       <UnreadDaysSetting

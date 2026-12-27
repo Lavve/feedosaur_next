@@ -9,6 +9,7 @@ const ICONS = [null, ...(Object.keys(CATEGORY_ICONS) as CategoryIconName[])]
 
 const IconPicker = ({ value, color, onChange }: IconPickerProps) => {
   const t = useTranslations('categories')
+
   return (
     <div>
       <Typography id='category-icon' sx={{ mb: 1 }}>

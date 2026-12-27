@@ -21,6 +21,7 @@ const CategoryChips = ({ query }: CategoryChipsProps) => {
     color: null,
     icon: null,
   }
+
   return (
     <Box
       component='nav'

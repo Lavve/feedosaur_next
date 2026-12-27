@@ -11,7 +11,6 @@ const removeFrom = (html: string) => {
   return result
 }
 
-/** Every empty block would add space. In code, the empty lines are needed. */
 export const removeEmptyBlocks = (html: string) =>
   html
     .split(/(<pre\b[\s\S]*?<\/pre>)/)

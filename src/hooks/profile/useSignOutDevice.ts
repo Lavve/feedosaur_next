@@ -8,7 +8,6 @@ export const useSignOutDevice = () => {
   const { showError, showSuccess } = useNotify()
   const [isPending, startTransition] = useTransition()
 
-  /** Null signs out all devices except this one. */
   const signOut = useCallback(
     (id: string | null) =>
       startTransition(async () => {

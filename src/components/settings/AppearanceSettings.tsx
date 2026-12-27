@@ -14,6 +14,7 @@ import type { AppearanceSettingsProps } from '@/types/components'
 const AppearanceSettings = (props: AppearanceSettingsProps) => {
   const { appearance, changeAppearance } = useAppearanceSettings()
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
+
   return (
     <Stack sx={{ gap: 2 }}>
       <LanguageSetting

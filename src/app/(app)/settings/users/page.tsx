@@ -14,6 +14,7 @@ export const generateMetadata = createPageTitle('users.title')
 const UsersPage = async () => {
   const admin = await requireAdmin()
   const t = await getTranslations('users')
+
   return (
     <PageContent>
       <PageHeader title={t('title')} phoneBackHref={ROUTES.settings}>

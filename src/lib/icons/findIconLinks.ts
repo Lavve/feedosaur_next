@@ -3,7 +3,6 @@ import { resolveUrl } from '@/utils/urls'
 
 const APPLE_ICON_SIZE = 180
 const LARGEST_WANTED = 192
-/** Shown at 16 pixels, which is 48 on a sharp phone screen. */
 const SMALLEST_WANTED = 32
 
 const getSize = (sizes: string | undefined, isApple: boolean) => {
@@ -16,7 +15,6 @@ const getSize = (sizes: string | undefined, isApple: boolean) => {
   return isApple ? APPLE_ICON_SIZE : null
 }
 
-/** Lower is better: just large enough, then unknown, too large and too small. */
 const getRank = (size: number | null, isSvg: boolean) => {
   if (isSvg) {
     return SMALLEST_WANTED + 1
@@ -30,7 +28,6 @@ const getRank = (size: number | null, isSvg: boolean) => {
   return size <= LARGEST_WANTED ? size : 1000 + size
 }
 
-/** The icons that a page names, the best first. */
 export const findIconLinks = (html: string, pageUrl: string) => {
   const icons = new Map<string, number>()
   let baseUrl = pageUrl

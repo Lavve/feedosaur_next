@@ -7,7 +7,6 @@ import RoleField from '@/components/users/RoleField'
 import { ROUTES } from '@/constants/routes'
 import { useAddUser } from '@/hooks/users/useAddUser'
 
-/** Shows the link instead of the form when the user has been added. */
 const AddUserForm = () => {
   const t = useTranslations('users')
   const tAuth = useTranslations('auth')
@@ -27,6 +26,7 @@ const AddUserForm = () => {
       </Stack>
     )
   }
+
   return (
     <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
       {errors?.form && <Alert severity='error'>{errors.form}</Alert>}

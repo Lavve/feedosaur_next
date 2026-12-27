@@ -7,6 +7,7 @@ import type { InstalledPluginProps } from '@/types/components'
 
 const RemovePlugin = ({ name, installed }: InstalledPluginProps) => {
   const t = useTranslations('plugins')
+
   return (
     <ConfirmButton
       label={t('remove')}

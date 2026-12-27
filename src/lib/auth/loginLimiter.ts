@@ -8,7 +8,6 @@ type Attempts = { count: number; resetAt: number }
 
 const MAX_ENTRIES = 10_000
 
-/** Kept in memory: the app is one process, and a restart may clear it. */
 const store = globalThis as typeof globalThis & {
   feedosaurLoginAttempts?: Map<string, Attempts>
 }

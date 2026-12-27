@@ -1,10 +1,8 @@
 import type { SubscriptionGroup } from '@/types/feeds'
 
-/** "cafe" finds "Café", and "for" finds "För". */
 const simplify = (text: string) =>
   text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
-/** Every word must be in the name of the feed or its category. */
 export const findSubscriptions = (
   groups: SubscriptionGroup[],
   query: string

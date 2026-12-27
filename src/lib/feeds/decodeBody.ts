@@ -6,7 +6,6 @@ const createDecoder = (label: string | undefined) => {
   }
 }
 
-/** The encoding is given by a byte order mark, the header or the XML itself. */
 export const decodeBody = (body: Buffer, contentType: string | null) => {
   const start = body.subarray(0, 200).toString('latin1')
   const bom = [

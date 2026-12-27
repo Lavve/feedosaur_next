@@ -13,10 +13,10 @@ const ChoosePasswordForm = ({ token, email }: ChoosePasswordFormProps) => {
   const { state, formAction, isPending } = useAuthForm(
     choosePassword.bind(null, token)
   )
+
   return (
     <Stack component='form' action={formAction} noValidate spacing={2}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}
-      {/* Shown, since it is what the user signs in with later */}
       <TextField
         name='email'
         label={t('email')}

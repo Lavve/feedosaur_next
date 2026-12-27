@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react'
 
-/** Tells when an image cannot be shown, so that it can be left out. */
 export const useImageFailure = () => {
   const [hasFailed, setHasFailed] = useState(false)
 

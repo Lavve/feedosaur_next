@@ -7,6 +7,7 @@ import type { RemoveFilterProps } from '@/types/components'
 
 const RemoveFilter = ({ id }: RemoveFilterProps) => {
   const t = useTranslations('filters')
+
   return (
     <ConfirmButton
       label={t('delete')}

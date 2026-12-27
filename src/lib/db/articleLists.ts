@@ -66,7 +66,6 @@ const toArticle = (
   pluginData,
 })
 
-/** The part of a query that chooses feeds. Also used by "Mark all read". */
 export const getFeedCondition = ({
   category,
   subscriptionId,
@@ -107,7 +106,6 @@ const createPage = (
   rows: Record<string, SQLOutputValue>[],
   column: string
 ): ArticlePage => {
-  // One more than a page is read, to know if there is a next one
   const page = rows.slice(0, ARTICLES_PER_PAGE)
   const last = page.at(-1)
   const pluginData = getPluginData(page.map(({ id }) => Number(id)))
@@ -120,7 +118,6 @@ const createPage = (
   }
 }
 
-/** Saved articles stay after an unsubscribe, so a subscription is optional. */
 const getSavedPage = (
   userId: number,
   order: ArticleOrder,
@@ -145,7 +142,6 @@ const getSavedPage = (
   return createPage(rows, 'saved_at')
 }
 
-/** Read or not, and also those that are saved from a feed since long gone. */
 const getFoundPage = (
   userId: number,
   { search = '', order }: ArticleQuery,
@@ -227,7 +223,6 @@ const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
   }
 }
 
-/** Leaves out articles that the user has no access to. */
 export const getArticleContents = (
   userId: number,
   ids: number[]
@@ -258,7 +253,6 @@ export const getArticleContents = (
   return Object.fromEntries(rows.map(row => [Number(row.id), toContent(row)]))
 }
 
-/** Unread articles that have come in since the list was loaded. */
 export const getNewArticles = (
   userId: number,
   query: ArticleQuery,

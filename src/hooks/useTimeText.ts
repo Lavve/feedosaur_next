@@ -2,13 +2,11 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl'
 import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/constants/time'
 import { getDateFormat } from '@/utils/dateFormat'
 
-/** Also works in Server Components that are not async. */
 export const useTimeText = () => {
   const t = useTranslations('time')
   const locale = useLocale()
   const format = useFormatter()
 
-  /** Short, for lists: "5 min", "3 h", "2 d" or "4 Dec 2026". */
   const formatAge = (time: number, now: number) => {
     const age = Math.max(0, now - time)
     if (age < MINUTE_MS) {
@@ -25,7 +23,6 @@ export const useTimeText = () => {
       : getDateFormat(locale).format(time)
   }
 
-  /** For example "3 days" or "2 months". */
   const formatDuration = (duration: number) => {
     if (duration < HOUR_MS) {
       return t('lessThanHour')
@@ -44,11 +41,9 @@ export const useTimeText = () => {
       ? t('everyMinutes', { count: minutes })
       : t('everyHours', { count: minutes / 60 })
 
-  /** For example "3 hours ago". */
   const formatTimeSince = (time: number, now: number) =>
     format.relativeTime(time, now)
 
-  /** For example "4 Dec 2026". */
   const formatDate = (time: number) => getDateFormat(locale).format(time)
 
   return {

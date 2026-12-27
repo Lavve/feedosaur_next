@@ -14,6 +14,7 @@ const SHORTCUTS = [
 
 const ShortcutList = () => {
   const t = useTranslations('shortcuts')
+
   return (
     <Table size='small'>
       <TableBody>

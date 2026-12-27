@@ -5,7 +5,6 @@ import type { PlaceFieldProps } from '@/types/components'
 const ALL = 'all'
 const VALUE = /^(category|feed)-(\d+)$/
 
-/** The menu has a color of its own. */
 const SUBHEADER = { backgroundColor: 'transparent' }
 
 const getValue = (categoryId: number | null, subscriptionId: number | null) => {
@@ -15,7 +14,6 @@ const getValue = (categoryId: number | null, subscriptionId: number | null) => {
   return subscriptionId === null ? ALL : `feed-${subscriptionId}`
 }
 
-/** All feeds, a category or one feed. */
 const PlaceField = ({
   places: { categories, feeds },
   subscriptionId,

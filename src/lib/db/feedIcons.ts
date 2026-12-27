@@ -7,17 +7,14 @@ import { API_ROUTES } from '@/constants/routes'
 import { getDb } from '@/lib/db/client'
 import type { FeedToIllustrate } from '@/lib/icons/fetchIcon'
 
-/** For queries that have the feed as f. */
 export const JOIN_ICON =
   'LEFT JOIN feed_icons fic ON fic.feed_id = f.id AND fic.data IS NOT NULL'
 
-/** Expects f.id as feed_id and fic.changed_at as icon_version. */
 export const getIconAddress = (row: Record<string, SQLOutputValue>) =>
   row.icon_version === null
     ? null
     : API_ROUTES.feedIcon(Number(row.feed_id), Number(row.icon_version))
 
-/** Only feeds that work, since their site is known then. */
 export const getFeedsWithoutIcon = (limit: number): FeedToIllustrate[] => {
   const now = Date.now()
   return getDb()
@@ -44,7 +41,6 @@ export const getFeedsWithoutIcon = (limit: number): FeedToIllustrate[] => {
     }))
 }
 
-/** An icon that was found before stays, even if it cannot be found now. */
 export const saveFeedIcon = (
   feedId: number,
   icon: { data: Buffer; type: string } | null
@@ -67,12 +63,10 @@ export const saveFeedIcon = (
     .run({ feedId, data: icon?.data ?? null, type: icon?.type ?? null, now })
 }
 
-/** The feed has moved, so the icon may be another one. */
 export const forgetFeedIcon = (feedId: number) => {
   getDb().prepare('DELETE FROM feed_icons WHERE feed_id = ?').run(feedId)
 }
 
-/** For feeds that the user follows, or has saved articles from. */
 export const getFeedIcon = (userId: number, feedId: number) => {
   const row = getDb()
     .prepare(

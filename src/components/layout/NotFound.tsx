@@ -8,7 +8,6 @@ const NotFound = () => {
 
   return (
     <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', p: 8 }}>
-      {/* It has fallen over */}
       <Logo sx={{ fontSize: 96, opacity: 0.6, transform: 'rotate(100deg)' }} />
       <Typography variant='h6' component='h1'>
         {t('title')}

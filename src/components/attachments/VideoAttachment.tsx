@@ -2,7 +2,6 @@ import { Box } from '@mui/material'
 import AttachmentCaption from '@/components/attachments/AttachmentCaption'
 import type { AttachmentProps } from '@/types/components'
 
-/** Nothing is downloaded until the user presses play. */
 const VideoAttachment = ({ attachment }: AttachmentProps) => (
   <Box sx={{ minWidth: 0 }}>
     <Box

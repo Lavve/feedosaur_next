@@ -5,7 +5,6 @@ import { createArticles } from '@/lib/feeds/pipeline'
 
 const SHOWN_ARTICLES = 5
 
-/** Shows what the worker would save. Returns false when the feed fails. */
 export const checkFeed = async (url: string) => {
   try {
     const result = await fetchFeed(url, { etag: null, lastModified: null })

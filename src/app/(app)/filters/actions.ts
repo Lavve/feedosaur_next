@@ -20,10 +20,8 @@ import { parseFilterDraft } from '@/utils/filterDraft'
 const getSignedOutText = async () =>
   (await getTranslations('common'))('signedOut')
 
-/** Also the numbers in the menu. */
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
-/** Creates a filter when the id is null. Works on existing articles at once. */
 export const saveFilter = async (
   id: number | null,
   input: FilterDraft
@@ -56,7 +54,6 @@ export const saveFilter = async (
   return { count }
 }
 
-/** Goes to the list of filters, and returns only when something is wrong. */
 export const removeFilter = async (id: number): Promise<{ error: string }> => {
   const user = await getCurrentUser()
   if (!user) {

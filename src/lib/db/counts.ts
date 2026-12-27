@@ -13,7 +13,6 @@ const countSaved = (userId: number) => {
   return Number(row?.count)
 }
 
-/** The numbers in the menu and on the categories. */
 export const getCounts = (userId: number): Counts => ({
   categories: getCategoryFilters(userId),
   saved: countSaved(userId),

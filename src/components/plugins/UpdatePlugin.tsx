@@ -9,6 +9,7 @@ const UpdatePlugin = (props: InstalledPluginProps) => {
   const t = useTranslations('plugins')
   const { hasUpdate } = props.installed
   const { check, update, isPending } = useUpdatePlugin(props)
+
   return (
     <Button
       variant={hasUpdate ? 'contained' : 'outlined'}

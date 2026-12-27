@@ -14,7 +14,6 @@ const FeedsHeader = ({ hasFeeds }: FeedsHeaderProps) => {
   const pathname = usePathname()
   const isFeeds = pathname === ROUTES.feeds
   const add = {
-    // Without feeds, the page has a larger button for it
     [ROUTES.feeds]: hasFeeds && {
       href: ROUTES.addFeed,
       label: t('feeds.add'),
@@ -28,6 +27,7 @@ const FeedsHeader = ({ hasFeeds }: FeedsHeaderProps) => {
       label: t('filters.create'),
     },
   }[pathname]
+
   return (
     <PageHeader title={t('feeds.title')}>
       {isFeeds && hasFeeds && <FetchFeeds />}

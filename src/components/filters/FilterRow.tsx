@@ -20,6 +20,7 @@ const FilterRow = ({ filter }: FilterRowProps) => {
   const summary = new Intl.ListFormat(locale, {
     type: filter.match === 'all' ? 'conjunction' : 'disjunction',
   }).format(conditions)
+
   return (
     <ListItem
       divider

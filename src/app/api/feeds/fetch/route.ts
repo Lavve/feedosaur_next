@@ -8,7 +8,6 @@ const getStatus = (userId: number): FetchStatus => ({
   isWorkerRunning: isWorkerRunning(),
 })
 
-/** Asks the worker to fetch all of the user's feeds now. */
 export const POST = withUser((_request, user) => {
   requestFetch(user.id)
   return Response.json(getStatus(user.id))

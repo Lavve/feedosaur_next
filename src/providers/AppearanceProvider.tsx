@@ -31,6 +31,7 @@ const AppearanceProvider = ({
     [primaryColor, font]
   )
   const value = useMemo(() => ({ appearance, setAppearance }), [appearance])
+
   return (
     <AppearanceContext value={value}>
       {/* The account remembers the mode, so the browser should not */}

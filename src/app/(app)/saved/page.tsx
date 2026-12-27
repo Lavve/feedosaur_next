@@ -20,6 +20,7 @@ const SavedPage = async () => {
     order: settings.articleOrder,
   }
   const loadedAt = Date.now()
+
   return (
     <ArticleList
       key={loadedAt}

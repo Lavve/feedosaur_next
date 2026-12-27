@@ -40,14 +40,12 @@ export type Plugin = {
   articleData?: {
     /** Raise it when the result changes, and all articles are done again. */
     version: number
-    /** Runs once for every article. Null = nothing to show. */
     create: (article: PluginArticle) => JsonValue
   }
 }
 
 export type PluginId = (typeof PLUGINS)[number]['id']
 
-/** plugin.json in the repository of a plugin. */
 export type PluginManifest = {
   name: string
   description: string
@@ -74,9 +72,7 @@ export type PluginSearchState = {
   preview?: PluginPreview
 }
 
-/** What the app needs to know about a plugin, wherever it comes from. */
 export type PluginInfo = Pick<Plugin, 'id' | 'settings'> & {
-  /** Null = does nothing with articles. */
   dataVersion: number | null
 }
 
@@ -90,13 +86,11 @@ export type InstalledPluginInfo = Pick<
 
 export type PluginComponentProps = {
   article: Article
-  /** From articleData.create(). Never null. */
   data: JsonValue
   settings: PluginSettings
 }
 
 export type PluginComponents = {
-  /** After the feed and the age, below the title. */
   articleMeta?: ComponentType<PluginComponentProps>
 }
 
@@ -114,6 +108,5 @@ export type ManagedPlugin = PluginState & {
   name: string
   description: string
   fields: (PluginNumberSetting & { key: string; label: string })[]
-  /** Null = in src/plugins/. */
   installed: InstalledPluginInfo | null
 }

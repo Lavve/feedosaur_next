@@ -33,7 +33,6 @@ const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
   })
 }
 
-/** Fetches one feed and saves the result. Throws a FeedError after saving it. */
 export const refreshFeed = async (feed: FeedToFetch) => {
   try {
     return await fetchAndSave(feed)

@@ -2,7 +2,6 @@ import { Box } from '@mui/material'
 import AttachmentCaption from '@/components/attachments/AttachmentCaption'
 import type { AttachmentProps } from '@/types/components'
 
-/** Nothing is downloaded until the user presses play. */
 const AudioAttachment = ({ attachment }: AttachmentProps) => (
   <div>
     <AttachmentCaption attachment={attachment} />

@@ -11,6 +11,7 @@ export const generateMetadata = createPageTitle('plugins.addTitle')
 const AddPluginPage = async () => {
   await requireAdmin()
   const t = await getTranslations('plugins')
+
   return (
     <PageContent>
       <PageHeader title={t('addTitle')} backHref={ROUTES.plugins} />

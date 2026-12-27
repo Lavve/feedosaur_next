@@ -6,10 +6,10 @@ import DeviceRow from '@/components/profile/DeviceRow'
 import { useSignOutDevice } from '@/hooks/profile/useSignOutDevice'
 import type { DeviceListProps } from '@/types/components'
 
-/** Where the user is signed in. */
 const DeviceList = ({ devices, now }: DeviceListProps) => {
   const t = useTranslations('profile')
   const { signOut, isPending } = useSignOutDevice()
+
   return (
     <Box component='section'>
       <Typography component='h2' variant='h6'>

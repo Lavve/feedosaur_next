@@ -26,7 +26,6 @@ const getColumns = ({ conditions }: Pick<FilterDraft, 'conditions'>) =>
       : 'NULL AS content_html'
   }`
 
-/** The user's articles that the filter could match, the newest first. */
 const readArticles = (userId: number, draft: FilterDraft) =>
   getDb()
     .prepare(
@@ -100,7 +99,7 @@ const addMatch = (
   }
 }
 
-/** Goes through all of the user's articles. Must run in a transaction. */
+/** Must run in a transaction. */
 export const applyFilter = (filter: StoredFilter) => {
   const db = getDb()
   const now = Date.now()
@@ -153,13 +152,12 @@ const getActiveFilters = (feedId: number, userId: number | null) =>
       action: row.action as FilterAction,
     }))
 
-/** For articles that are new or have changed. Must run in a transaction. */
+/** Must run in a transaction. */
 export const filterArticles = (feedId: number, articleIds: number[]) => {
   const filters = articleIds.length > 0 ? getActiveFilters(feedId, null) : []
   runFilters(filters, articleIds)
 }
 
-/** For a feed that has left the category that some filters are for. */
 export const forgetCategoryMatches = (
   feedId: number,
   userId: number,
@@ -178,7 +176,6 @@ export const forgetCategoryMatches = (
     .run({ userId, feedId, newCategoryId })
 }
 
-/** For a feed that is new to the user, or that has changed category. */
 export const filterFeedForUser = (feedId: number, userId: number) => {
   const filters = getActiveFilters(feedId, userId)
   if (filters.length === 0) {

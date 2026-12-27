@@ -9,6 +9,7 @@ import { useSearchArticles } from '@/hooks/articles/useSearchArticles'
 const ArticleSearchField = () => {
   const t = useTranslations('search')
   const { isSearching, ...field } = useSearchArticles()
+
   return (
     <Box
       component='search'

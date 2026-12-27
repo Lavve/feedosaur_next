@@ -18,10 +18,6 @@ import { countUsers } from '@/lib/db/users'
 import type { ChildrenProps } from '@/types/components'
 import type { SettingsGroup } from '@/types/settingsNav'
 
-/**
- * On a phone, the list is a page of its own. On a wide screen, it stays to the
- * left of every settings page.
- */
 const SettingsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
   const t = await getTranslations('settings')

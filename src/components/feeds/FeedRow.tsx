@@ -35,6 +35,7 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
       t('quietFor', { duration: formatDuration(now - (lastArticleAt ?? now)) }),
     ok: () => (unreadCount > 0 ? t('unreadCount', { count: unreadCount }) : ''),
   }
+
   return (
     <ListItem
       divider

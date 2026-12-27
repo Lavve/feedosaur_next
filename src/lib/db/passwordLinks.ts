@@ -3,7 +3,6 @@ import { createToken, hashToken } from '@/lib/auth/token'
 import { getDb } from '@/lib/db/client'
 import type { User } from '@/types/auth'
 
-/** Returns the token for the link. An earlier link stops working. */
 export const createPasswordLink = (userId: number) => {
   const token = createToken()
   getDb()
@@ -32,7 +31,7 @@ export const getPasswordLinkUser = (
     : null
 }
 
-/** Must run in a transaction. Returns null when the link no longer works. */
+/** Must run in a transaction. */
 export const takePasswordLink = (token: string) => {
   const user = getPasswordLinkUser(token)
   if (user) {

@@ -97,7 +97,6 @@ export const changePassword = async (
   return {}
 }
 
-/** Without an id, every device except this one. */
 export const signOutDevice = async (
   id: string | null
 ): Promise<{ error?: string }> => {

@@ -4,7 +4,6 @@ import path from 'node:path'
 import { afterEach, beforeEach, vi } from 'vitest'
 import { closeDb } from '@/lib/db/client'
 
-/** Every test gets an empty database, with all migrations. */
 export const startWithEmptyDatabase = () => {
   let folder = ''
 

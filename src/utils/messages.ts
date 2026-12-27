@@ -2,7 +2,6 @@ import { APP_NAME } from '@/constants/app'
 
 export type Messages = { [key: string]: string | Messages }
 
-/** In one place, so that a text can use {appName} without being given it. */
 export const addAppName = (messages: Messages): Messages =>
   Object.fromEntries(
     Object.entries(messages).map(([key, text]) => [
@@ -13,7 +12,6 @@ export const addAppName = (messages: Messages): Messages =>
     ])
   )
 
-/** Fills in texts that have not been translated yet. */
 export const mergeMessages = (
   english: Messages,
   translated: Messages

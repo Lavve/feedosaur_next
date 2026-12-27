@@ -29,7 +29,6 @@ type TitleKey =
   | 'users.newTitle'
   | 'users.editTitle'
 
-/** Use as: export const generateMetadata = createPageTitle('feeds.title') */
 export const createPageTitle =
   (key: TitleKey) => async (): Promise<Metadata> => {
     const t = await getTranslations()

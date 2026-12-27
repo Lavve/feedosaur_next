@@ -10,6 +10,7 @@ const LoginForm = () => {
   const t = useTranslations('auth')
   const { state, formAction, isPending, values, handleChange } =
     useAuthForm(signIn)
+
   return (
     <Stack component='form' action={formAction} noValidate spacing={2}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}

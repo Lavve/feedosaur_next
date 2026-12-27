@@ -12,6 +12,7 @@ export const generateMetadata = createPageTitle('settings.reading')
 const ReadingSettingsPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('settings')
+
   return (
     <PageContent>
       <PageHeader title={t('reading')} phoneBackHref={ROUTES.settings} />

@@ -8,6 +8,7 @@ const InstallPlugin = ({ preview }: InstallPluginProps) => {
   const t = useTranslations('plugins')
   const { repository, manifest } = preview
   const { install, isPending } = useInstallPlugin(preview)
+
   return (
     <Paper
       variant='outlined'

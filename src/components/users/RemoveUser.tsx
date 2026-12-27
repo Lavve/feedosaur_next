@@ -7,6 +7,7 @@ import type { ManagedUserProps } from '@/types/components'
 
 const RemoveUser = ({ user }: ManagedUserProps) => {
   const t = useTranslations('users')
+
   return (
     <ConfirmButton
       label={t('delete')}

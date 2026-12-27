@@ -1,6 +1,5 @@
 import { SvgIcon, type SvgIconProps } from '@mui/material'
 
-/** The mascot: the RSS symbol with a dinosaur as its outer arc. */
 const Logo = (props: SvgIconProps) => (
   <SvgIcon viewBox='0 -2 64 64' color='primary' {...props}>
     <circle cx='11' cy='51' r='7' />

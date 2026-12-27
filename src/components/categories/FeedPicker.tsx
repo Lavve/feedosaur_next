@@ -17,6 +17,7 @@ const FeedPicker = ({
   onToggle,
 }: FeedPickerProps) => {
   const t = useTranslations('categories')
+
   return (
     <div>
       <Typography>{t('feeds')}</Typography>

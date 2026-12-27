@@ -31,7 +31,6 @@ const sendJson = (method: 'PATCH' | 'POST', url: string, body: unknown) =>
     method,
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
-    // Finishes even if the user leaves the page
     keepalive: true,
   })
 

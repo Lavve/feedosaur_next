@@ -11,7 +11,6 @@ import { SEARCH_DELAY_MS } from '@/constants/articles'
 import { ROUTES } from '@/constants/routes'
 import { isCtrlShortcut } from '@/utils/isCtrlShortcut'
 
-/** Searches when the user has stopped typing, or at once with Enter. */
 export const useSearchArticles = () => {
   const router = useRouter()
   const initialValue = useSearchParams().get('q') ?? ''
@@ -22,7 +21,6 @@ export const useSearchArticles = () => {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => {
-    // Someone who comes back to a search wants to see the articles
     if (!window.location.search) {
       inputRef.current?.focus()
     }
@@ -69,7 +67,6 @@ export const useSearchArticles = () => {
     }
     if (event.key === 'Enter') {
       search(value)
-      // Hides the keyboard of a phone, and lets J and K step between articles
       inputRef.current?.blur()
     }
   }

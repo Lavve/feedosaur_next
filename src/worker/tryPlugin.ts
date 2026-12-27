@@ -8,7 +8,6 @@ import { openPluginBox } from '@/worker/pluginBox'
 
 const SHOWN_ARTICLES = 10
 
-/** For those who make plugins. Runs one on a feed without saving anything. */
 export const tryPlugin = async (folder: string, url: string) => {
   try {
     const read = (file: string) => readFile(path.join(folder, file), 'utf8')

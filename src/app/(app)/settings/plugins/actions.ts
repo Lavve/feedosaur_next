@@ -49,7 +49,6 @@ const getReason = async (error: unknown) => {
   throw error
 }
 
-/** Returns the reason when there is no plugin to change. */
 const getInstalled = async (
   id: number
 ): Promise<

@@ -1,6 +1,5 @@
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/i18n/locales'
 
-/** Reads for example "sv-SE,sv;q=0.9,en;q=0.8", the most wanted first. */
 export const matchLocale = (acceptLanguage: string): Locale => {
   const wanted = acceptLanguage
     .split(',')

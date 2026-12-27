@@ -10,6 +10,7 @@ const FetchFeeds = () => {
   const t = useTranslations('feeds')
   const router = useRouter()
   const { fetchNow, isFetching } = useFetchNow(() => router.refresh())
+
   return (
     <Tooltip title={t('fetchAll')}>
       <span>

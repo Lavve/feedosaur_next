@@ -8,13 +8,13 @@ import { useSettings } from '@/hooks/settings/useSettings'
 import { sendCleanupSettings } from '@/lib/api/client'
 import type { CleanupSettingsProps } from '@/types/components'
 
-/** For administrators, since it applies to everyone on the server. */
 const CleanupSettings = (props: CleanupSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(
     props.settings,
     sendCleanupSettings
   )
+
   return (
     <Box>
       <Typography variant='body2' color='secondary' sx={{ mb: 2 }}>

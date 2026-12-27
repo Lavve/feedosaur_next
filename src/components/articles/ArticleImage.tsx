@@ -4,12 +4,12 @@ import type { ArticleImageProps } from '@/types/components'
 
 const SIZE = 56
 
-/** The small image in the list. */
 const ArticleImage = ({ src }: ArticleImageProps) => {
   const { hasFailed, imageProps } = useImageFailure()
   if (hasFailed) {
     return null
   }
+
   return (
     <Box
       component='img'

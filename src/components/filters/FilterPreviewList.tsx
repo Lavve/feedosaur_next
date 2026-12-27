@@ -6,6 +6,7 @@ import type { FilterPreviewListProps } from '@/types/components'
 const FilterPreviewList = ({ draft, isComplete }: FilterPreviewListProps) => {
   const t = useTranslations('filters')
   const preview = useFilterPreview(draft, isComplete)
+
   return (
     <Paper variant='outlined' sx={{ p: 2, minHeight: 56 }} aria-live='polite'>
       {preview ? (

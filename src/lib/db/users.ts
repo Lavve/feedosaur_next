@@ -10,7 +10,6 @@ type Credentials = { id: number; passwordHash: string }
 export const hasUsers = () =>
   getDb().prepare('SELECT 1 FROM users LIMIT 1').get() !== undefined
 
-/** Users that are disabled are treated as unknown. */
 export const getCredentials = (email: string): Credentials | null => {
   const row = getDb()
     .prepare(
@@ -42,7 +41,6 @@ export const createFirstAdmin = (
   return row ? Number(row.id) : null
 }
 
-/** Returns false when someone else has the email. */
 export const changeUser = (
   id: number,
   { name, email }: Pick<User, 'name' | 'email'>
@@ -80,7 +78,6 @@ export const getManagedUser = (id: number) => {
   return row ? toManagedUser(row) : null
 }
 
-/** Without a password. Returns null when someone else has the email. */
 export const addUser = ({ name, email, role }: UserDraft) => {
   const row = getDb()
     .prepare(

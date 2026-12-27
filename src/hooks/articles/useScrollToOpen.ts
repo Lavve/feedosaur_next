@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
 
-/** Puts an article at the top of the screen when it is opened. */
 export const useScrollToOpen = (isOpen: boolean) => {
   const rowRef = useRef<HTMLLIElement>(null)
 

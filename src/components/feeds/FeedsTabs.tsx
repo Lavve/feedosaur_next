@@ -14,6 +14,7 @@ const FeedsTabs = () => {
     { href: ROUTES.filters, label: t('filters.title') },
     { href: ROUTES.importFeeds, label: t('feeds.import') },
   ]
+
   return (
     <Tabs
       value={tabs.some(({ href }) => href === pathname) && pathname}

@@ -12,6 +12,7 @@ export const generateMetadata = createPageTitle('categories.newTitle')
 const NewCategoryPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('categories')
+
   return (
     <PageContent>
       <PageHeader title={t('newTitle')} backHref={ROUTES.categories} />

@@ -12,7 +12,6 @@ export type FeedToIllustrate = {
   id: number
   url: string
   siteUrl: string | null
-  /** Named by the feed itself. */
   iconUrl: string | null
 }
 
@@ -26,7 +25,6 @@ const readPage = async (pageUrl: string) => {
         )
       : []
   } catch {
-    // The site may still have an icon in the usual place
     return []
   }
 }
@@ -45,7 +43,6 @@ const readImage = async (url: string) => {
 const getHomePage = ({ url, siteUrl }: FeedToIllustrate) =>
   siteUrl ?? `${new URL(url).origin}/`
 
-/** Returns null when the site has no icon that can be used. */
 export const fetchIcon = async (feed: FeedToIllustrate) => {
   const page = getHomePage(feed)
   const candidates = new Set([

@@ -41,7 +41,6 @@ export const getFilters = (userId: number) =>
     .all(userId)
     .map(toFilter)
 
-/** Null when the filter does not belong to the user. */
 export const getFilter = (userId: number, id: number) => {
   const row = getDb()
     .prepare(`${SELECT_FILTERS} WHERE fi.user_id = ? AND fi.id = ?`)
@@ -49,13 +48,11 @@ export const getFilter = (userId: number, id: number) => {
   return row ? toFilter(row) : null
 }
 
-/** In alphabetical order. */
 export const getFilterPlaces = (userId: number): FilterPlaces => ({
   feeds: getCategoryFeeds(userId).map(({ id, title }) => ({ id, title })),
   categories: getCategories(userId).map(({ id, name }) => ({ id, name })),
 })
 
-/** The article that a new filter starts from. */
 export const getArticleForFilter = (userId: number, articleId: number) => {
   const row = getDb()
     .prepare(
@@ -83,7 +80,7 @@ const clearMatches = (id: number) => {
   getDb().prepare('DELETE FROM filter_matches WHERE filter_id = ?').run(id)
 }
 
-/** Returns the number of articles that match. Must run in a transaction. */
+/** Must run in a transaction. */
 export const createFilter = (userId: number, draft: FilterDraft) => {
   const now = Date.now()
   const { lastInsertRowid } = getDb()
@@ -106,7 +103,7 @@ export const createFilter = (userId: number, draft: FilterDraft) => {
   return applyFilter({ ...draft, id: Number(lastInsertRowid), userId })
 }
 
-/** Also turns the filter on. Must run in a transaction. */
+/** Must run in a transaction. */
 export const changeFilter = (
   userId: number,
   { id, action }: Filter,
@@ -135,7 +132,7 @@ export const changeFilter = (
   return applyFilter({ ...draft, id, userId })
 }
 
-/** Articles may have come in while it was off. Must run in a transaction. */
+/** Must run in a transaction. */
 export const setFilterEnabled = (
   userId: number,
   filter: Filter,

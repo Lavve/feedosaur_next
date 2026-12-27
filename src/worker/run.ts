@@ -52,9 +52,7 @@ export const runForever = async (signal: AbortSignal) => {
   console.log('The worker is running')
   let lastHeartbeat = 0
   let nextCleanupCheck = 0
-  /** Beside the feeds, which should never have to wait for an icon. */
   let icons: Promise<void> | null = null
-  /** Beside the feeds too, since a plugin can be slow. */
   let plugins: Promise<void> | null = null
   let tasks: Promise<void> | null = null
   while (!signal.aborted) {

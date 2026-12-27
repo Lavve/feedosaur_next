@@ -5,6 +5,7 @@ import type { UnreadDaysSettingProps } from '@/types/components'
 
 const UnreadDaysSetting = ({ value, onChange }: UnreadDaysSettingProps) => {
   const t = useTranslations('settings')
+
   return (
     <TextField
       select

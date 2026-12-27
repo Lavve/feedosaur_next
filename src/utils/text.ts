@@ -4,7 +4,6 @@ import { decodeHTML } from 'entities'
 const FORMATTING_TAG =
   /<\/?(?:a|b|br|code|em|font|i|img|p|small|span|strong|sub|sup|u)\b[^>]*>/gi
 
-/** Titles are plain text, but many feeds put HTML in them. */
 export const toPlainText = (value: string | undefined | null) => {
   if (!value) {
     return null

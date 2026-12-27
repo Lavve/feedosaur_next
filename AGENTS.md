@@ -79,9 +79,10 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Muted colors: buttons and chips use the `container` tone, never a large area of `main`. Errors must stand out clearly
 - One file = one React component
 - Arrow functions in components and hooks
+- An empty line before the `return` of a component
 - Logic goes in hooks (`src/hooks/`, never under `src/components/`)
 - List subcomponents are purely presentational and wrapped in `React.memo`
-- Comment only *why*, never *what*, and only if needed
+- No comments, unless someone could break something without them: security, a function that needs a transaction, a name that is saved in the database, or an oddity in a browser or library. If a name can say it, change the name instead
 - Keep it simple
 - **Never write UI text in the code.** Put it in `messages/en.json` and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
 - Write `{appName}` for the name of the app. It is filled in when the messages are loaded, so nobody has to pass it. In code, use `APP_NAME`

@@ -8,12 +8,11 @@ import PluginsProvider from '@/providers/PluginsProvider'
 import type { Counts } from '@/types/articles'
 import type { ChildrenProps } from '@/types/components'
 
-/** Used for a moment when the page is about to send the visitor to sign-in. */
 const NO_COUNTS: Counts = { categories: [], saved: 0, failingFeeds: 0 }
 
-/** The menu is at the bottom on a phone, and at the side on a wide screen. */
 const AppShell = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
+
   return (
     <PluginsProvider plugins={user ? getActivePlugins() : []}>
       <CountsProvider initialCounts={user ? getCounts(user.id) : NO_COUNTS}>

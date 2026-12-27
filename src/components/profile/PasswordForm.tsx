@@ -12,6 +12,7 @@ const PasswordForm = ({ email }: PasswordFormProps) => {
   const tAuth = useTranslations('auth')
   const { values, errors, isPending, canSave, handleChange, handleSubmit } =
     usePasswordForm()
+
   return (
     <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
       <Typography component='h2' variant='h6'>

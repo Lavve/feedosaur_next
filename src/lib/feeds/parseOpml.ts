@@ -7,7 +7,6 @@ type Outline = Opml.Outline<string>
 
 const CATEGORY_SEPARATOR = ' / '
 
-/** Folders in folders become one category, such as "Tech / Web". */
 const readOutlines = (outlines: Outline[], path: string[]): OpmlFeed[] =>
   outlines.flatMap(outline => {
     const name = toPlainText(outline.title ?? outline.text)
@@ -25,7 +24,6 @@ const readOutlines = (outlines: Outline[], path: string[]): OpmlFeed[] =>
     return readOutlines(children, name ? [...path, name] : path)
   })
 
-/** Returns null when the file is not OPML. Bad addresses are left empty. */
 export const parseOpml = (content: string): OpmlFeed[] | null => {
   try {
     const { body } = parseOpmlFile<string>(content)

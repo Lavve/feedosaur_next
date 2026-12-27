@@ -41,7 +41,6 @@ for (const [address, prefix] of BLOCKED_RANGES) {
 const isPublicAddress = (address: string) =>
   !blocked.check(address, isIP(address) === 6 ? 'ipv6' : 'ipv4')
 
-/** "[::1]" in an address is "::1" everywhere else. */
 const cleanHost = (hostname: string) =>
   hostname.replace(/^\[|\]$/g, '').toLowerCase()
 

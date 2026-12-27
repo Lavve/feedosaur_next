@@ -14,6 +14,7 @@ const PauseFeed = ({ feed }: PauseFeedProps) => {
     id,
     title: feed.customTitle ?? feed.feedTitle,
   })
+
   return (
     <Box>
       <Button

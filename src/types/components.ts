@@ -61,7 +61,6 @@ export type AuthCardProps = ChildrenProps & {
 }
 
 export type PasswordFieldProps = {
-  /** The usual password when left out. */
   name?: string
   label?: string
   value?: string
@@ -175,11 +174,8 @@ export type SiteLinkProps = {
 export type PageHeaderProps = {
   title: string
   backHref?: string
-  /** The site that the page is about. */
   siteUrl?: string | null
-  /** For pages that have a list beside them on a wide screen. */
   phoneBackHref?: string
-  /** Buttons on the right. */
   children?: ReactNode
 }
 
@@ -204,7 +200,6 @@ export type SearchFieldProps = {
 
 export type FeedGroupProps = {
   group: SubscriptionGroup
-  /** Null when no feed has a category. */
   title: string | null
   now: number
 }
@@ -215,10 +210,8 @@ export type FeedRowProps = {
 }
 
 export type FeedIconProps = {
-  /** Null when the site has none. */
   src: string | null
   title: string
-  /** In pixels. */
   size?: number
 }
 
@@ -238,9 +231,7 @@ export type RefreshWhileWaitingProps = {
 
 export type AddFeedPanelProps = {
   categories: string[]
-  /** False when the plugin for whole articles is turned off. */
   canFetchArticles: boolean
-  /** From another app, or empty. */
   sharedAddress: string
 }
 
@@ -268,10 +259,8 @@ export type ArticleListProps = {
   hasFeeds: boolean
   query: ArticleQuery
   initialPage: ArticlePage
-  /** When the server read the list. Later articles are new. */
   loadedAt: number
   swipe: SwipeSettings
-  /** Shown above the list, beside the buttons. Without it, there are none. */
   header?: ReactNode
 }
 
@@ -291,7 +280,6 @@ export type ArticleRowProps = {
   article: Article
   swipe: SwipeSettings
   isOpen: boolean
-  /** Undefined until it has been loaded. */
   content: ArticleContent | undefined
   now: number
   onToggle: (article: Article) => void
@@ -301,7 +289,6 @@ export type ArticleRowProps = {
 
 export type SwipeSide = { icon: ReactNode; onSwipe: () => void }
 
-/** Null = the row cannot be dragged that way. */
 export type SwipeAreaProps = ChildrenProps & {
   left: SwipeSide | null
   right: SwipeSide | null
@@ -317,7 +304,6 @@ export type SwipeSettingProps = {
 
 export type ArticleBodyProps = {
   article: Article
-  /** Undefined until it has been loaded. */
   content: ArticleContent | undefined
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
@@ -352,7 +338,6 @@ export type EmptyArticlesProps = {
 export type NewArticlesButtonProps = {
   count: number
   onClick: () => void
-  /** At the end of the list too, where screen readers need not say it again. */
   isRepeated?: boolean
 }
 
@@ -379,7 +364,6 @@ export type FeedButtonProps = {
 export type EditFeedButtonProps = {
   id: number
   title: string
-  /** Where to go back to. The list of feeds if it is left out. */
   from?: 'articles'
 }
 
@@ -424,7 +408,6 @@ export type AppearanceSettingsProps = {
 
 export type SettingRowProps = ChildrenProps & {
   label: string
-  /** For aria-labelledby on the choices. */
   labelId: string
 }
 
@@ -451,7 +434,6 @@ export type TextSizeSliderProps = {
   label: string
   limits: { min: number; max: number }
   value: number
-  /** While the handle is dragged. */
   onDrag?: (size: number) => void
   onSave: (size: number) => void
 }
@@ -476,7 +458,6 @@ export type CleanupSettingsProps = {
 
 export type CleanupSelectProps = {
   label: string
-  /** In days. Null = never. */
   choices: readonly (number | null)[]
   value: number | null
   onChange: (days: number | null) => void
@@ -486,7 +467,6 @@ export type ConfirmButtonProps = {
   label: string
   title: string
   text: string
-  /** Leaves the page when it works. */
   action: () => Promise<{ error: string }>
 }
 
@@ -499,7 +479,6 @@ export type RemoveFilterProps = {
 }
 
 export type FilterFormProps = {
-  /** Null for a new filter. */
   id: number | null
   draft: FilterDraft
   places: FilterPlaces
@@ -509,7 +488,6 @@ export type FilterFormProps = {
 export type ConditionFieldsProps = {
   condition: FilterCondition
   onChange: (changes: Partial<FilterCondition>) => void
-  /** Left out for the only condition. */
   onRemove?: () => void
 }
 
@@ -531,7 +509,6 @@ export type PlaceFieldProps = FilterPlace & {
 }
 
 export type CategoryIconProps = CategoryLook & {
-  /** In pixels. */
   size?: number
 }
 
@@ -544,11 +521,9 @@ export type RemoveCategoryProps = {
 }
 
 export type CategoryFormProps = {
-  /** Null for a new category. */
   id: number | null
   draft: CategoryDraft
   feeds: CategoryFeed[]
-  /** To see when two become one, and where a feed is now. */
   categories: Category[]
 }
 
@@ -565,7 +540,6 @@ export type IconPickerProps = {
 
 export type FeedPickerProps = {
   feeds: CategoryFeed[]
-  /** The name of the other category that a feed is in now. */
   getOtherCategory: (feed: CategoryFeed) => string | undefined
   chosen: number[]
   onToggle: (id: number) => void

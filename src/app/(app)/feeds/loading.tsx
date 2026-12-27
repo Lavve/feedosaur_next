@@ -7,6 +7,7 @@ const ROWS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 
 const FeedsLoading = () => {
   const t = useTranslations('feeds')
+
   return (
     <PageContent>
       <PageHeader title={t('title')} />

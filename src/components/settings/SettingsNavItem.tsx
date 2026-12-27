@@ -19,7 +19,6 @@ const SettingsNavItem = ({ item, isCurrent }: SettingsNavItemProps) => (
         px: 1,
         minHeight: 64,
         borderRadius: 1,
-        // On a phone, the page is not beside the list
         ...(isCurrent && {
           '&, &:hover': { backgroundColor: { md: CURRENT_COLOR } },
         }),

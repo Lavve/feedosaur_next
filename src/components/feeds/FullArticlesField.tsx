@@ -17,6 +17,7 @@ const FullArticlesField = ({
   const t = useTranslations('feeds')
   const tErrors = useTranslations('feedErrors')
   const helpId = useId()
+
   return (
     <FormControl error={errorCode !== null}>
       <FormControlLabel

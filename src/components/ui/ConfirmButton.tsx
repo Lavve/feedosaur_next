@@ -14,11 +14,11 @@ import { useId } from 'react'
 import { useConfirm } from '@/hooks/useConfirm'
 import type { ConfirmButtonProps } from '@/types/components'
 
-/** For what cannot be undone. Placed last on a page, below a line. */
 const ConfirmButton = ({ label, title, text, action }: ConfirmButtonProps) => {
   const t = useTranslations('common')
   const titleId = useId()
   const { isAsking, isPending, ask, cancel, confirm } = useConfirm(action)
+
   return (
     <Box sx={{ pt: 2, borderTop: 1, borderColor: 'divider' }}>
       <Button color='error' variant='outlined' onClick={ask}>

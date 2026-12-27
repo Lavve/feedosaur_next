@@ -18,7 +18,6 @@ export const useReadAll = (
   const { showError, showSuccess, closeMessage } = useNotify()
   const { refresh: refreshCounts } = useCounts()
 
-  /** Only what was unread before, so that later changes are kept. */
   const restore = (unreadIds: Set<number>) =>
     setArticles(current =>
       current.map(article =>

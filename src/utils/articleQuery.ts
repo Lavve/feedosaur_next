@@ -19,7 +19,6 @@ export const parseArticleQuery = (params: SearchParams): ArticleQuery => ({
   search: String(params.q ?? '').slice(0, MAX_SEARCH_LENGTH),
 })
 
-/** Leaves out what is default, so that addresses stay short. */
 export const toQueryString = ({
   view,
   category,
@@ -43,7 +42,6 @@ export const toQueryString = ({
   return text && `?${text}`
 }
 
-/** Saved articles and what a search finds are lists that do not grow. */
 export const getsNewArticles = ({ view }: ArticleQuery) =>
   view === 'unread' || view === 'all'
 

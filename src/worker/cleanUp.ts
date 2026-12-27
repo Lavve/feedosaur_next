@@ -8,7 +8,6 @@ import {
 } from '@/lib/db/cleanup'
 import { transaction } from '@/lib/db/client'
 
-/** Removes old articles, once a day. Continues the next time if stopped. */
 export const cleanUpIfDue = async (signal: AbortSignal) => {
   if (!isCleanupDue()) {
     return
@@ -18,7 +17,6 @@ export const cleanUpIfDue = async (signal: AbortSignal) => {
   let batch = removeOldArticles(settings, 0)
   while (batch) {
     count += batch.count
-    // Lets a stop signal through
     await nextTurn()
     if (signal.aborted) {
       return

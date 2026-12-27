@@ -20,10 +20,8 @@ type Run = (
   | 'stopped'
   | Promise<{ value: JsonValue } | 'stopped'>
 
-/** What the last complete run was for: the plugins, and the latest request. */
 let finished: string | null = null
 
-/** A broken plugin must not stop the worker, nor the other plugins. */
 const createRunner = (plugin: PluginInfo): Run => {
   const installedId = toInstalledId(plugin.id)
   if (installedId !== null) {
@@ -67,15 +65,10 @@ const runPlugin = async (plugin: PluginInfo, signal: AbortSignal) => {
     }
     savePluginData(plugin, results)
     beforeId = articles[articles.length - 1].id
-    // Lets a signal to stop through
     await pause()
   }
 }
 
-/**
- * Lets the plugins look at new and changed articles, and at all of them when a
- * plugin has been turned on. Reads every article, so only when it is needed.
- */
 export const runPlugins = async (signal: AbortSignal) => {
   const plugins = getEnabledPluginsWithData()
   const wanted = [
@@ -88,7 +81,6 @@ export const runPlugins = async (signal: AbortSignal) => {
   if (finished === null) {
     removeUnknownPluginData()
   }
-  // Everything is looked at again if this is interrupted
   finished = null
   for (const plugin of plugins) {
     await runPlugin(plugin, signal)

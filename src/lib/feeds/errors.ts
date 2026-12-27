@@ -20,13 +20,8 @@ const NETWORK_MESSAGES: Record<string, [code: string, message: string]> = {
 
 const TLS_CODE = /CERT|TLS|SSL|SELF_SIGNED|UNABLE_TO_VERIFY/
 
-/**
- * The code is what users see, translated in messages/*.json (feedErrors). The
- * message is for the log.
- */
 export class FeedError extends Error {
   readonly code: string
-  /** When the site says how long to wait. */
   readonly retryAfterMs: number | null
 
   constructor(

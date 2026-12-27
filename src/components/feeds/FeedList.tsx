@@ -14,6 +14,7 @@ const FeedList = ({ groups, now }: FeedListProps) => {
   const { query, found, handleChange, handleKeyDown, clear } =
     useFindSubscriptions(groups)
   const count = groups.flatMap(({ subscriptions }) => subscriptions).length
+
   return (
     <>
       {count >= MIN_FEEDS_TO_FIND && (

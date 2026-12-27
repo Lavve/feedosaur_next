@@ -6,6 +6,7 @@ import type { FailingFeedsProps } from '@/types/components'
 
 const FailingFeeds = ({ feeds, now }: FailingFeedsProps) => {
   const t = useTranslations('feeds')
+
   return (
     <Paper
       component='section'

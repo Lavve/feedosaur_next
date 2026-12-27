@@ -14,6 +14,7 @@ const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
   const { formatDuration } = useTimeText()
   const { refetch, isPending } = useRefetchFeed(feed)
   const duration = formatDuration(now - (feed.failingSince ?? now))
+
   return (
     <ListItem disableGutters sx={{ gap: 1 }}>
       <ListItemText

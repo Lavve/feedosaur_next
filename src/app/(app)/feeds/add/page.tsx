@@ -16,11 +16,11 @@ const AddFeedPage = async ({ searchParams }: SearchParamsProps) => {
   const user = await requireUser()
   const t = await getTranslations('feeds')
   const sharedAddress = getSharedAddress(await searchParams)
+
   return (
     <PageContent>
       <PageHeader title={t('addFeed')} backHref={ROUTES.feeds} />
       <AddFeedPanel
-        // Sharing another site while the page is open starts a new search
         key={sharedAddress}
         categories={getCategoryNames(user.id)}
         canFetchArticles={isPluginEnabled('full-articles')}

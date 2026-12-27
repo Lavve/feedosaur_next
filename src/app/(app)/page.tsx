@@ -32,9 +32,9 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
     : null
   const FetchButton = feed?.isPaused ? ResumeFeedButton : RefetchFeedButton
   const loadedAt = Date.now()
+
   return (
     <ArticleList
-      // A new list starts from the top, with nothing open
       key={loadedAt}
       hasFeeds={hasSubscriptions(user.id)}
       query={query}

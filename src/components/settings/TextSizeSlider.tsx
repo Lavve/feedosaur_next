@@ -12,6 +12,7 @@ const TextSizeSlider = ({
 }: TextSizeSliderProps) => {
   const t = useTranslations('settings')
   const [shown, setShown] = useState(value)
+
   return (
     <div>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
@@ -20,7 +21,6 @@ const TextSizeSlider = ({
           {t('textSizeValue', { size: shown })}
         </Typography>
       </Box>
-      {/* Room for the handle, which is wider than the ends of the line */}
       <Box sx={{ px: 1.25 }}>
         <Slider
           aria-label={label}

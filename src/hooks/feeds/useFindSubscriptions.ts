@@ -9,7 +9,6 @@ export const useFindSubscriptions = (groups: SubscriptionGroup[]) => {
   const [query, setQuery] = useState(useSearchParams().get(PARAMETER) ?? '')
   const found = useMemo(() => findSubscriptions(groups, query), [groups, query])
 
-  /** Also in the address, so that it is still there after a visit to a feed. */
   const change = (value: string) => {
     setQuery(value)
     const url = new URL(window.location.href)

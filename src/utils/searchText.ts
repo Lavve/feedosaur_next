@@ -1,13 +1,10 @@
 import { decodeHTML } from 'entities'
 
-/** Can be in the middle of a word, unlike all other tags. */
 const INLINE_TAG =
   /<\/?(?:a|abbr|b|code|em|font|i|mark|s|small|span|strong|sub|sup|u|wbr)\b[^>]*>/gi
 
-/** Says where a word may be broken, and is not seen. */
 const SOFT_HYPHEN = /\u00AD/g
 
-/** The index cannot look for parts that are shorter than this. */
 const SHORTEST_PART = 3
 
 const SEARCH_TERM = /"([^"]*)"?|[^\s"]+/g
@@ -30,10 +27,6 @@ export const htmlToSearchText = (html: string) =>
     decodeHTML(html.replace(INLINE_TAG, '').replace(/<[^>]+>/g, ' '))
   )
 
-/**
- * What to ask the index for. Every word, or "phrase in quotes", must be in the
- * article. Null when there is nothing to search for.
- */
 export const toSearchMatch = (search: string) => {
   const terms = Array.from(search.matchAll(SEARCH_TERM), ([term, phrase]) => {
     const text = toSearchText(phrase ?? term)

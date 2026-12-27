@@ -12,7 +12,6 @@ const loadMessages = async (locale: Locale) => ({
   ...getPluginMessages(locale),
 })
 
-/** The user's choice, or else the language of the browser. */
 const getLocale = async () => {
   const user = await getCurrentUser()
   const chosen = user && getUserSettings(user.id).language

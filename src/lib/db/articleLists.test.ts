@@ -109,7 +109,6 @@ describe('the order', () => {
     'gives every article once, page by page, %s first',
     order => {
       const count = ARTICLES_PER_PAGE * 2 + 5
-      // Several from the same moment, as when a feed has no dates
       saveTestArticles(
         feed.feedId,
         Array.from({ length: count }, (_, index) => ({

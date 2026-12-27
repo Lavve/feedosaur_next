@@ -1,7 +1,6 @@
 import { Box, Typography } from '@mui/material'
 import type { SettingRowProps } from '@/types/components'
 
-/** The name to the left and the choices to the right, or below on a phone. */
 const SettingRow = ({ label, labelId, children }: SettingRowProps) => (
   <Box
     sx={{

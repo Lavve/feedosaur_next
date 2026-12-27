@@ -18,6 +18,7 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
     handleChange,
     handleSubmit,
   } = useProfileForm(user)
+
   return (
     <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
       {errors.form && <Alert severity='error'>{errors.form}</Alert>}

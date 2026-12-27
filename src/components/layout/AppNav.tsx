@@ -43,7 +43,6 @@ const AppNav = () => {
       count: 0,
     },
   ]
-  // These are reached from the feeds
   const section = [ROUTES.filters, ROUTES.categories].some(route =>
     pathname.startsWith(route)
   )
@@ -91,7 +90,6 @@ const AppNav = () => {
           sx={{
             flex: { md: '0 0 64px' },
             minWidth: 0,
-            // Always there, so that nothing moves when another page is chosen
             borderStyle: 'solid',
             borderColor: 'transparent',
             borderWidth: { xs: '0 1px', md: '1px 0' },

@@ -35,7 +35,6 @@ export const createArticleDraft = (
   ...changes,
 })
 
-/** Saves as when a feed has been fetched. A text is short for its title. */
 export const saveTestArticles = (
   feedId: number,
   articles: (string | (Partial<ArticleDraft> & { title: string }))[]

@@ -11,6 +11,7 @@ const CategoriesPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('categories')
   const categories = getCategories(user.id)
+
   return (
     <>
       {categories.length === 0 && (

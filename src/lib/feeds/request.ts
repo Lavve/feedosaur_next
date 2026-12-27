@@ -24,9 +24,7 @@ type Options = {
 type Answer = {
   body: Buffer
   headers: Response['headers']
-  /** After redirects. */
   url: URL
-  /** True when every redirect on the way was permanent, or there was none. */
   isPermanent: boolean
   usedPassword: boolean
 }

@@ -2,9 +2,9 @@ import { Autocomplete, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { CategoryFieldProps } from '@/types/components'
 
-/** Choose a category or write a new one. */
 const CategoryField = ({ categories, value, onChange }: CategoryFieldProps) => {
   const t = useTranslations('feeds')
+
   return (
     <>
       <input type='hidden' name='category' value={value} />

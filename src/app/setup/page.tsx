@@ -16,6 +16,7 @@ const SetupPage = async () => {
     redirect(ROUTES.login)
   }
   const t = await getTranslations('auth')
+
   return (
     <AuthCard title={t('setupTitle')} description={t('setupDescription')}>
       <SetupForm />

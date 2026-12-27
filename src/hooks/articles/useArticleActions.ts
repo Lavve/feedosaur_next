@@ -5,7 +5,6 @@ import { sendArticleChange } from '@/lib/api/client'
 import { useCounts } from '@/providers/CountsProvider'
 import type { Article, ArticleChange } from '@/types/articles'
 
-/** Changes show at once, and are taken back if the server cannot save them. */
 export const useArticleActions = (
   changeArticle: (id: number, change: Partial<Article>) => void
 ) => {

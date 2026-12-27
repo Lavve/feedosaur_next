@@ -1,4 +1,3 @@
-/** Time zones that appear in feeds, but that JavaScript cannot read. */
 const TIME_ZONES: Record<string, string> = {
   CET: '+0100',
   CEST: '+0200',
@@ -29,7 +28,6 @@ export const parseDate = (value: string | undefined | null): number | null => {
   return Number.isNaN(fixedTime) ? null : fixedTime
 }
 
-/** The first date that can be read. Feeds put it in many places. */
 export const findDate = (values: (string | undefined)[]) => {
   for (const value of values) {
     const time = parseDate(value)

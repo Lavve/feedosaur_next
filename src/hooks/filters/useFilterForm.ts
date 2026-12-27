@@ -66,7 +66,6 @@ export const useFilterForm = ({
     error,
     isPending,
     isComplete,
-    // A new filter can be saved as it is, for example from an article
     canSave: isComplete && (id === null || hasChanges),
     save,
     change: (changes: Partial<typeof rest>) =>

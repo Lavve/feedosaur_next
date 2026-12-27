@@ -29,7 +29,6 @@ const parseSetting = (input: unknown) => {
   const { type, label, min, max, default: value } = input
   return type === 'number' &&
     isText(label, MAX_NAME_LENGTH) &&
-    // The field for numbers has no minus sign
     isAllowedNumber(min, { min: 0, max: Number.MAX_SAFE_INTEGER }) &&
     isAllowedNumber(max, { min, max: 999_999_999 }) &&
     isAllowedNumber(value, { min, max })
@@ -60,7 +59,6 @@ const parseJson = (text: string): unknown => {
   }
 }
 
-/** Everything that is not known is left out. */
 export const parseManifest = (text: string): PluginManifest | PluginProblem => {
   const input = parseJson(text)
   if (!isObject(input)) {

@@ -9,7 +9,6 @@ export type ArticleToFetch = {
   tries: number
 }
 
-/** Unread by someone who wants whole articles from the feed. Newest first. */
 export const getArticlesToFetch = (): ArticleToFetch[] =>
   getDb()
     .prepare(
@@ -31,7 +30,6 @@ export const getArticlesToFetch = (): ArticleToFetch[] =>
       tries: Number(row.full_tries),
     }))
 
-/** Null = the feed already has the whole text, or nothing was found. */
 export const saveFullArticle = (id: number, html: string | null) => {
   getDb()
     .prepare(
@@ -56,7 +54,6 @@ export const saveFullArticleError = (
     .run(code, nextAt, id)
 }
 
-/** So that a user can get them again by turning it off and on. */
 export const forgetFullArticles = (subscriptionId: number) => {
   getDb()
     .prepare(
@@ -66,7 +63,6 @@ export const forgetFullArticles = (subscriptionId: number) => {
     .run(subscriptionId)
 }
 
-/** Null when the latest one went well, or none has been fetched. */
 export const getFullArticleError = (feedId: number) => {
   const row = getDb()
     .prepare(

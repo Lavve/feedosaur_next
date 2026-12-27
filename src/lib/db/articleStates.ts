@@ -4,7 +4,6 @@ import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
 import type { ArticleQuery, ReadAllResult } from '@/types/articles'
 
-/** False when the article does not exist or belongs to someone else's feed. */
 export const canAccessArticle = (userId: number, articleId: number) =>
   getDb()
     .prepare(
@@ -46,11 +45,6 @@ export const setSaved = (
     .run(userId, articleId, isSaved ? Date.now() : null)
 }
 
-/**
- * Marks what the query shows. Articles that came in after the list was loaded
- * are left alone, since the user has not seen them, unless they have been added
- * to the end of the list.
- */
 export const readAll = (
   userId: number,
   query: ArticleQuery,

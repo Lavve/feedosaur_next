@@ -8,10 +8,6 @@ import { verifyPassword } from '@/lib/auth/password'
 import { getCredentials } from '@/lib/db/users'
 import type { User } from '@/types/auth'
 
-/**
- * Asks who is using the app before something important changes, since a device
- * can be left signed in. The attempts are limited in the same way as sign-in.
- */
 export const checkPassword = async (
   { email }: User,
   password: string

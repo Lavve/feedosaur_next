@@ -14,7 +14,6 @@ const isKeyOf =
 const isSwipeAction: Check = value =>
   SWIPE_ACTIONS.some(action => action === value)
 
-/** A setting can only be saved if it has a check here. */
 const CHECKS: Record<keyof UserSettings, Check> = {
   language: value => value === null || isLocale(value),
   articleOrder: value => value === 'newest' || value === 'oldest',
@@ -26,7 +25,6 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   swipeRight: isSwipeAction,
 }
 
-/** Returns null when a setting is unknown or has a value that is not allowed. */
 export const parseUserSettings = (
   body: Record<string, unknown>
 ): Partial<UserSettings> | null => {

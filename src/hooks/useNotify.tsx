@@ -11,21 +11,15 @@ import {
 type Options = {
   visibleMs?: number
   action?: SnackbarAction
-  /** For what can happen many times in a row. */
   isOnlyOnce?: boolean
 }
 
-/** Longer texts take longer to read. */
 const getVisibleTime = (text: string) =>
   Math.max(
     MESSAGE_MIN_VISIBLE_MS,
     text.length * MESSAGE_VISIBLE_MS_PER_CHARACTER
   )
 
-/**
- * Short messages at the bottom of the screen. An error stays until the user
- * closes it, so that there is always time to read it.
- */
 export const useNotify = () => {
   const t = useTranslations('common')
   const { enqueueSnackbar, closeSnackbar } = useSnackbar()
@@ -48,7 +42,6 @@ export const useNotify = () => {
         enqueueSnackbar(text, {
           variant: 'error',
           persist: true,
-          // The same error again does not need a message of its own
           key: text,
           preventDuplicate: true,
           action: key => (

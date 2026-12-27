@@ -5,6 +5,7 @@ import { getRepositoryUrl } from '@/utils/pluginRepository'
 
 const PluginDetails = ({ repository, version }: PluginDetailsProps) => {
   const t = useTranslations('plugins')
+
   return (
     <Typography variant='body2' color='secondary'>
       {t.rich('source', {

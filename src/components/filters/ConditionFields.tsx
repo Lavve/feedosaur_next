@@ -15,13 +15,13 @@ const ConditionFields = ({
   onRemove,
 }: ConditionFieldsProps) => {
   const t = useTranslations('filters')
+
   return (
     <Box
       sx={{
         display: 'grid',
         gap: 1,
         alignItems: 'center',
-        // On a phone the value gets a line of its own
         gridTemplateColumns: {
           xs: '1fr 1fr auto',
           sm: '130px 180px 1fr auto',

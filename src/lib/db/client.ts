@@ -45,7 +45,6 @@ export const getDb = (): DatabaseSync => {
   return db
 }
 
-/** Everything in the callback is saved, or nothing if it throws. */
 export const transaction = <T>(callback: () => T): T => {
   const db = getDb()
   // Takes the write lock at once, so it can wait instead of failing halfway

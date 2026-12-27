@@ -26,7 +26,6 @@ export const isCleanupDue = () =>
 
 export const saveCleanupTime = () => setAppSetting(LAST_CLEANUP_KEY, Date.now())
 
-/** The rules are written for one user. Here they are used for all of them. */
 const forSubscriber = (sql: string) => sql.replaceAll(':userId', 's.user_id')
 
 const SOMEONE_HAS_IT_UNREAD = `EXISTS (
@@ -62,7 +61,6 @@ LIMIT :limit`
 const toLimit = (days: number | null, now: number) =>
   days === null ? null : now - days * DAY_MS
 
-/** Removes the next batch after the given article. Returns null when done. */
 export const removeOldArticles = (settings: CleanupSettings, afterId: number) =>
   transaction(() => {
     const db = getDb()

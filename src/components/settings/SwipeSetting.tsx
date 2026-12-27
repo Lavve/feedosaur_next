@@ -6,6 +6,7 @@ import type { SwipeAction } from '@/types/userSettings'
 
 const SwipeSetting = ({ label, value, onChange }: SwipeSettingProps) => {
   const t = useTranslations('settings')
+
   return (
     <TextField
       select

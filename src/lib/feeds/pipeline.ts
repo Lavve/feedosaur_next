@@ -84,7 +84,6 @@ const addFingerprint: ArticleStep = draft => ({
   ),
 })
 
-/** The order matters. A new feature, or a plugin, adds its own step. */
 const STEPS: ArticleStep[] = [sanitize, addTitle, addImage, addFingerprint]
 
 const runSteps = (item: ParsedItem, feedBaseUrl: string) => {
@@ -102,7 +101,6 @@ export const createArticles = (feed: ParsedFeed, feedUrl: string) => {
   const articles = new Map<string, ArticleDraft>()
   for (const item of feed.items) {
     const article = runSteps(item, baseUrl)
-    // Some feeds list the same article twice; the first is the newest
     if (article && !articles.has(article.guid)) {
       articles.set(article.guid, article)
     }

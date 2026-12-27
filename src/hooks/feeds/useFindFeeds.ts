@@ -8,7 +8,6 @@ import {
 } from 'react'
 import { findFeeds } from '@/app/(app)/feeds/actions'
 
-/** Searches at once when the address was shared from another app. */
 export const useFindFeeds = (sharedAddress: string) => {
   const [state, formAction, isPending] = useActionState(findFeeds, {})
   const [address, setAddress] = useState(sharedAddress)

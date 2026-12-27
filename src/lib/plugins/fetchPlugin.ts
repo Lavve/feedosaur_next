@@ -21,7 +21,6 @@ const PROBLEMS: Record<string, PluginError['problem'] | undefined> = {
   too_large: 'tooLarge',
 }
 
-/** HEAD is the main branch, whatever it is called. */
 const fetchFile = async (
   repository: string,
   file: string,
@@ -41,7 +40,6 @@ const fetchFile = async (
   }
 }
 
-/** Throws a PluginError. */
 export const fetchManifest = async (repository: string) => {
   const manifest = parseManifest(
     await fetchFile(repository, 'plugin.json', PLUGIN_MANIFEST_MAX_BYTES)
@@ -52,7 +50,6 @@ export const fetchManifest = async (repository: string) => {
   return manifest
 }
 
-/** Throws a PluginError. */
 export const fetchPlugin = async (repository: string) => {
   const [manifest, code] = await Promise.all([
     fetchManifest(repository),

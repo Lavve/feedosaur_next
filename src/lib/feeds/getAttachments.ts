@@ -3,7 +3,6 @@ import type { AtomFeed, JsonFeed, MediaNs, RssFeed } from 'feedsmith'
 import type { Attachment, AttachmentKind } from '@/types/attachments'
 import { resolveUrl } from '@/utils/urls'
 
-/** What the formats have in common is not needed, only where the files are. */
 type RawItem = Pick<RssFeed.Item<string>, 'enclosures' | 'itunes' | 'media'> &
   Pick<AtomFeed.Entry<string>, 'links'> &
   Pick<JsonFeed.Item<string>, 'attachments'>
@@ -26,7 +25,6 @@ const EXTENSIONS: [kind: AttachmentKind, extension: RegExp][] = [
 const getExtension = (url: string) =>
   /\.([a-z\d]{2,5})$/i.exec(new URL(url).pathname)?.[1].toLowerCase() ?? null
 
-/** The type may be a real one, such as video/mp4, or just "video". */
 const getKind = (type: string | undefined, url: string): AttachmentKind => {
   const extension = getExtension(url) ?? ''
   return (
@@ -63,14 +61,12 @@ const fromMedia = (content: MediaNs.Content | undefined): Source => ({
 const getMediaSources = (media: MediaNs.ItemOrFeed | undefined) =>
   [
     ...(media?.contents ?? []),
-    // The same file in different sizes, so one is enough
     ...(media?.groups ?? []).map(
       ({ contents }) =>
         contents?.find(({ isDefault }) => isDefault) ?? contents?.[0]
     ),
   ]
     .map(fromMedia)
-    // Media can also be an old Flash player, or a page with a player
     .filter(({ url, type }) => {
       const address = resolveUrl(url, 'http://localhost')
       return address && getKind(type, address) !== 'file'
@@ -101,7 +97,6 @@ const getSources = (item: RawItem): Source[] => [
   ...getMediaSources(item.media),
 ]
 
-/** The same image is often in the text in another size. */
 const getFileKey = (url: string) => {
   const { hostname, pathname } = new URL(url)
   return hostname + pathname.replace(/-(?:\d+x\d+|scaled)(?=\.\w+$)/, '')
@@ -114,16 +109,11 @@ const getKeysInText = (html: string | null) =>
     .map(getFileKey)
 
 type Shown = {
-  /** Relative addresses start from here. */
   baseUrl: string
   html: string | null
   imageUrl: string | null
 }
 
-/**
- * Read from the original item each time an article is shown, so that it also
- * works for articles from before. Leaves out what the reader sees anyway.
- */
 export const getAttachments = (
   raw: string,
   { baseUrl, html, imageUrl }: Shown

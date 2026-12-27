@@ -1,6 +1,5 @@
 'use client'
 
-import DoneAll from '@mui/icons-material/DoneAll'
 import { Box, Button, CircularProgress, List } from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -107,7 +106,6 @@ const ArticleList = ({
         sx={{
           textAlign: 'center',
           py: 3,
-          // Room for the last articles to reach the top when they are opened
           minHeight: openId === null ? undefined : '100dvh',
         }}
       >
@@ -117,11 +115,6 @@ const ArticleList = ({
             onClick={() => router.refresh()}
             isRepeated
           />
-        )}
-        {!hasMore && canReadAll && (
-          <Button onClick={readAll} variant='outlined' startIcon={<DoneAll />}>
-            {t('readAll')}
-          </Button>
         )}
         {hasMore &&
           (hasFailed ? (

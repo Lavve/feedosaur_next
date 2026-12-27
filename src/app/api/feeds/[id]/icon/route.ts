@@ -1,7 +1,6 @@
 import { badRequest, notFound, withUser } from '@/lib/api/withUser'
 import { getFeedIcon } from '@/lib/db/feedIcons'
 
-/** The address changes when the icon does, so it can be kept for a long time. */
 export const GET = withUser<{ id: string }>((_request, user, params) => {
   const id = Number(params.id)
   if (!Number.isSafeInteger(id)) {

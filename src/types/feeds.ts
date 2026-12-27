@@ -1,6 +1,5 @@
 import type { CategoryLook } from '@/types/categories'
 
-/** A row that the worker needs to fetch a feed. */
 export type FeedToFetch = {
   id: number
   url: string
@@ -9,14 +8,12 @@ export type FeedToFetch = {
   errorCount: number
 }
 
-/** The same shape for every format: RSS, Atom, RDF and JSON Feed. */
 export type ParsedItem = {
   guid: string | null
   url: string | null
   title: string | null
   author: string | null
   html: string | null
-  /** Images named by the feed itself, best first. */
   images: string[]
   publishedAt: number | null
   raw: unknown
@@ -29,7 +26,6 @@ export type ParsedFeed = {
   items: ParsedItem[]
 }
 
-/** An article on its way through the pipeline. */
 export type ArticleDraft = {
   guid: string
   url: string | null
@@ -44,11 +40,9 @@ export type ArticleDraft = {
 
 export type PipelineContext = {
   item: ParsedItem
-  /** Relative links in the article start from here. */
   baseUrl: string
 }
 
-/** Returns the changed article, or null to leave it out. */
 export type ArticleStep = (
   draft: ArticleDraft,
   context: PipelineContext
@@ -59,9 +53,7 @@ export type FetchResult =
   | {
       status: 'fetched'
       body: string
-      /** Where the feed was found after redirects. */
       finalUrl: string
-      /** The address to subscribe to: the new one if the feed has moved. */
       feedUrl: string
       etag: string | null
       lastModified: string | null
@@ -73,7 +65,6 @@ export type RefreshResult = {
   unchanged: boolean
 }
 
-/** A feed that was found, before the user has added it. */
 export type FeedCandidate = {
   url: string
   title: string
@@ -89,7 +80,6 @@ export type Subscription = {
   title: string
   icon: string | null
   status: FeedStatus
-  /** Why the feed is failing. Shown with getFeedErrorText(). */
   errorCode: string | null
   failingSince: number | null
   lastArticleAt: number | null
@@ -98,7 +88,6 @@ export type Subscription = {
 
 export type SubscriptionGroup = CategoryLook & {
   category: number | 'none'
-  /** Null for feeds without a category. */
   name: string | null
   subscriptions: Subscription[]
 }
@@ -124,7 +113,6 @@ export type ImportState = {
 }
 
 export type FetchStatus = {
-  /** Feeds that the worker has not fetched yet. */
   pending: number
   isWorkerRunning: boolean
 }
@@ -133,17 +121,12 @@ export type SubscriptionDetails = {
   id: number
   url: string
   feedSiteUrl: string
-  /** The user's own choice of site. */
   customSiteUrl: string | null
-  /** The name from the feed itself. */
   feedTitle: string
-  /** The user's own name for it. */
   customTitle: string | null
   category: string | null
-  /** Null = automatic. */
   intervalMinutes: number | null
   isPaused: boolean
-  /** Null = the plugin is turned off. */
   fullArticles: { isOn: boolean; errorCode: string | null } | null
 }
 

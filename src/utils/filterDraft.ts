@@ -29,7 +29,6 @@ const parseCondition = (value: unknown): FilterCondition | null => {
     : null
 }
 
-/** Returns null unless every part is valid. */
 export const parseFilterDraft = (body: unknown): FilterDraft | null => {
   if (typeof body !== 'object' || body === null) {
     return null

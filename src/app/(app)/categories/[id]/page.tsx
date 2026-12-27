@@ -27,6 +27,7 @@ const EditCategoryPage = async ({ params }: IdPageProps) => {
   }
   const { id, name, color, icon } = category
   const feeds = getCategoryFeeds(user.id)
+
   return (
     <PageContent>
       <PageHeader title={t('editTitle')} backHref={ROUTES.categories} />

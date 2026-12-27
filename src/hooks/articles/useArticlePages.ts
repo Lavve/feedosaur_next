@@ -2,7 +2,6 @@ import { useCallback, useRef, useState } from 'react'
 import { fetchArticlePage } from '@/lib/api/client'
 import type { Article, ArticlePage, ArticleQuery } from '@/types/articles'
 
-/** Holds the articles that have been loaded, and loads more at the end. */
 export const useArticlePages = (
   query: ArticleQuery,
   initialPage: ArticlePage

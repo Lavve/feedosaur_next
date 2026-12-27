@@ -6,6 +6,7 @@ import type { RoleFieldProps } from '@/types/components'
 
 const RoleField = ({ value, onChange }: RoleFieldProps) => {
   const t = useTranslations('users')
+
   return (
     <TextField
       select

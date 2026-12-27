@@ -18,6 +18,7 @@ const PasswordField = ({
 }: PasswordFieldProps) => {
   const t = useTranslations('auth')
   const { isVisible, toggle } = usePasswordVisibility()
+
   return (
     <TextField
       name={name}

@@ -11,6 +11,7 @@ const SetupForm = () => {
   const t = useTranslations('auth')
   const { state, formAction, isPending, values, handleChange } =
     useAuthForm(setUp)
+
   return (
     <Stack component='form' action={formAction} noValidate spacing={2}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}

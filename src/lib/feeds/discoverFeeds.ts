@@ -36,10 +36,6 @@ const readFeed = ({ body, finalUrl, feedUrl }: Page): FoundFeed => {
 const isCommentFeed = ({ title, url }: FoundFeed) =>
   COMMENT_FEED.test(title) || COMMENT_FEED.test(url)
 
-/**
- * Addresses that do not work are left out. Sites often have the same feed in
- * several formats, and then the first one is enough.
- */
 const readFeeds = async (urls: string[]) => {
   const results = await Promise.allSettled(
     urls
@@ -59,7 +55,6 @@ const readFeeds = async (urls: string[]) => {
   return [...feeds.values()]
 }
 
-/** The page itself, the part of the site that it belongs to, and the start. */
 const getFolders = (pageUrl: string) => {
   const { origin, pathname } = new URL(pageUrl)
   const parts = pathname
@@ -72,7 +67,6 @@ const getFolders = (pageUrl: string) => {
   )
 }
 
-/** People write "example.com"; sites at home often lack https. */
 const openAddress = async (address: string) => {
   if (/^[a-z][a-z\d+.-]*:\/\//i.test(address)) {
     return fetchPage(address)
@@ -88,7 +82,6 @@ const openAddress = async (address: string) => {
   }
 }
 
-/** Finds feeds from the address of a feed or of any page on a site. */
 export const discoverFeeds = async (address: string): Promise<FoundFeed[]> => {
   const page = await openAddress(address)
   if (!isHtml(page.body)) {

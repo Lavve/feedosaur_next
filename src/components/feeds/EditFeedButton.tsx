@@ -6,6 +6,7 @@ import type { EditFeedButtonProps } from '@/types/components'
 
 const EditFeedButton = ({ id, title, from }: EditFeedButtonProps) => {
   const t = useTranslations('feeds')
+
   return (
     <IconButton
       href={ROUTES.editFeed(id) + (from ? `?from=${from}` : '')}

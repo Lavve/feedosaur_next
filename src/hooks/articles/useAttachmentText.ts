@@ -20,7 +20,6 @@ export const useAttachmentText = () => {
           maximumFractionDigits: 1,
         })
 
-  /** For example "MP4 · 3.8 MB · 12:03". */
   const getDetails = ({ format: fileFormat, bytes, seconds }: Attachment) =>
     [fileFormat, bytes && formatSize(bytes), seconds && formatClock(seconds)]
       .filter(Boolean)

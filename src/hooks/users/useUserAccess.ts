@@ -8,7 +8,6 @@ export const useUserAccess = ({ id, role, isDisabled }: ManagedUser) => {
   const [isPending, startTransition] = useTransition()
   const [values, setValues] = useState<UserChanges>({ role, isDisabled })
 
-  /** Goes back to the list, and returns only when something is wrong. */
   const save = () =>
     startTransition(async () => {
       const { error } = await saveUserAccess(id, values)

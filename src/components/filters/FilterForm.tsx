@@ -33,6 +33,7 @@ const FilterForm = (props: FilterFormProps) => {
     addCondition,
     removeCondition,
   } = useFilterForm(props)
+
   return (
     <Stack component='form' action={save} spacing={2.5}>
       {error && <Alert severity='error'>{error}</Alert>}
@@ -69,10 +70,7 @@ const FilterForm = (props: FilterFormProps) => {
             color='primary'
             aria-label={t('match')}
             value={draft.match}
-            onChange={(_event, match) =>
-              // Null when the chosen one is clicked again
-              match && change({ match })
-            }
+            onChange={(_event, match) => match && change({ match })}
             sx={{ ml: 'auto' }}
           >
             <ToggleButton value='all'>{t('matchAll')}</ToggleButton>

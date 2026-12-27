@@ -35,6 +35,7 @@ const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
     action: 'hide',
   }
   const returnTo = article ? ROUTES.home : ROUTES.filters
+
   return (
     <PageContent>
       <PageHeader title={t('newTitle')} backHref={returnTo} />

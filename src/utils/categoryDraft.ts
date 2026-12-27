@@ -10,7 +10,6 @@ const toKey = <T extends object>(options: T, value: unknown) =>
     ? (value as keyof T)
     : null
 
-/** Returns null when there is no name. An unknown look becomes the default. */
 export const parseCategoryDraft = ({
   name,
   color,

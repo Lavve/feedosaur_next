@@ -40,7 +40,6 @@ export const withUser =
     return handler(request, user, await params)
   }
 
-/** Returns null when the body is not a JSON object. */
 export const readJson = async (
   request: NextRequest
 ): Promise<Record<string, unknown> | null> => {

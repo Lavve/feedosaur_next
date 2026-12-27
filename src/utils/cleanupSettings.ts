@@ -5,7 +5,6 @@ const isAllowed = (key: string, value: unknown) =>
   Object.hasOwn(CLEANUP_CHOICES, key) &&
   CLEANUP_CHOICES[key as keyof CleanupSettings].some(days => days === value)
 
-/** Returns null when a setting is unknown or has a value that is not allowed. */
 export const parseCleanupSettings = (
   body: Record<string, unknown>
 ): Partial<CleanupSettings> | null => {

@@ -1,7 +1,3 @@
-/**
- * Muted, but far enough apart to tell from each other. Red is left out, since
- * it means that something is wrong.
- */
 export const CATEGORY_COLORS = {
   green: { dark: '#8FB573', light: '#4B7030' },
   teal: { dark: '#6DB5A5', light: '#1F7263' },

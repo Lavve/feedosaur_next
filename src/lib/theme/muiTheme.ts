@@ -23,7 +23,6 @@ const createPalette = (
   text: { primary: colors.TEXT, secondary: colors.TEXT_SECONDARY },
   divider: colors.DIVIDER,
   action: {
-    // The icons of buttons, which are pure white in the dark by default
     active: colors.ICON,
     disabled: colors.DISABLED,
     disabledBackground: colors.DISABLED_BACKGROUND,
@@ -46,7 +45,6 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
     },
     components: {
       MuiButtonBase: {
-        // Everything that can be pressed and has an href becomes a link in the app
         defaultProps: { LinkComponent: Link },
       },
       MuiButton: {
@@ -56,7 +54,6 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
         },
         variants: [
           {
-            // Large areas of the main tone are tiring to look at
             props: { variant: 'contained', color: 'primary' },
             style: ({ theme }) => ({
               backgroundColor: theme.vars?.palette.primary.container,

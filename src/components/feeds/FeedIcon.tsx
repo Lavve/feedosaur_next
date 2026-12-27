@@ -7,7 +7,6 @@ import type { FeedIconProps } from '@/types/components'
 
 const TONES = Object.values(CATEGORY_COLORS)
 
-/** Always the same color for the same name. */
 const getTones = (title: string) => {
   let sum = 0
   for (const character of title) {
@@ -16,7 +15,6 @@ const getTones = (title: string) => {
   return TONES[sum % TONES.length]
 }
 
-/** The site's own icon, or the first letter of the feed's name. */
 const FeedIcon = ({ src, title, size = 16 }: FeedIconProps) => {
   const { hasFailed, imageProps } = useImageFailure()
   const box = { width: size, height: size, flexShrink: 0, borderRadius: 3 }
@@ -34,7 +32,6 @@ const FeedIcon = ({ src, title, size = 16 }: FeedIconProps) => {
         style={box}
         sx={theme => ({
           objectFit: 'contain',
-          // Gives black icons an outline, or they would disappear
           ...theme.applyStyles('dark', {
             filter:
               'drop-shadow(0 0 0.5px rgb(255 255 255 / 0.9)) drop-shadow(0 0 0.5px rgb(255 255 255 / 0.5))',
@@ -45,6 +42,7 @@ const FeedIcon = ({ src, title, size = 16 }: FeedIconProps) => {
   }
   const tones = getTones(title)
   const color = `light-dark(${tones.light}, ${tones.dark})`
+
   return (
     <span
       aria-hidden

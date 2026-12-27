@@ -25,6 +25,7 @@ const PluginPage = async ({ params }: IdPageProps) => {
   const { name, version, description } = manifest
   const hasUpdate = latestVersion !== version
   const installed = { id, repository, version, hasUpdate, error }
+
   return (
     <PageContent>
       <PageHeader title={name} backHref={ROUTES.plugins} />

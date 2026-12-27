@@ -18,6 +18,7 @@ const SearchPage = async ({ searchParams }: SearchParamsProps) => {
     order: 'newest',
   }
   const loadedAt = Date.now()
+
   return (
     <ArticleList
       key={loadedAt}

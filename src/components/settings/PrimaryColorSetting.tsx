@@ -9,13 +9,13 @@ const COLORS = Object.keys(PRIMARY_COLORS) as PrimaryColor[]
 
 const PrimaryColorSetting = ({ value, onChange }: PrimaryColorSettingProps) => {
   const t = useTranslations('settings')
+
   return (
     <SettingRow label={t('color')} labelId='primary-color'>
       <ToggleButtonGroup
         exclusive
         aria-labelledby='primary-color'
         value={value}
-        // Null when the chosen one is clicked again
         onChange={(_event, color) => color && onChange(color)}
       >
         {COLORS.map(color => {

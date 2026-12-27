@@ -22,6 +22,7 @@ const CategoryForm = (props: CategoryFormProps) => {
     toggleFeed,
     getOtherCategory,
   } = useCategoryForm(props)
+
   return (
     <Stack component='form' action={save} spacing={2.5}>
       {error && <Alert severity='error'>{error}</Alert>}
@@ -55,7 +56,6 @@ const CategoryForm = (props: CategoryFormProps) => {
         disabled={!canSave}
         sx={{
           alignSelf: { sm: 'flex-start' },
-          // Always in sight, since the list of feeds can be long
           position: 'sticky',
           bottom: 16,
           zIndex: 1,

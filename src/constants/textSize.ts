@@ -1,6 +1,5 @@
 import type { TextSize } from '@/types/theme'
 
-/** In pixels, for a browser with the usual text size of 16. */
 export const BROWSER_TEXT_SIZE = 16
 
 export const TEXT_SIZE_LIMITS = {

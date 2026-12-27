@@ -10,14 +10,9 @@ type Options = {
   loadedAt: number
   articles: Article[]
   endCursor: string | null
-  /** Called when there is something new after the last article. */
   onMoreAtEnd: () => void
 }
 
-/**
- * What has come in since the list was loaded. Also checks when the user comes
- * back to the app.
- */
 export const useNewArticles = ({
   query,
   loadedAt,
@@ -44,7 +39,6 @@ export const useNewArticles = ({
     }
     const checkIfVisible = () => {
       if (document.visibilityState === 'visible') {
-        // Not worth a message: it is tried again in a minute
         check().catch(() => undefined)
       }
     }
@@ -65,7 +59,6 @@ export const useNewArticles = ({
   const isUnknown = ({ id }: ArticlePosition) => !loadedIds.has(id)
 
   return {
-    /** Those that belong before the end, where the reader has already been. */
     missedCount: latest.filter(
       item => isUnknown(item) && !isAfterCursor(item, endCursor, query.order)
     ).length,

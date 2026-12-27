@@ -8,11 +8,9 @@ import type { ThemeMode } from '@/types/theme'
 
 const ThemeModeSetting = ({ value, onChange }: ThemeModeSettingProps) => {
   const t = useTranslations('settings')
-  // Not known on the server
   const { systemMode = null } = useColorScheme()
   const shown = value === 'system' ? systemMode : value
 
-  /** Null when the chosen one is clicked again, which keeps what is shown. */
   const choose = (mode: ThemeMode | null) => {
     const chosen = mode ?? shown
     if (chosen && chosen !== value) {

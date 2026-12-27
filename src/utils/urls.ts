@@ -13,14 +13,12 @@ export const resolveUrl = (
   return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null
 }
 
-/** Works on the text, so that the rest of the address stays exactly the same. */
 const removeTrackingParts = (value: string) =>
   value
     .split('&')
     .filter(part => !TRACKING_PARAMETER.test(part))
     .join('&')
 
-/** Removes utm_source and other parameters that only follow the reader. */
 export const removeTracking = (value: string) => {
   const url = new URL(value)
   const search = removeTrackingParts(url.search.slice(1))
@@ -34,7 +32,6 @@ export const removeTracking = (value: string) => {
   return url.href
 }
 
-/** For links that the user can follow. */
 export const resolveLink = (
   value: string | undefined | null,
   baseUrl: string
@@ -43,7 +40,6 @@ export const resolveLink = (
   return url && removeTracking(url)
 }
 
-/** The same article often has different addresses in different feeds. */
 export const getComparableUrl = (value: string) => {
   const url = new URL(removeTracking(value))
   url.searchParams.sort()

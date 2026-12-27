@@ -34,7 +34,6 @@ const deriveKey = (
   })
 }
 
-/** The parameters are stored with the hash, so they can be raised later. */
 export const hashPassword = async (password: string) => {
   const salt = randomBytes(SALT_LENGTH)
   const key = await deriveKey(password, salt, COST, BLOCK_SIZE, PARALLELIZATION)

@@ -3,12 +3,7 @@ import { getDb } from '@/lib/db/client'
 const HAS_NO_SUBSCRIBER =
   'NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.feed_id = f.id)'
 
-/**
- * Removes what nobody subscribes to any more. Articles that someone has saved
- * are kept, together with their feed. They need no memory in removed_articles,
- * since the feed starts from the beginning if someone adds it again. Must run
- * in a transaction.
- */
+/** Must run in a transaction. */
 export const removeAbandonedFeeds = () => {
   getDb().exec(`
     DELETE FROM articles

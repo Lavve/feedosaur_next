@@ -25,7 +25,6 @@ const THEME_COLORS = {
   ],
 }
 
-/** The defaults before anyone has signed in. */
 const getSettings = async () => {
   const user = await getCurrentUser()
   return user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
@@ -43,13 +42,13 @@ export const generateMetadata = async (): Promise<Metadata> => {
 
 export const generateViewport = async (): Promise<Viewport> => ({
   themeColor: THEME_COLORS[(await getSettings()).themeMode],
-  // Lets the app use the whole screen; the menu leaves room for the system bar
   viewportFit: 'cover',
 })
 
 const RootLayout = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
   const { themeMode, primaryColor, font } = await getSettings()
+
   return (
     // The color scheme script changes <html> before React starts
     <html
@@ -66,7 +65,6 @@ const RootLayout = async ({ children }: ChildrenProps) => {
         />
         <AppRouterCacheProvider>
           <NextIntlClientProvider>
-            {/* Starts again with the settings of whoever signs in */}
             <AppProviders
               key={user?.id ?? 'visitor'}
               initialAppearance={{ themeMode, primaryColor, font }}

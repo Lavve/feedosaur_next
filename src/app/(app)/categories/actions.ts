@@ -20,10 +20,6 @@ const showCategories = () => {
   redirect(ROUTES.categories)
 }
 
-/**
- * Creates a category when the id is null. Goes to the list, and returns only
- * when something is wrong.
- */
 export const submitCategory = async (
   id: number | null,
   input: CategoryDraft

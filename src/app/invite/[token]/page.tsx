@@ -22,6 +22,7 @@ const InvitePage = async ({ params }: InvitePageProps) => {
       </AuthCard>
     )
   }
+
   return (
     <AuthCard
       title={t('welcome', { name: user.name })}

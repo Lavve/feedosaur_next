@@ -6,7 +6,6 @@ import { createToken, hashToken } from '@/lib/auth/token'
 import { getDb } from '@/lib/db/client'
 import type { Device, User, UserRole } from '@/types/auth'
 
-/** Returns the token for the cookie. Only its hash is stored. */
 export const createSession = (userId: number, deviceName: string | null) => {
   const db = getDb()
   const now = Date.now()
@@ -61,7 +60,6 @@ export const deleteSession = (token: string) => {
     .run(hashToken(token))
 }
 
-/** The most recently used first, after the one that asks. */
 export const getUserDevices = (
   userId: number,
   currentToken: string

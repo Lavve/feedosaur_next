@@ -6,6 +6,7 @@ import type { ThemeModeSyncProps } from '@/types/components'
 const ThemeModeSync = ({ mode }: ThemeModeSyncProps) => {
   const { setMode } = useColorScheme()
   useEffect(() => setMode(mode), [mode, setMode])
+
   return null
 }
 

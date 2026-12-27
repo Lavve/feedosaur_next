@@ -7,6 +7,7 @@ import type { RemoveFeedProps } from '@/types/components'
 
 const RemoveFeed = ({ feed }: RemoveFeedProps) => {
   const t = useTranslations('feeds')
+
   return (
     <ConfirmButton
       label={t('unsubscribe')}

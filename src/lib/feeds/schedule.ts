@@ -7,19 +7,15 @@ import { MINUTE_MS } from '@/constants/time'
 
 const MAX_JITTER = 0.1
 
-/** Spreads the feeds out, so that they are not all fetched at the same time. */
 const addJitter = (intervalMs: number) =>
   Math.round(intervalMs * (1 + Math.random() * MAX_JITTER))
 
 type Wishes = {
-  /** The shortest that a subscriber has chosen. */
   chosenMinutes: number | null
-  /** Whether a subscriber has left it to the app. */
   hasAutomatic: boolean
   articlesPerWeek: number
 }
 
-/** The feed is shared, so the subscriber who wants it most often decides. */
 export const getNextInterval = ({
   chosenMinutes,
   hasAutomatic,

@@ -21,7 +21,6 @@ const PLUGINS_KEY = 'plugins'
 
 type SavedStates = Record<string, Partial<PluginState> | undefined>
 
-/** The ones in this repository first. */
 export const getAllPlugins = (): PluginInfo[] => [
   ...ALL_PLUGINS.map(({ id, settings, articleData }) => ({
     id,
@@ -35,7 +34,6 @@ export const getAllPlugins = (): PluginInfo[] => [
   })),
 ]
 
-/** Plugins are off until an administrator turns them on. */
 export const getPluginState = ({
   id,
   settings,
@@ -154,7 +152,6 @@ export const savePluginData = (
   results: { articleId: number; value: JsonValue }[]
 ) => {
   const now = Date.now()
-  // The article may have been removed since it was read
   const save = getDb().prepare(
     `INSERT INTO plugin_article_data
        (article_id, plugin, version, value, created_at)
@@ -190,7 +187,6 @@ export const getEnabledPluginsWithData = () =>
 
 const PLUGIN_RUN_KEY = 'plugins.requestedAt'
 
-/** Both the app and the worker fetch feeds, but only the worker runs plugins. */
 export const requestPluginRun = () => setAppSetting(PLUGIN_RUN_KEY, Date.now())
 
 export const getPluginRunRequest = () => getAppSetting<number>(PLUGIN_RUN_KEY)

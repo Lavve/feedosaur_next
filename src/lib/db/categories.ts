@@ -26,14 +26,12 @@ const toCategory = (row: Record<string, SQLOutputValue>): Category => ({
   ...toCategoryLook(row),
 })
 
-/** Always in alphabetical order. */
 export const getCategories = (userId: number) =>
   getDb()
     .prepare(`${SELECT_CATEGORIES} WHERE c.user_id = ? ORDER BY c.name`)
     .all(userId)
     .map(toCategory)
 
-/** Null when the category does not belong to the user. */
 export const getCategory = (userId: number, id: number) => {
   const row = getDb()
     .prepare(`${SELECT_CATEGORIES} WHERE c.user_id = ? AND c.id = ?`)
@@ -72,7 +70,6 @@ export const getOrCreateCategory = (userId: number, name: string) => {
   return Number(row?.id)
 }
 
-/** Filters can be for a category, so the feed is filtered again. */
 export const setSubscriptionCategory = (
   userId: number,
   subscriptionId: number,
@@ -93,7 +90,6 @@ export const setSubscriptionCategory = (
   }
 }
 
-/** The feeds and filters of the other category move here, and it is removed. */
 const mergeInto = (userId: number, id: number, otherId: number) => {
   const db = getDb()
   db.prepare(
@@ -116,10 +112,7 @@ const mergeInto = (userId: number, id: number, otherId: number) => {
   }
 }
 
-/**
- * Creates the category when the id is null. A category that already has the
- * name becomes a part of this one. Must run in a transaction.
- */
+/** Must run in a transaction. */
 export const saveCategory = (
   userId: number,
   id: number | null,
@@ -148,7 +141,6 @@ export const saveCategory = (
   }
 }
 
-/** Keeps the feeds, and removes the filters for the category. */
 export const deleteCategory = (userId: number, id: number) => {
   getDb()
     .prepare('DELETE FROM categories WHERE user_id = ? AND id = ?')

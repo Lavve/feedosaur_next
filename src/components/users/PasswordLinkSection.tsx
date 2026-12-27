@@ -9,6 +9,7 @@ import type { ManagedUserProps } from '@/types/components'
 const PasswordLinkSection = ({ user }: ManagedUserProps) => {
   const t = useTranslations('users')
   const { token, isPending, createLink } = usePasswordLink(user.id)
+
   return (
     <Box component='section'>
       <Typography component='h2' variant='h6' sx={{ mb: 0.5 }}>

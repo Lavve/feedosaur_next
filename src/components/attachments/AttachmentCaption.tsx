@@ -4,6 +4,7 @@ import type { AttachmentProps } from '@/types/components'
 
 const AttachmentCaption = ({ attachment }: AttachmentProps) => {
   const { getDetails } = useAttachmentText()
+
   return (
     <Box sx={{ display: 'flex', gap: 1, justifyContent: 'space-between' }}>
       <Typography variant='body2' noWrap title={attachment.name}>

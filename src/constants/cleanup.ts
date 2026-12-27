@@ -6,7 +6,6 @@ export const DEFAULT_CLEANUP_SETTINGS: CleanupSettings = {
   unreadDays: 90,
 }
 
-/** Null = never. */
 export const CLEANUP_CHOICES = {
   readDays: [7, 30, 90, null],
   unreadDays: [30, 90, 180, null],
@@ -14,7 +13,6 @@ export const CLEANUP_CHOICES = {
 
 export const CLEANUP_INTERVAL_MS = DAY_MS
 
-/** How often the worker checks whether a day has passed, also after an error. */
 export const CLEANUP_CHECK_MS = HOUR_MS
 
 /** Small batches, so that the app never has to wait long to save something. */

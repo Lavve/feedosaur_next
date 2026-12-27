@@ -11,6 +11,7 @@ import type { UserRowProps } from '@/types/components'
 
 const UserRow = ({ user, isSelf }: UserRowProps) => {
   const t = useTranslations('users')
+
   return (
     <ListItem divider disablePadding>
       <ListItemButton

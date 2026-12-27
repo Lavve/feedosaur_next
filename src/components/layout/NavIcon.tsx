@@ -8,7 +8,6 @@ const NavIcon = ({ count, isError, children }: NavIconProps) => (
     badgeContent={count}
     max={MAX_COUNT}
     color={isError ? 'error' : 'primary'}
-    // The link says the number to screen readers
     aria-hidden
     sx={
       isError
@@ -17,7 +16,6 @@ const NavIcon = ({ count, isError, children }: NavIconProps) => (
             '& .MuiBadge-badge': {
               color: 'primary.onContainer',
               backgroundColor: 'primary.container',
-              // Long numbers would otherwise cover the icon
               right: -8,
             },
           }

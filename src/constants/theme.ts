@@ -1,7 +1,3 @@
-/**
- * Every primary color has one set of tones per mode, so text stays readable.
- * main: text, icons and links. container: the muted fill of buttons and chips.
- */
 export const PRIMARY_COLORS = {
   moss: {
     dark: { main: '#A5AE7F', container: '#3B4229', onContainer: '#D5DBBC' },
@@ -52,10 +48,8 @@ export const FONTS = {
   },
 } as const
 
-/** Used in articleText.css. */
 export const TEXT_SIZE_VARIABLE = '--article-text-size'
 
-/** Neutral, so that only what the user can act on has the primary color. */
 export const DARK_COLORS = {
   BACKGROUND: '#181818',
   SURFACE: '#212121',

@@ -16,7 +16,6 @@ import type { SwipeAreaProps } from '@/types/components'
 const isAtEdge = (x: number) =>
   x < SWIPE_EDGE_PX || x > window.innerWidth - SWIPE_EDGE_PX
 
-/** Only for touch, since a mouse has the buttons and the keyboard. */
 export const useSwipe = ({ left, right }: Omit<SwipeAreaProps, 'children'>) => {
   const [offset, setOffset] = useState(0)
   const start = useRef<{ x: number; y: number } | null>(null)

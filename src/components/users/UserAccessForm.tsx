@@ -9,6 +9,7 @@ import type { ManagedUserProps } from '@/types/components'
 const UserAccessForm = ({ user }: ManagedUserProps) => {
   const t = useTranslations('users')
   const { values, isPending, hasChanges, change, save } = useUserAccess(user)
+
   return (
     <Stack spacing={2}>
       <RoleField value={values.role} onChange={role => change({ role })} />

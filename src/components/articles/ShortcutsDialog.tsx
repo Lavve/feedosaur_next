@@ -12,6 +12,7 @@ import type { ShortcutsDialogProps } from '@/types/components'
 const ShortcutsDialog = ({ open, onClose }: ShortcutsDialogProps) => {
   const t = useTranslations('shortcuts')
   const tCommon = useTranslations('common')
+
   return (
     <Dialog
       open={open}

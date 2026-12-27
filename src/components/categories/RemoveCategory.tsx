@@ -7,6 +7,7 @@ import type { RemoveCategoryProps } from '@/types/components'
 
 const RemoveCategory = ({ category }: RemoveCategoryProps) => {
   const t = useTranslations('categories')
+
   return (
     <ConfirmButton
       label={t('delete')}

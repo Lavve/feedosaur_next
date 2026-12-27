@@ -25,6 +25,7 @@ const AddFeedForm = ({
     hasFullArticles,
     handleFullArticlesChange,
   } = useAddFeed(candidates)
+
   return (
     <Stack component='form' action={formAction} spacing={2}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}

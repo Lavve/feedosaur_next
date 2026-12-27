@@ -12,7 +12,6 @@ export const useImportFeeds = () => {
 
   const chooseFile = () => inputRef.current?.click()
 
-  /** Starts at once: choosing the file is the only step. */
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file) {

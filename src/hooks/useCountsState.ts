@@ -4,10 +4,6 @@ import { COUNTS_POLL_MS } from '@/constants/articles'
 import { fetchCounts } from '@/lib/api/client'
 import type { Article, Counts } from '@/types/articles'
 
-/**
- * Changes at once when the user reads or saves, and is corrected from the
- * server when the user moves around, comes back, and once a minute.
- */
 export const useCountsState = (initialCounts: Counts) => {
   const [counts, setCounts] = useState(initialCounts)
   const pathname = usePathname()

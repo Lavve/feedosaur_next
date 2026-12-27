@@ -9,7 +9,6 @@ import type { AttachmentListProps } from '@/types/components'
 
 const GRID = { display: 'grid', gap: 1.5 }
 
-/** What the feed sends with an article, below the text. */
 const AttachmentList = ({ attachments }: AttachmentListProps) => {
   const t = useTranslations('articles')
   const pick = (wanted: AttachmentKind) =>
@@ -18,6 +17,7 @@ const AttachmentList = ({ attachments }: AttachmentListProps) => {
   const audio = pick('audio')
   const images = pick('image')
   const files = pick('file')
+
   return (
     <Stack
       component='section'
@@ -28,7 +28,6 @@ const AttachmentList = ({ attachments }: AttachmentListProps) => {
         <Box
           sx={{
             ...GRID,
-            // One video takes the whole width
             gridTemplateColumns:
               'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
           }}

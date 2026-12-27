@@ -2,7 +2,6 @@ import { badRequest, forbidden, readJson, withUser } from '@/lib/api/withUser'
 import { saveCleanupSettings } from '@/lib/db/cleanup'
 import { parseCleanupSettings } from '@/utils/cleanupSettings'
 
-/** Takes only the settings that should change. */
 export const PATCH = withUser(async (request, user) => {
   if (user.role !== 'admin') {
     return forbidden()

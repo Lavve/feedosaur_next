@@ -20,11 +20,9 @@ import { countWords } from '@/utils/countWords'
 import { getYouTubeId } from '@/utils/youTube'
 
 const IS_GONE = /^(?:http_404|http_410|not_a_page|invalid_url)$/
-/** Says something about the site, and not only about this article. */
 const IS_ABOUT_SITE =
   /^(?:http_401|http_403|http_429|http_5\d\d|turned_away|dns|dns_blocked|connection|timeout|tls)$/
 
-/** When we may ask a site again. Forgotten when the worker is restarted. */
 const pausedSites = new Map<string, number>()
 let nextCheckAt = 0
 
@@ -41,7 +39,6 @@ const saveError = ({ id, tries }: ArticleToFetch, error: FeedError) => {
   )
 }
 
-/** Returns false when the site should be left alone for a while. */
 const fetchArticle = async (article: ArticleToFetch) => {
   const { id, url, title, feedHtml } = article
   if (getYouTubeId(url)) {
@@ -81,11 +78,9 @@ const fetchFromSite = async (
       () => undefined
     )
   }
-  // Other plugins may want to look at the longer text
   requestPluginRun()
 }
 
-/** One page at a time from each site. */
 export const fetchFullArticles = async (signal: AbortSignal) => {
   if (Date.now() < nextCheckAt) {
     return

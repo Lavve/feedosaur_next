@@ -18,6 +18,7 @@ const FeedsPage = async () => {
   const all = groups.flatMap(({ subscriptions }) => subscriptions)
   const failing = all.filter(({ status }) => status === 'failing')
   const waiting = all.filter(({ status }) => status === 'waiting').length
+
   return (
     <>
       {all.length === 0 && <EmptyFeeds />}

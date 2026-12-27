@@ -24,6 +24,7 @@ const EditUserPage = async ({ params }: IdPageProps) => {
   if (user.id === admin.id) {
     redirect(ROUTES.profile)
   }
+
   return (
     <PageContent>
       <PageHeader title={t('editTitle')} backHref={ROUTES.users} />

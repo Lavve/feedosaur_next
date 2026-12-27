@@ -3,7 +3,6 @@ import { PLUGIN_CHECK_INTERVAL_MS } from '@/constants/plugins'
 import { getDb } from '@/lib/db/client'
 import type { InstalledPlugin, PluginManifest } from '@/types/plugins'
 
-/** Without the code, which only the worker needs. */
 const COLUMNS = 'id, repository, manifest, revision, latest_version, error'
 
 const toInstalledPlugin = (
@@ -102,7 +101,6 @@ export const getPluginsToCheck = () =>
     .all(Date.now() - PLUGIN_CHECK_INTERVAL_MS)
     .map(toInstalledPlugin)
 
-/** Null = it could not be checked, so what was known before stays. */
 export const saveLatestVersion = (id: number, version: string | null) => {
   getDb()
     .prepare(

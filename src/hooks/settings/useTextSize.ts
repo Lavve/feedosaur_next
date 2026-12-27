@@ -15,7 +15,6 @@ export const useTextSize = (initialSize: TextSize) => {
   const [textSize, setTextSize] = useState(initialSize)
   const { showSaved } = useSaveMessages()
 
-  /** Not while the handle is dragged, or it would move away from the finger. */
   const saveTextSize = (changes: Partial<TextSize>) => {
     const size = { ...textSize, ...changes }
     setTextSize(size)

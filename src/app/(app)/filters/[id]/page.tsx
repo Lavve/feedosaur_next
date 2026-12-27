@@ -20,6 +20,7 @@ const EditFilterPage = async ({ params }: IdPageProps) => {
     redirect(ROUTES.filters)
   }
   const { id, subscriptionId, categoryId, match, conditions, action } = filter
+
   return (
     <PageContent>
       <PageHeader title={t('editTitle')} backHref={ROUTES.filters} />

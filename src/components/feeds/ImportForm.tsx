@@ -11,6 +11,7 @@ const ImportForm = () => {
   const { state, isPending, inputRef, chooseFile, handleFileChange } =
     useImportFeeds()
   const { error, result } = state
+
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
       <Typography color='secondary'>{t('importHelp')}</Typography>

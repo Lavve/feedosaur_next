@@ -12,6 +12,7 @@ export const generateMetadata = createPageTitle('settings.cleanup')
 const CleanupSettingsPage = async () => {
   await requireAdmin()
   const t = await getTranslations('settings')
+
   return (
     <PageContent>
       <PageHeader title={t('cleanup')} phoneBackHref={ROUTES.settings} />

@@ -13,6 +13,7 @@ const PageHeader = ({
 }: PageHeaderProps) => {
   const t = useTranslations('common')
   const href = backHref ?? phoneBackHref
+
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 48 }}>
       {href && (
@@ -33,7 +34,6 @@ const PageHeader = ({
             overflow: 'hidden',
             display: '-webkit-box',
             WebkitBoxOrient: 'vertical',
-            // The names of feeds can be long
             WebkitLineClamp: 2,
           }}
         >

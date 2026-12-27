@@ -13,6 +13,7 @@ const TextSizeSettings = (props: TextSizeSettingsProps) => {
   const { textSize, saveTextSize } = useTextSize(props.textSize)
   const [exampleSize, setExampleSize] = useState(textSize.article)
   const example = getTextSizeStyle({ ...textSize, article: exampleSize })
+
   return (
     <Stack sx={{ gap: 1 }}>
       <TextSizeSlider

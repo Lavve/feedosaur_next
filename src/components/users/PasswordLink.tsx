@@ -12,10 +12,10 @@ import { ROUTES } from '@/constants/routes'
 import { useCopy } from '@/hooks/useCopy'
 import type { PasswordLinkProps } from '@/types/components'
 
-/** Cannot be shown again, since only its hash is saved. */
 const PasswordLink = ({ token, name }: PasswordLinkProps) => {
   const t = useTranslations('users')
   const { inputRef, copy } = useCopy(t('linkCopied'))
+
   return (
     <Stack spacing={2}>
       <Typography>
@@ -24,7 +24,6 @@ const PasswordLink = ({ token, name }: PasswordLinkProps) => {
       <TextField
         fullWidth
         label={t('link')}
-        // The server does not know the address that people use
         value={window.location.origin + ROUTES.invite(token)}
         inputRef={inputRef}
         onFocus={({ target }) => target.select()}

@@ -4,7 +4,6 @@ import { sendSettings } from '@/lib/api/client'
 import { useAppearance } from '@/providers/AppearanceProvider'
 import type { Appearance } from '@/types/theme'
 
-/** Shows every change at once, and takes it back if it cannot be saved. */
 export const useAppearanceSettings = () => {
   const router = useRouter()
   const { showSaved, showSaveFailed } = useSaveMessages()
@@ -15,7 +14,6 @@ export const useAppearanceSettings = () => {
     try {
       await sendSettings(changes)
       showSaved()
-      // The color around the app comes from the server
       router.refresh()
     } catch {
       setAppearance(appearance)

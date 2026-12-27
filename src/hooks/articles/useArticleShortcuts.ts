@@ -8,9 +8,7 @@ type Actions = {
   move: (step: 1 | -1) => void
   toggleRead: (article: Article) => void
   toggleSaved: (article: Article) => void
-  /** Undefined where new articles do not show up. */
   reload: (() => void) | undefined
-  /** Undefined on the page where the user already searches. */
   search: (() => void) | undefined
 }
 

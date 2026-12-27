@@ -11,6 +11,7 @@ const FiltersPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('filters')
   const filters = getFilters(user.id)
+
   return (
     <>
       {filters.length === 0 && (

@@ -2,7 +2,6 @@ import en from '@/plugins/reading-time/messages/en.json'
 import type { Plugin } from '@/types/plugins'
 import { countWords } from '@/utils/countWords'
 
-/** Shorter texts are often only an introduction to the article on the site. */
 const MIN_WORDS = 100
 
 export const readingTime = {

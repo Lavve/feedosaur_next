@@ -1,7 +1,6 @@
 import { getDb, transaction } from '@/lib/db/client'
 import { htmlToSearchText, toSearchText } from '@/utils/searchText'
 
-/** Makes new and changed articles possible to find. Returns how many it did. */
 export const indexWaitingArticles = (limit: number) =>
   // Read under the lock, or a change in between would be missed
   transaction(() => {

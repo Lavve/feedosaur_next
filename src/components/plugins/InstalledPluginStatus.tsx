@@ -4,10 +4,10 @@ import PluginDetails from '@/components/plugins/PluginDetails'
 import { ROUTES } from '@/constants/routes'
 import type { InstalledPluginProps } from '@/types/components'
 
-/** What a plugin from another repository has below its description. */
 const InstalledPluginStatus = ({ name, installed }: InstalledPluginProps) => {
   const t = useTranslations('plugins')
   const { id, repository, version, hasUpdate, error } = installed
+
   return (
     <>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>

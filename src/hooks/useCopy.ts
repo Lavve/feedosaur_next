@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useNotify } from '@/hooks/useNotify'
 
-/** Copies the text of a field. */
 export const useCopy = (doneText: string) => {
   const { showSuccess } = useNotify()
   const inputRef = useRef<HTMLInputElement>(null)

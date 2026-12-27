@@ -53,7 +53,6 @@ const backUp = (db: DatabaseSync, dataDir: string, before: string) => {
   db.prepare('VACUUM INTO ?').run(file)
 }
 
-/** Applies pending migrations, all or none. Backs up an existing database first. */
 export const runMigrations = (db: DatabaseSync, dataDir: string) => {
   db.exec(`
     CREATE TABLE IF NOT EXISTS schema_migrations (

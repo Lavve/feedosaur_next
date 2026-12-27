@@ -10,6 +10,7 @@ import type { AttachmentProps } from '@/types/components'
 
 const FileAttachment = ({ attachment }: AttachmentProps) => {
   const { getDetails } = useAttachmentText()
+
   return (
     <ListItem disablePadding>
       <ListItemButton

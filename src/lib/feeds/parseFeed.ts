@@ -26,7 +26,6 @@ const keepText = (values: (string | undefined)[]) =>
 const textToHtml = (value: string | undefined) =>
   value ? escapeHtml(value.trim()).replace(/\r?\n/g, '<br>') : null
 
-/** Descriptions are often plain text, where line breaks would be lost. */
 const descriptionToHtml = (value: string | undefined) =>
   value && !/<[a-z!/]/i.test(value)
     ? value.trim().replace(/\r?\n/g, '<br>')
@@ -189,7 +188,6 @@ const parseJson = (feed: JsonFeed.Feed<string>): ParsedFeed => ({
   ),
 })
 
-/** Some pages start with a comment or an XML line, so look a bit further. */
 export const isHtml = (body: string) =>
   /<(?:!doctype html|html)[\s>]/i.test(body.slice(0, 2000))
 

@@ -40,7 +40,6 @@ export const choosePassword = async (
   if (!user) {
     return { error: t('linkUsed') }
   }
-  // Someone else may be signed in on this device
   await endSession()
   await startSession(user.id)
   redirect(ROUTES.home)

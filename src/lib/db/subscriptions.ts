@@ -24,9 +24,7 @@ import type {
 
 type NewSubscription = {
   url: string
-  /** Shown until the feed has been fetched. */
   title: string
-  /** The name that the user has given the feed. */
   customTitle: string | null
   category: string | null
   hasFullArticles?: boolean
@@ -48,11 +46,9 @@ const isSubscribedTo = (userId: number, feedId: number) =>
 
 import { getFeedSite } from '@/utils/feedSite'
 
-/** Older articles in a new feed count as read. */
 const getUnreadFrom = (userId: number) =>
   Date.now() - getUserSettings(userId).newFeedUnreadDays * DAY_MS
 
-/** The feed may have rested without subscribers. */
 const fetchSoon = (feedId: number) => {
   getDb()
     .prepare(
@@ -61,10 +57,7 @@ const fetchSoon = (feedId: number) => {
     .run(Date.now(), feedId)
 }
 
-/**
- * Creates the feed when nobody else has it. Returns the id of the feed, or
- * null when the user already subscribes to it. Must run in a transaction.
- */
+/** Must run in a transaction. */
 export const addSubscription = (
   userId: number,
   { url, title, customTitle, category, hasFullArticles }: NewSubscription
@@ -106,7 +99,6 @@ export const getSubscribedUrls = (userId: number) =>
       .map(row => String(row.url))
   )
 
-/** The feed behind a subscription, if it belongs to the user. */
 export const getSubscribedFeed = (
   userId: number,
   subscriptionId: number
@@ -194,7 +186,6 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
   return [...groups.values()]
 }
 
-/** Expects f.url and f.site_url. */
 const getSiteFromFeed = (row: Record<string, SQLOutputValue>) =>
   getFeedSite(
     row.site_url === null ? null : String(row.site_url),
@@ -242,7 +233,6 @@ export const hasSubscriptions = (userId: number) =>
     .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? LIMIT 1')
     .get(userId) !== undefined
 
-/** Null when the subscription does not belong to the user. */
 export const getSubscriptionDetails = (
   userId: number,
   subscriptionId: number
@@ -279,7 +269,7 @@ export const getSubscriptionDetails = (
     : null
 }
 
-/** A feed that is started again is fetched at once. Must run in a transaction. */
+/** Must run in a transaction. */
 export const setSubscriptionPaused = (
   userId: number,
   subscriptionId: number,
@@ -350,11 +340,7 @@ export const changeSubscription = (
   }
 }
 
-/**
- * Follows a feed that has moved. The articles stay when the user is the only
- * subscriber; otherwise the others keep the old feed. Returns false when the
- * user already has a feed with the new address. Must run in a transaction.
- */
+/** Must run in a transaction. */
 export const moveSubscription = (
   userId: number,
   subscriptionId: number,

@@ -15,7 +15,6 @@ type FeedDetails = {
   lastModified: string | null
 }
 
-/** Only feeds that someone has running, the most overdue first. */
 export const getDueFeeds = (limit: number): FeedToFetch[] =>
   getDb()
     .prepare(
@@ -37,10 +36,6 @@ export const getDueFeeds = (limit: number): FeedToFetch[] =>
       errorCount: Number(row.error_count),
     }))
 
-/**
- * Makes the user's feeds due, also the failing ones. Leaves out those that were
- * fetched a moment ago, and sites that have asked us to wait.
- */
 export const requestFetch = (userId: number) => {
   const now = Date.now()
   getDb()
@@ -54,7 +49,6 @@ export const requestFetch = (userId: number) => {
     .run({ userId, now, recently: now - FETCH_NOW_MIN_AGE_MS })
 }
 
-/** Feeds that have been asked for and are not fetched yet. */
 export const countPendingFeeds = (userId: number) => {
   const row = getDb()
     .prepare(
@@ -88,7 +82,6 @@ const getInterval = (feedId: number, now: number) => {
   })
 }
 
-/** Details are null when the site said that nothing has changed. */
 export const saveFeedSuccess = (
   feedId: number,
   details: FeedDetails | null

@@ -12,10 +12,10 @@ const FILL = {
   border: 0,
 }
 
-/** Only an image until it is pressed, since the player is large and slow. */
 const YouTubePlayer = ({ videoId, title }: YouTubePlayerProps) => {
   const t = useTranslations('articles')
   const [isPlaying, setIsPlaying] = useState(false)
+
   return (
     <Box
       sx={{

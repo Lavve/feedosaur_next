@@ -2,12 +2,12 @@ import { Box } from '@mui/material'
 import { useImageFailure } from '@/hooks/articles/useImageFailure'
 import type { AttachmentProps } from '@/types/components'
 
-/** A small image that opens in full size. */
 const ImageAttachment = ({ attachment }: AttachmentProps) => {
   const { hasFailed, imageProps } = useImageFailure()
   if (hasFailed) {
     return null
   }
+
   return (
     <a href={attachment.url} target='_blank' rel='noopener noreferrer'>
       <Box

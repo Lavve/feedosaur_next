@@ -8,6 +8,7 @@ const FONT_KEYS = Object.keys(FONTS) as Font[]
 
 const FontSetting = ({ value, onChange }: FontSettingProps) => {
   const t = useTranslations('settings')
+
   return (
     <TextField
       select
@@ -17,7 +18,6 @@ const FontSetting = ({ value, onChange }: FontSettingProps) => {
       onChange={({ target }) => onChange(target.value as Font)}
     >
       {FONT_KEYS.map(font => (
-        // Each name in its own font, which is not downloaded until the menu opens
         <MenuItem
           key={font}
           value={font}

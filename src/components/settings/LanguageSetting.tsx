@@ -5,14 +5,13 @@ import type { LanguageSettingProps } from '@/types/components'
 
 const HAS_CHOICE = LOCALES.length > 1
 
-/** Languages are written in their own language, so that anyone finds theirs. */
 const getLanguageName = (locale: string) =>
   new Intl.DisplayNames(locale, { type: 'language' }).of(locale)
 
-/** Shows the language of the browser until the user has chosen one. */
 const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
   const t = useTranslations('settings')
   const locale = useLocale()
+
   return (
     <TextField
       select

@@ -20,7 +20,6 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
     if (device.isCurrent) {
       return t('thisDevice', { date })
     }
-    // Not saved more often than this
     return now - device.lastSeenAt < SESSION_TOUCH_INTERVAL_MS
       ? t('usedRecently', { date })
       : t('lastUsed', { time: formatTimeSince(device.lastSeenAt, now), date })

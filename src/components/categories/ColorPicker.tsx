@@ -10,6 +10,7 @@ const COLORS = Object.keys(CATEGORY_COLORS) as CategoryColor[]
 
 const ColorPicker = ({ value, onChange }: ColorPickerProps) => {
   const t = useTranslations('categories')
+
   return (
     <div>
       <Typography id='category-color' sx={{ mb: 1 }}>
@@ -20,7 +21,6 @@ const ColorPicker = ({ value, onChange }: ColorPickerProps) => {
         aria-labelledby='category-color'
         value={value ?? NONE}
         onChange={(_event, color) =>
-          // Null when the chosen one is clicked again
           color && onChange(color === NONE ? null : color)
         }
       >
