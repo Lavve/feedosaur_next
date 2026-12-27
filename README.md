@@ -52,7 +52,7 @@ bash /opt/feedosaur/app/deploy/install.sh
 
 The worker asks GitHub every six hours whether there is a new version. Administrators then see an orange dot on **Settings**, and what is new under **Settings → Updates**. Nothing about your server or your feeds is sent.
 
-Without Docker, you can turn on **Update automatically** on the same page. New releases are then installed at night, and the previous version comes back if one does not start. `journalctl -u feedosaur-update` shows what happened. If the choice is missing, run `install.sh` again.
+Without Docker, you can turn on **Update automatically** on the same page. New releases are then installed at night, and the previous version comes back if one does not start. `journalctl -u feedosaur-update` shows what happened. If the choice is missing, the page says what to do.
 
 With Docker, a line in cron does the same, though without going back:
 

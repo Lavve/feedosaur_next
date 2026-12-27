@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import {
+  SERVICE_FILE,
   UPDATE_CHECK_INTERVAL_MS,
   UPDATE_TIMER_FILE,
 } from '@/constants/updates'
@@ -31,7 +32,12 @@ export const getAvailableUpdate = () => {
   return version && isNewerVersion(version, APP_VERSION) ? version : null
 }
 
-export const canUpdateItself = () => existsSync(UPDATE_TIMER_FILE)
+export const getUpdateSupport = () => {
+  if (existsSync(UPDATE_TIMER_FILE)) {
+    return 'ready'
+  }
+  return existsSync(SERVICE_FILE) ? 'notSetUp' : 'none'
+}
 
 export const getUpdateSettings = (): UpdateSettings => ({
   isAutomatic: false,

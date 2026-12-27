@@ -510,6 +510,7 @@
     "available": "Version {version} finns tillgänglig. <link>Se vad som är nytt</link>",
     "automatic": "Uppdatera automatiskt",
     "automaticHelp": "Installerar nya versioner på natten. Om en inte startar kommer den förra versionen tillbaka.",
+    "notSetUp": "Automatiska uppdateringar är inte inställda på denna server ännu. Kör detta på den som root och öppna sidan igen:",
     "manual": "{appName} kan inte uppdatera sig själv på denna server. <link>Så uppdaterar du</link>"
   },
   "time": {

@@ -510,6 +510,7 @@
     "available": "Version {version} is available. <link>See what is new</link>",
     "automatic": "Update automatically",
     "automaticHelp": "Installs new versions at night. If one does not start, the previous version comes back.",
+    "notSetUp": "Automatic updates are not set up on this server yet. Run this on it as root, and open the page again:",
     "manual": "{appName} cannot update itself on this server. <link>How to update</link>"
   },
   "time": {
