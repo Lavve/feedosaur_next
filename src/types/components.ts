@@ -298,12 +298,18 @@ export type ArticleToolbarProps = ArticleListMenuProps & {
   onReload: () => void
 }
 
+export type ArticleCategoryProps = {
+  value: Article['category']
+  separator: string
+}
+
 export type ArticleRowProps = {
   article: Article
   swipe: SwipeSettings
   isOpen: boolean
   content: ArticleContent | undefined
   now: number
+  showsCategory: boolean
   onToggle: (article: Article) => void
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
@@ -552,7 +558,7 @@ export type PlaceFieldProps = FilterPlace & {
 }
 
 export type CategoryIconProps = CategoryLook & {
-  size?: number
+  size?: number | string
 }
 
 export type CategoryRowProps = {

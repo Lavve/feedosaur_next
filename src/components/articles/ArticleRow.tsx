@@ -9,6 +9,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
+import ArticleCategory from '@/components/articles/ArticleCategory'
 import ArticleImage from '@/components/articles/ArticleImage'
 import FeedIcon from '@/components/feeds/FeedIcon'
 import PluginSlot from '@/components/plugins/PluginSlot'
@@ -24,6 +25,7 @@ const ArticleRow = ({
   isOpen,
   content,
   now,
+  showsCategory,
   onToggle,
   onToggleRead,
   onToggleSaved,
@@ -43,6 +45,7 @@ const ArticleRow = ({
     author,
     feedTitle,
     feedIcon,
+    category,
     url,
     imageUrl,
     sortAt,
@@ -136,7 +139,12 @@ const ArticleRow = ({
               )}
               <FeedIcon src={feedIcon} title={feedTitle} />
               <span>
-                {feedTitle} · {formatAge(sortAt, now)}
+                {feedTitle}
+                {showsCategory && (
+                  <ArticleCategory value={category} separator=' · ' />
+                )}
+                {' · '}
+                {formatAge(sortAt, now)}
                 <PluginSlot
                   name='articleMeta'
                   article={article}

@@ -100,6 +100,9 @@ const ArticleList = ({
             isOpen={article.id === openId}
             content={contents[article.id]}
             now={loadedAt}
+            showsCategory={
+              query.category === null && query.subscriptionId === null
+            }
             onToggle={toggle}
             onToggleRead={toggleRead}
             onToggleSaved={toggleSaved}
