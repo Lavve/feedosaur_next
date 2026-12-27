@@ -7,6 +7,7 @@ import type { CreateFilterButtonProps } from '@/types/components'
 /** Opens a new filter that is filled in from an article or a feed. */
 const CreateFilterButton = ({ from, id }: CreateFilterButtonProps) => {
   const t = useTranslations('filters')
+
   return (
     <Button
       href={`${ROUTES.newFilter}?${from}=${id}`}

@@ -4,10 +4,15 @@ import { Alert, Button, RadioGroup, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
 import FeedCandidateOption from '@/components/feeds/FeedCandidateOption'
+import FullArticlesField from '@/components/feeds/FullArticlesField'
 import { useAddFeed } from '@/hooks/feeds/useAddFeed'
 import type { AddFeedFormProps } from '@/types/components'
 
-const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
+const AddFeedForm = ({
+  candidates,
+  categories,
+  canFetchArticles,
+}: AddFeedFormProps) => {
   const t = useTranslations('feeds')
   const {
     state,
@@ -17,6 +22,8 @@ const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
     handleUrlChange,
     category,
     handleCategoryChange,
+    hasFullArticles,
+    handleFullArticlesChange,
   } = useAddFeed(candidates)
   return (
     <Stack component='form' action={formAction} spacing={2}>
@@ -42,6 +49,13 @@ const AddFeedForm = ({ candidates, categories }: AddFeedFormProps) => {
             value={category}
             onChange={handleCategoryChange}
           />
+          {canFetchArticles && (
+            <FullArticlesField
+              isOn={hasFullArticles}
+              errorCode={null}
+              onChange={handleFullArticlesChange}
+            />
+          )}
           <Button type='submit' variant='contained' loading={isPending}>
             {t('addFeed')}
           </Button>

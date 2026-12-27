@@ -6,6 +6,7 @@ import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getCategoryNames } from '@/lib/db/categories'
+import { isPluginEnabled } from '@/lib/db/plugins'
 import type { SearchParamsProps } from '@/types/components'
 import { getSharedAddress } from '@/utils/sharedAddress'
 
@@ -22,6 +23,7 @@ const AddFeedPage = async ({ searchParams }: SearchParamsProps) => {
         // Sharing another site while the page is open starts a new search
         key={sharedAddress}
         categories={getCategoryNames(user.id)}
+        canFetchArticles={isPluginEnabled('full-articles')}
         sharedAddress={sharedAddress}
       />
     </PageContent>

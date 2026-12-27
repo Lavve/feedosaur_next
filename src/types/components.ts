@@ -238,6 +238,8 @@ export type RefreshWhileWaitingProps = {
 
 export type AddFeedPanelProps = {
   categories: string[]
+  /** False when the plugin for whole articles is turned off. */
+  canFetchArticles: boolean
   /** From another app, or empty. */
   sharedAddress: string
 }
@@ -245,6 +247,7 @@ export type AddFeedPanelProps = {
 export type AddFeedFormProps = {
   candidates: FeedCandidate[]
   categories: string[]
+  canFetchArticles: boolean
 }
 
 export type FeedCandidateOptionProps = {

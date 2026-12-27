@@ -70,7 +70,7 @@ const SettingsNav = ({ groups, version }: SettingsNavProps) => {
         target='_blank'
         rel='noopener noreferrer'
         underline='hover'
-        variant='body2'
+        variant='caption'
         color='secondary'
         sx={{ mt: 'auto', px: 1, py: 2, textAlign: 'center' }}
       >

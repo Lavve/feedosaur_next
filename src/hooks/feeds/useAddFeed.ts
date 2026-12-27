@@ -13,11 +13,14 @@ export const useAddFeed = (candidates: FeedCandidate[]) => {
     candidates.find(({ isSubscribed }) => !isSubscribed)?.url ?? ''
   )
   const [category, setCategory] = useState('')
+  const [hasFullArticles, setHasFullArticles] = useState(false)
 
   const handleUrlChange = (event: ChangeEvent<HTMLInputElement>) =>
     setUrl(event.target.value)
   const handleCategoryChange = (_event: SyntheticEvent | null, value: string) =>
     setCategory(value)
+  const handleFullArticlesChange = (event: ChangeEvent<HTMLInputElement>) =>
+    setHasFullArticles(event.target.checked)
 
   return {
     state,
@@ -27,5 +30,7 @@ export const useAddFeed = (candidates: FeedCandidate[]) => {
     handleUrlChange,
     category,
     handleCategoryChange,
+    hasFullArticles,
+    handleFullArticlesChange,
   }
 }

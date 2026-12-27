@@ -1,5 +1,9 @@
+import Done from '@mui/icons-material/Done'
 import {
+  Box,
   FormControlLabel,
+  List,
+  ListItem,
   Paper,
   Radio,
   Stack,
@@ -15,6 +19,7 @@ const FeedCandidateOption = ({
 }: FeedCandidateOptionProps) => {
   const t = useTranslations('feeds')
   const { url, title, latestTitles, articleCount, isSubscribed } = candidate
+
   return (
     <Paper variant='outlined' sx={{ px: 2, py: 1.5, mb: 1 }}>
       <FormControlLabel
@@ -23,25 +28,45 @@ const FeedCandidateOption = ({
         control={
           <Radio sx={{ display: isOnly ? 'none' : undefined, mt: -1 }} />
         }
-        sx={{ alignItems: 'flex-start', m: 0, width: '100%' }}
-        slotProps={{ typography: { component: 'div', sx: { minWidth: 0 } } }}
+        sx={{ alignItems: 'flex-start', m: 0, width: '100%', flexShrink: 0 }}
+        slotProps={{ typography: { component: 'div', sx: { width: '100%' } } }}
         label={
-          <Stack spacing={0.5}>
-            <Typography sx={{ fontWeight: 600 }}>{title}</Typography>
+          <Stack spacing={0.5} sx={{ width: '100%' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                width: '100%',
+                alignItems: 'center',
+                gap: 1,
+                justifyContent: 'space-between',
+              }}
+            >
+              <Typography sx={{ fontWeight: 600 }}>{title}</Typography>
+              {isSubscribed && (
+                <Done sx={{ color: 'success.main', fontSize: 20 }} />
+              )}
+            </Box>
             <Typography
               variant='body2'
               color='secondary'
               sx={{ overflowWrap: 'anywhere' }}
             >
               {isSubscribed
-                ? t('alreadyAdded')
+                ? null
                 : t('candidateInfo', { url, count: articleCount })}
             </Typography>
-            {latestTitles.map(latest => (
-              <Typography key={latest} variant='body2' noWrap>
-                {latest}
-              </Typography>
-            ))}
+            {latestTitles.length > 0 && (
+              <List dense sx={{ pl: 0, pt: 0, pb: 0 }}>
+                {latestTitles.map(latest => (
+                  <ListItem key={latest}>
+                    <Typography variant='body2' color='secondary'>
+                      {' '}
+                      · &nbsp; {latest}
+                    </Typography>
+                  </ListItem>
+                ))}
+              </List>
+            )}
           </Stack>
         }
       />

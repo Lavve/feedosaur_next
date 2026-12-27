@@ -104,6 +104,8 @@ export const addFeed = async (
       title: new URL(url).hostname,
       customTitle: null,
       category: cleanName(getText(formData, 'category')),
+      hasFullArticles:
+        isPluginEnabled('full-articles') && formData.has('fullArticles'),
     })
   )
   if (feedId === null) {

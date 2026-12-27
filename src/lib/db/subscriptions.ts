@@ -29,6 +29,7 @@ type NewSubscription = {
   /** The name that the user has given the feed. */
   customTitle: string | null
   category: string | null
+  hasFullArticles?: boolean
 }
 
 const getOrCreateFeed = (url: string, title: string) => {
@@ -66,7 +67,7 @@ const fetchSoon = (feedId: number) => {
  */
 export const addSubscription = (
   userId: number,
-  { url, title, customTitle, category }: NewSubscription
+  { url, title, customTitle, category, hasFullArticles }: NewSubscription
 ): number | null => {
   const db = getDb()
   const now = Date.now()
@@ -77,13 +78,14 @@ export const addSubscription = (
 
   db.prepare(
     `INSERT INTO subscriptions
-       (user_id, feed_id, category_id, title, unread_from, created_at)
-     VALUES (?, ?, ?, ?, ?, ?)`
+       (user_id, feed_id, category_id, title, full_text, unread_from, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).run(
     userId,
     feedId,
     category ? getOrCreateCategory(userId, category) : null,
     customTitle,
+    hasFullArticles ? 1 : 0,
     getUnreadFrom(userId),
     now
   )

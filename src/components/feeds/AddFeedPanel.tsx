@@ -6,7 +6,11 @@ import AddFeedForm from '@/components/feeds/AddFeedForm'
 import { useFindFeeds } from '@/hooks/feeds/useFindFeeds'
 import type { AddFeedPanelProps } from '@/types/components'
 
-const AddFeedPanel = ({ categories, sharedAddress }: AddFeedPanelProps) => {
+const AddFeedPanel = ({
+  categories,
+  canFetchArticles,
+  sharedAddress,
+}: AddFeedPanelProps) => {
   const t = useTranslations('feeds')
   const { state, formAction, isPending, address, handleAddressChange } =
     useFindFeeds(sharedAddress)
@@ -44,6 +48,7 @@ const AddFeedPanel = ({ categories, sharedAddress }: AddFeedPanelProps) => {
           key={state.candidates.map(({ url }) => url).join()}
           candidates={state.candidates}
           categories={categories}
+          canFetchArticles={canFetchArticles}
         />
       )}
     </Stack>

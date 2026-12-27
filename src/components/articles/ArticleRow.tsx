@@ -1,5 +1,12 @@
+import OpenInNew from '@mui/icons-material/OpenInNew'
 import Star from '@mui/icons-material/Star'
-import { Box, ButtonBase, ListItem, Typography } from '@mui/material'
+import {
+  Box,
+  ButtonBase,
+  IconButton,
+  ListItem,
+  Typography,
+} from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
@@ -37,6 +44,7 @@ const ArticleRow = ({
     author,
     feedTitle,
     feedIcon,
+    url,
     imageUrl,
     sortAt,
     isRead,
@@ -75,21 +83,43 @@ const ArticleRow = ({
             textAlign: 'left',
           }}
         >
+          {imageUrl && !isOpen && <ArticleImage src={imageUrl} />}
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography
-              component='h2'
-              color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
+            <Box
               sx={{
-                fontWeight: isRead && !isOpen ? 400 : 600,
-                fontSize: isOpen ? '1.375rem' : '1.125rem',
-                lineHeight: 1.3,
-                overflowWrap: 'anywhere',
+                display: 'flex',
+                gap: 1,
+                alignItems: 'center',
+                justifyContent: 'space-between',
               }}
             >
-              {title}
-            </Typography>
+              <Typography
+                component='h2'
+                color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
+                sx={{
+                  fontWeight: isRead && !isOpen ? 400 : 600,
+                  fontSize: isOpen ? '1.375rem' : '1.125rem',
+                  lineHeight: 1.3,
+                  overflowWrap: 'anywhere',
+                }}
+              >
+                {title}
+              </Typography>
+              {url && (
+                <IconButton
+                  href={url}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  size='small'
+                  color='primary'
+                  aria-label={t('open')}
+                >
+                  <OpenInNew sx={{ fontSize: 'inherit' }} />
+                </IconButton>
+              )}
+            </Box>
             <Typography
-              variant='body2'
+              variant='caption'
               color='secondary'
               sx={{
                 display: 'flex',
@@ -132,7 +162,6 @@ const ArticleRow = ({
               )}
             </Typography>
           </Box>
-          {imageUrl && !isOpen && <ArticleImage src={imageUrl} />}
         </ButtonBase>
       </SwipeArea>
       {isOpen && (
