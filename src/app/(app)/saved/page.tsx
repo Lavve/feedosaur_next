@@ -29,6 +29,7 @@ const SavedPage = async () => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
+      hasStepButtons={settings.hasStepButtons}
       header={<PageHeader title={t('saved')} />}
     />
   )

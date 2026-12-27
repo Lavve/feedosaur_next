@@ -1,4 +1,5 @@
 export const ARTICLES_PER_PAGE = 30
+export const LOAD_AHEAD_ARTICLES = 10
 export const MAX_CONTENT_IDS = 50
 export const NEW_ARTICLES_POLL_MS = 60_000
 export const COUNTS_POLL_MS = 60_000

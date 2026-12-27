@@ -2,6 +2,7 @@
 
 import { Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import StepButtonsSetting from '@/components/settings/StepButtonsSetting'
 import SwipeSetting from '@/components/settings/SwipeSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
@@ -27,6 +28,10 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         label={t('swipeLeft')}
         value={settings.swipeLeft}
         onChange={swipeLeft => changeSettings({ swipeLeft })}
+      />
+      <StepButtonsSetting
+        isOn={settings.hasStepButtons}
+        onChange={hasStepButtons => changeSettings({ hasStepButtons })}
       />
     </Stack>
   )

@@ -261,6 +261,7 @@ export type ArticleListProps = {
   initialPage: ArticlePage
   loadedAt: number
   swipe: SwipeSettings
+  hasStepButtons: boolean
   header?: ReactNode
 }
 
@@ -268,6 +269,12 @@ export type ArticleListMenuProps = {
   query: ArticleQuery
   canReadAll: boolean
   onReadAll: () => void
+}
+
+export type ArticleStepButtonsProps = {
+  hasPrevious: boolean
+  hasNext: boolean
+  onMove: (step: 1 | -1) => void
 }
 
 export type ArticleToolbarProps = ArticleListMenuProps & {
@@ -296,6 +303,11 @@ export type SwipeAreaProps = ChildrenProps & {
 }
 
 export type SwipeSettings = { left: SwipeAction; right: SwipeAction }
+
+export type StepButtonsSettingProps = {
+  isOn: boolean
+  onChange: (isOn: boolean) => void
+}
 
 export type SwipeSettingProps = {
   label: string

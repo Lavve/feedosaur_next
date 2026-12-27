@@ -59,7 +59,8 @@ const AppNav = () => {
       sx={{
         flexShrink: 0,
         boxSizing: 'content-box',
-        height: { xs: 64, md: 'auto' },
+        height: 'auto',
+        minHeight: { xs: 50 },
         pt: { xs: 0, md: 1 },
         pb: 'env(safe-area-inset-bottom)',
         width: { md: 88 },
@@ -90,6 +91,9 @@ const AppNav = () => {
           sx={{
             flex: { md: '0 0 64px' },
             minWidth: 0,
+            py: { xs: 0.5 },
+            '& .MuiBottomNavigationAction-label, & .MuiBottomNavigationAction-label.Mui-selected':
+              { fontSize: { xs: '0.75rem' }, lineHeight: { xs: 1.4 } },
             borderStyle: 'solid',
             borderColor: 'transparent',
             borderWidth: { xs: '0 1px', md: '1px 0' },

@@ -32,12 +32,6 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
     title: null,
     items: [
       {
-        href: ROUTES.profile,
-        label: user.name,
-        text: t('profileSummary'),
-        icon: <PersonOutlined />,
-      },
-      {
         href: ROUTES.appearance,
         label: t('appearance'),
         text: t('appearanceSummary', {
@@ -52,6 +46,12 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
         label: t('reading'),
         text: t('readingSummary'),
         icon: <MenuBookOutlined />,
+      },
+      {
+        href: ROUTES.profile,
+        label: user.name,
+        text: t('profileSummary'),
+        icon: <PersonOutlined />,
       },
     ],
   }

@@ -9,17 +9,16 @@ const NavIcon = ({ count, isError, children }: NavIconProps) => (
     max={MAX_COUNT}
     color={isError ? 'error' : 'primary'}
     aria-hidden
-    sx={
-      isError
-        ? undefined
-        : {
-            '& .MuiBadge-badge': {
-              color: 'primary.onContainer',
-              backgroundColor: 'primary.container',
-              right: -8,
-            },
-          }
-    }
+    sx={{
+      '& .MuiBadge-badge': {
+        top: { xs: 5, md: 0 },
+        ...(!isError && {
+          color: 'primary.onContainer',
+          backgroundColor: 'primary.container',
+          right: -8,
+        }),
+      },
+    }}
   >
     {children}
   </Badge>

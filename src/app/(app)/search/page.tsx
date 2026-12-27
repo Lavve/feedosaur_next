@@ -11,7 +11,7 @@ export const generateMetadata = createPageTitle('search.title')
 
 const SearchPage = async ({ searchParams }: SearchParamsProps) => {
   const user = await requireUser()
-  const { swipeLeft, swipeRight } = getUserSettings(user.id)
+  const settings = getUserSettings(user.id)
   const query: ArticleQuery = {
     ...parseArticleQuery(await searchParams),
     view: 'search',
@@ -26,7 +26,8 @@ const SearchPage = async ({ searchParams }: SearchParamsProps) => {
       query={query}
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
-      swipe={{ left: swipeLeft, right: swipeRight }}
+      swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
+      hasStepButtons={settings.hasStepButtons}
     />
   )
 }

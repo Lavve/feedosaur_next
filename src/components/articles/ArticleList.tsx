@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useCallback } from 'react'
 import ArticleRow from '@/components/articles/ArticleRow'
+import ArticleStepButtons from '@/components/articles/ArticleStepButtons'
 import ArticleToolbar from '@/components/articles/ArticleToolbar'
 import EmptyArticles from '@/components/articles/EmptyArticles'
 import NewArticlesButton from '@/components/articles/NewArticlesButton'
@@ -14,6 +15,7 @@ import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
+import { useLoadMoreAhead } from '@/hooks/articles/useLoadMoreAhead'
 import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
 import { useNewArticles } from '@/hooks/articles/useNewArticles'
 import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
@@ -28,6 +30,7 @@ const ArticleList = ({
   initialPage,
   loadedAt,
   swipe,
+  hasStepButtons,
   header,
 }: ArticleListProps) => {
   const t = useTranslations('articles')
@@ -60,6 +63,7 @@ const ArticleList = ({
   })
   const { reload, isReloading } = useReloadArticles(countNew)
   const endRef = useLoadMoreOnScroll(loadMore)
+  useLoadMoreAhead(articles, openId, loadMore)
   const openSearch = useCallback(() => router.push(ROUTES.search), [router])
   const { isHelpOpen, closeHelp } = useArticleShortcuts({
     openArticle,
@@ -124,6 +128,13 @@ const ArticleList = ({
             <CircularProgress size={24} aria-label={t('loadingMore')} />
           ))}
       </Box>
+      {hasStepButtons && openArticle && (
+        <ArticleStepButtons
+          hasPrevious={openArticle !== articles[0]}
+          hasNext={openArticle !== articles.at(-1)}
+          onMove={move}
+        />
+      )}
       <ShortcutsDialog open={isHelpOpen} onClose={closeHelp} />
     </>
   )

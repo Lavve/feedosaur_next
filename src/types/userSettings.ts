@@ -11,4 +11,5 @@ export type UserSettings = Appearance & {
   language: Locale | null
   swipeLeft: SwipeAction
   swipeRight: SwipeAction
+  hasStepButtons: boolean
 }

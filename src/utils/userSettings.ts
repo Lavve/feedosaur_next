@@ -23,6 +23,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   font: isKeyOf(FONTS),
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
+  hasStepButtons: value => typeof value === 'boolean',
 }
 
 export const parseUserSettings = (
