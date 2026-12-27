@@ -1,15 +1,9 @@
-import Add from '@mui/icons-material/Add'
-import { Alert, Button } from '@mui/material'
+import { Alert } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import EmptyFeeds from '@/components/feeds/EmptyFeeds'
 import FailingFeeds from '@/components/feeds/FailingFeeds'
 import FeedList from '@/components/feeds/FeedList'
-import FeedTools from '@/components/feeds/FeedTools'
-import FetchFeeds from '@/components/feeds/FetchFeeds'
 import RefreshWhileWaiting from '@/components/feeds/RefreshWhileWaiting'
-import PageContent from '@/components/layout/PageContent'
-import PageHeader from '@/components/layout/PageHeader'
-import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { isWorkerRunning } from '@/lib/db/appSettings'
@@ -25,22 +19,8 @@ const FeedsPage = async () => {
   const failing = all.filter(({ status }) => status === 'failing')
   const waiting = all.filter(({ status }) => status === 'waiting').length
   return (
-    <PageContent>
-      <PageHeader title={t('title')}>
-        {all.length > 0 && (
-          <>
-            <FetchFeeds />
-            <Button
-              href={ROUTES.addFeed}
-              variant='contained'
-              startIcon={<Add />}
-            >
-              {t('add')}
-            </Button>
-          </>
-        )}
-      </PageHeader>
-      {all.length === 0 ? <EmptyFeeds /> : <FeedTools />}
+    <>
+      {all.length === 0 && <EmptyFeeds />}
       {all.length > 0 && !isWorkerRunning() && (
         <Alert severity='warning' variant='outlined'>
           {t('workerStopped')}
@@ -49,7 +29,7 @@ const FeedsPage = async () => {
       {waiting > 0 && <RefreshWhileWaiting count={waiting} />}
       {failing.length > 0 && <FailingFeeds feeds={failing} now={Date.now()} />}
       {all.length > 0 && <FeedList groups={groups} now={Date.now()} />}
-    </PageContent>
+    </>
   )
 }
 

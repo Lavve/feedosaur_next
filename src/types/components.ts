@@ -188,6 +188,10 @@ export type FeedListProps = {
   now: number
 }
 
+export type FeedsHeaderProps = {
+  hasFeeds: boolean
+}
+
 export type SearchFieldProps = {
   label: string
   value: string

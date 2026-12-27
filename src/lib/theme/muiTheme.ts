@@ -73,6 +73,11 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
           root: { textTransform: 'none', minHeight: 44, paddingInline: 16 },
         },
       },
+      MuiTab: {
+        styleOverrides: {
+          root: { textTransform: 'none', fontWeight: 600, minWidth: 0 },
+        },
+      },
       MuiChip: {
         variants: [
           {
