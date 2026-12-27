@@ -65,17 +65,19 @@ const SettingsNav = ({ groups, version }: SettingsNavProps) => {
           ))}
         </List>
       ))}
-      <Link
-        href={RELEASES_URL}
-        target='_blank'
-        rel='noopener noreferrer'
-        underline='hover'
-        variant='caption'
-        color='secondary'
-        sx={{ mt: 'auto', px: 1, py: 2, textAlign: 'center' }}
-      >
-        {t('version', { version })}
-      </Link>
+      {version && (
+        <Link
+          href={RELEASES_URL}
+          target='_blank'
+          rel='noopener noreferrer'
+          underline='hover'
+          variant='caption'
+          color='secondary'
+          sx={{ mt: 'auto', px: 1, py: 2, textAlign: 'center' }}
+        >
+          {t('version', { version })}
+        </Link>
+      )}
     </Box>
   )
 }

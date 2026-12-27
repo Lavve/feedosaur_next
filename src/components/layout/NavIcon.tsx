@@ -3,20 +3,22 @@ import type { NavIconProps } from '@/types/components'
 
 const MAX_COUNT = 999
 
-const NavIcon = ({ count, isError, children }: NavIconProps) => (
+const NavIcon = ({ count, isError, hasDot, children }: NavIconProps) => (
   <Badge
-    badgeContent={count}
+    badgeContent={hasDot ? undefined : count}
     max={MAX_COUNT}
-    color={isError ? 'error' : 'primary'}
+    variant={hasDot ? 'dot' : 'standard'}
+    color={hasDot ? 'info' : isError ? 'error' : 'primary'}
     aria-hidden
     sx={{
       '& .MuiBadge-badge': {
         top: { xs: 5, md: 0 },
-        ...(!isError && {
-          color: 'primary.onContainer',
-          backgroundColor: 'primary.container',
-          right: -8,
-        }),
+        ...(!isError &&
+          !hasDot && {
+            color: 'primary.onContainer',
+            backgroundColor: 'primary.container',
+            right: -8,
+          }),
       },
     }}
   >

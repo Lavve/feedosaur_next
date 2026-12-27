@@ -1,0 +1,42 @@
+import { existsSync } from 'node:fs'
+import {
+  UPDATE_CHECK_INTERVAL_MS,
+  UPDATE_TIMER_FILE,
+} from '@/constants/updates'
+import { APP_VERSION } from '@/constants/version'
+import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
+import type { UpdateSettings } from '@/types/updates'
+import { isNewerVersion } from '@/utils/isNewerVersion'
+
+type LatestVersion = { version: string | null; checkedAt: number }
+
+const KEY = 'app.latestVersion'
+/** Also read by deploy/auto-update.sh. */
+const SETTINGS_KEY = 'app.updates'
+
+const getLatestVersion = () => getAppSetting<LatestVersion>(KEY)
+
+export const isUpdateCheckDue = () =>
+  Date.now() - (getLatestVersion()?.checkedAt ?? 0) >= UPDATE_CHECK_INTERVAL_MS
+
+export const saveUpdateCheck = (version: string | null) => {
+  setAppSetting(KEY, {
+    version: version ?? getLatestVersion()?.version ?? null,
+    checkedAt: Date.now(),
+  } satisfies LatestVersion)
+}
+
+export const getAvailableUpdate = () => {
+  const version = getLatestVersion()?.version
+  return version && isNewerVersion(version, APP_VERSION) ? version : null
+}
+
+export const canUpdateItself = () => existsSync(UPDATE_TIMER_FILE)
+
+export const getUpdateSettings = (): UpdateSettings => ({
+  isAutomatic: false,
+  ...getAppSetting<UpdateSettings>(SETTINGS_KEY),
+})
+
+export const saveUpdateSettings = (settings: UpdateSettings) =>
+  setAppSetting(SETTINGS_KEY, settings)

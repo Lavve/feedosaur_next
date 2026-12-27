@@ -48,6 +48,18 @@ bash /opt/feedosaur/app/deploy/install.sh
 | Database and its backups | `/var/lib/feedosaur` |
 | Logs | `journalctl -u feedosaur -u feedosaur-worker` |
 
+### New versions
+
+The worker asks GitHub every six hours whether there is a new version. Administrators then see an orange dot on **Settings**, and what is new under **Settings → Updates**. Nothing about your server or your feeds is sent.
+
+Without Docker, you can turn on **Update automatically** on the same page. New releases are then installed at night, and the previous version comes back if one does not start. `journalctl -u feedosaur-update` shows what happened. If the choice is missing, run `install.sh` again.
+
+With Docker, a line in cron does the same, though without going back:
+
+```sh
+30 3 * * * cd /path/to/feedosaur && docker compose pull --quiet && docker compose up -d
+```
+
 ## On the phone
 
 Feedosaur can be installed as an app, and then opens without the browser around it.

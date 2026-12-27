@@ -1,0 +1,9 @@
+[Unit]
+Description=Feedosaur update, when it is turned on in the settings
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /opt/feedosaur/app/deploy/auto-update.sh
+TimeoutStartSec=1h

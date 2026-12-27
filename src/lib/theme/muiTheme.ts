@@ -18,6 +18,7 @@ const createPalette = (
   secondary: { main: colors.TEXT_SECONDARY, contrastText: colors.ON_COLOR },
   error: { main: colors.ERROR, contrastText: colors.ON_COLOR },
   warning: { main: colors.WARNING, contrastText: colors.ON_COLOR },
+  info: { main: colors.NEWS, contrastText: colors.ON_COLOR },
   success: { main: colors.SUCCESS, contrastText: colors.ON_COLOR },
   background: { default: colors.BACKGROUND, paper: colors.SURFACE },
   text: { primary: colors.TEXT, secondary: colors.TEXT_SECONDARY },

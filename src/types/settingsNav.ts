@@ -5,6 +5,7 @@ export type SettingsItem = {
   label: string
   text: string
   icon: ReactNode
+  hasDot?: boolean
 }
 
 export type SettingsGroup = {

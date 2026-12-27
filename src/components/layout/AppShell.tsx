@@ -1,6 +1,7 @@
 import { Box } from '@mui/material'
 import AppNav from '@/components/layout/AppNav'
 import { getCurrentUser } from '@/lib/auth/session'
+import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCounts } from '@/lib/db/counts'
 import { getActivePlugins } from '@/lib/db/plugins'
 import CountsProvider from '@/providers/CountsProvider'
@@ -23,7 +24,9 @@ const AppShell = async ({ children }: ChildrenProps) => {
             flexDirection: { xs: 'column-reverse', md: 'row' },
           }}
         >
-          <AppNav />
+          <AppNav
+            hasUpdate={user?.role === 'admin' && getAvailableUpdate() !== null}
+          />
           <Box
             component='main'
             sx={{ flex: 1, minWidth: 0, overflowY: 'auto' }}

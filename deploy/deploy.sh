@@ -3,6 +3,7 @@
 #
 #   bash /opt/feedosaur/app/deploy/deploy.sh
 #   bash /opt/feedosaur/app/deploy/deploy.sh --rollback
+#   bash /opt/feedosaur/app/deploy/deploy.sh --release v2026.12.1
 #
 # Builds beside the version that is running, so a failed build changes nothing.
 # The previous version is kept for --rollback. The database is never touched
@@ -64,8 +65,13 @@ rollback() {
 }
 
 update() {
-  echo "==> Getting the latest version"
-  as_app "git pull --ff-only"
+  local release="${1:-}"
+  echo "==> Getting ${release:-the latest version}"
+  if [ -n "$release" ]; then
+    as_app "git fetch --quiet --tags origin && git merge --ff-only 'refs/tags/$release'"
+  else
+    as_app "git pull --ff-only"
+  fi
   echo "==> Installing packages"
   as_app "pnpm install --frozen-lockfile"
   echo "==> Building"
@@ -77,10 +83,10 @@ update() {
     && cp dist/worker.cjs '$RELEASE_DIR.new/worker.cjs' \
     && if [ -d public ]; then cp -a public '$RELEASE_DIR.new/public'; fi"
 
-  for service in "${SERVICES[@]}"; do
-    install -m 644 "$APP_DIR/deploy/$service.service" /etc/systemd/system/
-  done
+  install -m 644 "$APP_DIR"/deploy/*.service "$APP_DIR"/deploy/*.timer \
+    /etc/systemd/system/
   systemctl daemon-reload
+  systemctl enable --quiet --now feedosaur-update.timer
 
   rm -rf "$RELEASE_DIR.old"
   if [ -d "$RELEASE_DIR" ]; then
@@ -97,11 +103,15 @@ main() {
     exit 1
   fi
   cd /
-  if [ "${1:-}" = "--rollback" ]; then
-    rollback
-  else
-    update
-  fi
+  case "${1:-}" in
+    --rollback) rollback ;;
+    --release) update "${2:?Which version?}" ;;
+    '') update ;;
+    *)
+      echo "Unknown choice: $1" >&2
+      exit 1
+      ;;
+  esac
   exit
 }
 

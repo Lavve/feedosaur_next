@@ -16,6 +16,8 @@ StateDirectoryMode=0750
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
+# Root runs the scripts in it, so the app must not be able to change them
+ReadOnlyPaths=/opt/feedosaur
 
 [Install]
 WantedBy=multi-user.target

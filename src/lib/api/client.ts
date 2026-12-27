@@ -12,6 +12,7 @@ import type { CleanupSettings } from '@/types/cleanup'
 import type { FetchStatus } from '@/types/feeds'
 import type { FilterDraft, FilterPreview } from '@/types/filters'
 import type { PluginState } from '@/types/plugins'
+import type { UpdateSettings } from '@/types/updates'
 import type { UserSettings } from '@/types/userSettings'
 import { toQueryString } from '@/utils/articleQuery'
 
@@ -91,6 +92,9 @@ export const sendSettings = (changes: Partial<UserSettings>) =>
 
 export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
   sendJson('PATCH', API_ROUTES.cleanupSettings, changes)
+
+export const sendUpdateSettings = (changes: Partial<UpdateSettings>) =>
+  sendJson('PATCH', API_ROUTES.updateSettings, changes)
 
 export const sendPluginState = (id: string, changes: Partial<PluginState>) =>
   sendJson('PATCH', API_ROUTES.plugin(id), changes)

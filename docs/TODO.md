@@ -42,7 +42,10 @@
 - [x] Full text as a plugin: fetch the whole article from the site
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds
+- [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
 - [x] Logo and icon
 - [x] Polish the logo
 - [x] Docker image
+- [x] Tell administrators when there is a new version
+- [x] Automatic updates
 - [x] Check the history for private data

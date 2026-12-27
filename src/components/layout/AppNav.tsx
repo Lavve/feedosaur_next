@@ -10,9 +10,10 @@ import NavIcon from '@/components/layout/NavIcon'
 import Logo from '@/components/ui/Logo'
 import { ROUTES } from '@/constants/routes'
 import { useCounts } from '@/providers/CountsProvider'
+import type { AppNavProps, NavIconProps } from '@/types/components'
 import { getUnreadTotal } from '@/utils/counts'
 
-const AppNav = () => {
+const AppNav = ({ hasUpdate }: AppNavProps) => {
   const t = useTranslations('nav')
   const pathname = usePathname()
   const { counts } = useCounts()
@@ -41,6 +42,7 @@ const AppNav = () => {
       href: ROUTES.settings,
       icon: <Settings />,
       count: 0,
+      hasDot: hasUpdate,
     },
   ]
   const section = [ROUTES.filters, ROUTES.categories].some(route =>
@@ -48,6 +50,19 @@ const AppNav = () => {
   )
     ? ROUTES.feeds
     : pathname
+  const getName = ({
+    label,
+    count,
+    isError,
+    hasDot,
+  }: Omit<NavIconProps, 'children'> & { label: string }) => {
+    if (hasDot) {
+      return t('withUpdate', { label })
+    }
+    return count > 0
+      ? t(isError ? 'withFailing' : 'withCount', { label, count })
+      : undefined
+  }
   const current = items.findLast(({ href }) => section.startsWith(href))
 
   return (
@@ -71,22 +86,18 @@ const AppNav = () => {
         borderColor: { xs: 'divider', md: 'divider' },
       }}
     >
-      {items.map(({ label, href, icon, count, isError }) => (
+      {items.map(({ label, href, icon, count, isError, hasDot }) => (
         <BottomNavigationAction
           key={href}
           href={href}
           value={href}
           label={label}
           icon={
-            <NavIcon count={count} isError={isError}>
+            <NavIcon count={count} isError={isError} hasDot={hasDot}>
               {icon}
             </NavIcon>
           }
-          aria-label={
-            count > 0
-              ? t(isError ? 'withFailing' : 'withCount', { label, count })
-              : undefined
-          }
+          aria-label={getName({ label, count, isError, hasDot })}
           aria-current={current?.href === href ? 'page' : undefined}
           sx={{
             flex: { md: '0 0 64px' },

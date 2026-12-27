@@ -25,6 +25,7 @@ type TitleKey =
   | 'settings.appearance'
   | 'settings.reading'
   | 'settings.cleanup'
+  | 'updates.title'
   | 'users.title'
   | 'users.newTitle'
   | 'users.editTitle'

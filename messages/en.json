@@ -21,7 +21,8 @@
     "feeds": "Feeds",
     "settings": "Settings",
     "withCount": "{label}, {count, number}",
-    "withFailing": "{label}, {count, number} failing"
+    "withFailing": "{label}, {count, number} failing",
+    "withUpdate": "{label}, an update is available"
   },
   "auth": {
     "signInTitle": "Sign in to {appName}",
@@ -501,6 +502,15 @@
     "numberHelp": "Between {min, number} and {max, number}",
     "saved": "Setting saved",
     "saveFailed": "Could not save the setting"
+  },
+  "updates": {
+    "title": "Updates",
+    "newVersion": "Version {version} is available",
+    "installed": "Version {version} is installed",
+    "available": "Version {version} is available. <link>See what is new</link>",
+    "automatic": "Update automatically",
+    "automaticHelp": "Installs new versions at night. If one does not start, the previous version comes back.",
+    "manual": "{appName} cannot update itself on this server. <link>How to update</link>"
   },
   "time": {
     "now": "now",

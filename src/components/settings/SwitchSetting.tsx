@@ -4,12 +4,10 @@ import {
   FormHelperText,
   Switch,
 } from '@mui/material'
-import { useTranslations } from 'next-intl'
 import { useId } from 'react'
-import type { StepButtonsSettingProps } from '@/types/components'
+import type { SwitchSettingProps } from '@/types/components'
 
-const StepButtonsSetting = ({ isOn, onChange }: StepButtonsSettingProps) => {
-  const t = useTranslations('settings')
+const SwitchSetting = ({ label, help, isOn, onChange }: SwitchSettingProps) => {
   const helpId = useId()
 
   return (
@@ -22,15 +20,15 @@ const StepButtonsSetting = ({ isOn, onChange }: StepButtonsSettingProps) => {
             slotProps={{ input: { 'aria-describedby': helpId } }}
           />
         }
-        label={t('stepButtons')}
+        label={label}
         labelPlacement='start'
         sx={{ justifyContent: 'space-between', ml: 0 }}
       />
       <FormHelperText id={helpId} sx={{ mt: 0, mx: 0 }}>
-        {t('stepButtonsHelp')}
+        {help}
       </FormHelperText>
     </FormControl>
   )
 }
 
-export default StepButtonsSetting
+export default SwitchSetting

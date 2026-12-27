@@ -21,7 +21,8 @@
     "feeds": "Flöden",
     "settings": "Inställningar",
     "withCount": "{label}, {count, number}",
-    "withFailing": "{label}, {count, number} flöden med problem"
+    "withFailing": "{label}, {count, number} flöden med problem",
+    "withUpdate": "{label}, en uppdatering finns"
   },
   "auth": {
     "signInTitle": "Logga in på {appName}",
@@ -501,6 +502,15 @@
     "numberHelp": "Mellan {min, number} och {max, number}",
     "saved": "Inställning sparad",
     "saveFailed": "Kunde inte spara inställningen"
+  },
+  "updates": {
+    "title": "Uppdateringar",
+    "newVersion": "Version {version} finns tillgänglig",
+    "installed": "Version {version} är installerad",
+    "available": "Version {version} finns tillgänglig. <link>Se vad som är nytt</link>",
+    "automatic": "Uppdatera automatiskt",
+    "automaticHelp": "Installerar nya versioner på natten. Om en inte startar kommer den förra versionen tillbaka.",
+    "manual": "{appName} kan inte uppdatera sig själv på denna server. <link>Så uppdaterar du</link>"
   },
   "time": {
     "now": "nu",

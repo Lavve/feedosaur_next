@@ -1,5 +1,7 @@
 export const APP_NAME = 'Feedosaur'
 export const RELEASES_URL = 'https://github.com/Lavve/feedosaur_next/releases'
+export const UPDATE_GUIDE_URL =
+  'https://github.com/Lavve/feedosaur_next#new-versions'
 
 export const MESSAGE_MIN_VISIBLE_MS = 4000
 export const MESSAGE_VISIBLE_MS_PER_CHARACTER = 90

@@ -4,6 +4,7 @@ import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined'
 import PaletteOutlined from '@mui/icons-material/PaletteOutlined'
 import PeopleOutlined from '@mui/icons-material/PeopleOutlined'
 import PersonOutlined from '@mui/icons-material/PersonOutlined'
+import SystemUpdateAlt from '@mui/icons-material/SystemUpdateAlt'
 import { Box } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import SettingsNav from '@/components/settings/SettingsNav'
@@ -11,6 +12,7 @@ import { ROUTES } from '@/constants/routes'
 import { FONTS } from '@/constants/theme'
 import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
+import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCleanupSettings } from '@/lib/db/cleanup'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
@@ -23,6 +25,8 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   const t = await getTranslations('settings')
   const tUsers = await getTranslations('users')
   const tPlugins = await getTranslations('plugins')
+  const tUpdates = await getTranslations('updates')
+  const newVersion = getAvailableUpdate()
   const { themeMode, primaryColor, font } = getUserSettings(user.id)
   const { readDays, unreadDays } = getCleanupSettings()
   const getDaysText = (days: number | null) =>
@@ -79,6 +83,15 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
         }),
         icon: <AutoDeleteOutlined />,
       },
+      {
+        href: ROUTES.updates,
+        label: tUpdates('title'),
+        text: newVersion
+          ? tUpdates('newVersion', { version: newVersion })
+          : tUpdates('installed', { version: APP_VERSION }),
+        icon: <SystemUpdateAlt />,
+        hasDot: newVersion !== null,
+      },
     ],
   }
 
@@ -86,7 +99,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
     <Box sx={{ display: { md: 'flex' }, height: { xs: '100%', md: 'auto' } }}>
       <SettingsNav
         groups={user.role === 'admin' ? [personal, server] : [personal]}
-        version={APP_VERSION}
+        version={user.role === 'admin' ? null : APP_VERSION}
       />
       <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
     </Box>

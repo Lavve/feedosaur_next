@@ -11,6 +11,7 @@ import { getDueFeeds } from '@/lib/db/feeds'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
 import type { FeedToFetch } from '@/types/feeds'
 import { hideCredentials } from '@/utils/urls'
+import { checkForAppUpdate } from '@/worker/appUpdates'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
@@ -84,6 +85,7 @@ export const runForever = async (signal: AbortSignal) => {
         nextCleanupCheck = Date.now() + CLEANUP_CHECK_MS
         await cleanUpIfDue(signal)
         await checkForUpdates(signal)
+        await checkForAppUpdate()
       }
     } catch (error) {
       console.error('Something went wrong, trying again soon', error)

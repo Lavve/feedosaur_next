@@ -48,6 +48,7 @@ import type {
   TextSize,
   ThemeMode,
 } from '@/types/theme'
+import type { UpdateSettings } from '@/types/updates'
 import type { SwipeAction, UserSettings } from '@/types/userSettings'
 import type { ManagedUser } from '@/types/users'
 
@@ -119,7 +120,7 @@ export type DeviceRowProps = {
 
 export type SettingsNavProps = {
   groups: SettingsGroup[]
-  version: string
+  version: string | null
 }
 
 export type SettingsNavItemProps = {
@@ -253,6 +254,11 @@ export type CountsProviderProps = ChildrenProps & {
 export type NavIconProps = ChildrenProps & {
   count: number
   isError?: boolean
+  hasDot?: boolean
+}
+
+export type AppNavProps = {
+  hasUpdate: boolean
 }
 
 export type ArticleListProps = {
@@ -304,7 +310,9 @@ export type SwipeAreaProps = ChildrenProps & {
 
 export type SwipeSettings = { left: SwipeAction; right: SwipeAction }
 
-export type StepButtonsSettingProps = {
+export type SwitchSettingProps = {
+  label: string
+  help: string
   isOn: boolean
   onChange: (isOn: boolean) => void
 }
@@ -463,6 +471,10 @@ export type ReadingSettingsProps = {
 export type LanguageSettingProps = {
   value: UserSettings['language']
   onChange: (language: UserSettings['language']) => void
+}
+
+export type UpdateSettingsProps = {
+  settings: UpdateSettings
 }
 
 export type CleanupSettingsProps = {

@@ -1,4 +1,5 @@
 import { closeDb } from '@/lib/db/client'
+import { checkForAppUpdate } from '@/worker/appUpdates'
 import { checkFeed } from '@/worker/checkFeed'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
@@ -45,6 +46,7 @@ const main = async () => {
       await refreshIcons(controller.signal)
       await cleanUpIfDue(controller.signal)
       await checkForUpdates(controller.signal)
+      await checkForAppUpdate()
     } else {
       await runForever(controller.signal)
     }
