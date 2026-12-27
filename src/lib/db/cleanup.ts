@@ -61,7 +61,10 @@ LIMIT :limit`
 const toLimit = (days: number | null, now: number) =>
   days === null ? null : now - days * DAY_MS
 
-export const removeOldArticles = (settings: CleanupSettings, afterId: number) =>
+export const removeOldArticles = (
+  settings: Omit<CleanupSettings, 'keptBackups'>,
+  afterId: number
+) =>
   transaction(() => {
     const db = getDb()
     const now = Date.now()

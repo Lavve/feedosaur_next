@@ -1,5 +1,6 @@
 import { setImmediate as nextTurn } from 'node:timers/promises'
 import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
+import { removeOldBackups } from '@/lib/db/backups'
 import {
   getCleanupSettings,
   isCleanupDue,
@@ -27,5 +28,9 @@ export const cleanUpIfDue = async (signal: AbortSignal) => {
   saveCleanupTime()
   if (count > 0) {
     console.log(`Clean-up: removed ${count} old articles`)
+  }
+  const backupCount = removeOldBackups(settings.keptBackups)
+  if (backupCount > 0) {
+    console.log(`Clean-up: removed ${backupCount} old backups`)
   }
 }

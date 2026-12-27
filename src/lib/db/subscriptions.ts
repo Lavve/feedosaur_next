@@ -25,7 +25,7 @@ import type {
 import { hideCredentials } from '@/utils/urls'
 
 /** A feed that has never worked is likely wrong, so it is shown at once. */
-const IS_FAILING = `(
+export const IS_FAILING = `(
   f.error_count >= ${FAILING_AFTER_ERRORS}
   OR (f.error_count > 0 AND f.last_article_at IS NULL)
 )`

@@ -9,7 +9,7 @@ const BUSY_TIMEOUT_MS = 5000
 /** Survives hot reload in development, which would otherwise leak connections. */
 const store = globalThis as typeof globalThis & { feedosaurDb?: DatabaseSync }
 
-const getDataDir = () => {
+export const getDataDir = () => {
   if (process.env.DATA_DIR) {
     return path.resolve(process.env.DATA_DIR)
   }

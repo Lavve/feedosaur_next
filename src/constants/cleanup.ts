@@ -4,11 +4,13 @@ import type { CleanupSettings } from '@/types/cleanup'
 export const DEFAULT_CLEANUP_SETTINGS: CleanupSettings = {
   readDays: 30,
   unreadDays: 90,
+  keptBackups: 3,
 }
 
 export const CLEANUP_CHOICES = {
   readDays: [7, 30, 90, null],
   unreadDays: [30, 90, 180, null],
+  keptBackups: [1, 3, 5, 10, null],
 } as const satisfies Record<keyof CleanupSettings, (number | null)[]>
 
 export const CLEANUP_INTERVAL_MS = DAY_MS

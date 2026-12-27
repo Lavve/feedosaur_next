@@ -2,6 +2,19 @@ import { FORGET_REMOVED_AFTER_MS } from '@/constants/cleanup'
 import { getDb } from '@/lib/db/client'
 import { filterArticles } from '@/lib/db/filterMatches'
 import type { ArticleDraft } from '@/types/feeds'
+import { getServerDay } from '@/utils/getServerDay'
+
+/** The first fetch is left out, since it brings everything the feed lists. */
+const countNewArticles = (feedId: number, count: number, now: number) => {
+  getDb()
+    .prepare(
+      `INSERT INTO article_counts (day, count)
+       SELECT :day, :count FROM feeds
+       WHERE id = :feedId AND last_article_at IS NOT NULL
+       ON CONFLICT (day) DO UPDATE SET count = count + excluded.count`
+    )
+    .run({ feedId, count, day: getServerDay(now) })
+}
 
 /** Must run in a transaction. */
 export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
@@ -91,6 +104,9 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
       toFilter.push(Number(existing.id))
       changedArticles++
     }
+  }
+  if (newArticles > 0) {
+    countNewArticles(feedId, newArticles, now)
   }
   filterArticles(feedId, toFilter)
   db.prepare(

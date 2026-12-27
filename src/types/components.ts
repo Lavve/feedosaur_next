@@ -46,6 +46,14 @@ import type {
 } from '@/types/plugins'
 import type { SideNavContent, SideNavItem } from '@/types/sideNav'
 import type {
+  DayCount,
+  FailingFeedInStatistics,
+  FeedInStatistics,
+  FeedList,
+  QuietFeedInStatistics,
+  StorageUse,
+} from '@/types/statistics'
+import type {
   Appearance,
   Font,
   PrimaryColor,
@@ -501,6 +509,59 @@ export type AppearanceSettingsProps = {
   textSize: TextSize
 }
 
+export type StatTileProps = ChildrenProps & {
+  icon: ReactNode
+  color: PrimaryColor
+  label: string
+  value: string
+  hasProblem: boolean
+}
+
+export type StatSectionProps = ChildrenProps & {
+  icon: ReactNode
+  title: string
+  text?: ReactNode
+}
+
+export type StatusTilesProps = {
+  isRunning: boolean
+  workerSeenAt: number | null
+  feeds: { failing: number; working: number; paused: number }
+  databaseSize: number
+  freeSpace: number | null
+}
+
+export type ArticleChartProps = {
+  days: DayCount[]
+}
+
+export type StatFeedRowProps = {
+  feed: FeedInStatistics
+  text: string
+}
+
+export type FeedsToCheckProps = {
+  failing: FeedList<FailingFeedInStatistics>
+  quiet: FeedList<QuietFeedInStatistics>
+  now: number
+}
+
+export type StorageRowProps = {
+  label: string
+  size: string
+  share: number
+}
+
+export type StorageSectionProps = {
+  use: StorageUse | null
+}
+
+export type BackupsSectionProps = {
+  keptCount: number | null
+  count: number
+  bytes: number
+}
+
 export type SettingRowProps = ChildrenProps & {
   label: string
   labelId: string
@@ -582,7 +643,8 @@ export type CleanupSelectProps = {
   label: string
   choices: readonly (number | null)[]
   value: number | null
-  onChange: (days: number | null) => void
+  getText: (choice: number | null) => string
+  onChange: (choice: number | null) => void
 }
 
 export type ConfirmButtonProps = {

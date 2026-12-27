@@ -8,6 +8,7 @@ import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
 import { runDueFeeds, runForever } from '@/worker/run'
 import { updateSearchIndex } from '@/worker/searchIndex'
+import { measureStorageIfDue } from '@/worker/storage'
 import { tryPlugin } from '@/worker/tryPlugin'
 
 const USAGE = `Usage:
@@ -47,6 +48,7 @@ const main = async () => {
       await cleanUpIfDue(controller.signal)
       await checkForUpdates(controller.signal)
       await checkForAppUpdateIfDue()
+      measureStorageIfDue()
     } else {
       await runForever(controller.signal)
     }

@@ -1,6 +1,7 @@
 import {
   AutoDeleteOutlined,
   ExtensionOutlined,
+  InsightsOutlined,
   MenuBookOutlined,
   PaletteOutlined,
   PeopleOutlined,
@@ -28,6 +29,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   const t = await getTranslations('settings')
   const tUsers = await getTranslations('users')
   const tPlugins = await getTranslations('plugins')
+  const tStatistics = await getTranslations('statistics')
   const tUpdates = await getTranslations('updates')
   const isAdmin = user.role === 'admin'
   const newVersion = getAvailableUpdate()
@@ -77,6 +79,12 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
         label: tPlugins('title'),
         text: tPlugins('activeCount', { count: getActivePlugins().length }),
         icon: <ExtensionOutlined />,
+      },
+      {
+        href: ROUTES.statistics,
+        label: tStatistics('title'),
+        text: tStatistics('summary'),
+        icon: <InsightsOutlined />,
       },
       {
         href: ROUTES.cleanup,

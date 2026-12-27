@@ -3,7 +3,7 @@ import type { CleanupSettings } from '@/types/cleanup'
 
 const isAllowed = (key: string, value: unknown) =>
   Object.hasOwn(CLEANUP_CHOICES, key) &&
-  CLEANUP_CHOICES[key as keyof CleanupSettings].some(days => days === value)
+  CLEANUP_CHOICES[key as keyof CleanupSettings].some(choice => choice === value)
 
 export const parseCleanupSettings = (
   body: Record<string, unknown>

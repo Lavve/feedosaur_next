@@ -20,12 +20,8 @@ export const getAppSetting = <T>(key: string): T | undefined => {
   return row && JSON.parse(String(row.value))
 }
 
-export const isWorkerRunning = () => {
-  const row = getDb()
-    .prepare('SELECT updated_at FROM app_settings WHERE key = ?')
-    .get(WORKER_HEARTBEAT_KEY)
-  return (
-    row !== undefined &&
-    Date.now() - Number(row.updated_at) < WORKER_MISSING_AFTER_MS
-  )
-}
+export const getWorkerSeenAt = () =>
+  getAppSetting<number>(WORKER_HEARTBEAT_KEY) ?? null
+
+export const isWorkerRunning = () =>
+  Date.now() - (getWorkerSeenAt() ?? 0) < WORKER_MISSING_AFTER_MS

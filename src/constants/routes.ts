@@ -10,6 +10,7 @@ export const ROUTES = {
   reading: '/settings/reading',
   cleanup: '/settings/cleanup',
   updates: '/settings/updates',
+  statistics: '/settings/statistics',
   plugins: '/settings/plugins',
   addPlugin: '/settings/plugins/add',
   plugin: (id: number) => `/settings/plugins/${id}`,

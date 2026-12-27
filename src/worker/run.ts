@@ -18,6 +18,7 @@ import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
 import { updateSearchIndex } from '@/worker/searchIndex'
+import { measureStorageIfDue } from '@/worker/storage'
 
 const BATCH_SIZE = 1000
 
@@ -86,6 +87,7 @@ export const runForever = async (signal: AbortSignal) => {
         await cleanUpIfDue(signal)
         await checkForUpdates(signal)
         await checkForAppUpdateIfDue()
+        measureStorageIfDue()
       }
     } catch (error) {
       console.error('Something went wrong, trying again soon', error)
