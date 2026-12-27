@@ -16,11 +16,12 @@
   },
   "nav": {
     "main": "Main",
-    "unread": "Unread",
+    "articles": "Articles",
     "saved": "Saved",
     "feeds": "Feeds",
     "settings": "Settings",
     "withCount": "{label}, {count, number}",
+    "withUnread": "{label}, {count, number} unread",
     "withFailing": "{label}, {count, number} failing",
     "withUpdate": "{label}, an update is available"
   },

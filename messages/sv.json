@@ -16,11 +16,12 @@
   },
   "nav": {
     "main": "Huvudmeny",
-    "unread": "Olästa",
+    "articles": "Artiklar",
     "saved": "Sparade",
     "feeds": "Flöden",
     "settings": "Inställningar",
     "withCount": "{label}, {count, number}",
+    "withUnread": "{label}, {count, number} olästa",
     "withFailing": "{label}, {count, number} flöden med problem",
     "withUpdate": "{label}, en uppdatering finns"
   },
