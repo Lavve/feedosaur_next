@@ -12,7 +12,7 @@ const FeedsTabs = () => {
     { href: ROUTES.feeds, label: t('feeds.title') },
     { href: ROUTES.categories, label: t('categories.title') },
     { href: ROUTES.filters, label: t('filters.title') },
-    { href: ROUTES.importFeeds, label: t('feeds.import') },
+    { href: ROUTES.importFeeds, label: t('feeds.importExport') },
   ]
 
   return (

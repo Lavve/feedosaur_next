@@ -189,6 +189,10 @@ export type FeedListProps = {
   now: number
 }
 
+export type ExportFeedsProps = {
+  hasFeeds: boolean
+}
+
 export type FeedsHeaderProps = {
   hasFeeds: boolean
 }

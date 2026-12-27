@@ -22,6 +22,7 @@
 - [x] Plugins, with reading time as the first one
 - [x] Install plugins from other repositories
 - [x] Find a feed on the page with feeds
+- [x] Export OPML
 
 ## Settings
 

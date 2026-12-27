@@ -8,7 +8,7 @@ type TitleKey =
   | 'feeds.title'
   | 'feeds.addFeed'
   | 'feeds.editFeed'
-  | 'feeds.importTitle'
+  | 'feeds.importExport'
   | 'categories.title'
   | 'categories.newTitle'
   | 'categories.editTitle'

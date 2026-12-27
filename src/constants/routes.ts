@@ -32,6 +32,7 @@ export const ROUTES = {
 export const API_ROUTES = {
   counts: '/api/counts',
   fetchFeeds: '/api/feeds/fetch',
+  exportFeeds: '/api/feeds/export',
   feedIcon: (feedId: number, version: number) =>
     `/api/feeds/${feedId}/icon?v=${version}`,
   filter: (id: number) => `/api/filters/${id}`,

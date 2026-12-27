@@ -94,6 +94,13 @@ export type SubscriptionGroup = CategoryLook & {
   subscriptions: Subscription[]
 }
 
+export type ExportedFeed = {
+  title: string
+  category: string | null
+  feedUrl: string
+  siteUrl: string
+}
+
 export type OpmlFeed = {
   url: string
   title: string | null

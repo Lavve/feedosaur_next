@@ -15,6 +15,7 @@ import { forgetFullArticles, getFullArticleError } from '@/lib/db/fullArticles'
 import { isPluginEnabled } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type {
+  ExportedFeed,
   FeedStatus,
   FeedToFetch,
   SubscriptionChanges,
@@ -197,6 +198,25 @@ const getSiteFromFeed = (row: Record<string, SQLOutputValue>) =>
 
 const getCustomSite = (row: Record<string, SQLOutputValue>) =>
   row.custom_site_url === null ? null : String(row.custom_site_url)
+
+export const getFeedsToExport = (userId: number): ExportedFeed[] =>
+  getDb()
+    .prepare(
+      `SELECT COALESCE(s.title, f.title) AS title, c.name AS category,
+         f.url, f.site_url, s.site_url AS custom_site_url
+       FROM subscriptions s
+       JOIN feeds f ON f.id = s.feed_id
+       LEFT JOIN categories c ON c.id = s.category_id
+       WHERE s.user_id = ?
+       ORDER BY c.id IS NULL, c.name, title COLLATE NOCASE`
+    )
+    .all(userId)
+    .map(row => ({
+      title: String(row.title),
+      category: row.category === null ? null : String(row.category),
+      feedUrl: String(row.url),
+      siteUrl: getCustomSite(row) ?? getSiteFromFeed(row),
+    }))
 
 export const getSubscriptionSource = (
   userId: number,

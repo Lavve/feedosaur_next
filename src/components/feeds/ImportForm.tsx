@@ -14,6 +14,9 @@ const ImportForm = () => {
 
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
+      <Typography component='h2' variant='h6'>
+        {t('importTitle')}
+      </Typography>
       <Typography color='secondary'>{t('importHelp')}</Typography>
       <input
         ref={inputRef}
