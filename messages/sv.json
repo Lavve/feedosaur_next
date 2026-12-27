@@ -552,6 +552,7 @@
     "neverChecked": "Inte kontrollerat ännu",
     "checkFailed": "GitHub svarade inte. Försök igen om en stund.",
     "upToDate": "Senaste versionen",
+    "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
     "automatic": "Uppdatera automatiskt",
     "automaticHelp": "Installerar nya versioner på natten. Om en inte startar kommer den förra versionen tillbaka.",
     "notSetUp": "Automatiska uppdateringar är inte inställda på denna server ännu. Kör detta på den som root och öppna sidan igen:",

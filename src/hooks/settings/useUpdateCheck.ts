@@ -22,10 +22,10 @@ export const useUpdateCheck = (waitMs: number) => {
   const check = () =>
     startTransition(async () => {
       try {
-        const { hasUpdate } = await sendUpdateCheck()
+        const { hasUpdate, version } = await sendUpdateCheck()
         closeMessage(t('checkFailed'))
         if (!hasUpdate) {
-          showInfo(t('upToDate'))
+          showInfo(t('nothingNew', { version }))
         }
       } catch {
         showError(t('checkFailed'))

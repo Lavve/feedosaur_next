@@ -1,3 +1,4 @@
+import { APP_VERSION } from '@/constants/version'
 import { badRequest, forbidden, readJson, withUser } from '@/lib/api/withUser'
 import {
   getAvailableUpdate,
@@ -25,5 +26,8 @@ export const POST = withUser(async (_request, user) => {
   if (getUpdateCheckWait() === 0 && !(await checkForAppUpdate())) {
     return Response.json({ error: 'No answer from GitHub' }, { status: 502 })
   }
-  return Response.json({ hasUpdate: getAvailableUpdate() !== null })
+  return Response.json({
+    hasUpdate: getAvailableUpdate() !== null,
+    version: APP_VERSION,
+  })
 })

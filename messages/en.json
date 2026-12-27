@@ -552,6 +552,7 @@
     "neverChecked": "Not checked yet",
     "checkFailed": "GitHub did not answer. Try again in a while.",
     "upToDate": "Latest version",
+    "nothingNew": "No update available. {version} is the latest version.",
     "automatic": "Update automatically",
     "automaticHelp": "Installs new versions at night. If one does not start, the previous version comes back.",
     "notSetUp": "Automatic updates are not set up on this server yet. Run this on it as root, and open the page again:",

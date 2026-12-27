@@ -96,8 +96,10 @@ export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
 export const sendUpdateSettings = (changes: Partial<UpdateSettings>) =>
   sendJson('PATCH', API_ROUTES.updateSettings, changes)
 
-export const sendUpdateCheck = async (): Promise<{ hasUpdate: boolean }> =>
-  (await sendJson('POST', API_ROUTES.updateSettings, {})).json()
+export const sendUpdateCheck = async (): Promise<{
+  hasUpdate: boolean
+  version: string
+}> => (await sendJson('POST', API_ROUTES.updateSettings, {})).json()
 
 export const sendPluginState = (id: string, changes: Partial<PluginState>) =>
   sendJson('PATCH', API_ROUTES.plugin(id), changes)
