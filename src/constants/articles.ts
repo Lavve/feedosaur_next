@@ -7,3 +7,5 @@ export const UNDO_VISIBLE_MS = 10_000
 export const SEARCH_DELAY_MS = 300
 
 export const MAX_SEARCH_LENGTH = 200
+
+export const REVEAL_AFTER_PX = 24

@@ -271,6 +271,7 @@ export type ArticleListMenuProps = {
 }
 
 export type ArticleToolbarProps = ArticleListMenuProps & {
+  openId: number | null
   header: ReactNode
   isReloading: boolean
   onReload: () => void

@@ -76,6 +76,7 @@ const ArticleList = ({
         <ArticleToolbar
           query={query}
           header={header}
+          openId={openId}
           canReadAll={canReadAll}
           onReadAll={readAll}
           isReloading={isReloading}
