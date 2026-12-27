@@ -8,11 +8,22 @@ export const useUserAccess = ({ id, role, isDisabled }: ManagedUser) => {
   const [isPending, startTransition] = useTransition()
   const [values, setValues] = useState<UserChanges>({ role, isDisabled })
 
-  const save = () =>
+  const [isAsking, setIsAsking] = useState(false)
+
+  const confirm = () =>
     startTransition(async () => {
       const { error } = await saveUserAccess(id, values)
+      setIsAsking(false)
       showError(error)
     })
+
+  const save = () => {
+    if (values.isDisabled && !isDisabled) {
+      setIsAsking(true)
+    } else {
+      confirm()
+    }
+  }
 
   return {
     values,
@@ -21,5 +32,8 @@ export const useUserAccess = ({ id, role, isDisabled }: ManagedUser) => {
     change: (changes: Partial<UserChanges>) =>
       setValues(current => ({ ...current, ...changes })),
     save,
+    isAsking,
+    cancel: () => setIsAsking(false),
+    confirm,
   }
 }

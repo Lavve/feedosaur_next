@@ -3,12 +3,15 @@
 import { Box, Button, List, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import DeviceRow from '@/components/profile/DeviceRow'
+import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import { useSignOutDevice } from '@/hooks/profile/useSignOutDevice'
 import type { DeviceListProps } from '@/types/components'
 
 const DeviceList = ({ devices, now }: DeviceListProps) => {
   const t = useTranslations('profile')
-  const { signOut, isPending } = useSignOutDevice()
+  const { device, isAsking, isPending, ask, cancel, confirm } =
+    useSignOutDevice()
+  const name = device?.name ?? t('unknownDevice')
 
   return (
     <Box component='section'>
@@ -16,13 +19,13 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
         {t('devices')}
       </Typography>
       <List disablePadding>
-        {devices.map(device => (
+        {devices.map(item => (
           <DeviceRow
-            key={device.id}
-            device={device}
+            key={item.id}
+            device={item}
             now={now}
             isPending={isPending}
-            onSignOut={signOut}
+            onSignOut={ask}
           />
         ))}
       </List>
@@ -30,13 +33,22 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
         <Button
           variant='outlined'
           color='error'
-          onClick={() => signOut(null)}
+          onClick={() => ask(null)}
           disabled={isPending}
           sx={{ mt: 2 }}
         >
           {t('signOutOthers')}
         </Button>
       )}
+      <ConfirmDialog
+        isOpen={isAsking}
+        title={device ? t('signOutTitle', { name }) : t('signOutOthersTitle')}
+        text={t(device ? 'signOutText' : 'signOutOthersText')}
+        confirmLabel={t('signOut')}
+        isPending={isPending}
+        onCancel={cancel}
+        onConfirm={confirm}
+      />
     </Box>
   )
 }

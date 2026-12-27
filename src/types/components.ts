@@ -138,7 +138,16 @@ export type DeviceRowProps = {
   device: Device
   now: number
   isPending: boolean
-  onSignOut: (id: string) => void
+  onSignOut: (device: Device) => void
+}
+
+export type SignOutDialogProps = Pick<
+  ConfirmDialogProps,
+  'isOpen' | 'isPending' | 'onCancel' | 'onConfirm'
+>
+
+export type SignOutItemProps = {
+  isNarrow: boolean
 }
 
 export type SideNavItemProps = {
@@ -647,9 +656,14 @@ export type CleanupSelectProps = {
   onChange: (choice: number | null) => void
 }
 
-export type UpdateDialogProps = {
+export type ConfirmDialogProps = {
   isOpen: boolean
-  onClose: () => void
+  title: string
+  text: string
+  confirmLabel: string
+  isDanger?: boolean
+  isPending?: boolean
+  onCancel: () => void
   onConfirm: () => void
 }
 

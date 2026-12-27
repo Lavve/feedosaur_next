@@ -1,22 +1,11 @@
 'use client'
 
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-} from '@mui/material'
-import { useTranslations } from 'next-intl'
-import { useId } from 'react'
+import { Box, Button } from '@mui/material'
+import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import { useConfirm } from '@/hooks/useConfirm'
 import type { ConfirmButtonProps } from '@/types/components'
 
 const ConfirmButton = ({ label, title, text, action }: ConfirmButtonProps) => {
-  const t = useTranslations('common')
-  const titleId = useId()
   const { isAsking, isPending, ask, cancel, confirm } = useConfirm(action)
 
   return (
@@ -24,23 +13,15 @@ const ConfirmButton = ({ label, title, text, action }: ConfirmButtonProps) => {
       <Button color='error' variant='outlined' onClick={ask}>
         {label}
       </Button>
-      <Dialog open={isAsking} onClose={cancel} aria-labelledby={titleId}>
-        <DialogTitle id={titleId}>{title}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>{text}</DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={cancel}>{t('cancel')}</Button>
-          <Button
-            color='error'
-            variant='contained'
-            onClick={confirm}
-            loading={isPending}
-          >
-            {label}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <ConfirmDialog
+        isOpen={isAsking}
+        title={title}
+        text={text}
+        confirmLabel={label}
+        isPending={isPending}
+        onCancel={cancel}
+        onConfirm={confirm}
+      />
     </Box>
   )
 }

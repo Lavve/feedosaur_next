@@ -13,6 +13,7 @@ export const useSideNav = () => useContext(SideNavContext)
 const SideNavProvider = ({
   title,
   groups,
+  hasSignOut,
   link,
   children,
 }: SideNavProviderProps) => {
@@ -23,8 +24,8 @@ const SideNavProvider = ({
     items.findLast(({ href }) => pathname.startsWith(href)) ?? items[0]
   const currentHref = current?.href
   const content = useMemo(
-    () => ({ title, groups, link, currentHref }),
-    [title, groups, link, currentHref]
+    () => ({ title, groups, hasSignOut, link, currentHref }),
+    [title, groups, hasSignOut, link, currentHref]
   )
 
   return <SideNavContext value={content}>{children}</SideNavContext>

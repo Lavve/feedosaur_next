@@ -2,7 +2,6 @@ import { ComputerOutlined, SmartphoneOutlined } from '@mui/icons-material'
 import { Button, ListItem, ListItemIcon, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
-import SignOutButton from '@/components/auth/SignOutButton'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { SESSION_TOUCH_INTERVAL_MS } from '@/constants/auth'
 import { useTimeText } from '@/hooks/useTimeText'
@@ -34,12 +33,10 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
         {PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
       </ListItemIcon>
       <ListItemText primary={name} secondary={getActivity()} />
-      {device.isCurrent ? (
-        <SignOutButton />
-      ) : (
+      {!device.isCurrent && (
         <Button
           color='error'
-          onClick={() => onSignOut(device.id)}
+          onClick={() => onSignOut(device)}
           disabled={isPending}
           aria-label={t('signOutNamed', { name })}
           sx={{ flexShrink: 0 }}

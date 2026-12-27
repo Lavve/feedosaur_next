@@ -3,17 +3,15 @@
 import { Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CleanupSelect from '@/components/settings/CleanupSelect'
+import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import { CLEANUP_CHOICES } from '@/constants/cleanup'
-import { useSettings } from '@/hooks/settings/useSettings'
-import { sendCleanupSettings } from '@/lib/api/client'
+import { useCleanupSettings } from '@/hooks/settings/useCleanupSettings'
 import type { CleanupSettingsProps } from '@/types/components'
 
 const CleanupSettings = (props: CleanupSettingsProps) => {
   const t = useTranslations('settings')
-  const { settings, changeSettings } = useSettings(
-    props.settings,
-    sendCleanupSettings
-  )
+  const { settings, change, asked, isAsking, cancel, confirm } =
+    useCleanupSettings(props.settings)
   const getDaysText = (days: number | null) =>
     days === null ? t('never') : t('days', { count: days })
 
@@ -28,14 +26,14 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
           choices={CLEANUP_CHOICES.readDays}
           value={settings.readDays}
           getText={getDaysText}
-          onChange={readDays => changeSettings({ readDays })}
+          onChange={days => change('readDays', days)}
         />
         <CleanupSelect
           label={t('removeUnread')}
           choices={CLEANUP_CHOICES.unreadDays}
           value={settings.unreadDays}
           getText={getDaysText}
-          onChange={unreadDays => changeSettings({ unreadDays })}
+          onChange={days => change('unreadDays', days)}
         />
       </Stack>
       <Typography variant='body2' color='secondary' sx={{ mt: 2 }}>
@@ -48,8 +46,18 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
         getText={count =>
           count === null ? t('allBackups') : t('newestBackups', { count })
         }
-        onChange={keptBackups => changeSettings({ keptBackups })}
+        onChange={count => change('keptBackups', count)}
       />
+      {asked && (
+        <ConfirmDialog
+          isOpen={isAsking}
+          title={t(`removeMore.${asked.key}.title`)}
+          text={t(`removeMore.${asked.key}.text`, { count: asked.value ?? 0 })}
+          confirmLabel={t('removeMore.confirm')}
+          onCancel={cancel}
+          onConfirm={confirm}
+        />
+      )}
     </Stack>
   )
 }

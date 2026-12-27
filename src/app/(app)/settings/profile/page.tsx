@@ -1,5 +1,6 @@
 import { Divider } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
+import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import DeviceList from '@/components/profile/DeviceList'
@@ -16,7 +17,9 @@ const ProfilePage = async () => {
 
   return (
     <PageContent>
-      <PageHeader title={t('title')} />
+      <PageHeader title={t('title')}>
+        <SignOutButton />
+      </PageHeader>
       <ProfileForm user={user} />
       <Divider />
       <PasswordForm email={user.email} />

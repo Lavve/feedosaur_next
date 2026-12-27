@@ -2,13 +2,23 @@
 
 import { Button, FormControlLabel, Stack, Switch } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import RoleField from '@/components/users/RoleField'
 import { useUserAccess } from '@/hooks/users/useUserAccess'
 import type { ManagedUserProps } from '@/types/components'
 
 const UserAccessForm = ({ user }: ManagedUserProps) => {
   const t = useTranslations('users')
-  const { values, isPending, hasChanges, change, save } = useUserAccess(user)
+  const {
+    values,
+    isPending,
+    hasChanges,
+    change,
+    save,
+    isAsking,
+    cancel,
+    confirm,
+  } = useUserAccess(user)
 
   return (
     <Stack spacing={2}>
@@ -31,6 +41,15 @@ const UserAccessForm = ({ user }: ManagedUserProps) => {
       >
         {t('save')}
       </Button>
+      <ConfirmDialog
+        isOpen={isAsking}
+        title={t('disableTitle', { name: user.name })}
+        text={t('disableText')}
+        confirmLabel={t('disable')}
+        isPending={isPending}
+        onCancel={cancel}
+        onConfirm={confirm}
+      />
     </Stack>
   )
 }

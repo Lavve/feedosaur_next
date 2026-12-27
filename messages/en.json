@@ -40,6 +40,8 @@
     "hidePassword": "Hide password",
     "signIn": "Sign in",
     "signOut": "Sign out",
+    "signOutTitle": "Sign out?",
+    "signOutText": "You have to enter your password to sign in again on this device.",
     "createAccount": "Create account",
     "inviteTitle": "Choose a password",
     "welcome": "Welcome, {name}",
@@ -432,6 +434,10 @@
     "signOut": "Sign out",
     "signOutNamed": "Sign out {name}",
     "signOutOthers": "Sign out all other devices",
+    "signOutTitle": "Sign out {name}?",
+    "signOutText": "You have to enter your password to sign in on that device again.",
+    "signOutOthersTitle": "Sign out all other devices?",
+    "signOutOthersText": "You stay signed in here, but have to enter your password to sign in on the other devices again.",
     "deviceSignedOut": "The device is signed out",
     "othersSignedOut": "All other devices are signed out"
   },
@@ -452,6 +458,9 @@
     "disabled": "Disabled",
     "invited": "Invited",
     "canSignIn": "Can sign in",
+    "disable": "Disable",
+    "disableTitle": "Disable {name}?",
+    "disableText": "The user is signed out and cannot sign in until you turn it on again. Feeds and saved articles are kept.",
     "save": "Save",
     "done": "Done",
     "password": "Password",
@@ -537,6 +546,21 @@
     "cleanupHelp": "Old articles are removed once a day, for everyone on this server. Saved articles are never removed.",
     "removeRead": "Remove read articles after",
     "removeUnread": "Remove unread articles after",
+    "removeMore": {
+      "readDays": {
+        "title": "Remove read articles sooner?",
+        "text": "From the next clean-up, read articles are removed after {count, plural, one {# day} other {# days}}, for everyone on this server. They cannot be brought back. Saved articles are kept."
+      },
+      "unreadDays": {
+        "title": "Remove unread articles sooner?",
+        "text": "From the next clean-up, unread articles are removed after {count, plural, one {# day} other {# days}}, for everyone on this server. They cannot be brought back. Saved articles are kept."
+      },
+      "keptBackups": {
+        "title": "Keep fewer backups?",
+        "text": "The next clean-up removes all copies except {count, plural, one {the latest} other {the latest #}}. They cannot be brought back."
+      },
+      "confirm": "Change"
+    },
     "keptBackups": "Backups to keep",
     "keptBackupsHelp": "A copy of the database is saved every time an update changes it. Copies older than the ones you keep are removed once a day.",
     "newestBackups": "{count, plural, one {The latest} other {The latest #}}",

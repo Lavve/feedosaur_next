@@ -12,6 +12,7 @@ import {
 } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SideNavItem from '@/components/layout/SideNavItem'
+import SignOutItem from '@/components/layout/SignOutItem'
 import { useNarrowNav } from '@/hooks/useNarrowNav'
 import { useSideNav } from '@/providers/SideNavProvider'
 import type { SideNavProps } from '@/types/components'
@@ -25,7 +26,7 @@ const SideNav = ({ cookie, startsNarrow }: SideNavProps) => {
   if (!nav) {
     return null
   }
-  const { title, groups, link, currentHref } = nav
+  const { title, groups, hasSignOut, link, currentHref } = nav
 
   return (
     <Box
@@ -112,6 +113,14 @@ const SideNav = ({ cookie, startsNarrow }: SideNavProps) => {
           ))}
         </List>
       ))}
+      {hasSignOut && (
+        <List
+          disablePadding
+          sx={{ borderTop: 1, borderColor: 'divider', mt: 1, pt: 1 }}
+        >
+          <SignOutItem isNarrow={isNarrow} />
+        </List>
+      )}
       {!isNarrow && link && (
         <Link
           href={link.href}

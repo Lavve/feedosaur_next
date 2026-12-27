@@ -1,4 +1,4 @@
-import { ArrowDropDown } from '@mui/icons-material'
+import { ArrowDropDown, Logout } from '@mui/icons-material'
 import {
   Badge,
   ButtonBase,
@@ -13,15 +13,19 @@ import {
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
+import SignOutDialog from '@/components/auth/SignOutDialog'
 import NavIcon from '@/components/layout/NavIcon'
+import { useSignOut } from '@/hooks/auth/useSignOut'
 import { useMenu } from '@/hooks/useMenu'
 import type { PageMenuProps } from '@/types/components'
 
 const PageMenu = ({ title, nav }: PageMenuProps) => {
   const t = useTranslations('nav')
+  const tAuth = useTranslations('auth')
+  const { ask, dialog } = useSignOut()
   const menuId = useId()
   const { anchor, isOpen, open, close } = useMenu()
-  const { groups, link, currentHref } = nav
+  const { groups, hasSignOut, link, currentHref } = nav
   const hasDot = groups.some(({ items }) => items.some(item => item.hasDot))
 
   return (
@@ -96,6 +100,20 @@ const PageMenu = ({ title, nav }: PageMenuProps) => {
             </MenuItem>
           )),
         ])}
+        {hasSignOut && <Divider />}
+        {hasSignOut && (
+          <MenuItem
+            onClick={() => {
+              close()
+              ask()
+            }}
+          >
+            <ListItemIcon sx={{ color: 'primary.main' }}>
+              <Logout />
+            </ListItemIcon>
+            <ListItemText>{tAuth('signOut')}</ListItemText>
+          </MenuItem>
+        )}
         {link && <Divider />}
         {link && (
           <MenuItem
@@ -111,6 +129,7 @@ const PageMenu = ({ title, nav }: PageMenuProps) => {
           </MenuItem>
         )}
       </Menu>
+      {hasSignOut && <SignOutDialog {...dialog} />}
     </>
   )
 }

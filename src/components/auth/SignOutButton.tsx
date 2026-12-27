@@ -1,14 +1,22 @@
+'use client'
+
+import { Logout } from '@mui/icons-material'
 import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import { signOut } from '@/app/login/actions'
+import SignOutDialog from '@/components/auth/SignOutDialog'
+import { useSignOut } from '@/hooks/auth/useSignOut'
 
 const SignOutButton = () => {
   const t = useTranslations('auth')
+  const { ask, dialog } = useSignOut()
 
   return (
-    <form action={signOut}>
-      <Button type='submit'>{t('signOut')}</Button>
-    </form>
+    <>
+      <Button onClick={ask} startIcon={<Logout />}>
+        {t('signOut')}
+      </Button>
+      <SignOutDialog {...dialog} />
+    </>
   )
 }
 

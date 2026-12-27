@@ -17,6 +17,7 @@ export type SideNavGroup = {
 export type SideNavContent = {
   title: string
   groups: SideNavGroup[]
+  hasSignOut?: boolean
   /** To another site, below the items. */
   link?: { href: string; label: string }
   currentHref?: string

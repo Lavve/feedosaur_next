@@ -40,6 +40,8 @@
     "hidePassword": "Dölj lösenord",
     "signIn": "Logga in",
     "signOut": "Logga ut",
+    "signOutTitle": "Logga ut?",
+    "signOutText": "Du måste skriva ditt lösenord för att logga in igen på den här enheten.",
     "createAccount": "Skapa konto",
     "inviteTitle": "Välj ett lösenord",
     "welcome": "Välkommen, {name}",
@@ -432,6 +434,10 @@
     "signOut": "Logga ut",
     "signOutNamed": "Logga ut {name}",
     "signOutOthers": "Logga ut alla andra enheter",
+    "signOutTitle": "Logga ut {name}?",
+    "signOutText": "Du måste skriva ditt lösenord för att logga in på enheten igen.",
+    "signOutOthersTitle": "Logga ut alla andra enheter?",
+    "signOutOthersText": "Du är kvar här, men måste skriva ditt lösenord för att logga in på de andra enheterna igen.",
     "deviceSignedOut": "Enheten är utloggad",
     "othersSignedOut": "Alla andra enheter är utloggade"
   },
@@ -452,6 +458,9 @@
     "disabled": "Inaktiverad",
     "invited": "Inbjuden",
     "canSignIn": "Kan logga in",
+    "disable": "Inaktivera",
+    "disableTitle": "Inaktivera {name}?",
+    "disableText": "Användaren loggas ut och kan inte logga in förrän du slår på det igen. Flöden och sparade artiklar finns kvar.",
     "save": "Spara",
     "done": "Färdig",
     "password": "Lösenord",
@@ -537,6 +546,21 @@
     "cleanupHelp": "Gamla artiklar tas bort en gång per dag, för alla på denna server. Sparade artiklar tas aldrig bort.",
     "removeRead": "Ta bort lästa artiklar efter",
     "removeUnread": "Ta bort olästa artiklar efter",
+    "removeMore": {
+      "readDays": {
+        "title": "Ta bort lästa artiklar tidigare?",
+        "text": "Vid nästa städning tas lästa artiklar bort efter {count, plural, one {# dag} other {# dagar}}, för alla på denna server. De går inte att få tillbaka. Sparade artiklar finns kvar."
+      },
+      "unreadDays": {
+        "title": "Ta bort olästa artiklar tidigare?",
+        "text": "Vid nästa städning tas olästa artiklar bort efter {count, plural, one {# dag} other {# dagar}}, för alla på denna server. De går inte att få tillbaka. Sparade artiklar finns kvar."
+      },
+      "keptBackups": {
+        "title": "Behålla färre säkerhetskopior?",
+        "text": "Vid nästa städning tas alla kopior bort utom {count, plural, one {den senaste} other {de # senaste}}. De går inte att få tillbaka."
+      },
+      "confirm": "Ändra"
+    },
     "keptBackups": "Säkerhetskopior att behålla",
     "keptBackupsHelp": "En kopia av databasen sparas varje gång en uppdatering ändrar den. Äldre kopior än de du behåller tas bort en gång per dag.",
     "newestBackups": "{count, plural, one {Den senaste} other {De # senaste}}",

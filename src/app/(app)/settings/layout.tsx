@@ -111,6 +111,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
     <SideNavLayout
       id='settings'
       title={t('title')}
+      hasSignOut
       groups={isAdmin ? [personal, server] : [personal]}
       link={
         isAdmin
