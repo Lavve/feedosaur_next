@@ -3,6 +3,7 @@ import { NEW_ARTICLES_POLL_MS } from '@/constants/articles'
 import { fetchNewArticles } from '@/lib/api/client'
 import type { Article, ArticlePosition, ArticleQuery } from '@/types/articles'
 import { isAfterCursor } from '@/utils/articleCursor'
+import { getsNewArticles } from '@/utils/articleQuery'
 
 type Options = {
   query: ArticleQuery
@@ -36,8 +37,9 @@ export const useNewArticles = ({
     return found
   }, [query, loadedAt])
 
+  const isActive = getsNewArticles(query)
   useEffect(() => {
-    if (query.view === 'saved') {
+    if (!isActive) {
       return
     }
     const checkIfVisible = () => {
@@ -52,7 +54,7 @@ export const useNewArticles = ({
       clearInterval(timer)
       document.removeEventListener('visibilitychange', checkIfVisible)
     }
-  }, [query.view, check])
+  }, [isActive, check])
 
   useEffect(() => {
     if (latest.some(item => isAfterCursor(item, endCursor, query.order))) {

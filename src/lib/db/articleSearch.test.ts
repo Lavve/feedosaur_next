@@ -1,8 +1,12 @@
 import { beforeEach, expect, it } from 'vitest'
+import { getArticlePage } from '@/lib/db/articleLists'
 import { indexWaitingArticles } from '@/lib/db/articleSearch'
-import { getDb } from '@/lib/db/client'
+import { setRead, setSaved } from '@/lib/db/articleStates'
+import { getDb, transaction } from '@/lib/db/client'
 import { saveFullArticle } from '@/lib/db/fullArticles'
+import { removeSubscription } from '@/lib/db/subscriptions'
 import {
+  ALL_ARTICLES,
   createTestFeed,
   createTestUser,
   getArticleId,
@@ -12,26 +16,23 @@ import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
 
 startWithEmptyDatabase()
 
-let feedId = 0
+let userId = 0
+let feed: ReturnType<typeof createTestFeed>
 
-const find = (text: string) => {
+const find = (search: string, user = userId) => {
   indexWaitingArticles(100)
-  return getDb()
-    .prepare(
-      `SELECT a.title FROM article_search s
-       LEFT JOIN articles a ON a.id = s.rowid
-       WHERE article_search MATCH ? ORDER BY a.title`
-    )
-    .all(`"${text}"`)
-    .map(row => row.title)
+  return getArticlePage(user, { ...ALL_ARTICLES, view: 'search', search })
+    .articles.map(({ title }) => title)
+    .sort()
 }
 
 beforeEach(() => {
-  feedId = createTestFeed(createTestUser()).feedId
+  userId = createTestUser()
+  feed = createTestFeed(userId)
 })
 
 it('finds parts of words, in titles and texts, whatever the case', () => {
-  saveTestArticles(feedId, [
+  saveTestArticles(feed.feedId, [
     { title: 'Elbilen', contentHtml: null },
     { title: 'B', contentHtml: '<p>En <b>ÄLG</b>stig</p>' },
   ])
@@ -39,20 +40,59 @@ it('finds parts of words, in titles and texts, whatever the case', () => {
   expect(find('älgstig')).toEqual(['B'])
 })
 
+it('finds short words, but only whole ones', () => {
+  saveTestArticles(feed.feedId, ['TV: a guide', 'On (tv)', 'Två spel'])
+  expect(find('tv')).toEqual(['On (tv)', 'TV: a guide'])
+})
+
+it('needs all words in any order, or side by side within quotes', () => {
+  saveTestArticles(feed.feedId, ['Good, old news', 'Good news!', 'News'])
+  expect(find('news good')).toEqual(['Good news!', 'Good, old news'])
+  expect(find('"good news"')).toEqual(['Good news!'])
+})
+
+it('takes everything as text, and not as commands for the database', () => {
+  saveTestArticles(feed.feedId, ['Eggs and nests'])
+  for (const search of ['eggs"', 'title:eggs', 'eggs*', "'eggs'", '^eggs)']) {
+    expect(() => find(search)).not.toThrow()
+  }
+  expect(find('eggs"')).toEqual(['Eggs and nests'])
+  expect(find('eggs OR moss')).toEqual([])
+})
+
+it('only finds what the user may see', () => {
+  const other = createTestUser('Trixie')
+  saveTestArticles(feed.feedId, ['Fern one', 'Fern two'])
+  setRead(userId, getArticleId('Fern one'), true)
+  expect(find('fern')).toEqual(['Fern one', 'Fern two'])
+  expect(find('fern', other)).toEqual([])
+})
+
+it('still finds what is saved after an unsubscribe', () => {
+  saveTestArticles(feed.feedId, ['Fern one', 'Fern two'])
+  setSaved(userId, getArticleId('Fern one'), true)
+  transaction(() => removeSubscription(userId, feed.subscriptionId))
+  expect(find('fern')).toEqual(['Fern one'])
+})
+
 it('follows an article when it changes and when it is removed', () => {
-  saveTestArticles(feedId, [{ title: 'A', contentHtml: '<p>fern</p>' }])
+  const save = (contentHtml: string) =>
+    saveTestArticles(feed.feedId, [{ title: 'A', contentHtml }])
+  save('<p>fern</p>')
   expect(find('fern')).toEqual(['A'])
-  saveTestArticles(feedId, [{ title: 'A', contentHtml: '<p>moss</p>' }])
+  save('<p>moss</p>')
   expect(find('fern')).toEqual([])
   expect(find('moss')).toEqual(['A'])
   saveFullArticle(getArticleId('A'), '<p>moss and swamp</p>')
   expect(find('swamp')).toEqual(['A'])
   getDb().exec('DELETE FROM articles')
-  expect(find('swamp')).toEqual([])
+  const { count } =
+    getDb().prepare('SELECT COUNT(*) AS count FROM article_search').get() ?? {}
+  expect(count).toBe(0)
 })
 
 it('can remove an article that is still waiting', () => {
-  saveTestArticles(feedId, ['A', 'B'])
+  saveTestArticles(feed.feedId, ['A', 'B'])
   getDb().exec("DELETE FROM articles WHERE title = 'A'")
   expect(indexWaitingArticles(100)).toBe(1)
   expect(indexWaitingArticles(100)).toBe(0)

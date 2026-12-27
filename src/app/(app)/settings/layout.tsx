@@ -27,9 +27,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   const t = await getTranslations('settings')
   const tUsers = await getTranslations('users')
   const tPlugins = await getTranslations('plugins')
-  const { themeMode, primaryColor, font, articleOrder } = getUserSettings(
-    user.id
-  )
+  const { themeMode, primaryColor, font } = getUserSettings(user.id)
   const { readDays, unreadDays } = getCleanupSettings()
   const getDaysText = (days: number | null) =>
     days === null ? t('never') : t('days', { count: days })
@@ -56,7 +54,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
       {
         href: ROUTES.reading,
         label: t('reading'),
-        text: t(articleOrder === 'newest' ? 'newestFirst' : 'oldestFirst'),
+        text: t('readingSummary'),
         icon: <MenuBookOutlined />,
       },
     ],

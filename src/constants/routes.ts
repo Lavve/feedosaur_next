@@ -3,6 +3,7 @@ export const ROUTES = {
   login: '/login',
   setup: '/setup',
   saved: '/saved',
+  search: '/search',
   settings: '/settings',
   profile: '/settings/profile',
   appearance: '/settings/appearance',

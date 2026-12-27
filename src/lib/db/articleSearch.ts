@@ -1,5 +1,5 @@
 import { getDb, transaction } from '@/lib/db/client'
-import { htmlToSearchText, normalizeSearchText } from '@/utils/searchText'
+import { htmlToSearchText, toSearchText } from '@/utils/searchText'
 
 /** Makes new and changed articles possible to find. Returns how many it did. */
 export const indexWaitingArticles = (limit: number) =>
@@ -21,11 +21,7 @@ export const indexWaitingArticles = (limit: number) =>
       'DELETE FROM article_search_queue WHERE article_id = ?'
     )
     for (const { id, title, html } of articles) {
-      save.run(
-        id,
-        normalizeSearchText(String(title)),
-        htmlToSearchText(String(html))
-      )
+      save.run(id, toSearchText(String(title)), htmlToSearchText(String(html)))
       remove.run(id)
     }
     return articles.length

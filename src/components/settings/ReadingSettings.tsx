@@ -1,8 +1,7 @@
 'use client'
 
-import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
+import { Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import SettingRow from '@/components/settings/SettingRow'
 import SwipeSetting from '@/components/settings/SwipeSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
@@ -14,21 +13,6 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   return (
     <Stack sx={{ gap: 2 }}>
-      <SettingRow label={t('articleOrder')} labelId='article-order'>
-        <ToggleButtonGroup
-          exclusive
-          color='primary'
-          aria-labelledby='article-order'
-          value={settings.articleOrder}
-          onChange={(_event, articleOrder) =>
-            // Null when the chosen one is clicked again
-            articleOrder && changeSettings({ articleOrder })
-          }
-        >
-          <ToggleButton value='newest'>{t('newestFirst')}</ToggleButton>
-          <ToggleButton value='oldest'>{t('oldestFirst')}</ToggleButton>
-        </ToggleButtonGroup>
-      </SettingRow>
       <UnreadDaysSetting
         value={settings.newFeedUnreadDays}
         onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}

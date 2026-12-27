@@ -8,7 +8,8 @@ const SHORTCUTS = [
   ['O', 'open'],
   ['M', 'toggleRead'],
   ['R', 'reload'],
-  ['?', 'help'],
+  ['Ctrl+K', 'search'],
+  ['Ctrl+H', 'help'],
 ] as const
 
 const ShortcutList = () => {

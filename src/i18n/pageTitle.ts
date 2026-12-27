@@ -20,6 +20,7 @@ type TitleKey =
   | 'plugins.addTitle'
   | 'plugins.manageTitle'
   | 'profile.title'
+  | 'search.title'
   | 'settings.title'
   | 'settings.appearance'
   | 'settings.reading'

@@ -23,6 +23,7 @@ import type {
 } from '@/types/articles'
 import { createCursor, parseCursor } from '@/utils/articleCursor'
 import { removeEmptyBlocks } from '@/utils/removeEmptyBlocks'
+import { toSearchMatch } from '@/utils/searchText'
 import { hideCredentials } from '@/utils/urls'
 import { getYouTubeId } from '@/utils/youTube'
 
@@ -144,6 +145,38 @@ const getSavedPage = (
   return createPage(rows, 'saved_at')
 }
 
+/** Read or not, and also those that are saved from a feed since long gone. */
+const getFoundPage = (
+  userId: number,
+  { search = '', order }: ArticleQuery,
+  cursor: string | null
+) => {
+  const match = toSearchMatch(search)
+  if (!match) {
+    return createPage([], 'sort_at')
+  }
+  const after = getCursorCondition(cursor, 'a.sort_at', order)
+  const direction = getDirection(order)
+  const rows = getDb()
+    .prepare(
+      `SELECT ${COLUMNS}
+       FROM articles a
+       JOIN feeds f ON f.id = a.feed_id
+       ${JOIN_ICON}
+       LEFT JOIN subscriptions s
+         ON s.feed_id = a.feed_id AND s.user_id = :userId
+       ${JOIN_STATE}
+       WHERE a.id IN (
+           SELECT rowid FROM article_search WHERE article_search MATCH :match)
+         AND (st.saved_at IS NOT NULL OR (s.id IS NOT NULL AND ${IS_VISIBLE}))
+         AND ${after.sql}
+       ORDER BY a.sort_at ${direction}, a.id ${direction}
+       LIMIT :limit`
+    )
+    .all({ userId, match, limit: ARTICLES_PER_PAGE + 1, ...after.parameters })
+  return createPage(rows, 'sort_at')
+}
+
 export const getArticlePage = (
   userId: number,
   query: ArticleQuery,
@@ -151,6 +184,9 @@ export const getArticlePage = (
 ): ArticlePage => {
   if (query.view === 'saved') {
     return getSavedPage(userId, query.order, cursor)
+  }
+  if (query.view === 'search') {
+    return getFoundPage(userId, query, cursor)
   }
   const feeds = getFeedCondition(query)
   const after = getCursorCondition(cursor, 'a.sort_at', query.order)

@@ -26,7 +26,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
     order: settings.articleOrder,
   }
   const query =
-    parsed.view === 'saved' ? { ...parsed, view: 'all' as const } : parsed
+    parsed.view === 'unread' ? parsed : { ...parsed, view: 'all' as const }
   const feed = query.subscriptionId
     ? getSubscriptionSource(user.id, query.subscriptionId)
     : null

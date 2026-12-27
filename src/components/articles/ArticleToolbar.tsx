@@ -3,6 +3,7 @@ import { Box, IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleListMenu from '@/components/articles/ArticleListMenu'
 import type { ArticleToolbarProps } from '@/types/components'
+import { getsNewArticles } from '@/utils/articleQuery'
 
 /** Scrolls away with the list, so that an open article gets all the space. */
 const ArticleToolbar = ({
@@ -37,26 +38,24 @@ const ArticleToolbar = ({
       >
         {header}
       </Box>
-      {query.view !== 'saved' && (
-        <>
-          <Tooltip title={t('reload')}>
-            <span>
-              <IconButton
-                onClick={onReload}
-                loading={isReloading}
-                aria-label={t('reload')}
-              >
-                <Refresh />
-              </IconButton>
-            </span>
-          </Tooltip>
-          <ArticleListMenu
-            query={query}
-            canReadAll={canReadAll}
-            onReadAll={onReadAll}
-          />
-        </>
+      {getsNewArticles(query) && (
+        <Tooltip title={t('reload')}>
+          <span>
+            <IconButton
+              onClick={onReload}
+              loading={isReloading}
+              aria-label={t('reload')}
+            >
+              <Refresh />
+            </IconButton>
+          </span>
+        </Tooltip>
       )}
+      <ArticleListMenu
+        query={query}
+        canReadAll={canReadAll}
+        onReadAll={onReadAll}
+      />
     </Box>
   )
 }

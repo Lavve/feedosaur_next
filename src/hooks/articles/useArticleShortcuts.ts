@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Article } from '@/types/articles'
+import { isCtrlShortcut } from '@/utils/isCtrlShortcut'
+import { isShortcutBlocked } from '@/utils/isShortcutBlocked'
 
 type Actions = {
   openArticle: Article | undefined
@@ -8,21 +10,9 @@ type Actions = {
   toggleSaved: (article: Article) => void
   /** Undefined where new articles do not show up. */
   reload: (() => void) | undefined
+  /** Undefined on the page where the user already searches. */
+  search: (() => void) | undefined
 }
-
-const isBusy = (event: KeyboardEvent) =>
-  event.defaultPrevented ||
-  event.ctrlKey ||
-  event.metaKey ||
-  event.altKey ||
-  // Shift is needed for ?, but Shift and an arrow selects text
-  (event.shiftKey && event.key.startsWith('Arrow')) ||
-  // The arrows move forward and back in a video
-  (event.target instanceof Element &&
-    event.target.closest(
-      'input, textarea, select, video, audio, [contenteditable=true]'
-    )) ||
-  document.querySelector('[role=dialog]')
 
 export const useArticleShortcuts = ({
   openArticle,
@@ -30,6 +20,7 @@ export const useArticleShortcuts = ({
   toggleRead,
   toggleSaved,
   reload,
+  search,
 }: Actions) => {
   const [isHelpOpen, setIsHelpOpen] = useState(false)
 
@@ -49,18 +40,28 @@ export const useArticleShortcuts = ({
         }
       },
       r: () => reload?.(),
-      '?': () => setIsHelpOpen(true),
     }
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (search && isCtrlShortcut(event, 'k')) {
+        event.preventDefault()
+        search()
+        return
+      }
+      if (isCtrlShortcut(event, 'h')) {
+        // Also when it closes, or the browser would show its history
+        event.preventDefault()
+        setIsHelpOpen(isOpen => !isOpen)
+        return
+      }
       const action = actions[event.key.toLowerCase()]
-      if (action && !isBusy(event)) {
+      if (action && !isShortcutBlocked(event)) {
         event.preventDefault()
         action()
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openArticle, move, toggleRead, toggleSaved, reload])
+  }, [openArticle, move, toggleRead, toggleSaved, reload, search])
 
   return { isHelpOpen, closeHelp: () => setIsHelpOpen(false) }
 }

@@ -3,7 +3,7 @@
 import { Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import FeedGroup from '@/components/feeds/FeedGroup'
-import FindFeedField from '@/components/feeds/FindFeedField'
+import SearchField from '@/components/ui/SearchField'
 import { MIN_FEEDS_TO_FIND } from '@/constants/feeds'
 import { useFindSubscriptions } from '@/hooks/feeds/useFindSubscriptions'
 import type { FeedListProps } from '@/types/components'
@@ -17,7 +17,8 @@ const FeedList = ({ groups, now }: FeedListProps) => {
   return (
     <>
       {count >= MIN_FEEDS_TO_FIND && (
-        <FindFeedField
+        <SearchField
+          label={t('search')}
           value={query}
           onChange={handleChange}
           onKeyDown={handleKeyDown}

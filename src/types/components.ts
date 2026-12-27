@@ -2,6 +2,7 @@ import type {
   ChangeEvent,
   KeyboardEvent,
   ReactNode,
+  Ref,
   SyntheticEvent,
 } from 'react'
 import type {
@@ -187,11 +188,14 @@ export type FeedListProps = {
   now: number
 }
 
-export type FindFeedFieldProps = {
+export type SearchFieldProps = {
+  label: string
   value: string
   onChange: (event: ChangeEvent<HTMLInputElement>) => void
   onKeyDown: (event: KeyboardEvent) => void
   onClear: () => void
+  inputRef?: Ref<HTMLInputElement>
+  maxLength?: number
 }
 
 export type FeedGroupProps = {
@@ -260,8 +264,8 @@ export type ArticleListProps = {
   /** When the server read the list. Later articles are new. */
   loadedAt: number
   swipe: SwipeSettings
-  /** Shown above the list, beside the buttons. */
-  header: ReactNode
+  /** Shown above the list, beside the buttons. Without it, there are none. */
+  header?: ReactNode
 }
 
 export type ArticleListMenuProps = {

@@ -1,5 +1,8 @@
+import { MAX_SEARCH_LENGTH } from '@/constants/articles'
 import { ROUTES } from '@/constants/routes'
-import type { ArticleQuery } from '@/types/articles'
+import type { ArticleQuery, ArticleView } from '@/types/articles'
+
+const VIEWS: ArticleView[] = ['unread', 'all', 'saved', 'search']
 
 type SearchParams = Record<string, string | string[] | undefined>
 
@@ -9,11 +12,11 @@ const toId = (value: string | string[] | undefined) => {
 }
 
 export const parseArticleQuery = (params: SearchParams): ArticleQuery => ({
-  view:
-    params.view === 'all' || params.view === 'saved' ? params.view : 'unread',
+  view: VIEWS.find(view => view === params.view) ?? 'unread',
   category: params.category === 'none' ? 'none' : toId(params.category),
   subscriptionId: toId(params.feed),
   order: params.order === 'oldest' ? 'oldest' : 'newest',
+  search: String(params.q ?? '').slice(0, MAX_SEARCH_LENGTH),
 })
 
 /** Leaves out what is default, so that addresses stay short. */
@@ -21,6 +24,7 @@ export const toQueryString = ({
   view,
   category,
   subscriptionId,
+  search,
 }: Omit<ArticleQuery, 'order'>) => {
   const params = new URLSearchParams()
   if (view !== 'unread') {
@@ -32,9 +36,16 @@ export const toQueryString = ({
   if (subscriptionId !== null) {
     params.set('feed', String(subscriptionId))
   }
+  if (view === 'search' && search) {
+    params.set('q', search)
+  }
   const text = params.toString()
   return text && `?${text}`
 }
+
+/** Saved articles and what a search finds are lists that do not grow. */
+export const getsNewArticles = ({ view }: ArticleQuery) =>
+  view === 'unread' || view === 'all'
 
 export const getFeedArticlesPath = (subscriptionId: number) =>
   ROUTES.home + toQueryString({ view: 'all', category: null, subscriptionId })

@@ -8,6 +8,9 @@ const getKind = ({ query, hasFeeds }: EmptyArticlesProps) => {
   if (query.view === 'saved') {
     return 'saved'
   }
+  if (query.view === 'search') {
+    return query.search?.trim() ? 'notFound' : 'search'
+  }
   if (!hasFeeds) {
     return 'noFeeds'
   }
@@ -26,7 +29,7 @@ const EmptyArticles = (props: EmptyArticlesProps) => {
         {t(`${kind}Title`)}
       </Typography>
       <Typography color='secondary'>{t(`${kind}Text`)}</Typography>
-      {!props.hasFeeds && props.query.view !== 'saved' && (
+      {kind === 'noFeeds' && (
         <Button href={ROUTES.addFeed} variant='contained'>
           {tFeeds('addFeed')}
         </Button>

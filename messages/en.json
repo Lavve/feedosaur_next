@@ -6,6 +6,7 @@
   "common": {
     "back": "Back",
     "close": "Close",
+    "clear": "Clear",
     "undo": "Undo",
     "cancel": "Cancel",
     "save": "Save",
@@ -65,6 +66,11 @@
     "showRead": "Show read articles",
     "hideRead": "Hide read articles",
     "readAll": "Mark all as read",
+    "search": "Search",
+    "order": {
+      "newest": "Newest first",
+      "oldest": "Oldest first"
+    },
     "readAllDone": "{count, plural, one {# article} other {# articles}} marked as read",
     "newArticles": "{count, plural, one {# new article} other {# new articles}}",
     "nothingNew": "No new articles",
@@ -85,6 +91,10 @@
       "noFeedsText": "Add a feed to get something to read.",
       "unreadTitle": "All eaten. {appName} is full",
       "unreadText": "New articles show up here",
+      "searchTitle": "What are you digging for?",
+      "searchText": "Search the titles and texts of all your articles. Put \"words in quotes\" to find them side by side",
+      "notFoundTitle": "No fossils found",
+      "notFoundText": "No article has all of those words",
       "allTitle": "Nothing here yet",
       "allText": "The feeds have no articles."
     },
@@ -102,6 +112,11 @@
     "text": "There is nothing at this address",
     "back": "Back to the articles"
   },
+  "search": {
+    "title": "Search",
+    "field": "Search articles",
+    "searching": "Searching"
+  },
   "shortcuts": {
     "title": "Keyboard shortcuts",
     "previous": "Previous article",
@@ -110,6 +125,7 @@
     "open": "Open the original",
     "toggleRead": "Mark as read or unread",
     "reload": "Reload the list",
+    "search": "Search",
     "help": "Show this list"
   },
   "feeds": {
@@ -118,7 +134,6 @@
     "addFeed": "Add feed",
     "import": "Import",
     "search": "Find a feed or category",
-    "searchClear": "Clear",
     "searchNothing": "No feed matches \"{query}\".",
     "fetchAll": "Fetch all feeds",
     "refetch": "Fetch the feed again",
@@ -463,9 +478,7 @@
     "textSizeExample": "This is how an article looks. Dinosaurs never had to choose a text size, and look how that ended. They ruled the Earth for 165 million years without once asking for larger letters. Then a very large full stop fell from the sky. You have better odds: drag the handle until this is easy to read, even at breakfast and without your glasses.",
     "textSizeHelp": "Text sizes are only for this device. Everything else follows your account.",
     "reading": "Reading",
-    "articleOrder": "Order of articles",
-    "newestFirst": "Newest first",
-    "oldestFirst": "Oldest first",
+    "readingSummary": "Swiping and new feeds",
     "unreadInNewFeeds": "Unread when a feed is added",
     "unreadInNewFeedsDays": "{count, plural, =0 {Nothing} one {Articles from the last day} other {Articles from the last # days}}",
     "swipeRight": "Swipe an article to the right",

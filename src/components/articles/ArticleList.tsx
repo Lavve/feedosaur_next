@@ -4,11 +4,13 @@ import DoneAll from '@mui/icons-material/DoneAll'
 import { Box, Button, CircularProgress, List } from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useCallback } from 'react'
 import ArticleRow from '@/components/articles/ArticleRow'
 import ArticleToolbar from '@/components/articles/ArticleToolbar'
 import EmptyArticles from '@/components/articles/EmptyArticles'
 import NewArticlesButton from '@/components/articles/NewArticlesButton'
 import ShortcutsDialog from '@/components/articles/ShortcutsDialog'
+import { ROUTES } from '@/constants/routes'
 import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
@@ -19,6 +21,7 @@ import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
 import { useReadAll } from '@/hooks/articles/useReadAll'
 import { useReloadArticles } from '@/hooks/articles/useReloadArticles'
 import type { ArticleListProps } from '@/types/components'
+import { getsNewArticles } from '@/utils/articleQuery'
 
 const ArticleList = ({
   hasFeeds,
@@ -47,7 +50,7 @@ const ArticleList = ({
     markRead
   )
   const canReadAll =
-    query.view !== 'saved' && articles.some(({ isRead }) => !isRead)
+    getsNewArticles(query) && articles.some(({ isRead }) => !isRead)
   const readAll = useReadAll(query, loadedAt, articles, setArticles)
   const { missedCount, countNew } = useNewArticles({
     query,
@@ -58,24 +61,28 @@ const ArticleList = ({
   })
   const { reload, isReloading } = useReloadArticles(countNew)
   const endRef = useLoadMoreOnScroll(loadMore)
+  const openSearch = useCallback(() => router.push(ROUTES.search), [router])
   const { isHelpOpen, closeHelp } = useArticleShortcuts({
     openArticle,
     move,
     toggleRead,
     toggleSaved,
-    reload: query.view === 'saved' ? undefined : reload,
+    reload: getsNewArticles(query) ? reload : undefined,
+    search: query.view === 'search' ? undefined : openSearch,
   })
 
   return (
     <>
-      <ArticleToolbar
-        query={query}
-        header={header}
-        canReadAll={canReadAll}
-        onReadAll={readAll}
-        isReloading={isReloading}
-        onReload={reload}
-      />
+      {header && (
+        <ArticleToolbar
+          query={query}
+          header={header}
+          canReadAll={canReadAll}
+          onReadAll={readAll}
+          isReloading={isReloading}
+          onReload={reload}
+        />
+      )}
       <NewArticlesButton count={missedCount} onClick={() => router.refresh()} />
       {articles.length === 0 && (
         <EmptyArticles query={query} hasFeeds={hasFeeds} />

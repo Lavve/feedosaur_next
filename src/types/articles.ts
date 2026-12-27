@@ -2,7 +2,7 @@ import type { Attachment } from '@/types/attachments'
 import type { CategoryLook } from '@/types/categories'
 import type { JsonValue } from '@/types/plugins'
 
-export type ArticleView = 'unread' | 'all' | 'saved'
+export type ArticleView = 'unread' | 'all' | 'saved' | 'search'
 
 export type ArticleOrder = 'newest' | 'oldest'
 
@@ -14,6 +14,8 @@ export type ArticleQuery = {
   subscriptionId: number | null
   /** From the user's settings, so it is never part of a page's address. */
   order: ArticleOrder
+  /** What the user has written. Only used by the view 'search'. */
+  search?: string
 }
 
 export type Article = {
