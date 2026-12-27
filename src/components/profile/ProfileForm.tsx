@@ -3,6 +3,8 @@
 import { Alert, Button, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PasswordField from '@/components/auth/PasswordField'
+import LimitedTextField from '@/components/ui/LimitedTextField'
+import { USER_NAME_MAX_LENGTH } from '@/constants/auth'
 import { useProfileForm } from '@/hooks/profile/useProfileForm'
 import type { ProfileFormProps } from '@/types/components'
 
@@ -22,11 +24,12 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
   return (
     <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
       {errors.form && <Alert severity='error'>{errors.form}</Alert>}
-      <TextField
+      <LimitedTextField
         name='name'
         label={tAuth('name')}
         autoComplete='name'
         value={values.name}
+        maxLength={USER_NAME_MAX_LENGTH}
         onChange={handleChange}
         error={Boolean(errors.name)}
         helperText={errors.name}

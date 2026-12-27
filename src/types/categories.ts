@@ -23,5 +23,6 @@ export type CategoryDraft = CategoryLook & {
 export type CategoryFeed = {
   id: number
   title: string
+  icon: string | null
   categoryId: number | null
 }

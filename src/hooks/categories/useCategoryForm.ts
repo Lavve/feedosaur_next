@@ -37,12 +37,6 @@ export const useCategoryForm = ({
         setError(result?.error)
       }),
     change,
-    toggleFeed: (feedId: number) =>
-      change({
-        subscriptionIds: draft.subscriptionIds.includes(feedId)
-          ? draft.subscriptionIds.filter(other => other !== feedId)
-          : [...draft.subscriptionIds, feedId],
-      }),
     getOtherCategory: ({ categoryId }: CategoryFeed) =>
       categoryId === id
         ? undefined

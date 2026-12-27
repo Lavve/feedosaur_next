@@ -8,4 +8,4 @@ export const CATEGORY_COLORS = {
   yellow: { dark: '#C2AC62', light: '#72600F' },
 } as const
 
-export const CATEGORY_NAME_MAX_LENGTH = 100
+export const CATEGORY_NAME_MAX_LENGTH = 40

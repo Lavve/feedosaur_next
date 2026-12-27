@@ -1,5 +1,6 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { getDb } from '@/lib/db/client'
+import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
 import {
   filterFeedForUser,
   forgetCategoryMatches,
@@ -45,9 +46,11 @@ export const getCategoryNames = (userId: number) =>
 export const getCategoryFeeds = (userId: number): CategoryFeed[] =>
   getDb()
     .prepare(
-      `SELECT s.id, COALESCE(s.title, f.title) AS title, s.category_id
+      `SELECT s.id, COALESCE(s.title, f.title) AS title, s.category_id,
+         f.id AS feed_id, fic.changed_at AS icon_version
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
+       ${JOIN_ICON}
        WHERE s.user_id = ?
        ORDER BY COALESCE(s.title, f.title) COLLATE NOCASE`
     )
@@ -55,6 +58,7 @@ export const getCategoryFeeds = (userId: number): CategoryFeed[] =>
     .map(row => ({
       id: Number(row.id),
       title: String(row.title),
+      icon: getIconAddress(row),
       categoryId: row.category_id === null ? null : Number(row.category_id),
     }))
 

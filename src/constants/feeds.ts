@@ -33,6 +33,8 @@ export const ERROR_BASE_INTERVAL_MS = 15 * MINUTE_MS
 export const FAILING_AFTER_ERRORS = 2
 export const MAX_INTERVAL_MS = DAY_MS
 
+export const FEED_NAME_MAX_LENGTH = 100
+
 export const MIN_FEEDS_TO_FIND = 8
 
 export const QUIET_AFTER_MS = 90 * DAY_MS

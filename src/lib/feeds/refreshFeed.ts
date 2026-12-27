@@ -1,3 +1,4 @@
+import { FEED_NAME_MAX_LENGTH } from '@/constants/feeds'
 import { saveArticles } from '@/lib/db/articles'
 import { transaction } from '@/lib/db/client'
 import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
@@ -7,6 +8,7 @@ import { fetchFeed } from '@/lib/feeds/fetchFeed'
 import { parseFeed } from '@/lib/feeds/parseFeed'
 import { createArticles } from '@/lib/feeds/pipeline'
 import type { FeedToFetch, RefreshResult } from '@/types/feeds'
+import { truncate } from '@/utils/text'
 import { resolveUrl } from '@/utils/urls'
 
 const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
@@ -23,7 +25,7 @@ const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
       requestPluginRun()
     }
     saveFeedSuccess(feed.id, {
-      title: parsed.title,
+      title: parsed.title && truncate(parsed.title, FEED_NAME_MAX_LENGTH),
       siteUrl: resolveUrl(parsed.siteUrl, result.finalUrl),
       iconUrl: resolveUrl(parsed.iconUrl, result.finalUrl),
       etag: result.etag,

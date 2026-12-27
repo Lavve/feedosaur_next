@@ -1,10 +1,11 @@
 'use client'
 
-import { Alert, Button, Stack, TextField } from '@mui/material'
+import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ColorPicker from '@/components/categories/ColorPicker'
 import FeedPicker from '@/components/categories/FeedPicker'
 import IconPicker from '@/components/categories/IconPicker'
+import LimitedTextField from '@/components/ui/LimitedTextField'
 import { CATEGORY_NAME_MAX_LENGTH } from '@/constants/categories'
 import { useCategoryForm } from '@/hooks/categories/useCategoryForm'
 import type { CategoryFormProps } from '@/types/components'
@@ -19,21 +20,20 @@ const CategoryForm = (props: CategoryFormProps) => {
     willMerge,
     save,
     change,
-    toggleFeed,
     getOtherCategory,
   } = useCategoryForm(props)
 
   return (
     <Stack component='form' action={save} spacing={2.5}>
       {error && <Alert severity='error'>{error}</Alert>}
-      <TextField
+      <LimitedTextField
         label={t('name')}
         value={draft.name}
+        maxLength={CATEGORY_NAME_MAX_LENGTH}
         onChange={({ target }) => change({ name: target.value })}
         helperText={willMerge && t('willMerge')}
         autoComplete='off'
         autoFocus={props.id === null}
-        slotProps={{ htmlInput: { maxLength: CATEGORY_NAME_MAX_LENGTH } }}
       />
       <ColorPicker value={draft.color} onChange={color => change({ color })} />
       <IconPicker
@@ -46,7 +46,7 @@ const CategoryForm = (props: CategoryFormProps) => {
           feeds={props.feeds}
           getOtherCategory={getOtherCategory}
           chosen={draft.subscriptionIds}
-          onToggle={toggleFeed}
+          onChange={subscriptionIds => change({ subscriptionIds })}
         />
       )}
       <Button
@@ -54,13 +54,7 @@ const CategoryForm = (props: CategoryFormProps) => {
         variant='contained'
         loading={isPending}
         disabled={!canSave}
-        sx={{
-          alignSelf: { sm: 'flex-start' },
-          position: 'sticky',
-          bottom: 16,
-          zIndex: 1,
-          '&.Mui-disabled': { backgroundColor: 'background.paper' },
-        }}
+        sx={{ alignSelf: { sm: 'flex-start' } }}
       >
         {t('save')}
       </Button>

@@ -4,7 +4,11 @@ import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
 import FullArticlesField from '@/components/feeds/FullArticlesField'
-import { FETCH_INTERVALS_MINUTES } from '@/constants/feeds'
+import LimitedTextField from '@/components/ui/LimitedTextField'
+import {
+  FEED_NAME_MAX_LENGTH,
+  FETCH_INTERVALS_MINUTES,
+} from '@/constants/feeds'
 import { useEditFeed } from '@/hooks/feeds/useEditFeed'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { EditFeedFormProps } from '@/types/components'
@@ -28,10 +32,11 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <input type='hidden' name='id' value={feed.id} />
       <input type='hidden' name='returnTo' value={returnTo} />
-      <TextField
+      <LimitedTextField
         name='title'
         label={t('name')}
         value={values.title}
+        maxLength={FEED_NAME_MAX_LENGTH}
         onChange={handleChange}
         placeholder={feed.feedTitle}
         helperText={t('nameHelp')}

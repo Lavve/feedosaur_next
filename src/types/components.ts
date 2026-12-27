@@ -1,5 +1,7 @@
+import type { InputLabelProps, OutlinedTextFieldProps } from '@mui/material'
 import type {
   ChangeEvent,
+  InputHTMLAttributes,
   KeyboardEvent,
   ReactNode,
   Ref,
@@ -634,7 +636,7 @@ export type FeedPickerProps = {
   feeds: CategoryFeed[]
   getOtherCategory: (feed: CategoryFeed) => string | undefined
   chosen: number[]
-  onToggle: (id: number) => void
+  onChange: (chosen: number[]) => void
 }
 
 export type RelativeTimeProps = {
@@ -648,4 +650,17 @@ export type TimeProviderProps = ChildrenProps & TimeSettings
 export type TimeStyleSettingProps = {
   value: TimeStyle
   onChange: (value: TimeStyle) => void
+}
+
+export type LimitedTextFieldProps = Omit<
+  OutlinedTextFieldProps,
+  'value' | 'variant' | 'slotProps'
+> & {
+  value: string
+  maxLength: number
+  slotProps?: {
+    inputLabel?: InputLabelProps
+    input?: object
+    htmlInput?: InputHTMLAttributes<HTMLInputElement>
+  }
 }

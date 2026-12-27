@@ -297,6 +297,10 @@
       "fun": "Fun"
     },
     "feeds": "Feeds",
+    "findFeeds": "Find a feed",
+    "showFeeds": "Show feeds",
+    "moreFeeds": "and {count, number} more",
+    "noFeedsFound": "No feed matches",
     "movesFrom": "Now in {name}",
     "save": "Save category",
     "delete": "Delete category",

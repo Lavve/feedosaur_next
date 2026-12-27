@@ -1,17 +1,20 @@
 import type { useTranslations } from 'next-intl'
-import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@/constants/auth'
+import {
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  USER_NAME_MAX_LENGTH,
+} from '@/constants/auth'
 
 type Translate = ReturnType<typeof useTranslations<'auth.errors'>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+$/
-const NAME_MAX_LENGTH = 100
 const EMAIL_MAX_LENGTH = 254
 
 export const getNameError = (t: Translate, name: string) => {
   if (!name) {
     return t('nameMissing')
   }
-  return name.length > NAME_MAX_LENGTH ? t('nameTooLong') : undefined
+  return name.length > USER_NAME_MAX_LENGTH ? t('nameTooLong') : undefined
 }
 
 export const getEmailError = (t: Translate, email: string) =>

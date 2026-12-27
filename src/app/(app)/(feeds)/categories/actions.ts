@@ -29,12 +29,13 @@ export const submitCategory = async (
     return { error: await getSignedOutText() }
   }
   const t = await getTranslations('categories.errors')
-  const draft = parseCategoryDraft(input)
+  const current = id === null ? null : getCategory(user.id, Number(id))
+  if (id !== null && !current) {
+    return { error: t('notFound') }
+  }
+  const draft = parseCategoryDraft(input, current?.name)
   if (!draft) {
     return { error: t('nameMissing') }
-  }
-  if (id !== null && !getCategory(user.id, Number(id))) {
-    return { error: t('notFound') }
   }
   transaction(() => saveCategory(user.id, id, draft))
   return showCategories()

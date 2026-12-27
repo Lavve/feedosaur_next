@@ -3,7 +3,9 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
+import { CATEGORY_NAME_MAX_LENGTH } from '@/constants/categories'
 import {
+  FEED_NAME_MAX_LENGTH,
   FETCH_INTERVALS_MINUTES,
   OPML_MAX_BYTES,
   OPML_MAX_FEEDS,
@@ -11,6 +13,7 @@ import {
 import { ROUTES } from '@/constants/routes'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
 import { getCurrentUser } from '@/lib/auth/session'
+import { getCategoryNames } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import { isPluginEnabled } from '@/lib/db/plugins'
 import {
@@ -38,9 +41,8 @@ import type {
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 import { parseSite } from '@/utils/feedSite'
 import { getText } from '@/utils/formData'
+import { truncate } from '@/utils/text'
 import { resolveUrl } from '@/utils/urls'
-
-const NAME_MAX_LENGTH = 100
 
 const getSignedOutText = async () =>
   (await getTranslations('common'))('signedOut')
@@ -50,8 +52,13 @@ const getReason = async (error: unknown) =>
 
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
-const cleanName = (name: string | null) =>
-  name?.trim().slice(0, NAME_MAX_LENGTH) || null
+const shorten = (name: string | null, maxLength: number) =>
+  truncate(name?.trim() ?? '', maxLength) || null
+
+/** A category from before there was a limit keeps its name. */
+const cleanCategory = (userId: number, name: string | null) =>
+  getCategoryNames(userId).find(existing => existing === name?.trim()) ??
+  shorten(name, CATEGORY_NAME_MAX_LENGTH)
 
 const refreshQuietly = (feed: FeedToFetch) =>
   refreshFeed(feed).catch(() => undefined)
@@ -101,7 +108,7 @@ export const addFeed = async (
       url,
       title: new URL(url).hostname,
       customTitle: null,
-      category: cleanName(getText(formData, 'category')),
+      category: cleanCategory(user.id, getText(formData, 'category')),
       hasFullArticles:
         isPluginEnabled('full-articles') && formData.has('fullArticles'),
     })
@@ -131,8 +138,8 @@ const importAll = (userId: number, feeds: OpmlFeed[]) =>
       const feedId = addSubscription(userId, {
         url,
         title: title ?? new URL(url).hostname,
-        customTitle: title,
-        category: cleanName(category),
+        customTitle: shorten(title, FEED_NAME_MAX_LENGTH),
+        category: cleanCategory(userId, category),
       })
       if (feedId === null) {
         result.existing++
@@ -245,9 +252,9 @@ export const editFeed = async (
       return false
     }
     changeSubscription(user.id, id, {
-      customTitle: cleanName(getText(formData, 'title')),
+      customTitle: shorten(getText(formData, 'title'), FEED_NAME_MAX_LENGTH),
       customSiteUrl,
-      category: cleanName(getText(formData, 'category')),
+      category: cleanCategory(user.id, getText(formData, 'category')),
       intervalMinutes: toInterval(getText(formData, 'interval')),
       hasFullArticles: isPluginEnabled('full-articles')
         ? formData.has('fullArticles')

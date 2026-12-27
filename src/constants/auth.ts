@@ -13,6 +13,7 @@ export const SESSION_TOUCH_INTERVAL_MS = 60 * MINUTE_MS
 
 export const PASSWORD_MIN_LENGTH = 10
 export const PASSWORD_MAX_LENGTH = 200
+export const USER_NAME_MAX_LENGTH = 100
 
 export const USER_ROLES = ['user', 'admin'] as const
 

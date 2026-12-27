@@ -4,7 +4,8 @@ import { Alert, Button, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { setUp } from '@/app/setup/actions'
 import PasswordField from '@/components/auth/PasswordField'
-import { PASSWORD_MIN_LENGTH } from '@/constants/auth'
+import LimitedTextField from '@/components/ui/LimitedTextField'
+import { PASSWORD_MIN_LENGTH, USER_NAME_MAX_LENGTH } from '@/constants/auth'
 import { useAuthForm } from '@/hooks/auth/useAuthForm'
 
 const SetupForm = () => {
@@ -15,13 +16,14 @@ const SetupForm = () => {
   return (
     <Stack component='form' action={formAction} noValidate spacing={2}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}
-      <TextField
+      <LimitedTextField
         name='name'
         label={t('name')}
         autoComplete='name'
         required
         fullWidth
         value={values.name}
+        maxLength={USER_NAME_MAX_LENGTH}
         onChange={handleChange}
         error={Boolean(state.fieldErrors?.name)}
         helperText={state.fieldErrors?.name}

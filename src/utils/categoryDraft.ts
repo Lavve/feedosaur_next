@@ -10,16 +10,14 @@ const toKey = <T extends object>(options: T, value: unknown) =>
     ? (value as keyof T)
     : null
 
-export const parseCategoryDraft = ({
-  name,
-  color,
-  icon,
-  subscriptionIds,
-}: CategoryDraft): CategoryDraft | null => {
+/** A name from before there was a limit is kept until it is changed. */
+export const parseCategoryDraft = (
+  { name, color, icon, subscriptionIds }: CategoryDraft,
+  currentName?: string
+): CategoryDraft | null => {
+  const text = typeof name === 'string' ? name.trim() : ''
   const cleanName =
-    typeof name === 'string'
-      ? name.trim().slice(0, CATEGORY_NAME_MAX_LENGTH)
-      : ''
+    text === currentName ? text : text.slice(0, CATEGORY_NAME_MAX_LENGTH)
   return cleanName
     ? {
         name: cleanName,

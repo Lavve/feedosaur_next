@@ -297,6 +297,10 @@
       "fun": "Nöje"
     },
     "feeds": "Flöden",
+    "findFeeds": "Hitta ett flöde",
+    "showFeeds": "Visa flöden",
+    "moreFeeds": "och {count, number} till",
+    "noFeedsFound": "Inget flöde matchar",
     "movesFrom": "Nu i {name}",
     "save": "Spara kategori",
     "delete": "Ta bort kategori",

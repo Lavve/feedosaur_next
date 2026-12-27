@@ -22,4 +22,4 @@ export const escapeHtml = (value: string) =>
 export const truncate = (value: string, maxLength: number) =>
   value.length <= maxLength
     ? value
-    : `${value.slice(0, maxLength).replace(/\s+\S*$/, '')}…`
+    : `${value.slice(0, maxLength - 1).replace(/\s+\S*$/, '')}…`
