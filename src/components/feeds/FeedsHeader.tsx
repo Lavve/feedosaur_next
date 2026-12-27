@@ -13,6 +13,11 @@ const FeedsHeader = ({ hasFeeds }: FeedsHeaderProps) => {
   const t = useTranslations()
   const pathname = usePathname()
   const isFeeds = pathname === ROUTES.feeds
+  const title = {
+    [ROUTES.categories]: t('categories.title'),
+    [ROUTES.filters]: t('filters.title'),
+    [ROUTES.importFeeds]: t('feeds.importExport'),
+  }[pathname]
   const add = {
     [ROUTES.feeds]: hasFeeds && {
       href: ROUTES.addFeed,
@@ -29,7 +34,7 @@ const FeedsHeader = ({ hasFeeds }: FeedsHeaderProps) => {
   }[pathname]
 
   return (
-    <PageHeader title={t('feeds.title')}>
+    <PageHeader title={title ?? t('feeds.title')}>
       {isFeeds && hasFeeds && <FetchFeeds />}
       {add && (
         <Button href={add.href} variant='contained' startIcon={<Add />}>

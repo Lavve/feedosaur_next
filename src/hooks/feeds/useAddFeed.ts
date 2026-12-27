@@ -4,7 +4,7 @@ import {
   useActionState,
   useState,
 } from 'react'
-import { addFeed } from '@/app/(app)/feeds/actions'
+import { addFeed } from '@/app/(app)/(feeds)/feeds/actions'
 import type { FeedCandidate } from '@/types/feeds'
 
 export const useAddFeed = (candidates: FeedCandidate[]) => {

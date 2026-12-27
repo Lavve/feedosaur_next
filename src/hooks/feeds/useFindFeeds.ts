@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { findFeeds } from '@/app/(app)/feeds/actions'
+import { findFeeds } from '@/app/(app)/(feeds)/feeds/actions'
 
 export const useFindFeeds = (sharedAddress: string) => {
   const [state, formAction, isPending] = useActionState(findFeeds, {})

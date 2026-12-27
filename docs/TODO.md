@@ -39,9 +39,9 @@
 - [ ] Find duplicates across feeds
 - [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
 - [ ] Choose between a list and a grid of articles
-- [ ] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed
-- [x] Relative times count up while the page is open, and a setting shows date and time instead
 - [ ] Statistics for administrators, such as articles per day, the slowest feeds and the size of the database
+- [x] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed
+- [x] Relative times count up while the page is open, and a setting shows date and time instead
 - [x] A setting that turns the browser's own pull to refresh on or off
 - [x] Article search
 - [x] Decide where "Show read articles" and "Mark all as read" belong

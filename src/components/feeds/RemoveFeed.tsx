@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { removeFeed } from '@/app/(app)/feeds/actions'
+import { removeFeed } from '@/app/(app)/(feeds)/feeds/actions'
 import ConfirmButton from '@/components/ui/ConfirmButton'
 import type { RemoveFeedProps } from '@/types/components'
 

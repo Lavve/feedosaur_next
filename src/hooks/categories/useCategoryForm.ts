@@ -1,5 +1,5 @@
 import { useState, useTransition } from 'react'
-import { submitCategory } from '@/app/(app)/categories/actions'
+import { submitCategory } from '@/app/(app)/(feeds)/categories/actions'
 import type { CategoryDraft, CategoryFeed } from '@/types/categories'
 import type { CategoryFormProps } from '@/types/components'
 

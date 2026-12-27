@@ -251,6 +251,13 @@ export const countFailingFeeds = (userId: number) => {
   return Number(row?.count)
 }
 
+export const countSubscriptions = (userId: number) =>
+  Number(
+    getDb()
+      .prepare('SELECT count(*) AS count FROM subscriptions WHERE user_id = ?')
+      .get(userId)?.count
+  )
+
 export const hasSubscriptions = (userId: number) =>
   getDb()
     .prepare('SELECT 1 FROM subscriptions WHERE user_id = ? LIMIT 1')

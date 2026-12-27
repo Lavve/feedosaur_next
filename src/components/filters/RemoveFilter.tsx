@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { removeFilter } from '@/app/(app)/filters/actions'
+import { removeFilter } from '@/app/(app)/(feeds)/filters/actions'
 import ConfirmButton from '@/components/ui/ConfirmButton'
 import type { RemoveFilterProps } from '@/types/components'
 

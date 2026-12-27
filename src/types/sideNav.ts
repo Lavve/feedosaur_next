@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type SettingsItem = {
+export type SideNavItem = {
   href: string
   label: string
   text: string
@@ -8,7 +8,7 @@ export type SettingsItem = {
   hasDot?: boolean
 }
 
-export type SettingsGroup = {
+export type SideNavGroup = {
   title: string | null
-  items: SettingsItem[]
+  items: SideNavItem[]
 }

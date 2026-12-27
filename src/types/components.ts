@@ -5,6 +5,7 @@ import type {
   Ref,
   SyntheticEvent,
 } from 'react'
+import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
 import type {
   Article,
   ArticleContent,
@@ -40,7 +41,7 @@ import type {
   PluginPreview,
   PluginSlotName,
 } from '@/types/plugins'
-import type { SettingsGroup, SettingsItem } from '@/types/settingsNav'
+import type { SideNavGroup, SideNavItem } from '@/types/sideNav'
 import type {
   Appearance,
   Font,
@@ -125,13 +126,34 @@ export type DeviceRowProps = {
 }
 
 export type SettingsNavProps = {
-  groups: SettingsGroup[]
+  groups: SideNavGroup[]
   version: string | null
   startsNarrow: boolean
 }
 
-export type SettingsNavItemProps = {
-  item: SettingsItem
+export type SideNavProps = {
+  id: keyof typeof NARROW_NAV_COOKIES
+  title: string
+  groups: SideNavGroup[]
+  /** The path of the page. */
+  current: string
+  startsNarrow: boolean
+  /** On phones the menu is a page of its own, if it is shown at all. */
+  isOnPhones?: boolean
+  footer?: ReactNode
+}
+
+export type SideNavLayoutProps = ChildrenProps & { nav: ReactNode }
+
+export type FeedsNavProps = {
+  feedCount: number
+  categoryCount: number
+  filterCount: number
+  startsNarrow: boolean
+}
+
+export type SideNavItemProps = {
+  item: SideNavItem
   isCurrent: boolean
   isNarrow: boolean
 }

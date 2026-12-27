@@ -15,6 +15,8 @@
     "signedOut": "You have been signed out. Sign in and try again."
   },
   "nav": {
+    "narrowMenu": "Make the menu narrow",
+    "widenMenu": "Make the menu wide",
     "main": "Main",
     "articles": "Articles",
     "saved": "Saved",
@@ -132,6 +134,8 @@
   },
   "feeds": {
     "title": "Feeds",
+    "count": "{count, plural, =0 {No feeds} one {# feed} other {# feeds}}",
+    "importExportSummary": "Your feeds as an OPML file",
     "add": "Add",
     "addFeed": "Add feed",
     "import": "Import",
@@ -239,6 +243,7 @@
   },
   "categories": {
     "title": "Categories",
+    "count": "{count, plural, =0 {No categories} one {# category} other {# categories}}",
     "newTitle": "New category",
     "editTitle": "Edit category",
     "create": "New",
@@ -304,6 +309,7 @@
   },
   "filters": {
     "title": "Filters",
+    "count": "{count, plural, =0 {No filters} one {# filter} other {# filters}}",
     "newTitle": "New filter",
     "editTitle": "Edit filter",
     "create": "New",
@@ -459,8 +465,6 @@
     "title": "Settings",
     "version": "v.{version}",
     "server": "Server",
-    "narrowMenu": "Make the menu narrow",
-    "widenMenu": "Make the menu wide",
     "profileSummary": "Profile, password and devices",
     "appearanceSummary": "{mode, select, light {Light, } dark {Dark, } other {}}{color}, {font}",
     "cleanupSummary": "Read: {read}. Unread: {unread}.",

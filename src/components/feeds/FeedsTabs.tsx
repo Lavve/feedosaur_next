@@ -21,7 +21,11 @@ const FeedsTabs = () => {
       variant='scrollable'
       scrollButtons={false}
       aria-label={t('feeds.title')}
-      sx={{ borderBottom: 1, borderColor: 'divider' }}
+      sx={{
+        display: { md: 'none' },
+        borderBottom: 1,
+        borderColor: 'divider',
+      }}
     >
       {tabs.map(({ href, label }) => (
         <Tab key={href} href={href} value={href} label={label} />

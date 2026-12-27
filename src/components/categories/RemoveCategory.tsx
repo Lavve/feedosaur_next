@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { removeCategory } from '@/app/(app)/categories/actions'
+import { removeCategory } from '@/app/(app)/(feeds)/categories/actions'
 import ConfirmButton from '@/components/ui/ConfirmButton'
 import type { RemoveCategoryProps } from '@/types/components'
 

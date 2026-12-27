@@ -1,7 +1,7 @@
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useRef, useState, useTransition } from 'react'
-import { saveFilter } from '@/app/(app)/filters/actions'
+import { saveFilter } from '@/app/(app)/(feeds)/filters/actions'
 import { useNotify } from '@/hooks/useNotify'
 import type { FilterFormProps } from '@/types/components'
 import type { FilterCondition, FilterDraft } from '@/types/filters'

@@ -7,12 +7,12 @@ import {
   PersonOutlined,
   SystemUpdateAlt,
 } from '@mui/icons-material'
-import { Box } from '@mui/material'
 import { cookies } from 'next/headers'
 import { getTranslations } from 'next-intl/server'
+import SideNavLayout from '@/components/layout/SideNavLayout'
 import SettingsNav from '@/components/settings/SettingsNav'
 import { ROUTES } from '@/constants/routes'
-import { NARROW_NAV_COOKIE } from '@/constants/settingsNav'
+import { NARROW_NAV_COOKIES } from '@/constants/sideNav'
 import { FONTS } from '@/constants/theme'
 import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
@@ -23,7 +23,7 @@ import { getUserSettings } from '@/lib/db/userSettings'
 import { countUsers } from '@/lib/db/users'
 import { getVersionText } from '@/lib/updates/getVersionText'
 import type { ChildrenProps } from '@/types/components'
-import type { SettingsGroup } from '@/types/settingsNav'
+import type { SideNavGroup } from '@/types/sideNav'
 
 const SettingsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
@@ -37,7 +37,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   const getDaysText = (days: number | null) =>
     days === null ? t('never') : t('days', { count: days })
 
-  const personal: SettingsGroup = {
+  const personal: SideNavGroup = {
     title: null,
     items: [
       {
@@ -64,7 +64,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
       },
     ],
   }
-  const server: SettingsGroup = {
+  const server: SideNavGroup = {
     title: t('server'),
     items: [
       {
@@ -101,14 +101,17 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   }
 
   return (
-    <Box sx={{ display: { md: 'flex' }, height: { xs: '100%', md: 'auto' } }}>
-      <SettingsNav
-        groups={user.role === 'admin' ? [personal, server] : [personal]}
-        version={user.role === 'admin' ? null : APP_VERSION}
-        startsNarrow={(await cookies()).has(NARROW_NAV_COOKIE)}
-      />
-      <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
-    </Box>
+    <SideNavLayout
+      nav={
+        <SettingsNav
+          groups={user.role === 'admin' ? [personal, server] : [personal]}
+          version={user.role === 'admin' ? null : APP_VERSION}
+          startsNarrow={(await cookies()).has(NARROW_NAV_COOKIES.settings)}
+        />
+      }
+    >
+      {children}
+    </SideNavLayout>
   )
 }
 

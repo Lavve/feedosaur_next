@@ -4,7 +4,7 @@ import {
   useActionState,
   useRef,
 } from 'react'
-import { importFeeds } from '@/app/(app)/feeds/actions'
+import { importFeeds } from '@/app/(app)/(feeds)/feeds/actions'
 
 export const useImportFeeds = () => {
   const [state, runImport, isPending] = useActionState(importFeeds, {})

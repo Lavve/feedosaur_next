@@ -4,7 +4,7 @@ import {
   useActionState,
   useState,
 } from 'react'
-import { editFeed } from '@/app/(app)/feeds/actions'
+import { editFeed } from '@/app/(app)/(feeds)/feeds/actions'
 import type { SubscriptionDetails } from '@/types/feeds'
 
 const getInitialValues = (feed: SubscriptionDetails) => ({

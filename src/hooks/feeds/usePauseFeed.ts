@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { useTransition } from 'react'
-import { pauseFeed } from '@/app/(app)/feeds/actions'
+import { pauseFeed } from '@/app/(app)/(feeds)/feeds/actions'
 import { useNotify } from '@/hooks/useNotify'
 import type { Subscription } from '@/types/feeds'
 

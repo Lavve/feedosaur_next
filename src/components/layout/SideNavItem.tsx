@@ -7,16 +7,12 @@ import {
   ListItemText,
   Tooltip,
 } from '@mui/material'
-import type { SettingsNavItemProps } from '@/types/components'
+import type { SideNavItemProps } from '@/types/components'
 
 const CURRENT_COLOR =
   'color-mix(in srgb, var(--mui-palette-primary-main) 14%, transparent)'
 
-const SettingsNavItem = ({
-  item,
-  isCurrent,
-  isNarrow,
-}: SettingsNavItemProps) => (
+const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
   <ListItem disablePadding>
     <Tooltip title={isNarrow ? item.label : ''} placement='right'>
       <ListItemButton
@@ -55,4 +51,4 @@ const SettingsNavItem = ({
   </ListItem>
 )
 
-export default SettingsNavItem
+export default SideNavItem
