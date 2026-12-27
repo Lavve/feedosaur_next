@@ -75,6 +75,9 @@ export const fetchFetchStatus = async (): Promise<FetchStatus> =>
 export const sendArticleChange = (id: number, change: ArticleChange) =>
   sendJson('PATCH', API_ROUTES.article(id), change)
 
+export const sendArticlesRead = (ids: number[]) =>
+  sendJson('POST', API_ROUTES.readArticles, { ids })
+
 export const sendReadAll = async (
   query: ArticleQuery,
   loadedAt: number,

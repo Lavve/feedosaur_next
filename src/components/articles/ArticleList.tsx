@@ -21,6 +21,7 @@ import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
 import { useNewArticles } from '@/hooks/articles/useNewArticles'
 import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
 import { useReadAll } from '@/hooks/articles/useReadAll'
+import { useReadOnScroll } from '@/hooks/articles/useReadOnScroll'
 import { useReloadArticles } from '@/hooks/articles/useReloadArticles'
 import type { ArticleListProps } from '@/types/components'
 import { getsNewArticles } from '@/utils/articleQuery'
@@ -34,6 +35,7 @@ const ArticleList = ({
   initialDensity,
   stepButtons,
   isSmooth,
+  marksReadOnScroll = false,
   header,
 }: ArticleListProps) => {
   const t = useTranslations('articles')
@@ -50,14 +52,26 @@ const ArticleList = ({
   } = useArticlePages(query, initialPage)
   const { density, changeDensity } = useListDensity(initialDensity)
   const contents = useArticleContents(articles)
-  const { markRead, toggleRead, toggleSaved } = useArticleActions(changeArticle)
+  const { markRead, markManyRead, toggleRead, toggleSaved } =
+    useArticleActions(changeArticle)
   const { listRef, openId, openArticle, toggle, move } = useOpenArticle(
     articles,
     markRead,
     isSmooth
   )
+  useReadOnScroll({
+    isOn: marksReadOnScroll,
+    listRef,
+    articles,
+    openId,
+    isSmooth,
+    density,
+    onRead: markManyRead,
+  })
   const canReadAll =
     getsNewArticles(query) && articles.some(({ isRead }) => !isRead)
+  const hasSpaceAtEnd =
+    openId !== null || (marksReadOnScroll && articles.length > 0)
   const readAll = useReadAll(query, loadedAt, articles, setArticles)
   const { missedCount, countNew } = useNewArticles({
     query,
@@ -127,7 +141,7 @@ const ArticleList = ({
         sx={{
           textAlign: 'center',
           py: 3,
-          minHeight: openId === null ? undefined : '100dvh',
+          minHeight: hasSpaceAtEnd ? '100dvh' : undefined,
         }}
       >
         {!hasMore && articles.length > 0 && (

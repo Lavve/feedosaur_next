@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { REVEAL_AFTER_PX, SMOOTH_SCROLL_MAX_MS } from '@/constants/articles'
+import { REVEAL_AFTER_PX } from '@/constants/articles'
+import { useIsJumping } from '@/hooks/articles/useIsJumping'
 
 export const useRevealOnScroll = (openId: number | null, isSmooth: boolean) => {
   const ref = useRef<HTMLDivElement>(null)
-  const isJumping = useRef(false)
+  const isJumping = useIsJumping(openId, isSmooth)
   const turnedAt = useRef(0)
   const [isHidden, setIsHidden] = useState(false)
 
@@ -11,18 +12,7 @@ export const useRevealOnScroll = (openId: number | null, isSmooth: boolean) => {
     if (openId !== null) {
       setIsHidden(true)
     }
-    // An article that opens scrolls to the top, which is not the user scrolling
-    isJumping.current = true
-    const stop = () => {
-      isJumping.current = false
-    }
-    if (isSmooth && openId !== null) {
-      const timer = setTimeout(stop, SMOOTH_SCROLL_MAX_MS)
-      return () => clearTimeout(timer)
-    }
-    const frame = requestAnimationFrame(stop)
-    return () => cancelAnimationFrame(frame)
-  }, [openId, isSmooth])
+  }, [openId])
 
   useEffect(() => {
     const bar = ref.current
@@ -52,7 +42,7 @@ export const useRevealOnScroll = (openId: number | null, isSmooth: boolean) => {
     }
     page.addEventListener('scroll', handleScroll, { passive: true })
     return () => page.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [isJumping])
 
   return { ref, isHidden }
 }

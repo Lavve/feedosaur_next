@@ -512,6 +512,8 @@
       "relative": "Time since, such as 5 min",
       "absolute": "Date and time, such as 14:32"
     },
+    "readOnScroll": "Mark articles as read when scrolling past them",
+    "readOnScrollHelp": "An article is marked as read when all of it has passed the top of the screen. It stays in the list. Not in saved articles or in search.",
     "smoothScroll": "Glide between articles",
     "smoothScrollHelp": "The page glides to the article you open, instead of jumping there. It still jumps if your device is set to reduce motion.",
     "pullToRefresh": "Pull down to reload",

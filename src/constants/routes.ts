@@ -46,6 +46,7 @@ export const API_ROUTES = {
   article: (id: number) => `/api/articles/${id}`,
   articleContents: '/api/articles/content',
   newArticles: '/api/articles/new',
+  readArticles: '/api/articles/read',
   readAll: '/api/articles/read-all',
   undoReadAll: '/api/articles/undo-read-all',
 } as const

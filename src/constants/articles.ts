@@ -13,6 +13,8 @@ export const SEARCH_DELAY_MS = 300
 
 export const MAX_SEARCH_LENGTH = 200
 
+export const MAX_READ_IDS = 500
+
 export const REVEAL_AFTER_PX = 24
 
 export const SMOOTH_SCROLL_MAX_MS = 1000

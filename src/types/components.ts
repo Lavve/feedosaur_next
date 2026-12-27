@@ -313,6 +313,7 @@ export type ArticleListProps = {
   initialDensity: ListDensity
   stepButtons: StepButtons
   isSmooth: boolean
+  marksReadOnScroll?: boolean
   header?: ReactNode
 }
 

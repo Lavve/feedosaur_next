@@ -44,6 +44,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       isSmooth={settings.hasSmoothScroll}
+      marksReadOnScroll={settings.marksReadOnScroll}
       header={
         query.subscriptionId ? (
           <PageHeader

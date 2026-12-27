@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { useCallback } from 'react'
 import { useNotify } from '@/hooks/useNotify'
-import { sendArticleChange } from '@/lib/api/client'
+import { sendArticleChange, sendArticlesRead } from '@/lib/api/client'
 import { useCounts } from '@/providers/CountsProvider'
 import type { Article, ArticleChange } from '@/types/articles'
 
@@ -47,6 +47,22 @@ export const useArticleActions = (
     },
     [save, t]
   )
+  const markManyRead = useCallback(
+    async (articles: Article[]) => {
+      for (const article of articles) {
+        apply(article, { isRead: true })
+      }
+      try {
+        await sendArticlesRead(articles.map(({ id }) => id))
+      } catch {
+        for (const article of articles) {
+          apply(article, { isRead: false })
+        }
+        showError(t('markRead'))
+      }
+    },
+    [apply, showError, t]
+  )
   const toggleRead = useCallback(
     (article: Article) =>
       save(article, { isRead: !article.isRead }, t('change')),
@@ -58,5 +74,5 @@ export const useArticleActions = (
     [save, t]
   )
 
-  return { markRead, toggleRead, toggleSaved }
+  return { markRead, markManyRead, toggleRead, toggleSaved }
 }

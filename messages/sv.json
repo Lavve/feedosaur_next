@@ -512,6 +512,8 @@
       "relative": "Tid sedan, till exempel 5 min",
       "absolute": "Datum och klockslag, till exempel 14:32"
     },
+    "readOnScroll": "Markera artiklar som lästa när du skrollar förbi",
+    "readOnScrollHelp": "En artikel blir läst när hela har passerat skärmens överkant. Den ligger kvar i listan. Gäller inte sparade artiklar eller sökningen.",
     "smoothScroll": "Mjuk scroll mellan artiklar",
     "smoothScrollHelp": "Sidan glider till artikeln du öppnar i stället för att hoppa dit. Den hoppar ändå om din enhet är inställd på minskad rörelse.",
     "pullToRefresh": "Dra neråt för att ladda om",
