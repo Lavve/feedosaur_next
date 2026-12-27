@@ -21,7 +21,7 @@ const SettingsNav = ({ groups, version }: SettingsNavProps) => {
       sx={{
         display: { xs: isStart ? 'flex' : 'none', md: 'flex' },
         flexDirection: 'column',
-        width: { md: 300 },
+        width: { md: 350 },
         flexShrink: 0,
         position: { md: 'sticky' },
         top: 0,

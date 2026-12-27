@@ -48,7 +48,7 @@ import type {
   TextSize,
   ThemeMode,
 } from '@/types/theme'
-import type { UpdateSettings } from '@/types/updates'
+import type { ReleaseNotes, UpdateSettings } from '@/types/updates'
 import type {
   StepButtons,
   SwipeAction,
@@ -496,7 +496,20 @@ export type LanguageSettingProps = {
   onChange: (language: UserSettings['language']) => void
 }
 
-export type UpdateCheckProps = {
+export type ReleaseNotesListProps = {
+  title: string
+  items: string[]
+}
+
+export type VersionCardProps = {
+  newVersion: string | null
+  isLatest: boolean
+  notes: ReleaseNotes | undefined
+  checkText: string
+  waitMs: number
+}
+
+export type UpdateCheckProps = ChildrenProps & {
   text: string
   waitMs: number
 }

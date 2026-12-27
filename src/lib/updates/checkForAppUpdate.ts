@@ -4,21 +4,26 @@ import {
 } from '@/constants/updates'
 import { saveUpdateCheck } from '@/lib/db/appUpdates'
 import { requestUrl } from '@/lib/feeds/request'
+import type { LatestRelease } from '@/types/updates'
+import { parseReleaseNotes } from '@/utils/releaseNotes'
 
-const fetchLatestVersion = async () => {
+const fetchLatestRelease = async (): Promise<LatestRelease> => {
   const answer = await requestUrl(LATEST_RELEASE_API_URL, {
     maxBytes: LATEST_RELEASE_MAX_BYTES,
   })
-  const { tag_name } = JSON.parse(answer?.body.toString('utf8') ?? '{}')
+  const { tag_name, body } = JSON.parse(answer?.body.toString('utf8') ?? '{}')
   if (typeof tag_name !== 'string') {
     throw new Error('The answer has no version')
   }
-  return tag_name.replace(/^v/, '')
+  return {
+    version: tag_name.replace(/^v/, ''),
+    notes: parseReleaseNotes(String(body ?? '')),
+  }
 }
 
 export const checkForAppUpdate = async () => {
   try {
-    saveUpdateCheck(await fetchLatestVersion())
+    saveUpdateCheck(await fetchLatestRelease())
     return true
   } catch (error) {
     saveUpdateCheck(null)

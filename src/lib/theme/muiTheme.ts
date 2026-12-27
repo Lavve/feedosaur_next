@@ -85,7 +85,7 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
               color: theme.vars?.palette.primary.onContainer,
             }),
           },
-          ...(['error', 'warning'] as const).map(color => ({
+          ...(['error', 'warning', 'info', 'success'] as const).map(color => ({
             props: { variant: 'filled' as const, color },
             style: ({ theme }: { theme: Theme }) => ({
               backgroundColor: `color-mix(in srgb, ${theme.vars?.palette[color].main} 18%, transparent)`,

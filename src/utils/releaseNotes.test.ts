@@ -1,0 +1,11 @@
+import { expect, it } from 'vitest'
+import { parseReleaseNotes } from '@/utils/releaseNotes'
+
+it('reads the lists, and leaves out everything else', () => {
+  expect(
+    parseReleaseNotes(
+      '## New\r\n\r\n- Eggs - in color\r\n- Nests\r\n\r\n## Fixed\r\n\r\n- Tails\r\n\r\n**Full list**: https://example.com\r\n'
+    )
+  ).toEqual({ news: ['Eggs - in color', 'Nests'], fixes: ['Tails'] })
+  expect(parseReleaseNotes('Hello')).toEqual({ news: [], fixes: [] })
+})

@@ -8,11 +8,16 @@ import {
 } from '@/constants/updates'
 import { APP_VERSION } from '@/constants/version'
 import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
-import type { UpdateSettings } from '@/types/updates'
+import type {
+  LatestRelease,
+  ReleaseNotes,
+  UpdateSettings,
+} from '@/types/updates'
 import { isNewerVersion } from '@/utils/isNewerVersion'
 
 type LatestVersion = {
   version: string | null
+  notes?: ReleaseNotes
   checkedAt: number
   hasFailed?: boolean
 }
@@ -33,11 +38,13 @@ export const getUpdateCheckWait = () => {
     : 0
 }
 
-export const saveUpdateCheck = (version: string | null) => {
+export const saveUpdateCheck = (release: LatestRelease | null) => {
+  const before = getLatestVersion()
   setAppSetting(KEY, {
-    version: version ?? getLatestVersion()?.version ?? null,
+    version: release?.version ?? before?.version ?? null,
+    notes: release?.notes ?? before?.notes,
     checkedAt: Date.now(),
-    hasFailed: version === null,
+    hasFailed: release === null,
   } satisfies LatestVersion)
 }
 
