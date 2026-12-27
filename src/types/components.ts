@@ -214,6 +214,8 @@ export type FeedRowProps = {
   now: number
 }
 
+export type FeedStatusChipProps = FeedRowProps
+
 export type FeedIconProps = {
   src: string | null
   title: string

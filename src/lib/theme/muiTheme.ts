@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles'
+import { createTheme, type Theme } from '@mui/material/styles'
 import Link from 'next/link'
 import {
   DARK_COLORS,
@@ -85,6 +85,13 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
               color: theme.vars?.palette.primary.onContainer,
             }),
           },
+          ...(['error', 'warning'] as const).map(color => ({
+            props: { variant: 'filled' as const, color },
+            style: ({ theme }: { theme: Theme }) => ({
+              backgroundColor: `color-mix(in srgb, ${theme.vars?.palette[color].main} 18%, transparent)`,
+              color: theme.vars?.palette[color].main,
+            }),
+          })),
         ],
       },
     },

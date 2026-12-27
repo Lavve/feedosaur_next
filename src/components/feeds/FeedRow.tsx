@@ -1,40 +1,15 @@
-import {
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  Typography,
-} from '@mui/material'
-import { useTranslations } from 'next-intl'
+import { ListItem, ListItemButton, ListItemText } from '@mui/material'
 import EditFeedButton from '@/components/feeds/EditFeedButton'
 import FeedIcon from '@/components/feeds/FeedIcon'
+import FeedStatusChip from '@/components/feeds/FeedStatusChip'
 import RefetchFeedButton from '@/components/feeds/RefetchFeedButton'
 import ResumeFeedButton from '@/components/feeds/ResumeFeedButton'
-import { useTimeText } from '@/hooks/useTimeText'
 import type { FeedRowProps } from '@/types/components'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 
-const COLORS = {
-  paused: 'secondary',
-  failing: 'error',
-  waiting: 'secondary',
-  quiet: 'warning',
-  ok: 'secondary',
-} as const
-
 const FeedRow = ({ subscription, now }: FeedRowProps) => {
-  const t = useTranslations('feeds')
-  const { formatDuration } = useTimeText()
-  const { status, unreadCount, lastArticleAt } = subscription
-  const isPaused = status === 'paused'
+  const isPaused = subscription.status === 'paused'
   const FetchButton = isPaused ? ResumeFeedButton : RefetchFeedButton
-  const notes = {
-    paused: () => t('paused'),
-    failing: () => t('failing'),
-    waiting: () => t('waiting'),
-    quiet: () =>
-      t('quietFor', { duration: formatDuration(now - (lastArticleAt ?? now)) }),
-    ok: () => (unreadCount > 0 ? t('unreadCount', { count: unreadCount }) : ''),
-  }
 
   return (
     <ListItem
@@ -64,14 +39,7 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
           primary={subscription.title}
           slotProps={{ primary: { noWrap: true } }}
         />
-        <Typography
-          variant='body2'
-          color={COLORS[status]}
-          noWrap
-          sx={{ flexShrink: 0 }}
-        >
-          {notes[status]()}
-        </Typography>
+        <FeedStatusChip subscription={subscription} now={now} />
       </ListItemButton>
     </ListItem>
   )
