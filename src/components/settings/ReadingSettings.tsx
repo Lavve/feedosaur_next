@@ -35,6 +35,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         onChange={stepButtons => changeSettings({ stepButtons })}
       />
       <SwitchSetting
+        label={t('smoothScroll')}
+        help={t('smoothScrollHelp')}
+        isOn={settings.hasSmoothScroll}
+        onChange={hasSmoothScroll => changeSettings({ hasSmoothScroll })}
+      />
+      <SwitchSetting
         label={t('unreadOutside')}
         help={t('unreadOutsideHelp')}
         isOn={settings.showsUnreadOutside}

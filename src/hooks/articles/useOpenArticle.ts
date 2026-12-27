@@ -1,18 +1,22 @@
 import { useCallback, useState } from 'react'
+import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
 import type { Article } from '@/types/articles'
 
 export const useOpenArticle = (
   articles: Article[],
-  markRead: (article: Article) => void
+  markRead: (article: Article) => void,
+  isSmooth: boolean
 ) => {
   const [openId, setOpenId] = useState<number | null>(null)
+  const { listRef, rememberPlace } = useScrollToOpen(openId, isSmooth)
 
   const open = useCallback(
     (article: Article) => {
+      rememberPlace(article.id)
       setOpenId(article.id)
       markRead(article)
     },
-    [markRead]
+    [markRead, rememberPlace]
   )
 
   const toggle = useCallback(
@@ -38,6 +42,7 @@ export const useOpenArticle = (
   )
 
   return {
+    listRef,
     openId,
     openArticle: articles.find(({ id }) => id === openId),
     toggle,

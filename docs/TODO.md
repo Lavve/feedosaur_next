@@ -44,6 +44,10 @@
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds
 - [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
+- [ ] Choose between a list and a grid of articles
+- [x] Choose if the page glides or jumps when going to another article
+- [ ] Collapse the menu in settings on wide screens
+- [ ] Statistics for administrators, such as articles per day, the slowest feeds and the size of the database
 - [x] Logo and icon
 - [x] Polish the logo
 - [x] Docker image

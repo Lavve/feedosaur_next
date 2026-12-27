@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { REVEAL_AFTER_PX } from '@/constants/articles'
+import { REVEAL_AFTER_PX, SMOOTH_SCROLL_MAX_MS } from '@/constants/articles'
 
-export const useRevealOnScroll = (openId: number | null) => {
+export const useRevealOnScroll = (openId: number | null, isSmooth: boolean) => {
   const ref = useRef<HTMLDivElement>(null)
   const isJumping = useRef(false)
   const turnedAt = useRef(0)
@@ -13,11 +13,16 @@ export const useRevealOnScroll = (openId: number | null) => {
     }
     // An article that opens scrolls to the top, which is not the user scrolling
     isJumping.current = true
-    const frame = requestAnimationFrame(() => {
+    const stop = () => {
       isJumping.current = false
-    })
+    }
+    if (isSmooth && openId !== null) {
+      const timer = setTimeout(stop, SMOOTH_SCROLL_MAX_MS)
+      return () => clearTimeout(timer)
+    }
+    const frame = requestAnimationFrame(stop)
     return () => cancelAnimationFrame(frame)
-  }, [openId])
+  }, [openId, isSmooth])
 
   useEffect(() => {
     const bar = ref.current

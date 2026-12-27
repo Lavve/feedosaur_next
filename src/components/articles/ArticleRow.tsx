@@ -14,7 +14,6 @@ import ArticleImage from '@/components/articles/ArticleImage'
 import FeedIcon from '@/components/feeds/FeedIcon'
 import PluginSlot from '@/components/plugins/PluginSlot'
 import SwipeArea from '@/components/ui/SwipeArea'
-import { useScrollToOpen } from '@/hooks/articles/useScrollToOpen'
 import { useSwipeActions } from '@/hooks/articles/useSwipeActions'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { ArticleRowProps } from '@/types/components'
@@ -33,7 +32,6 @@ const ArticleRow = ({
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
   const { formatAge } = useTimeText()
-  const rowRef = useScrollToOpen(isOpen)
   const swipeSides = useSwipeActions({
     article,
     swipe,
@@ -55,8 +53,8 @@ const ArticleRow = ({
 
   return (
     <ListItem
-      ref={rowRef}
       component='article'
+      data-article-id={article.id}
       divider
       disablePadding
       sx={{

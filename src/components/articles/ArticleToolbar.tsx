@@ -10,13 +10,14 @@ const ArticleToolbar = ({
   query,
   header,
   openId,
+  isSmooth,
   canReadAll,
   onReadAll,
   isReloading,
   onReload,
 }: ArticleToolbarProps) => {
   const t = useTranslations('articles')
-  const { ref, isHidden } = useRevealOnScroll(openId)
+  const { ref, isHidden } = useRevealOnScroll(openId, isSmooth)
 
   return (
     <Box

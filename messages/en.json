@@ -491,6 +491,8 @@
     "swipeLeft": "Swipe an article to the left",
     "unreadOutside": "Show unread outside the app",
     "unreadOutsideHelp": "The number in the title of the tab, an egg on its icon, and the number on the icon of the installed app where that works.",
+    "smoothScroll": "Glide between articles",
+    "smoothScrollHelp": "The page glides to the article you open, instead of jumping there. It still jumps if your device is set to reduce motion.",
     "stepButtons": "Buttons for previous and next",
     "stepButtonsHelp": "Shown while an article is open. On a wide screen they are beside the text.",
     "stepButtonsChoices": {

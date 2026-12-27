@@ -491,6 +491,8 @@
     "swipeLeft": "Swipe på en artikel till vänster",
     "unreadOutside": "Visa olästa utanför appen",
     "unreadOutsideHelp": "Antalet i flikens titel, ett ägg på dess ikon och antalet på den installerade appens ikon där det fungerar.",
+    "smoothScroll": "Mjuk scroll mellan artiklar",
+    "smoothScrollHelp": "Sidan glider till artikeln du öppnar i stället för att hoppa dit. Den hoppar ändå om din enhet är inställd på minskad rörelse.",
     "stepButtons": "Knappar för föregående och nästa",
     "stepButtonsHelp": "Visas medan en artikel är öppen. På en bred skärm ligger de bredvid texten.",
     "stepButtonsChoices": {

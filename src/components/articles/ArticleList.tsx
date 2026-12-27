@@ -31,6 +31,7 @@ const ArticleList = ({
   loadedAt,
   swipe,
   stepButtons,
+  isSmooth,
   header,
 }: ArticleListProps) => {
   const t = useTranslations('articles')
@@ -47,9 +48,10 @@ const ArticleList = ({
   } = useArticlePages(query, initialPage)
   const contents = useArticleContents(articles)
   const { markRead, toggleRead, toggleSaved } = useArticleActions(changeArticle)
-  const { openId, openArticle, toggle, move } = useOpenArticle(
+  const { listRef, openId, openArticle, toggle, move } = useOpenArticle(
     articles,
-    markRead
+    markRead,
+    isSmooth
   )
   const canReadAll =
     getsNewArticles(query) && articles.some(({ isRead }) => !isRead)
@@ -81,6 +83,7 @@ const ArticleList = ({
           query={query}
           header={header}
           openId={openId}
+          isSmooth={isSmooth}
           canReadAll={canReadAll}
           onReadAll={readAll}
           isReloading={isReloading}
@@ -91,7 +94,12 @@ const ArticleList = ({
       {articles.length === 0 && (
         <EmptyArticles query={query} hasFeeds={hasFeeds} />
       )}
-      <List component='div' disablePadding sx={{ maxWidth: 800, mx: 'auto' }}>
+      <List
+        ref={listRef}
+        component='div'
+        disablePadding
+        sx={{ maxWidth: 800, mx: 'auto' }}
+      >
         {articles.map(article => (
           <ArticleRow
             key={article.id}

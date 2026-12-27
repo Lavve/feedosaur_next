@@ -279,6 +279,7 @@ export type ArticleListProps = {
   loadedAt: number
   swipe: SwipeSettings
   stepButtons: StepButtons
+  isSmooth: boolean
   header?: ReactNode
 }
 
@@ -297,6 +298,7 @@ export type ArticleStepButtonsProps = {
 
 export type ArticleToolbarProps = ArticleListMenuProps & {
   openId: number | null
+  isSmooth: boolean
   header: ReactNode
   isReloading: boolean
   onReload: () => void

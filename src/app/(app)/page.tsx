@@ -42,6 +42,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
       stepButtons={settings.stepButtons}
+      isSmooth={settings.hasSmoothScroll}
       header={
         query.subscriptionId ? (
           <PageHeader

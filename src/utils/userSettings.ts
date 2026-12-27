@@ -11,6 +11,8 @@ const isKeyOf =
   value =>
     typeof value === 'string' && Object.hasOwn(choices, value)
 
+const isBoolean: Check = value => typeof value === 'boolean'
+
 const isSwipeAction: Check = value =>
   SWIPE_ACTIONS.some(action => action === value)
 
@@ -24,7 +26,8 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
-  showsUnreadOutside: value => typeof value === 'boolean',
+  hasSmoothScroll: isBoolean,
+  showsUnreadOutside: isBoolean,
 }
 
 export const parseUserSettings = (

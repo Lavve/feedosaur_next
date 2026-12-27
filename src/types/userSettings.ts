@@ -15,5 +15,6 @@ export type UserSettings = Appearance & {
   swipeLeft: SwipeAction
   swipeRight: SwipeAction
   stepButtons: StepButtons
+  hasSmoothScroll: boolean
   showsUnreadOutside: boolean
 }

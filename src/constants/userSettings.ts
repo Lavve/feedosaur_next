@@ -10,6 +10,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   swipeLeft: 'save',
   swipeRight: 'read',
   stepButtons: 'off',
+  hasSmoothScroll: false,
   showsUnreadOutside: true,
 }
 
