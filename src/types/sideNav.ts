@@ -12,3 +12,11 @@ export type SideNavGroup = {
   title: string | null
   items: SideNavItem[]
 }
+
+export type SideNavContent = {
+  title: string
+  groups: SideNavGroup[]
+  /** To another site, below the items. */
+  link?: { href: string; label: string }
+  currentHref?: string
+}

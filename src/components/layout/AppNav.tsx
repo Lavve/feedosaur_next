@@ -1,6 +1,10 @@
 'use client'
 
-import { SellOutlined, SettingsOutlined, StarBorder } from '@mui/icons-material'
+import {
+  LibraryBooksOutlined,
+  SettingsOutlined,
+  StarBorder,
+} from '@mui/icons-material'
 import { BottomNavigation, BottomNavigationAction } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -33,7 +37,7 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
     {
       label: t('feeds'),
       href: ROUTES.feeds,
-      icon: <SellOutlined />,
+      icon: <LibraryBooksOutlined />,
       count: counts.failingFeeds,
       countText: 'withFailing' as const,
       isError: true,

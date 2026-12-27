@@ -21,7 +21,6 @@ const SearchField = ({
       onKeyDown={onKeyDown}
       inputRef={inputRef}
       placeholder={label}
-      size='small'
       fullWidth
       autoComplete='off'
       slotProps={{

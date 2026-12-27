@@ -1,11 +1,25 @@
 import { Box } from '@mui/material'
+import { cookies } from 'next/headers'
+import SideNav from '@/components/layout/SideNav'
+import { NARROW_NAV_COOKIES } from '@/constants/sideNav'
+import SideNavProvider from '@/providers/SideNavProvider'
 import type { SideNavLayoutProps } from '@/types/components'
 
-const SideNavLayout = ({ nav, children }: SideNavLayoutProps) => (
-  <Box sx={{ display: { md: 'flex' }, height: { xs: '100%', md: 'auto' } }}>
-    {nav}
-    <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
-  </Box>
-)
+const SideNavLayout = async ({
+  id,
+  children,
+  ...content
+}: SideNavLayoutProps) => {
+  const cookie = NARROW_NAV_COOKIES[id]
+
+  return (
+    <SideNavProvider {...content}>
+      <Box sx={{ display: { md: 'flex' } }}>
+        <SideNav cookie={cookie} startsNarrow={(await cookies()).has(cookie)} />
+        <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
+      </Box>
+    </SideNavProvider>
+  )
+}
 
 export default SideNavLayout

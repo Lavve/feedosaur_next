@@ -18,7 +18,7 @@ const PluginsPage = async () => {
 
   return (
     <PageContent>
-      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings}>
+      <PageHeader title={t('title')}>
         <Button href={ROUTES.addPlugin} variant='contained' startIcon={<Add />}>
           {t('add')}
         </Button>

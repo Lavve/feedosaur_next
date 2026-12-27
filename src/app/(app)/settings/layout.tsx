@@ -7,12 +7,10 @@ import {
   PersonOutlined,
   SystemUpdateAlt,
 } from '@mui/icons-material'
-import { cookies } from 'next/headers'
 import { getTranslations } from 'next-intl/server'
 import SideNavLayout from '@/components/layout/SideNavLayout'
-import SettingsNav from '@/components/settings/SettingsNav'
+import { RELEASES_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
-import { NARROW_NAV_COOKIES } from '@/constants/sideNav'
 import { FONTS } from '@/constants/theme'
 import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
@@ -31,6 +29,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
   const tUsers = await getTranslations('users')
   const tPlugins = await getTranslations('plugins')
   const tUpdates = await getTranslations('updates')
+  const isAdmin = user.role === 'admin'
   const newVersion = getAvailableUpdate()
   const { themeMode, primaryColor, font } = getUserSettings(user.id)
   const { readDays, unreadDays } = getCleanupSettings()
@@ -102,12 +101,16 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
 
   return (
     <SideNavLayout
-      nav={
-        <SettingsNav
-          groups={user.role === 'admin' ? [personal, server] : [personal]}
-          version={user.role === 'admin' ? null : APP_VERSION}
-          startsNarrow={(await cookies()).has(NARROW_NAV_COOKIES.settings)}
-        />
+      id='settings'
+      title={t('title')}
+      groups={isAdmin ? [personal, server] : [personal]}
+      link={
+        isAdmin
+          ? undefined
+          : {
+              href: RELEASES_URL,
+              label: t('version', { version: APP_VERSION }),
+            }
       }
     >
       {children}

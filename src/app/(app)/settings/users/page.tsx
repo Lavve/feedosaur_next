@@ -17,7 +17,7 @@ const UsersPage = async () => {
 
   return (
     <PageContent>
-      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings}>
+      <PageHeader title={t('title')}>
         <Button href={ROUTES.newUser} variant='contained' startIcon={<Add />}>
           {t('add')}
         </Button>

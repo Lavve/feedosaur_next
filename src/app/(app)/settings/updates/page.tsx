@@ -6,7 +6,6 @@ import UpdateSettings from '@/components/settings/UpdateSettings'
 import VersionCard from '@/components/settings/VersionCard'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { UPDATE_GUIDE_URL } from '@/constants/app'
-import { ROUTES } from '@/constants/routes'
 import { SET_UP_UPDATES_COMMAND } from '@/constants/updates'
 import { APP_VERSION } from '@/constants/version'
 import { createPageTitle } from '@/i18n/pageTitle'
@@ -42,7 +41,7 @@ const UpdatesPage = async () => {
 
   return (
     <PageContent>
-      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings} />
+      <PageHeader title={t('title')} />
       <VersionCard
         newVersion={newVersion}
         isLatest={isKnownToBeLatest()}

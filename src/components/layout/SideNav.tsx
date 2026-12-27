@@ -4,6 +4,7 @@ import { Menu, MenuOpen } from '@mui/icons-material'
 import {
   Box,
   IconButton,
+  Link,
   List,
   ListSubheader,
   Tooltip,
@@ -11,49 +12,40 @@ import {
 } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SideNavItem from '@/components/layout/SideNavItem'
-import { NARROW_NAV_COOKIES } from '@/constants/sideNav'
 import { useNarrowNav } from '@/hooks/useNarrowNav'
+import { useSideNav } from '@/providers/SideNavProvider'
 import type { SideNavProps } from '@/types/components'
 
-const SideNav = ({
-  id,
-  title,
-  groups,
-  current,
-  startsNarrow,
-  isOnPhones = false,
-  footer,
-}: SideNavProps) => {
+const SideNav = ({ cookie, startsNarrow }: SideNavProps) => {
   const t = useTranslations('nav')
-  const { isNarrow, toggle } = useNarrowNav(
-    NARROW_NAV_COOKIES[id],
-    startsNarrow
-  )
+  const nav = useSideNav()
+  const { isNarrow, toggle } = useNarrowNav(cookie, startsNarrow)
   const toggleText = t(isNarrow ? 'widenMenu' : 'narrowMenu')
-  const currentHref = groups
-    .flatMap(({ items }) => items)
-    .findLast(({ href }) => current.startsWith(href))?.href
+
+  if (!nav) {
+    return null
+  }
+  const { title, groups, link, currentHref } = nav
 
   return (
     <Box
       component='nav'
       aria-label={title}
       sx={{
-        display: { xs: isOnPhones ? 'flex' : 'none', md: 'flex' },
+        display: { xs: 'none', md: 'flex' },
         flexDirection: 'column',
-        width: { md: isNarrow ? 65 : 350 },
+        width: isNarrow ? 65 : 350,
         transition: theme => theme.transitions.create('width'),
         flexShrink: 0,
-        position: { md: 'sticky' },
+        position: 'sticky',
         top: 0,
-        height: { md: '100dvh' },
-        minHeight: { xs: '100%', md: 0 },
+        height: '100dvh',
         overflowX: 'hidden',
-        overflowY: { md: 'auto' },
-        borderRight: { md: 1 },
-        borderColor: { md: 'divider' },
-        p: { xs: 2, md: 1 },
-        pt: { md: 2 },
+        overflowY: 'auto',
+        borderRight: 1,
+        borderColor: 'divider',
+        p: 1,
+        pt: 2,
       }}
     >
       <Box
@@ -62,7 +54,7 @@ const SideNav = ({
         <Typography
           component='h1'
           variant='h5'
-          sx={{ px: 1, flex: 1, display: { md: isNarrow ? 'none' : 'block' } }}
+          sx={{ px: 1, flex: 1, display: isNarrow ? 'none' : 'block' }}
         >
           {title}
         </Typography>
@@ -71,7 +63,6 @@ const SideNav = ({
             onClick={toggle}
             aria-expanded={!isNarrow}
             sx={{
-              display: { xs: 'none', md: 'inline-flex' },
               width: 48,
               height: 48,
             }}
@@ -87,10 +78,10 @@ const SideNav = ({
           sx={
             groupTitle && isNarrow
               ? {
-                  borderTop: { md: 1 },
-                  borderColor: { md: 'divider' },
-                  mt: { md: 1 },
-                  pt: { md: 1 },
+                  borderTop: 1,
+                  borderColor: 'divider',
+                  mt: 1,
+                  pt: 1,
                 }
               : undefined
           }
@@ -103,7 +94,7 @@ const SideNav = ({
                   mt: 1,
                   color: 'primary.main',
                   bgcolor: 'inherit',
-                  display: { md: isNarrow ? 'none' : 'block' },
+                  display: isNarrow ? 'none' : 'block',
                 }}
               >
                 {groupTitle}
@@ -121,7 +112,19 @@ const SideNav = ({
           ))}
         </List>
       ))}
-      {!isNarrow && footer}
+      {!isNarrow && link && (
+        <Link
+          href={link.href}
+          target='_blank'
+          rel='noopener noreferrer'
+          underline='hover'
+          variant='caption'
+          color='secondary'
+          sx={{ mt: 'auto', px: 1, py: 2, textAlign: 'center' }}
+        >
+          {link.label}
+        </Link>
+      )}
     </Box>
   )
 }

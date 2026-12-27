@@ -1,10 +1,11 @@
+import { Pause } from '@mui/icons-material'
 import { Chip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { FeedStatusChipProps } from '@/types/components'
 
 const LOOKS = {
-  paused: { variant: 'outlined' },
+  paused: { variant: 'outlined', icon: <Pause /> },
   waiting: { variant: 'outlined' },
   failing: { color: 'error' },
   quiet: { color: 'warning' },

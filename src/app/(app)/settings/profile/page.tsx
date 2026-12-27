@@ -5,7 +5,6 @@ import PageHeader from '@/components/layout/PageHeader'
 import DeviceList from '@/components/profile/DeviceList'
 import PasswordForm from '@/components/profile/PasswordForm'
 import ProfileForm from '@/components/profile/ProfileForm'
-import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { getDevices, requireUser } from '@/lib/auth/session'
 
@@ -17,7 +16,7 @@ const ProfilePage = async () => {
 
   return (
     <PageContent>
-      <PageHeader title={t('title')} phoneBackHref={ROUTES.settings} />
+      <PageHeader title={t('title')} />
       <ProfileForm user={user} />
       <Divider />
       <PasswordForm email={user.email} />

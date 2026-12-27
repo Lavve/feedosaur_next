@@ -41,7 +41,7 @@ import type {
   PluginPreview,
   PluginSlotName,
 } from '@/types/plugins'
-import type { SideNavGroup, SideNavItem } from '@/types/sideNav'
+import type { SideNavContent, SideNavItem } from '@/types/sideNav'
 import type {
   Appearance,
   Font,
@@ -125,33 +125,6 @@ export type DeviceRowProps = {
   onSignOut: (id: string) => void
 }
 
-export type SettingsNavProps = {
-  groups: SideNavGroup[]
-  version: string | null
-  startsNarrow: boolean
-}
-
-export type SideNavProps = {
-  id: keyof typeof NARROW_NAV_COOKIES
-  title: string
-  groups: SideNavGroup[]
-  /** The path of the page. */
-  current: string
-  startsNarrow: boolean
-  /** On phones the menu is a page of its own, if it is shown at all. */
-  isOnPhones?: boolean
-  footer?: ReactNode
-}
-
-export type SideNavLayoutProps = ChildrenProps & { nav: ReactNode }
-
-export type FeedsNavProps = {
-  feedCount: number
-  categoryCount: number
-  filterCount: number
-  startsNarrow: boolean
-}
-
 export type SideNavItemProps = {
   item: SideNavItem
   isCurrent: boolean
@@ -202,11 +175,32 @@ export type SiteLinkProps = {
   url: string
 }
 
+export type SideNavLayoutProps = SideNavProviderProps & {
+  id: keyof typeof NARROW_NAV_COOKIES
+}
+
+export type SideNavProviderProps = ChildrenProps &
+  Omit<SideNavContent, 'currentHref'>
+
+export type SideNavProps = {
+  cookie: string
+  startsNarrow: boolean
+}
+
+export type PageTitleProps = {
+  title: string
+  hasMenu: boolean
+}
+
+export type PageMenuProps = {
+  title: string
+  nav: SideNavContent
+}
+
 export type PageHeaderProps = {
   title: string
   backHref?: string
   siteUrl?: string | null
-  phoneBackHref?: string
   children?: ReactNode
 }
 

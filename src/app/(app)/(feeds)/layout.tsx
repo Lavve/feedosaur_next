@@ -1,7 +1,12 @@
-import { cookies } from 'next/headers'
-import FeedsNav from '@/components/feeds/FeedsNav'
+import {
+  FilterAltOutlined,
+  FolderOutlined,
+  ImportExport,
+  RssFeed,
+} from '@mui/icons-material'
+import { getTranslations } from 'next-intl/server'
 import SideNavLayout from '@/components/layout/SideNavLayout'
-import { NARROW_NAV_COOKIES } from '@/constants/sideNav'
+import { ROUTES } from '@/constants/routes'
 import { requireUser } from '@/lib/auth/session'
 import { getCategories } from '@/lib/db/categories'
 import { getFilters } from '@/lib/db/filters'
@@ -10,17 +15,39 @@ import type { ChildrenProps } from '@/types/components'
 
 const FeedsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
+  const t = await getTranslations()
+  const items = [
+    {
+      href: ROUTES.feeds,
+      label: t('feeds.title'),
+      text: t('feeds.count', { count: countSubscriptions(user.id) }),
+      icon: <RssFeed />,
+    },
+    {
+      href: ROUTES.categories,
+      label: t('categories.title'),
+      text: t('categories.count', { count: getCategories(user.id).length }),
+      icon: <FolderOutlined />,
+    },
+    {
+      href: ROUTES.filters,
+      label: t('filters.title'),
+      text: t('filters.count', { count: getFilters(user.id).length }),
+      icon: <FilterAltOutlined />,
+    },
+    {
+      href: ROUTES.importFeeds,
+      label: t('feeds.importExport'),
+      text: t('feeds.importExportSummary'),
+      icon: <ImportExport />,
+    },
+  ]
 
   return (
     <SideNavLayout
-      nav={
-        <FeedsNav
-          feedCount={countSubscriptions(user.id)}
-          categoryCount={getCategories(user.id).length}
-          filterCount={getFilters(user.id).length}
-          startsNarrow={(await cookies()).has(NARROW_NAV_COOKIES.feeds)}
-        />
-      }
+      id='feeds'
+      title={t('feeds.title')}
+      groups={[{ title: null, items }]}
     >
       {children}
     </SideNavLayout>
