@@ -21,6 +21,7 @@ import type {
   SubscriptionDetails,
   SubscriptionGroup,
 } from '@/types/feeds'
+import { hideCredentials } from '@/utils/urls'
 
 type NewSubscription = {
   url: string
@@ -148,7 +149,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
          s.id, COALESCE(s.title, f.title) AS title,
          f.id AS feed_id, fic.changed_at AS icon_version, c.id AS category_id, c.name AS category, c.color, c.icon,
          s.paused_at, f.last_fetched_at, f.last_article_at,
-         f.error_count, f.error_code, f.failing_since,
+         f.error_count, f.error_code, f.failing_since, f.url, f.site_url, s.site_url AS custom_site_url,
          (SELECT COUNT(*) FROM articles a
           ${JOIN_STATE}
           WHERE a.feed_id = s.feed_id AND ${IS_VISIBLE} AND ${IS_UNREAD}
@@ -174,6 +175,8 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
     group.subscriptions.push({
       id: Number(row.id),
       title: String(row.title),
+      feedUrl: hideCredentials(String(row.url)),
+      siteUrl: getCustomSite(row) ?? getSiteFromFeed(row),
       icon: getIconAddress(row),
       status: getStatus(row, now),
       errorCode: row.error_code === null ? null : String(row.error_code),

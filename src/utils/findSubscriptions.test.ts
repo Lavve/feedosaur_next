@@ -14,6 +14,8 @@ const createGroup = (
     (title, id): Subscription => ({
       id,
       title,
+      feedUrl: `https://feeds.example.com/${encodeURIComponent(title)}`,
+      siteUrl: `https://www.example.com/${id}/`,
       icon: null,
       status: 'ok',
       errorCode: null,
@@ -50,4 +52,10 @@ it('finds all feeds of a category', () => {
 it('leaves out categories without a match', () => {
   expect(findSubscriptions(GROUPS, 'swamp')).toHaveLength(1)
   expect(findSubscriptions(GROUPS, '(')).toEqual([])
+})
+
+it('finds a feed by its address or its site, also when it is pasted', () => {
+  expect(find('feeds.example.com/dino')).toEqual(['Dino Daily'])
+  expect(find('http://example.com/1')).toEqual(['Café Fossil'])
+  expect(find('https')).toEqual([])
 })
