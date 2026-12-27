@@ -1,0 +1,4 @@
+{
+  "name": "Hela artiklar",
+  "description": "Hämtar hela artikeln från webbplatsen när flödet bara har en introduktion. Välj vilka flöden det ska användas för under Redigera flöde."
+}

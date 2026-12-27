@@ -1,0 +1,8 @@
+{
+  "name": "Lästid",
+  "description": "Visar hur lång tid en artikel tar att läsa. Utelämnas för korta texter, eftersom de ofta bara är en introduktion.",
+  "minutes": "{minutes, number} min läsning",
+  "settings": {
+    "wordsPerMinute": "Ord per minut"
+  }
+}

@@ -5,8 +5,11 @@ import type { LanguageSettingProps } from '@/types/components'
 
 const HAS_CHOICE = LOCALES.length > 1
 
-const getLanguageName = (locale: string) =>
-  new Intl.DisplayNames(locale, { type: 'language' }).of(locale)
+const getLanguageName = (locale: string) => {
+  const name =
+    new Intl.DisplayNames(locale, { type: 'language' }).of(locale) ?? locale
+  return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
+}
 
 const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
   const t = useTranslations('settings')
