@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { FETCH_NOW_MAX_WAIT_MS, FETCH_NOW_POLL_MS } from '@/constants/feeds'
 import { useNotify } from '@/hooks/useNotify'
 import { fetchFetchStatus, sendFetchNow } from '@/lib/api/client'
+import type { FetchStatus } from '@/types/feeds'
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
@@ -28,41 +29,61 @@ export const useFetchNow = (
     }
   }, [])
 
-  const run = useCallback(async () => {
-    const deadline = Date.now() + FETCH_NOW_MAX_WAIT_MS
-    let status = await sendFetchNow()
-    if (!status.isWorkerRunning) {
-      showError(t('workerStopped'))
-      return
-    }
-    while (status.pending > 0 && isMounted.current && Date.now() < deadline) {
-      await wait(FETCH_NOW_POLL_MS)
-      status = await fetchFetchStatus()
-    }
-    if (!isMounted.current) {
-      return
-    }
-    if (status.pending > 0) {
-      showInfo(t('stillFetching', { count: status.pending }))
-    }
-    await latestOnDone.current(status.pending === 0)
-  }, [t, showError, showInfo])
+  const waitUntilDone = useCallback(
+    async (firstStatus: FetchStatus) => {
+      const deadline = Date.now() + FETCH_NOW_MAX_WAIT_MS
+      let status = firstStatus
+      while (status.pending > 0 && isMounted.current && Date.now() < deadline) {
+        await wait(FETCH_NOW_POLL_MS)
+        status = await fetchFetchStatus()
+      }
+      if (!isMounted.current) {
+        return
+      }
+      if (status.pending > 0) {
+        showInfo(t('stillFetching', { count: status.pending }))
+      }
+      await latestOnDone.current(status.pending === 0)
+    },
+    [t, showInfo]
+  )
 
-  const fetchNow = useCallback(async () => {
+  const runOnce = useCallback(async (task: () => Promise<void>) => {
     if (isRunning.current) {
       return
     }
     isRunning.current = true
-    setIsFetching(true)
     try {
-      await run()
-    } catch {
-      showError(t('errors.fetchNow'))
+      await task()
     } finally {
       isRunning.current = false
       setIsFetching(false)
     }
-  }, [run, t, showError])
+  }, [])
+
+  const resume = useCallback(async () => {
+    const status = await fetchFetchStatus()
+    if (status.isWorkerRunning && status.pending > 0) {
+      setIsFetching(true)
+      await waitUntilDone(status)
+    }
+  }, [waitUntilDone])
+
+  useEffect(() => {
+    // Nobody has asked for this, so an error is not worth a message
+    runOnce(resume).catch(() => undefined)
+  }, [runOnce, resume])
+
+  const fetchNow = () =>
+    runOnce(async () => {
+      setIsFetching(true)
+      const status = await sendFetchNow()
+      if (!status.isWorkerRunning) {
+        showError(t('workerStopped'))
+        return
+      }
+      await waitUntilDone(status)
+    }).catch(() => showError(t('errors.fetchNow')))
 
   return { fetchNow, isFetching }
 }
