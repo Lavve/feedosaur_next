@@ -20,7 +20,7 @@
     "main": "Main",
     "articles": "Articles",
     "saved": "Saved",
-    "feeds": "Feeds",
+    "library": "Library",
     "settings": "Settings",
     "withCount": "{label}, {count, number}",
     "withUnread": "{label}, {count, number} unread",

@@ -2,7 +2,7 @@ import {
   FilterAltOutlined,
   FolderOutlined,
   ImportExport,
-  RssFeed,
+  Newspaper,
 } from '@mui/icons-material'
 import { getTranslations } from 'next-intl/server'
 import RefreshWhenFailing from '@/components/feeds/RefreshWhenFailing'
@@ -26,7 +26,7 @@ const FeedsLayout = async ({ children }: ChildrenProps) => {
         failingCount > 0
           ? t('feeds.failingCount', { count: failingCount })
           : t('feeds.count', { count: countSubscriptions(user.id) }),
-      icon: <RssFeed />,
+      icon: <Newspaper />,
       errorCount: failingCount,
     },
     {
@@ -52,7 +52,7 @@ const FeedsLayout = async ({ children }: ChildrenProps) => {
   return (
     <SideNavLayout
       id='feeds'
-      title={t('feeds.title')}
+      title={t('nav.library')}
       groups={[{ title: null, items }]}
     >
       <RefreshWhenFailing failingCount={failingCount} />

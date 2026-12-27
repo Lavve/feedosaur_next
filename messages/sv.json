@@ -20,7 +20,7 @@
     "main": "Huvudmeny",
     "articles": "Artiklar",
     "saved": "Sparade",
-    "feeds": "Flöden",
+    "library": "Bibliotek",
     "settings": "Inställningar",
     "withCount": "{label}, {count, number}",
     "withUnread": "{label}, {count, number} olästa",

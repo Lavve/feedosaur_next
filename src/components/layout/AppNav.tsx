@@ -36,7 +36,7 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
       countText: 'withCount' as const,
     },
     {
-      label: t('feeds'),
+      label: t('library'),
       href: ROUTES.feeds,
       icon: <LibraryBooksOutlined />,
       count: counts.failingFeeds,

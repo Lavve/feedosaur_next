@@ -1,4 +1,4 @@
-import { RssFeed, StorageOutlined, Sync } from '@mui/icons-material'
+import { Newspaper, StorageOutlined, Sync } from '@mui/icons-material'
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import StatTile from '@/components/statistics/StatTile'
@@ -41,7 +41,7 @@ const StatusTiles = ({
             })}
       </StatTile>
       <StatTile
-        icon={<RssFeed />}
+        icon={<Newspaper />}
         color='slate'
         label={t('feeds')}
         value={getFeedsText()}
