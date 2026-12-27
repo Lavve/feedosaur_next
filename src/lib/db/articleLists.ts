@@ -1,5 +1,5 @@
 import type { SQLInputValue, SQLOutputValue } from 'node:sqlite'
-import { ARTICLES_PER_PAGE } from '@/constants/articles'
+import { ARTICLES_PER_PAGE, EXCERPT_SOURCE_LENGTH } from '@/constants/articles'
 import {
   FROM_SUBSCRIBED,
   IS_UNREAD,
@@ -22,6 +22,7 @@ import type {
   CategoryFilter,
 } from '@/types/articles'
 import { createCursor, parseCursor } from '@/utils/articleCursor'
+import { createExcerpt } from '@/utils/createExcerpt'
 import { removeEmptyBlocks } from '@/utils/removeEmptyBlocks'
 import { toSearchMatch } from '@/utils/searchText'
 import { hideCredentials } from '@/utils/urls'
@@ -33,6 +34,7 @@ type Condition = {
 }
 
 const COLUMNS = `a.id, a.title, a.url, a.author, a.image_url, a.sort_at,
+  substr(a.content_html, 1, ${EXCERPT_SOURCE_LENGTH}) AS html_start,
   COALESCE(s.title, f.title) AS feed_title,
   f.id AS feed_id, fic.changed_at AS icon_version,
   s.id AS subscription_id, s.category_id,
@@ -60,6 +62,7 @@ const toArticle = (
   feedIcon: getIconAddress(row),
   category: getCategory(row),
   imageUrl: toText(row.image_url),
+  excerpt: createExcerpt(toText(row.html_start)),
   sortAt: Number(row.sort_at),
   isRead: row.is_unread !== 1,
   isSaved: row.saved_at !== null,

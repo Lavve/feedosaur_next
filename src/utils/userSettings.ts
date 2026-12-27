@@ -1,6 +1,7 @@
 import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
+  LIST_DENSITIES,
   NEW_FEED_UNREAD_DAYS,
   STEP_BUTTONS,
   TIME_STYLES,
@@ -23,6 +24,7 @@ const isSwipeAction: Check = value =>
 const CHECKS: Record<keyof UserSettings, Check> = {
   language: value => value === null || isLocale(value),
   articleOrder: value => value === 'newest' || value === 'oldest',
+  listDensity: value => LIST_DENSITIES.some(density => density === value),
   newFeedUnreadDays: value => NEW_FEED_UNREAD_DAYS.some(days => days === value),
   themeMode: value => THEME_MODES.some(mode => mode === value),
   primaryColor: isKeyOf(PRIMARY_COLORS),

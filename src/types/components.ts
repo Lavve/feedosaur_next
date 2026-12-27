@@ -53,6 +53,7 @@ import type {
 } from '@/types/theme'
 import type { ReleaseNotes, UpdateSettings } from '@/types/updates'
 import type {
+  ListDensity,
   StepButtons,
   SwipeAction,
   TimeSettings,
@@ -305,6 +306,7 @@ export type ArticleListProps = {
   initialPage: ArticlePage
   loadedAt: number
   swipe: SwipeSettings
+  initialDensity: ListDensity
   stepButtons: StepButtons
   isSmooth: boolean
   header?: ReactNode
@@ -312,8 +314,17 @@ export type ArticleListProps = {
 
 export type ArticleListMenuProps = {
   query: ArticleQuery
+  density: ListDensity
+  onChangeDensity: (density: ListDensity) => void
   canReadAll: boolean
   onReadAll: () => void
+}
+
+export type MenuChoiceProps = {
+  icon: ReactNode
+  label: string
+  isSelected: boolean
+  onClick: () => void
 }
 
 export type ArticleStepButtonsProps = {
@@ -339,12 +350,17 @@ export type ArticleCategoryProps = {
 export type ArticleRowProps = {
   article: Article
   swipe: SwipeSettings
+  density: ListDensity
   isOpen: boolean
   content: ArticleContent | undefined
   showsCategory: boolean
   onToggle: (article: Article) => void
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
+}
+
+export type ArticleLineProps = {
+  article: Article
 }
 
 export type SwipeSide = { icon: ReactNode; onSwipe: () => void }
@@ -383,6 +399,7 @@ export type ArticleBodyProps = {
 
 export type ArticleImageProps = {
   src: string
+  isLarge?: boolean
 }
 
 export type AttachmentProps = {

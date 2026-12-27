@@ -75,6 +75,11 @@
       "newest": "Nyaste först",
       "oldest": "Äldsta först"
     },
+    "density": {
+      "compact": "Kompakt lista",
+      "cozy": "Bekväm lista",
+      "detailed": "Detaljerad lista"
+    },
     "readAllDone": "{count, plural, one {# artikel} other {# artiklar}} markerade som lästa",
     "newArticles": "{count, plural, one {# ny artikel} other {# nya artiklar}}",
     "nothingNew": "Inga nya artiklar",
@@ -93,8 +98,8 @@
       "savedText": "Artiklar som du sparar hamnar här.",
       "noFeedsTitle": "{appName} är hungrig",
       "noFeedsText": "Lägg till ett flöde för att få något att läsa.",
-      "unreadTitle": "Allt uppätet. {appName} är mätt",
-      "unreadText": "Nya artiklar visas här",
+      "unreadTitle": "{appName} har inget kvar att äta",
+      "unreadText": "Nya artiklar visas här så fort de trillar in",
       "searchTitle": "Vad gräver du efter?",
       "searchText": "Sök i titlar och texter för alla dina artiklar. Sätt \"ord i citattecken\" för att hitta dem sida vid sida",
       "notFoundTitle": "Inga fossil hittade",

@@ -3,6 +3,7 @@ import type { UserSettings } from '@/types/userSettings'
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   newFeedUnreadDays: 3,
   articleOrder: 'newest',
+  listDensity: 'cozy',
   language: null,
   themeMode: 'system',
   primaryColor: 'moss',
@@ -19,5 +20,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]
 
 export const TIME_STYLES = ['relative', 'absolute'] as const
+
+export const LIST_DENSITIES = ['compact', 'cozy', 'detailed'] as const
 
 export const STEP_BUTTONS = ['off', 'touch', 'always'] as const

@@ -11,6 +11,8 @@ const ArticleToolbar = ({
   header,
   openId,
   isSmooth,
+  density,
+  onChangeDensity,
   canReadAll,
   onReadAll,
   isReloading,
@@ -67,6 +69,8 @@ const ArticleToolbar = ({
       )}
       <ArticleListMenu
         query={query}
+        density={density}
+        onChangeDensity={onChangeDensity}
         canReadAll={canReadAll}
         onReadAll={onReadAll}
       />

@@ -34,11 +34,11 @@
 
 ## Later
 
-- [ ] Tests in a browser with Playwright, for the most important things: sign in, add a feed, read and save an article. Run them with every change
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
-- [ ] Find duplicates across feeds
 - [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
-- [ ] Choose between a list and a grid of articles
+- [x] Choose how much the list of articles shows: compact, cozy or detailed
+- [ ] A setting that marks articles as read when scrolling past them
+- [ ] An expanded list, where every article is open
 - [ ] Statistics for administrators, such as articles per day, the slowest feeds and the size of the database
 - [x] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed
 - [x] Relative times count up while the page is open, and a setting shows date and time instead

@@ -11,6 +11,7 @@ import { memo } from 'react'
 import ArticleBody from '@/components/articles/ArticleBody'
 import ArticleCategory from '@/components/articles/ArticleCategory'
 import ArticleImage from '@/components/articles/ArticleImage'
+import ArticleLine from '@/components/articles/ArticleLine'
 import FeedIcon from '@/components/feeds/FeedIcon'
 import PluginSlot from '@/components/plugins/PluginSlot'
 import RelativeTime from '@/components/ui/RelativeTime'
@@ -21,6 +22,7 @@ import type { ArticleRowProps } from '@/types/components'
 const ArticleRow = ({
   article,
   swipe,
+  density,
   isOpen,
   content,
   showsCategory,
@@ -44,10 +46,13 @@ const ArticleRow = ({
     category,
     url,
     imageUrl,
+    excerpt,
     sortAt,
     isRead,
     isSaved,
   } = article
+  const isLine = density === 'compact' && !isOpen
+  const isDetailed = density === 'detailed' && !isOpen
 
   return (
     <ListItem
@@ -77,94 +82,116 @@ const ArticleRow = ({
             display: 'flex',
             gap: 1.5,
             px: 2,
-            py: 1.5,
+            py: isLine ? { xs: 1.5, sm: 1 } : 1.5,
             textAlign: 'left',
           }}
         >
-          {imageUrl && !isOpen && <ArticleImage src={imageUrl} />}
-          <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 1,
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <Typography
-                component='h2'
-                color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
+          {imageUrl && !isOpen && !isLine && (
+            <ArticleImage src={imageUrl} isLarge={isDetailed} />
+          )}
+          {isLine ? (
+            <ArticleLine article={article} />
+          ) : (
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <Box
                 sx={{
-                  fontWeight: isRead && !isOpen ? 400 : 600,
-                  fontSize: isOpen ? '1.375rem' : '1.125rem',
-                  lineHeight: 1.3,
-                  overflowWrap: 'anywhere',
+                  display: 'flex',
+                  gap: 1,
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
                 }}
               >
-                {title}
-              </Typography>
-              {url && (
-                <IconButton
-                  href={url}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  size='small'
-                  color='primary'
-                  aria-label={t('open')}
-                >
-                  <OpenInNew sx={{ fontSize: 'inherit' }} />
-                </IconButton>
-              )}
-            </Box>
-            <Typography
-              variant='caption'
-              color='secondary'
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 0.75,
-                mt: 0.25,
-              }}
-            >
-              {isSaved && (
-                <Star
-                  titleAccess={tCommon('saved')}
-                  color='primary'
-                  sx={{ fontSize: 16 }}
-                />
-              )}
-              <FeedIcon src={feedIcon} title={feedTitle} />
-              <span>
-                {feedTitle}
-                {showsCategory && (
-                  <ArticleCategory value={category} separator=' · ' />
-                )}
-                {' · '}
-                <RelativeTime time={sortAt} />
-                <PluginSlot
-                  name='articleMeta'
-                  article={article}
-                  separator=' · '
-                />
-              </span>
-              {isOpen && author && (
-                <Box
-                  component='span'
+                <Typography
+                  component='h2'
+                  color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
                   sx={{
-                    ml: 'auto',
-                    pl: 1,
-                    maxWidth: '50%',
-                    flexShrink: 0,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
+                    fontWeight: isRead && !isOpen ? 400 : 600,
+                    fontSize: isOpen ? '1.375rem' : '1.125rem',
+                    lineHeight: 1.3,
+                    overflowWrap: 'anywhere',
                   }}
                 >
-                  {t('by', { author })}
-                </Box>
+                  {title}
+                </Typography>
+                {url && (
+                  <IconButton
+                    href={url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    size='small'
+                    color='primary'
+                    aria-label={t('open')}
+                  >
+                    <OpenInNew sx={{ fontSize: 'inherit' }} />
+                  </IconButton>
+                )}
+              </Box>
+              <Typography
+                variant='caption'
+                color='secondary'
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 0.75,
+                  mt: 0.25,
+                }}
+              >
+                {isSaved && (
+                  <Star
+                    titleAccess={tCommon('saved')}
+                    color='primary'
+                    sx={{ fontSize: 16 }}
+                  />
+                )}
+                <FeedIcon src={feedIcon} title={feedTitle} />
+                <span>
+                  {feedTitle}
+                  {showsCategory && (
+                    <ArticleCategory value={category} separator=' · ' />
+                  )}
+                  {' · '}
+                  <RelativeTime time={sortAt} />
+                  <PluginSlot
+                    name='articleMeta'
+                    article={article}
+                    separator=' · '
+                  />
+                </span>
+                {isOpen && author && (
+                  <Box
+                    component='span'
+                    sx={{
+                      ml: 'auto',
+                      pl: 1,
+                      maxWidth: '50%',
+                      flexShrink: 0,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {t('by', { author })}
+                  </Box>
+                )}
+              </Typography>
+              {isDetailed && excerpt && (
+                <Typography
+                  variant='body2'
+                  color='secondary'
+                  sx={{
+                    mt: 0.75,
+                    display: '-webkit-box',
+                    WebkitBoxOrient: 'vertical',
+                    WebkitLineClamp: 3,
+                    overflow: 'hidden',
+                    overflowWrap: 'anywhere',
+                  }}
+                >
+                  {excerpt}
+                </Typography>
               )}
-            </Typography>
-          </Box>
+            </Box>
+          )}
         </ButtonBase>
       </SwipeArea>
       {isOpen && (

@@ -75,6 +75,11 @@
       "newest": "Newest first",
       "oldest": "Oldest first"
     },
+    "density": {
+      "compact": "Compact list",
+      "cozy": "Cozy list",
+      "detailed": "Detailed list"
+    },
     "readAllDone": "{count, plural, one {# article} other {# articles}} marked as read",
     "newArticles": "{count, plural, one {# new article} other {# new articles}}",
     "nothingNew": "No new articles",
@@ -93,8 +98,8 @@
       "savedText": "Articles that you save end up here.",
       "noFeedsTitle": "{appName} is hungry",
       "noFeedsText": "Add a feed to get something to read.",
-      "unreadTitle": "All eaten. {appName} is full",
-      "unreadText": "New articles show up here",
+      "unreadTitle": "{appName} has finnished its meal",
+      "unreadText": "New articles show up here as soon as they come in",
       "searchTitle": "What are you digging for?",
       "searchText": "Search the titles and texts of all your articles. Put \"words in quotes\" to find them side by side",
       "notFoundTitle": "No fossils found",

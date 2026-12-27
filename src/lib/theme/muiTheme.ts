@@ -5,6 +5,7 @@ import {
   FONTS,
   LIGHT_COLORS,
   PRIMARY_COLORS,
+  SELECTED_BACKGROUND,
 } from '@/constants/theme'
 import type { Font, PrimaryColor } from '@/types/theme'
 
@@ -75,6 +76,28 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
             }
           },
         })),
+      },
+      MuiMenu: {
+        styleOverrides: {
+          paper: ({ theme }) => ({
+            // Without the lighter grey that MUI adds in dark mode
+            backgroundImage: 'none',
+            border: `1px solid ${theme.vars?.palette.divider}`,
+          }),
+        },
+      },
+      MuiMenuItem: {
+        styleOverrides: {
+          root: {
+            '&.Mui-selected, &.Mui-selected:hover': {
+              backgroundColor: SELECTED_BACKGROUND,
+            },
+            '&.Mui-selected.Mui-focusVisible': {
+              backgroundColor:
+                'color-mix(in srgb, var(--mui-palette-primary-main) 26%, transparent)',
+            },
+          },
+        },
       },
       MuiToggleButton: {
         styleOverrides: {

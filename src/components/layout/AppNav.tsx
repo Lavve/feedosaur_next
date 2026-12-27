@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import NavIcon from '@/components/layout/NavIcon'
 import Logo from '@/components/ui/Logo'
 import { ROUTES } from '@/constants/routes'
+import { SELECTED_BACKGROUND } from '@/constants/theme'
 import { useCounts } from '@/providers/CountsProvider'
 import type { AppNavProps } from '@/types/components'
 import { getUnreadTotal } from '@/utils/counts'
@@ -107,9 +108,8 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
             borderColor: 'transparent',
             borderWidth: { xs: '0 1px', md: '1px 0' },
             '&.Mui-selected': {
-              borderColor: 'primary.main',
-              backgroundColor:
-                'color-mix(in srgb, var(--mui-palette-primary-main) 10%, transparent)',
+              // borderColor: 'primary.main',
+              backgroundColor: SELECTED_BACKGROUND,
             },
           }}
         />

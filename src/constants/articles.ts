@@ -1,5 +1,9 @@
 export const ARTICLES_PER_PAGE = 30
 export const LOAD_AHEAD_ARTICLES = 10
+/** Enough for the lines that fit, also when the text starts with images. */
+export const EXCERPT_SOURCE_LENGTH = 4000
+export const EXCERPT_LENGTH = 300
+
 export const MAX_CONTENT_IDS = 50
 export const NEW_ARTICLES_POLL_MS = 60_000
 export const COUNTS_POLL_MS = 60_000

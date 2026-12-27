@@ -23,6 +23,7 @@ export type Article = {
   feedIcon: string | null
   category: number | 'none' | null
   imageUrl: string | null
+  excerpt: string | null
   sortAt: number
   isRead: boolean
   isSaved: boolean

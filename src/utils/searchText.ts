@@ -22,10 +22,10 @@ export const toSearchText = (value: string) => {
   return words && ` ${words} `
 }
 
-export const htmlToSearchText = (html: string) =>
-  toSearchText(
-    decodeHTML(html.replace(INLINE_TAG, '').replace(/<[^>]+>/g, ' '))
-  )
+export const htmlToText = (html: string) =>
+  decodeHTML(html.replace(INLINE_TAG, '').replace(/<[^>]+>/g, ' '))
+
+export const htmlToSearchText = (html: string) => toSearchText(htmlToText(html))
 
 export const toSearchMatch = (search: string) => {
   const terms = Array.from(search.matchAll(SEARCH_TERM), ([term, phrase]) => {

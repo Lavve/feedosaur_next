@@ -25,6 +25,10 @@ export const PRIMARY_COLORS = {
   },
 } as const
 
+/** Marks the chosen item in every menu. */
+export const SELECTED_BACKGROUND =
+  'color-mix(in srgb, var(--mui-palette-primary-main) 14%, transparent)'
+
 export const THEME_MODES = ['light', 'dark'] as const
 
 /** The names are saved in the database, so a key must never change. */

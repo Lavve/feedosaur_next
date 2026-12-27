@@ -6,10 +6,8 @@ import {
   Tooltip,
 } from '@mui/material'
 import NavIcon from '@/components/layout/NavIcon'
+import { SELECTED_BACKGROUND } from '@/constants/theme'
 import type { SideNavItemProps } from '@/types/components'
-
-const CURRENT_COLOR =
-  'color-mix(in srgb, var(--mui-palette-primary-main) 14%, transparent)'
 
 const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
   <ListItem disablePadding>
@@ -22,7 +20,7 @@ const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
           minHeight: isNarrow ? 48 : 64,
           borderRadius: 1,
           ...(isCurrent && {
-            '&, &:hover': { backgroundColor: CURRENT_COLOR },
+            '&, &:hover': { backgroundColor: SELECTED_BACKGROUND },
           }),
         }}
       >

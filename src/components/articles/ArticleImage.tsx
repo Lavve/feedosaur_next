@@ -3,12 +3,15 @@ import { useImageFailure } from '@/hooks/articles/useImageFailure'
 import type { ArticleImageProps } from '@/types/components'
 
 const SIZE = 56
+const LARGE_SIZE = { xs: 88, sm: 112 }
 
-const ArticleImage = ({ src }: ArticleImageProps) => {
+const ArticleImage = ({ src, isLarge = false }: ArticleImageProps) => {
   const { hasFailed, imageProps } = useImageFailure()
   if (hasFailed) {
     return null
   }
+
+  const size = isLarge ? LARGE_SIZE : SIZE
 
   return (
     <Box
@@ -16,14 +19,12 @@ const ArticleImage = ({ src }: ArticleImageProps) => {
       {...imageProps}
       src={src}
       alt=''
-      width={SIZE}
-      height={SIZE}
       loading='lazy'
       decoding='async'
       referrerPolicy='no-referrer'
       sx={{
-        width: SIZE,
-        height: SIZE,
+        width: size,
+        height: size,
         flexShrink: 0,
         objectFit: 'cover',
         borderRadius: 1,

@@ -15,6 +15,7 @@ import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
+import { useListDensity } from '@/hooks/articles/useListDensity'
 import { useLoadMoreAhead } from '@/hooks/articles/useLoadMoreAhead'
 import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
 import { useNewArticles } from '@/hooks/articles/useNewArticles'
@@ -30,6 +31,7 @@ const ArticleList = ({
   initialPage,
   loadedAt,
   swipe,
+  initialDensity,
   stepButtons,
   isSmooth,
   header,
@@ -46,6 +48,7 @@ const ArticleList = ({
     allowMore,
     hasFailed,
   } = useArticlePages(query, initialPage)
+  const { density, changeDensity } = useListDensity(initialDensity)
   const contents = useArticleContents(articles)
   const { markRead, toggleRead, toggleSaved } = useArticleActions(changeArticle)
   const { listRef, openId, openArticle, toggle, move } = useOpenArticle(
@@ -84,6 +87,8 @@ const ArticleList = ({
           header={header}
           openId={openId}
           isSmooth={isSmooth}
+          density={density}
+          onChangeDensity={changeDensity}
           canReadAll={canReadAll}
           onReadAll={readAll}
           isReloading={isReloading}
@@ -105,6 +110,7 @@ const ArticleList = ({
             key={article.id}
             article={article}
             swipe={swipe}
+            density={density}
             isOpen={article.id === openId}
             content={contents[article.id]}
             showsCategory={

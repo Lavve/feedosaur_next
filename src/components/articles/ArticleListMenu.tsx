@@ -1,8 +1,12 @@
 import {
-  Check,
+  ArrowDownward,
+  ArrowUpward,
   DoneAll,
   MoreVert,
   Search,
+  ViewAgendaOutlined,
+  ViewHeadline,
+  ViewListOutlined,
   VisibilityOffOutlined,
   VisibilityOutlined,
 } from '@mui/icons-material'
@@ -18,7 +22,9 @@ import {
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
+import MenuChoice from '@/components/ui/MenuChoice'
 import { ROUTES } from '@/constants/routes'
+import { LIST_DENSITIES } from '@/constants/userSettings'
 import { useArticleOrder } from '@/hooks/articles/useArticleOrder'
 import { useMenu } from '@/hooks/useMenu'
 import type { ArticleOrder } from '@/types/articles'
@@ -27,8 +33,18 @@ import { getsNewArticles, toQueryString } from '@/utils/articleQuery'
 
 const ORDERS: ArticleOrder[] = ['newest', 'oldest']
 
+const ORDER_ICONS = { newest: <ArrowDownward />, oldest: <ArrowUpward /> }
+
+const DENSITY_ICONS = {
+  compact: <ViewHeadline />,
+  cozy: <ViewListOutlined />,
+  detailed: <ViewAgendaOutlined />,
+}
+
 const ArticleListMenu = ({
   query,
+  density,
+  onChangeDensity,
   canReadAll,
   onReadAll,
 }: ArticleListMenuProps) => {
@@ -53,7 +69,13 @@ const ArticleListMenu = ({
           <MoreVert />
         </IconButton>
       </Tooltip>
-      <Menu id={menuId} anchorEl={anchor} open={isOpen} onClose={close}>
+      <Menu
+        id={menuId}
+        anchorEl={anchor}
+        open={isOpen}
+        onClose={close}
+        variant='menu'
+      >
         <MenuItem component={Link} href={ROUTES.search} onClick={close}>
           <ListItemIcon>
             <Search />
@@ -91,20 +113,33 @@ const ArticleListMenu = ({
         )}
         <Divider />
         {ORDERS.map(order => (
-          <MenuItem
+          <MenuChoice
             key={order}
-            role='menuitemradio'
-            aria-checked={order === query.order}
+            icon={ORDER_ICONS[order]}
+            label={t(`order.${order}`)}
+            isSelected={order === query.order}
             onClick={() => {
               close()
               if (order !== query.order) {
                 changeOrder(order)
               }
             }}
-          >
-            <ListItemIcon>{order === query.order && <Check />}</ListItemIcon>
-            <ListItemText>{t(`order.${order}`)}</ListItemText>
-          </MenuItem>
+          />
+        ))}
+        <Divider />
+        {LIST_DENSITIES.map(choice => (
+          <MenuChoice
+            key={choice}
+            icon={DENSITY_ICONS[choice]}
+            label={t(`density.${choice}`)}
+            isSelected={choice === density}
+            onClick={() => {
+              close()
+              if (choice !== density) {
+                onChangeDensity(choice)
+              }
+            }}
+          />
         ))}
       </Menu>
     </>
