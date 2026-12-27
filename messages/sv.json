@@ -485,7 +485,12 @@
     "swipeRight": "Swipe på en artikel till höger",
     "swipeLeft": "Swipe på en artikel till vänster",
     "stepButtons": "Knappar för föregående och nästa",
-    "stepButtonsHelp": "På touchskärmar, medan en artikel är öppen.",
+    "stepButtonsHelp": "Visas medan en artikel är öppen. På en bred skärm ligger de bredvid texten.",
+    "stepButtonsChoices": {
+      "off": "Av",
+      "touch": "På pekskärmar",
+      "always": "Alltid"
+    },
     "swipeActions": {
       "read": "Markera som läst eller oläst",
       "save": "Spara",

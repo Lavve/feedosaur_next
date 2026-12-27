@@ -30,7 +30,7 @@ const ArticleList = ({
   initialPage,
   loadedAt,
   swipe,
-  hasStepButtons,
+  stepButtons,
   header,
 }: ArticleListProps) => {
   const t = useTranslations('articles')
@@ -128,8 +128,9 @@ const ArticleList = ({
             <CircularProgress size={24} aria-label={t('loadingMore')} />
           ))}
       </Box>
-      {hasStepButtons && openArticle && (
+      {stepButtons !== 'off' && openArticle && (
         <ArticleStepButtons
+          isTouchOnly={stepButtons === 'touch'}
           hasPrevious={openArticle !== articles[0]}
           hasNext={openArticle !== articles.at(-1)}
           onMove={move}

@@ -9,7 +9,9 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   font: 'plex',
   swipeLeft: 'save',
   swipeRight: 'read',
-  hasStepButtons: false,
+  stepButtons: 'off',
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]
+
+export const STEP_BUTTONS = ['off', 'touch', 'always'] as const

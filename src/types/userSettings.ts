@@ -1,9 +1,12 @@
 import type { SWIPE_ACTIONS } from '@/constants/swipe'
+import type { STEP_BUTTONS } from '@/constants/userSettings'
 import type { Locale } from '@/i18n/locales'
 import type { ArticleOrder } from '@/types/articles'
 import type { Appearance } from '@/types/theme'
 
 export type SwipeAction = (typeof SWIPE_ACTIONS)[number]
+
+export type StepButtons = (typeof STEP_BUTTONS)[number]
 
 export type UserSettings = Appearance & {
   newFeedUnreadDays: number
@@ -11,5 +14,5 @@ export type UserSettings = Appearance & {
   language: Locale | null
   swipeLeft: SwipeAction
   swipeRight: SwipeAction
-  hasStepButtons: boolean
+  stepButtons: StepButtons
 }

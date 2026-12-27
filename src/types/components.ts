@@ -49,7 +49,11 @@ import type {
   ThemeMode,
 } from '@/types/theme'
 import type { UpdateSettings } from '@/types/updates'
-import type { SwipeAction, UserSettings } from '@/types/userSettings'
+import type {
+  StepButtons,
+  SwipeAction,
+  UserSettings,
+} from '@/types/userSettings'
 import type { ManagedUser } from '@/types/users'
 
 export type ChildrenProps = {
@@ -267,7 +271,7 @@ export type ArticleListProps = {
   initialPage: ArticlePage
   loadedAt: number
   swipe: SwipeSettings
-  hasStepButtons: boolean
+  stepButtons: StepButtons
   header?: ReactNode
 }
 
@@ -278,6 +282,7 @@ export type ArticleListMenuProps = {
 }
 
 export type ArticleStepButtonsProps = {
+  isTouchOnly: boolean
   hasPrevious: boolean
   hasNext: boolean
   onMove: (step: 1 | -1) => void
@@ -315,6 +320,11 @@ export type SwitchSettingProps = {
   help: string
   isOn: boolean
   onChange: (isOn: boolean) => void
+}
+
+export type StepButtonsSettingProps = {
+  value: StepButtons
+  onChange: (value: StepButtons) => void
 }
 
 export type SwipeSettingProps = {

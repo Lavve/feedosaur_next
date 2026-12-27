@@ -485,7 +485,12 @@
     "swipeRight": "Swipe an article to the right",
     "swipeLeft": "Swipe an article to the left",
     "stepButtons": "Buttons for previous and next",
-    "stepButtonsHelp": "On touch screens, while an article is open.",
+    "stepButtonsHelp": "Shown while an article is open. On a wide screen they are beside the text.",
+    "stepButtonsChoices": {
+      "off": "Off",
+      "touch": "On touch screens",
+      "always": "Always"
+    },
     "swipeActions": {
       "read": "Mark as read or unread",
       "save": "Save",
