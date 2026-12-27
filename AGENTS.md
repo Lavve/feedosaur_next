@@ -16,7 +16,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 
 ## Architecture
 
-- **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down. Code in `src/worker/`, bundled to `dist/worker.cjs`, so nothing it imports may depend on Next.js.
+- **Worker**: a separate process fetches feeds and writes to the database. The app only reads articles from it, so a broken feed never slows the app down. Code in `src/worker/`, bundled to `dist/worker.cjs`, so nothing it imports may depend on Next.js. Restart `pnpm worker` when its code has changed.
 - **Pipeline**: every fetched article passes the same steps: parse, sanitize, title, image, fingerprint, save. A new feature is a new `ArticleStep` in `src/lib/feeds/pipeline.ts`.
 - **Plugins**: a folder in `src/plugins/`, included at build time and turned on by an administrator. `CONTRIBUTING.md` describes how to make one. `plugin.ts` and `registry.ts` are used by the worker; what is shown is in `components.ts`. A new place in the UI is a new key in `PluginComponents` and a `<PluginSlot>`. Add extension points when a plugin needs them, not before.
 - **Installed plugins**: come from a repository on GitHub, are kept in `installed_plugins` and are not checked by anyone. Only the worker runs their code, in `src/worker/pluginBox.ts`, where it gets an article and hands back a text. Never run it anywhere else, never give it access to anything without asking the administrator, and treat what it returns as unsafe.
@@ -29,17 +29,13 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 
 `db/migrations/` is the source of truth. Read the comments in `0001_init.sql` first.
 
-- Never change a migration that has been applied; add a new file (`0002_name.sql`). They run at startup, and the database is backed up first.
+- Never change a migration that has been applied; add a new file (`0002_name.sql`). They run when the database is opened, so restart both `pnpm dev` and `pnpm worker`. The database is backed up first.
 - Feeds and articles are shared. Everything else belongs to a user: always filter on `user_id`.
 - `hide` and `mark_read` filters are read from `filter_matches` and never written to `article_states`. The user's own choice always wins.
 - A filter is tested in one place, `src/lib/filters/createMatcher.ts`, for the preview, for existing articles and for new ones. A new field or operator is added there and in `src/constants/filters.ts`.
 - What a user sees is decided in one place, `src/lib/db/articleSql.ts` (`IS_VISIBLE`, `IS_UNREAD`). Never write that condition again.
 - An article counts as unread from the start when `sort_at >= subscriptions.unread_from`.
 - Saved articles are never removed by cleanup or by an unsubscribe.
-- Checks on GitHub: `.github/workflows/ci.yml`. Its job must be named `build`, since the rules for `main` refer to it. The rules themselves are set on GitHub; `.github/rulesets/` holds what was imported.
-- Installation and updates: `deploy/`. The server runs a copy of the build in `/opt/feedosaur/current`, so the app may only read files that are in the standalone build.
-- The version is only in `package.json`. When a new one reaches `main`, `.github/workflows/docker.yml` tags it, publishes the image as `latest` and makes a release with notes from the `feat` and `fix` commits. It is the year, the month and a number that starts at 1 every month: `2026.12.1`. Set the next one with `pnpm version:next`, as a commit of its own: `chore: release 2026.12.1`.
-- Docker: one container runs both the app and the worker (`docker/start.mjs`), and `.github/workflows/docker.yml` publishes the image from `main`. The last stage of the `Dockerfile` may not have a `RUN`, or it would need emulation for ARM.
 - Everything from other sites is fetched with `requestUrl()` in `src/lib/feeds/request.ts`. It keeps the server away from private addresses.
 - Always remove articles with `removeOldArticles()` in `src/lib/db/cleanup.ts`. It remembers them, or they would come back as new while the feed still lists them. The exception is a feed without subscribers, see `src/lib/db/abandonedFeeds.ts`.
 - Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route or action too, not only in the page (`requireAdmin()`).
@@ -47,13 +43,20 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - User settings are JSON with defaults in code. Text size belongs to the device and is kept in a cookie, so that the server renders the right size at once.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.
 
+## Releases and deployment
+
+- Checks on GitHub: `.github/workflows/ci.yml`. Its job must be named `build`, since the rules for `main` refer to it. The rules themselves are set on GitHub; `.github/rulesets/` holds what was imported.
+- Installation and updates: `deploy/`. The server runs a copy of the build in `/opt/feedosaur/current`, so the app may only read files that are in the standalone build.
+- The version is only in `package.json`. When a new one reaches `main`, `.github/workflows/docker.yml` tags it, publishes the image as `latest` and makes a release with notes from the `feat` and `fix` commits. It is the year, the month and a number that starts at 1 every month: `2026.12.1`. Set the next one with `pnpm version:next`, as a commit of its own: `chore: release 2026.12.1`.
+- Docker: one container runs both the app and the worker (`docker/start.mjs`), and `.github/workflows/docker.yml` publishes the image from `main`. The last stage of the `Dockerfile` may not have a `RUN`, or it would need emulation for ARM.
+
 ## Performance
 
 The app must feel fast and be easy to move around in. This comes before new features.
 
 - Navigation responds at once: use `next/link`, and show a `loading.tsx` or the list that is already there instead of a blank page.
 - Marking as read, saving and similar actions update the UI right away and are undone if the server says no.
-- Keep components on the server unless they need interaction. Import MUI icons one by one (`@mui/icons-material/Close`).
+- Keep components on the server unless they need interaction.
 - Lists load in pages, and images load lazily with a fixed size so that nothing jumps.
 - No request may wait for a feed or another site, except when the user adds a feed or fetches one again. Reloading the list only reads the database.
 
@@ -71,12 +74,15 @@ The app must feel fast and be easy to move around in. This comes before new feat
 ## Code style
 
 - Use MUI components first
+- Import icons together: `import { Close, Done } from '@mui/icons-material'`
 - Clear TypeScript types, **never** `any`
 - Style with `sx`, inside the component. In Server Components `sx` must be an object, not a function; use theme variables such as `var(--mui-palette-error-main)`
 - Links: give the MUI button an `href`. The theme makes it a `next/link`. A `Chip` needs `component={Link}`, in a Client Component
 - Grey text on Typography: `color='secondary'` (not `'text.secondary'`)
-- Colors come from the theme, and must work in both light and dark mode
+- Colors come from the theme, and must work in both light and dark mode. Text has a contrast of at least 4.5:1, also on a colored chip
 - Muted colors: buttons and chips use the `container` tone, never a large area of `main`. Errors must stand out clearly
+- Pages with a menu of their own, such as settings, use `SideNavLayout`. It shows the menu at the side on wide screens, and in the title from `PageHeader` on phones
+- Text fields with a limit: `LimitedTextField`, with the limit in `src/constants/`. Check it on the server too
 - One file = one React component
 - Arrow functions in components and hooks
 - An empty line before the `return` of a component
@@ -84,11 +90,11 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - List subcomponents are purely presentational and wrapped in `React.memo`
 - No comments, unless someone could break something without them: security, a function that needs a transaction, a name that is saved in the database, or an oddity in a browser or library. If a name can say it, change the name instead
 - Keep it simple
-- **Never write UI text in the code.** Put it in `messages/en.json` and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
+- **Never write UI text in the code.** Put it in both `messages/en.json` and `messages/sv.json`, and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
 - Write `{appName}` for the name of the app. It is filled in when the messages are loaded, so nobody has to pass it. In code, use `APP_NAME`
 - Write whole sentences with values and plurals in the message (`{count, plural, …}`); never build a sentence from pieces
 - Messages: `useNotify()`, never notistack directly. Errors stay until the user closes them
-- Dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
+- How long ago something happened: `<RelativeTime>`, which counts up and follows the user's choice of relative or absolute time. Other dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
 - English is the source. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
 - A button that saves is disabled until something has changed, and a button that sends a form until the required field is filled in. Sign-in and setup are exceptions, since browsers fill them in without telling the page
 - Logs, scripts and code comments are in English and not translated
@@ -112,6 +118,13 @@ The app must feel fast and be easy to move around in. This comes before new feat
 | Pure functions | `src/utils/` |
 | Help for tests | `src/testing/` |
 
+## Decisions
+
+Do not change these without a new reason.
+
+- **Duplicates across feeds** will be a normal feature, not a plugin. Articles have to be compared with each other, and what is hidden depends on the feeds of the user and changes the number of unread.
+- **No TanStack Query**. Server Components and `router.refresh()` are enough so far.
+
 ## Way of working
 
 1. Do one step only.
@@ -119,7 +132,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 3. Summarize briefly what was done and what comes next.
 4. Wait for an explicit "ok" before the next step.
 
-Never run git commands; the user handles git. Commit messages, when asked for: one short line, `<type>: <change>`, in English.
+Never run git commands; the user handles git. Commit messages, when asked for: one short line, `<type>: <change>`, in English. Users read the lines with `feat` and `fix` under Settings → Updates, so describe what changes for them.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
