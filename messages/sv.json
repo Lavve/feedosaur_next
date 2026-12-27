@@ -459,6 +459,8 @@
     "title": "Inställningar",
     "version": "v.{version}",
     "server": "Server",
+    "narrowMenu": "Fäll ihop menyn",
+    "widenMenu": "Fäll ut menyn",
     "profileSummary": "Profil, lösenord och enheter",
     "appearanceSummary": "{mode, select, light {Ljust, } dark {Mörkt, } other {}}{color}, {font}",
     "cleanupSummary": "Lästa: {read}. Olästa: {unread}.",

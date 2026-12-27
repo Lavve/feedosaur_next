@@ -8,9 +8,11 @@ import {
   SystemUpdateAlt,
 } from '@mui/icons-material'
 import { Box } from '@mui/material'
+import { cookies } from 'next/headers'
 import { getTranslations } from 'next-intl/server'
 import SettingsNav from '@/components/settings/SettingsNav'
 import { ROUTES } from '@/constants/routes'
+import { NARROW_NAV_COOKIE } from '@/constants/settingsNav'
 import { FONTS } from '@/constants/theme'
 import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
@@ -103,6 +105,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
       <SettingsNav
         groups={user.role === 'admin' ? [personal, server] : [personal]}
         version={user.role === 'admin' ? null : APP_VERSION}
+        startsNarrow={(await cookies()).has(NARROW_NAV_COOKIE)}
       />
       <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
     </Box>

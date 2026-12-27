@@ -125,11 +125,13 @@ export type DeviceRowProps = {
 export type SettingsNavProps = {
   groups: SettingsGroup[]
   version: string | null
+  startsNarrow: boolean
 }
 
 export type SettingsNavItemProps = {
   item: SettingsItem
   isCurrent: boolean
+  isNarrow: boolean
 }
 
 export type PluginRowProps = {

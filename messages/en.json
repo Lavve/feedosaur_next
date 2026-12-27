@@ -459,6 +459,8 @@
     "title": "Settings",
     "version": "v.{version}",
     "server": "Server",
+    "narrowMenu": "Make the menu narrow",
+    "widenMenu": "Make the menu wide",
     "profileSummary": "Profile, password and devices",
     "appearanceSummary": "{mode, select, light {Light, } dark {Dark, } other {}}{color}, {font}",
     "cleanupSummary": "Read: {read}. Unread: {unread}.",
