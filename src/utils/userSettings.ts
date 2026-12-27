@@ -1,6 +1,10 @@
 import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
-import { NEW_FEED_UNREAD_DAYS, STEP_BUTTONS } from '@/constants/userSettings'
+import {
+  NEW_FEED_UNREAD_DAYS,
+  STEP_BUTTONS,
+  TIME_STYLES,
+} from '@/constants/userSettings'
 import { isLocale } from '@/i18n/locales'
 import type { UserSettings } from '@/types/userSettings'
 
@@ -28,6 +32,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
   hasSmoothScroll: isBoolean,
   hasPullToRefresh: isBoolean,
+  timeStyle: value => TIME_STYLES.some(style => style === value),
   showsUnreadOutside: isBoolean,
 }
 

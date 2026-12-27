@@ -13,9 +13,9 @@ import ArticleCategory from '@/components/articles/ArticleCategory'
 import ArticleImage from '@/components/articles/ArticleImage'
 import FeedIcon from '@/components/feeds/FeedIcon'
 import PluginSlot from '@/components/plugins/PluginSlot'
+import RelativeTime from '@/components/ui/RelativeTime'
 import SwipeArea from '@/components/ui/SwipeArea'
 import { useSwipeActions } from '@/hooks/articles/useSwipeActions'
-import { useTimeText } from '@/hooks/useTimeText'
 import type { ArticleRowProps } from '@/types/components'
 
 const ArticleRow = ({
@@ -23,7 +23,6 @@ const ArticleRow = ({
   swipe,
   isOpen,
   content,
-  now,
   showsCategory,
   onToggle,
   onToggleRead,
@@ -31,7 +30,6 @@ const ArticleRow = ({
 }: ArticleRowProps) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
-  const { formatAge } = useTimeText()
   const swipeSides = useSwipeActions({
     article,
     swipe,
@@ -142,7 +140,7 @@ const ArticleRow = ({
                   <ArticleCategory value={category} separator=' · ' />
                 )}
                 {' · '}
-                {formatAge(sortAt, now)}
+                <RelativeTime time={sortAt} />
                 <PluginSlot
                   name='articleMeta'
                   article={article}

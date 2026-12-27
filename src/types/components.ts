@@ -52,6 +52,8 @@ import type { ReleaseNotes, UpdateSettings } from '@/types/updates'
 import type {
   StepButtons,
   SwipeAction,
+  TimeSettings,
+  TimeStyle,
   UserSettings,
 } from '@/types/userSettings'
 import type { ManagedUser } from '@/types/users'
@@ -316,7 +318,6 @@ export type ArticleRowProps = {
   swipe: SwipeSettings
   isOpen: boolean
   content: ArticleContent | undefined
-  now: number
   showsCategory: boolean
   onToggle: (article: Article) => void
   onToggleRead: (article: Article) => void
@@ -509,12 +510,12 @@ export type VersionCardProps = {
   newVersion: string | null
   isLatest: boolean
   notes: ReleaseNotes | undefined
-  checkText: string
+  checkText: ReactNode
   waitMs: number
 }
 
 export type UpdateCheckProps = ChildrenProps & {
-  text: string
+  text: ReactNode
   waitMs: number
 }
 
@@ -613,4 +614,17 @@ export type FeedPickerProps = {
   getOtherCategory: (feed: CategoryFeed) => string | undefined
   chosen: number[]
   onToggle: (id: number) => void
+}
+
+export type RelativeTimeProps = {
+  time: number
+  /** For use in a sentence. */
+  isLong?: boolean
+}
+
+export type TimeProviderProps = ChildrenProps & TimeSettings
+
+export type TimeStyleSettingProps = {
+  value: TimeStyle
+  onChange: (value: TimeStyle) => void
 }

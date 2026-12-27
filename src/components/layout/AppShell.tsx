@@ -8,6 +8,7 @@ import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import CountsProvider from '@/providers/CountsProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
+import TimeProvider from '@/providers/TimeProvider'
 import type { Counts } from '@/types/articles'
 import type { ChildrenProps } from '@/types/components'
 
@@ -15,7 +16,7 @@ const NO_COUNTS: Counts = { categories: [], saved: 0, failingFeeds: 0 }
 
 const AppShell = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
-  const { showsUnreadOutside, hasPullToRefresh } = user
+  const { showsUnreadOutside, hasPullToRefresh, timeStyle } = user
     ? getUserSettings(user.id)
     : DEFAULT_USER_SETTINGS
 
@@ -44,7 +45,9 @@ const AppShell = async ({ children }: ChildrenProps) => {
               overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
             }}
           >
-            {children}
+            <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
+              {children}
+            </TimeProvider>
           </Box>
         </Box>
       </CountsProvider>

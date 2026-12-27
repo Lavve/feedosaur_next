@@ -12,9 +12,12 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   stepButtons: 'off',
   hasSmoothScroll: false,
   hasPullToRefresh: true,
+  timeStyle: 'relative',
   showsUnreadOutside: true,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]
+
+export const TIME_STYLES = ['relative', 'absolute'] as const
 
 export const STEP_BUTTONS = ['off', 'touch', 'always'] as const

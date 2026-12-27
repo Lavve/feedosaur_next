@@ -107,7 +107,6 @@ const ArticleList = ({
             swipe={swipe}
             isOpen={article.id === openId}
             content={contents[article.id]}
-            now={loadedAt}
             showsCategory={
               query.category === null && query.subscriptionId === null
             }

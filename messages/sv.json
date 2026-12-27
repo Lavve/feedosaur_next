@@ -412,7 +412,7 @@
     "thisDevice": "Denna enhet. Inloggad {date}.",
     "unknownDevice": "Okänd enhet",
     "usedRecently": "Använd inom den sista timmen. Inloggad {date}.",
-    "lastUsed": "Senast använd {time}. Inloggad {date}.",
+    "lastUsed": "Senast använd <time></time>. Inloggad {date}.",
     "signOut": "Logga ut",
     "signOutNamed": "Logga ut {name}",
     "signOutOthers": "Logga ut alla andra enheter",
@@ -493,6 +493,12 @@
     "swipeLeft": "Swipe på en artikel till vänster",
     "unreadOutside": "Visa olästa utanför appen",
     "unreadOutsideHelp": "Antalet i flikens titel, ett ägg på dess ikon och antalet på den installerade appens ikon där det fungerar.",
+    "timeStyle": "Visa tid som",
+    "timeStyleHelp": "Den andra visas när du håller muspekaren över en tid.",
+    "timeStyles": {
+      "relative": "Tid sedan, till exempel 5 min",
+      "absolute": "Datum och klockslag, till exempel 14:32"
+    },
     "smoothScroll": "Mjuk scroll mellan artiklar",
     "smoothScrollHelp": "Sidan glider till artikeln du öppnar i stället för att hoppa dit. Den hoppar ändå om din enhet är inställd på minskad rörelse.",
     "pullToRefresh": "Dra neråt för att ladda om",
@@ -529,7 +535,7 @@
     "fixes": "Rättat",
     "allVersions": "Alla versioner",
     "check": "Sök efter uppdateringar",
-    "checked": "Kontrollerades {time}",
+    "checked": "Kontrollerades <time></time>",
     "neverChecked": "Inte kontrollerat ännu",
     "checkFailed": "GitHub svarade inte. Försök igen om en stund.",
     "upToDate": "Senaste versionen",
@@ -539,7 +545,8 @@
     "manual": "{appName} kan inte uppdatera sig själv på denna server. <link>Så uppdaterar du</link>"
   },
   "time": {
-    "now": "nu",
+    "justNow": "nyss",
+    "yesterday": "i går {time}",
     "everyMinutes": "{count, plural, one {Varje minut} other {Var #:e minut}}",
     "everyHours": "{count, plural, one {Varje timme} other {Var #:e timme}}",
     "minutesShort": "{count, number} min",

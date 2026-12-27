@@ -1,9 +1,10 @@
 import { Box, Link, Typography } from '@mui/material'
-import { getFormatter, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import UpdateSettings from '@/components/settings/UpdateSettings'
 import VersionCard from '@/components/settings/VersionCard'
+import RelativeTime from '@/components/ui/RelativeTime'
 import { UPDATE_GUIDE_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { SET_UP_UPDATES_COMMAND } from '@/constants/updates'
@@ -24,7 +25,6 @@ export const generateMetadata = createPageTitle('updates.title')
 const UpdatesPage = async () => {
   await requireAdmin()
   const t = await getTranslations('updates')
-  const format = await getFormatter()
   const newVersion = getAvailableUpdate()
   const support = getUpdateSupport()
   const latest = getLatestVersion()
@@ -35,8 +35,8 @@ const UpdatesPage = async () => {
     }
     return latest.hasFailed
       ? t('checkFailed')
-      : t('checked', {
-          time: format.relativeTime(latest.checkedAt, new Date()),
+      : t.rich('checked', {
+          time: () => <RelativeTime time={latest.checkedAt} isLong />,
         })
   }
 

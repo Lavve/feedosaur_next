@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import StepButtonsSetting from '@/components/settings/StepButtonsSetting'
 import SwipeSetting from '@/components/settings/SwipeSetting'
 import SwitchSetting from '@/components/settings/SwitchSetting'
+import TimeStyleSetting from '@/components/settings/TimeStyleSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
@@ -19,6 +20,10 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
       <UnreadDaysSetting
         value={settings.newFeedUnreadDays}
         onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
+      />
+      <TimeStyleSetting
+        value={settings.timeStyle}
+        onChange={timeStyle => changeSettings({ timeStyle })}
       />
       <SwipeSetting
         label={t('swipeRight')}
