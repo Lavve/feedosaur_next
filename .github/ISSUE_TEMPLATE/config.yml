@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/Lavve/feedosaur_next/security/policy
+    about: Do not open an issue. This is how to report it in private.
+  - name: Correct a text or add a language
+    url: https://github.com/Lavve/feedosaur_next/blob/main/CONTRIBUTING.md#languages
+    about: No issue is needed, and you do not have to know how to code.

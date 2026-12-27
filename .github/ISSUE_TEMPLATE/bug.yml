@@ -1,0 +1,50 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everything here is public. Leave out passwords, private feeds and the addresses of your own servers.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Say what you did, what happened and what you expected. A screenshot often helps.
+    validations:
+      required: true
+  - type: input
+    id: feed
+    attributes:
+      label: Address of the feed
+      description: If it is about a feed or its articles, unless it is private.
+      placeholder: https://example.com/feed
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It is at the bottom of the settings.
+      placeholder: 2026.12.8
+    validations:
+      required: true
+  - type: dropdown
+    id: installation
+    attributes:
+      label: How do you run it?
+      options:
+        - Docker
+        - Without Docker
+        - Someone else runs it
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: If it is about how something looks or works on the screen.
+      placeholder: Android, Chrome, installed as an app
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: If you can get it, the lines from when it happened. Look for private addresses before you paste them.
+      render: text
