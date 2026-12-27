@@ -1,11 +1,11 @@
 import {
-  Badge,
   ListItem,
   ListItemButton,
   ListItemIcon,
   ListItemText,
   Tooltip,
 } from '@mui/material'
+import NavIcon from '@/components/layout/NavIcon'
 import type { SideNavItemProps } from '@/types/components'
 
 const CURRENT_COLOR =
@@ -32,9 +32,9 @@ const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
             color: 'primary.main',
           }}
         >
-          <Badge variant='dot' color='info' invisible={!item.hasDot}>
+          <NavIcon count={item.errorCount ?? 0} isError hasDot={item.hasDot}>
             {item.icon}
-          </Badge>
+          </NavIcon>
         </ListItemIcon>
         <ListItemText
           primary={item.label}

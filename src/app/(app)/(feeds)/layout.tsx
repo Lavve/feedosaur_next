@@ -5,23 +5,29 @@ import {
   RssFeed,
 } from '@mui/icons-material'
 import { getTranslations } from 'next-intl/server'
+import RefreshWhenFailing from '@/components/feeds/RefreshWhenFailing'
 import SideNavLayout from '@/components/layout/SideNavLayout'
 import { ROUTES } from '@/constants/routes'
 import { requireUser } from '@/lib/auth/session'
 import { getCategories } from '@/lib/db/categories'
 import { getFilters } from '@/lib/db/filters'
-import { countSubscriptions } from '@/lib/db/subscriptions'
+import { countFailingFeeds, countSubscriptions } from '@/lib/db/subscriptions'
 import type { ChildrenProps } from '@/types/components'
 
 const FeedsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
   const t = await getTranslations()
+  const failingCount = countFailingFeeds(user.id)
   const items = [
     {
       href: ROUTES.feeds,
       label: t('feeds.title'),
-      text: t('feeds.count', { count: countSubscriptions(user.id) }),
+      text:
+        failingCount > 0
+          ? t('feeds.failingCount', { count: failingCount })
+          : t('feeds.count', { count: countSubscriptions(user.id) }),
       icon: <RssFeed />,
+      errorCount: failingCount,
     },
     {
       href: ROUTES.categories,
@@ -49,6 +55,7 @@ const FeedsLayout = async ({ children }: ChildrenProps) => {
       title={t('feeds.title')}
       groups={[{ title: null, items }]}
     >
+      <RefreshWhenFailing failingCount={failingCount} />
       {children}
     </SideNavLayout>
   )

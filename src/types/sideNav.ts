@@ -6,6 +6,7 @@ export type SideNavItem = {
   text: string
   icon: ReactNode
   hasDot?: boolean
+  errorCount?: number
 }
 
 export type SideNavGroup = {

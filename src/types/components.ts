@@ -256,6 +256,10 @@ export type FailingFeedRowProps = {
   now: number
 }
 
+export type RefreshWhenFailingProps = {
+  failingCount: number
+}
+
 export type RefreshWhileWaitingProps = {
   count: number
 }

@@ -13,6 +13,7 @@ import {
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
+import NavIcon from '@/components/layout/NavIcon'
 import { useMenu } from '@/hooks/useMenu'
 import type { PageMenuProps } from '@/types/components'
 
@@ -75,9 +76,13 @@ const PageMenu = ({ title, nav }: PageMenuProps) => {
               aria-current={item.href === currentHref ? 'page' : undefined}
             >
               <ListItemIcon sx={{ color: 'primary.main' }}>
-                <Badge variant='dot' color='info' invisible={!item.hasDot}>
+                <NavIcon
+                  count={item.errorCount ?? 0}
+                  isError
+                  hasDot={item.hasDot}
+                >
                   {item.icon}
-                </Badge>
+                </NavIcon>
               </ListItemIcon>
               <ListItemText
                 primary={item.label}
