@@ -47,13 +47,17 @@ export const generateViewport = async (): Promise<Viewport> => ({
 
 const RootLayout = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
-  const { themeMode, primaryColor, font } = await getSettings()
+  const { themeMode, primaryColor, font, hasPullToRefresh } =
+    await getSettings()
 
   return (
     // The color scheme script changes <html> before React starts
     <html
       lang={await getLocale()}
-      style={getTextSizeStyle(await getTextSize())}
+      style={{
+        ...getTextSizeStyle(await getTextSize()),
+        overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
+      }}
       suppressHydrationWarning
     >
       <body>

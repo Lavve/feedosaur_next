@@ -41,6 +41,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         onChange={hasSmoothScroll => changeSettings({ hasSmoothScroll })}
       />
       <SwitchSetting
+        label={t('pullToRefresh')}
+        help={t('pullToRefreshHelp')}
+        isOn={settings.hasPullToRefresh}
+        onChange={hasPullToRefresh => changeSettings({ hasPullToRefresh })}
+      />
+      <SwitchSetting
         label={t('unreadOutside')}
         help={t('unreadOutsideHelp')}
         isOn={settings.showsUnreadOutside}

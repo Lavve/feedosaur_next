@@ -1,5 +1,6 @@
 import { Box } from '@mui/material'
 import AppNav from '@/components/layout/AppNav'
+import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCounts } from '@/lib/db/counts'
@@ -14,14 +15,15 @@ const NO_COUNTS: Counts = { categories: [], saved: 0, failingFeeds: 0 }
 
 const AppShell = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
+  const { showsUnreadOutside, hasPullToRefresh } = user
+    ? getUserSettings(user.id)
+    : DEFAULT_USER_SETTINGS
 
   return (
     <PluginsProvider plugins={user ? getActivePlugins() : []}>
       <CountsProvider
         initialCounts={user ? getCounts(user.id) : NO_COUNTS}
-        showsUnreadOutside={
-          user !== null && getUserSettings(user.id).showsUnreadOutside
-        }
+        showsUnreadOutside={user !== null && showsUnreadOutside}
       >
         <Box
           sx={{
@@ -35,7 +37,12 @@ const AppShell = async ({ children }: ChildrenProps) => {
           />
           <Box
             component='main'
-            sx={{ flex: 1, minWidth: 0, overflowY: 'auto' }}
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              overflowY: 'auto',
+              overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
+            }}
           >
             {children}
           </Box>

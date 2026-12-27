@@ -27,6 +27,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   swipeRight: isSwipeAction,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
   hasSmoothScroll: isBoolean,
+  hasPullToRefresh: isBoolean,
   showsUnreadOutside: isBoolean,
 }
 

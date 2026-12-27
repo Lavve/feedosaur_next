@@ -34,20 +34,23 @@
 
 ## Later
 
-- [x] Article search
-- [x] Decide where "Show read articles" and "Mark all as read" belong
-- [x] Swipe an article to mark it as read or save it
-- [x] Tests that run with every change
 - [ ] Tests in a browser with Playwright, for the most important things: sign in, add a feed, read and save an article. Run them with every change
-- [x] Fine-tune the colors
-- [x] Full text as a plugin: fetch the whole article from the site
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [ ] Find duplicates across feeds
 - [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
 - [ ] Choose between a list and a grid of articles
+- [ ] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed
+- [ ] Let relative times count up while the page is open: every second during the first minute, then every minute. Perhaps as a component of its own
+- [ ] Statistics for administrators, such as articles per day, the slowest feeds and the size of the database
+- [x] A setting that turns the browser's own pull to refresh on or off
+- [x] Article search
+- [x] Decide where "Show read articles" and "Mark all as read" belong
+- [x] Swipe an article to mark it as read or save it
+- [x] Tests that run with every change
+- [x] Fine-tune the colors
+- [x] Full text as a plugin: fetch the whole article from the site
 - [x] Choose if the page glides or jumps when going to another article
 - [x] Collapse the menu in settings on wide screens
-- [ ] Statistics for administrators, such as articles per day, the slowest feeds and the size of the database
 - [x] Logo and icon
 - [x] Polish the logo
 - [x] Docker image
