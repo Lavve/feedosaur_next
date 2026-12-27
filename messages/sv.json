@@ -561,6 +561,8 @@
     "upToDate": "Senaste versionen",
     "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
     "updateNow": "Uppdatera nu",
+    "confirmTitle": "Uppdatera {appName}?",
+    "confirmText": "Den nya versionen hämtas och installeras på servern. Det tar några minuter, och på slutet startar {appName} om och är borta en kort stund för alla användare. Artiklar och inställningar finns kvar. Om den nya versionen inte startar kommer den förra tillbaka.",
     "updating": "Den nya versionen installeras. Det tar några minuter. {appName} startar om på slutet, och sidan laddas om av sig själv.",
     "requestFailed": "Det gick inte att starta uppdateringen",
     "noButton": "För att kunna uppdatera med en knapp på den här sidan, kör detta på servern som root och öppna sidan igen:",

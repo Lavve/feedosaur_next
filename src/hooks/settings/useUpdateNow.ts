@@ -11,6 +11,7 @@ export const useUpdateNow = ({ version, progress }: UpdateStatus) => {
   const router = useRouter()
   const { showError } = useNotify()
   const [current, setCurrent] = useState(progress)
+  const [isAsking, setIsAsking] = useState(false)
   const isRunning = current === 'running'
 
   useEffect(() => setCurrent(progress), [progress])
@@ -37,6 +38,7 @@ export const useUpdateNow = ({ version, progress }: UpdateStatus) => {
   }, [isRunning, version, router])
 
   const update = async () => {
+    setIsAsking(false)
     setCurrent('running')
     try {
       setCurrent((await sendInstallUpdate()).progress)
@@ -46,5 +48,12 @@ export const useUpdateNow = ({ version, progress }: UpdateStatus) => {
     }
   }
 
-  return { update, isRunning, failure: isRunning ? null : current }
+  return {
+    isAsking,
+    ask: () => setIsAsking(true),
+    cancel: () => setIsAsking(false),
+    update,
+    isRunning,
+    failure: isRunning ? null : current,
+  }
 }

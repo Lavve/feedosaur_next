@@ -561,6 +561,8 @@
     "upToDate": "Latest version",
     "nothingNew": "No update available. {version} is the latest version.",
     "updateNow": "Update now",
+    "confirmTitle": "Update {appName}?",
+    "confirmText": "The new version is fetched and installed on the server. This takes a few minutes, and at the end {appName} restarts and is away for a moment for all users. Articles and settings are kept. If the new version does not start, the previous one comes back.",
     "updating": "Installing the new version. This takes a few minutes. {appName} restarts at the end, and the page reloads by itself.",
     "requestFailed": "Could not start the update",
     "noButton": "To update with a button on this page, run this on the server as root, and open the page again:",

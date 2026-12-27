@@ -647,6 +647,12 @@ export type CleanupSelectProps = {
   onChange: (choice: number | null) => void
 }
 
+export type UpdateDialogProps = {
+  isOpen: boolean
+  onClose: () => void
+  onConfirm: () => void
+}
+
 export type ConfirmButtonProps = {
   label: string
   title: string
