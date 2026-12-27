@@ -4,7 +4,10 @@ import { COUNTS_POLL_MS } from '@/constants/articles'
 import { fetchCounts } from '@/lib/api/client'
 import type { Article, Counts } from '@/types/articles'
 
-export const useCountsState = (initialCounts: Counts) => {
+export const useCountsState = (
+  initialCounts: Counts,
+  refreshesInBackground: boolean
+) => {
   const [counts, setCounts] = useState(initialCounts)
   const pathname = usePathname()
   /** Numbers that were asked for before a change are already too old. */
@@ -43,13 +46,16 @@ export const useCountsState = (initialCounts: Counts) => {
         refresh()
       }
     }
-    const timer = setInterval(refreshIfVisible, COUNTS_POLL_MS)
+    const timer = setInterval(
+      refreshesInBackground ? refresh : refreshIfVisible,
+      COUNTS_POLL_MS
+    )
     document.addEventListener('visibilitychange', refreshIfVisible)
     return () => {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', refreshIfVisible)
     }
-  }, [refresh])
+  }, [refresh, refreshesInBackground])
 
   const changeUnread = useCallback(
     (category: Article['category'], change: 1 | -1) => {

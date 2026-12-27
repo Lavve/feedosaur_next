@@ -10,6 +10,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   swipeLeft: 'save',
   swipeRight: 'read',
   stepButtons: 'off',
+  showsUnreadOutside: true,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

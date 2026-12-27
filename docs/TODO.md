@@ -48,4 +48,5 @@
 - [x] Docker image
 - [x] Tell administrators when there is a new version
 - [x] Automatic updates
+- [x] Show unread outside the app: title, icon of the tab, and icon of the app
 - [x] Check the history for private data

@@ -24,6 +24,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
+  showsUnreadOutside: value => typeof value === 'boolean',
 }
 
 export const parseUserSettings = (

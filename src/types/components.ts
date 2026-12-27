@@ -253,6 +253,7 @@ export type FeedCandidateOptionProps = {
 
 export type CountsProviderProps = ChildrenProps & {
   initialCounts: Counts
+  showsUnreadOutside: boolean
 }
 
 export type NavIconProps = ChildrenProps & {

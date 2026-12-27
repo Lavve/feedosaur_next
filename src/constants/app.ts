@@ -5,3 +5,5 @@ export const UPDATE_GUIDE_URL =
 
 export const MESSAGE_MIN_VISIBLE_MS = 4000
 export const MESSAGE_VISIBLE_MS_PER_CHARACTER = 90
+
+export const UNREAD_ICON = '/icons/icon-unread.svg'

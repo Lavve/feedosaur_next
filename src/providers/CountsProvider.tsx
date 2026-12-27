@@ -2,7 +2,9 @@
 
 import { createContext, useContext } from 'react'
 import { useCountsState } from '@/hooks/useCountsState'
+import { useUnreadOutside } from '@/hooks/useUnreadOutside'
 import type { CountsProviderProps } from '@/types/components'
+import { getUnreadTotal } from '@/utils/counts'
 
 const CountsContext = createContext<ReturnType<typeof useCountsState> | null>(
   null
@@ -16,10 +18,15 @@ export const useCounts = () => {
   return context
 }
 
-const CountsProvider = ({ initialCounts, children }: CountsProviderProps) => (
-  <CountsContext value={useCountsState(initialCounts)}>
-    {children}
-  </CountsContext>
-)
+const CountsProvider = ({
+  initialCounts,
+  showsUnreadOutside,
+  children,
+}: CountsProviderProps) => {
+  const state = useCountsState(initialCounts, showsUnreadOutside)
+  useUnreadOutside(showsUnreadOutside ? getUnreadTotal(state.counts) : 0)
+
+  return <CountsContext value={state}>{children}</CountsContext>
+}
 
 export default CountsProvider

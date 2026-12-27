@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/auth/session'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCounts } from '@/lib/db/counts'
 import { getActivePlugins } from '@/lib/db/plugins'
+import { getUserSettings } from '@/lib/db/userSettings'
 import CountsProvider from '@/providers/CountsProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
 import type { Counts } from '@/types/articles'
@@ -16,7 +17,12 @@ const AppShell = async ({ children }: ChildrenProps) => {
 
   return (
     <PluginsProvider plugins={user ? getActivePlugins() : []}>
-      <CountsProvider initialCounts={user ? getCounts(user.id) : NO_COUNTS}>
+      <CountsProvider
+        initialCounts={user ? getCounts(user.id) : NO_COUNTS}
+        showsUnreadOutside={
+          user !== null && getUserSettings(user.id).showsUnreadOutside
+        }
+      >
         <Box
           sx={{
             height: '100dvh',

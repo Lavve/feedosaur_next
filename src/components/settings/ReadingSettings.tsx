@@ -4,6 +4,7 @@ import { Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import StepButtonsSetting from '@/components/settings/StepButtonsSetting'
 import SwipeSetting from '@/components/settings/SwipeSetting'
+import SwitchSetting from '@/components/settings/SwitchSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
@@ -32,6 +33,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
       <StepButtonsSetting
         value={settings.stepButtons}
         onChange={stepButtons => changeSettings({ stepButtons })}
+      />
+      <SwitchSetting
+        label={t('unreadOutside')}
+        help={t('unreadOutsideHelp')}
+        isOn={settings.showsUnreadOutside}
+        onChange={showsUnreadOutside => changeSettings({ showsUnreadOutside })}
       />
     </Stack>
   )
