@@ -84,9 +84,10 @@ update() {
     && if [ -d public ]; then cp -a public '$RELEASE_DIR.new/public'; fi"
 
   install -m 644 "$APP_DIR"/deploy/*.service "$APP_DIR"/deploy/*.timer \
+    "$APP_DIR"/deploy/*.path \
     /etc/systemd/system/
   systemctl daemon-reload
-  systemctl enable --quiet --now feedosaur-update.timer
+  systemctl enable --quiet --now feedosaur-update.timer feedosaur-update.path
 
   rm -rf "$RELEASE_DIR.old"
   if [ -d "$RELEASE_DIR" ]; then

@@ -3,6 +3,7 @@ import { Button, Chip, Paper, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ReleaseNotesList from '@/components/settings/ReleaseNotesList'
 import UpdateCheck from '@/components/settings/UpdateCheck'
+import UpdateNow from '@/components/settings/UpdateNow'
 import Logo from '@/components/ui/Logo'
 import { APP_NAME, RELEASES_URL } from '@/constants/app'
 import { APP_VERSION } from '@/constants/version'
@@ -14,6 +15,7 @@ const VersionCard = ({
   notes,
   checkText,
   waitMs,
+  updateStatus,
 }: VersionCardProps) => {
   const t = useTranslations('updates')
 
@@ -50,6 +52,7 @@ const VersionCard = ({
         </Stack>
       </Stack>
       <Stack spacing={2} sx={{ p: { xs: 2, sm: 3 } }}>
+        {updateStatus && <UpdateNow status={updateStatus} />}
         {notes && (
           <>
             <ReleaseNotesList

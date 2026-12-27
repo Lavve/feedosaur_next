@@ -1,5 +1,5 @@
 [Unit]
-Description=Feedosaur update, when it is turned on in the settings
+Description=Feedosaur update, every night or when an administrator asks for it
 After=network-online.target
 Wants=network-online.target
 

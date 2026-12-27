@@ -41,6 +41,7 @@ export const API_ROUTES = {
   settings: '/api/settings',
   cleanupSettings: '/api/settings/cleanup',
   updateSettings: '/api/settings/updates',
+  installUpdate: '/api/settings/updates/install',
   articles: '/api/articles',
   article: (id: number) => `/api/articles/${id}`,
   articleContents: '/api/articles/content',

@@ -553,6 +553,15 @@
     "checkFailed": "GitHub svarade inte. Försök igen om en stund.",
     "upToDate": "Senaste versionen",
     "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
+    "updateNow": "Uppdatera nu",
+    "updating": "Den nya versionen installeras. Det tar några minuter. {appName} startar om på slutet, och sidan laddas om av sig själv.",
+    "requestFailed": "Det gick inte att starta uppdateringen",
+    "noButton": "För att kunna uppdatera med en knapp på den här sidan, kör detta på servern som root och öppna sidan igen:",
+    "failure": {
+      "ignored": "Servern började inte uppdatera. Försök igen, eller titta på: systemctl status feedosaur-update.path",
+      "notBuilt": "Den nya versionen gick inte att installera, och inget har ändrats. Orsaken: journalctl -u feedosaur-update",
+      "notStarted": "Den nya versionen startade inte, så den förra är igång igen. Orsaken: journalctl -u feedosaur-update"
+    },
     "automatic": "Uppdatera automatiskt",
     "automaticHelp": "Installerar nya versioner på natten. Om en inte startar kommer den förra versionen tillbaka.",
     "notSetUp": "Automatiska uppdateringar är inte inställda på denna server ännu. Kör detta på den som root och öppna sidan igen:",

@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Installs the latest release, if an administrator has turned it on in the
-# settings. Run every night by feedosaur-update.timer.
+# Installs the latest release. Run every night by feedosaur-update.timer, if an
+# administrator has turned it on in the settings, and by feedosaur-update.path
+# when an administrator has asked for it.
 set -euo pipefail
 
 BASE_DIR=/opt/feedosaur
 APP_DIR="$BASE_DIR/app"
 RELEASE_DIR="$BASE_DIR/current"
 FAILED_FILE="$BASE_DIR/failed-update"
+# Read by the app: running, notBuilt or notStarted
+STATUS_FILE="$BASE_DIR/update-status"
+REQUEST_FILE=/var/lib/feedosaur/update-now
 ENV_FILE=/etc/feedosaur.env
 APP_USER=feedosaur
 
@@ -35,36 +39,53 @@ get_latest() {
     | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1
 }
 
+finish() {
+  if [ "$(cat "$STATUS_FILE" 2> /dev/null)" = running ]; then
+    echo notBuilt > "$STATUS_FILE"
+  fi
+}
+
 # In a function, since git may replace this file while it runs
 main() {
   cd /
-  if ! is_turned_on; then
+  local is_requested=false
+  if [ -e "$REQUEST_FILE" ]; then
+    is_requested=true
+  elif ! is_turned_on; then
     echo "Automatic updates are turned off"
     exit
   fi
+  trap finish EXIT
+  echo running > "$STATUS_FILE"
+  # After the status, so that the app always finds one of them. If it is left,
+  # systemd starts this again
+  as_app rm -f "$REQUEST_FILE"
 
   local running latest
   running="$(get_running)"
   latest="$(get_latest)"
   if [ "$(printf '%s\n' "$running" "$latest" | sort -V | tail -n 1)" = "$running" ]; then
     echo "$running is the latest version"
+    rm -f "$STATUS_FILE"
     exit
   fi
-  if [ "$(cat "$FAILED_FILE" 2> /dev/null)" = "$latest" ]; then
+  if ! $is_requested && [ "$(cat "$FAILED_FILE" 2> /dev/null)" = "$latest" ]; then
+    echo notStarted > "$STATUS_FILE"
     echo "$latest did not start the last time, so it is left alone"
     exit
   fi
 
   echo "Updating from $running to $latest"
   if bash "$APP_DIR/deploy/deploy.sh" --release "$latest"; then
-    rm -f "$FAILED_FILE"
+    rm -f "$FAILED_FILE" "$STATUS_FILE"
     exit
   fi
   if [ "$(get_running)" = "$running" ]; then
-    echo "$latest could not be built. Trying again tomorrow" >&2
+    echo "$latest could not be built" >&2
     exit 1
   fi
   echo "$latest" > "$FAILED_FILE"
+  echo notStarted > "$STATUS_FILE"
   bash "$APP_DIR/deploy/deploy.sh" --rollback
   echo "$latest did not start, so $running is running again" >&2
   exit 1

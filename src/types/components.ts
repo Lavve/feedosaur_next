@@ -51,7 +51,11 @@ import type {
   TextSize,
   ThemeMode,
 } from '@/types/theme'
-import type { ReleaseNotes, UpdateSettings } from '@/types/updates'
+import type {
+  ReleaseNotes,
+  UpdateSettings,
+  UpdateStatus,
+} from '@/types/updates'
 import type {
   ListDensity,
   StepButtons,
@@ -552,6 +556,11 @@ export type VersionCardProps = {
   notes: ReleaseNotes | undefined
   checkText: ReactNode
   waitMs: number
+  updateStatus: UpdateStatus | null
+}
+
+export type UpdateNowProps = {
+  status: UpdateStatus
 }
 
 export type UpdateCheckProps = ChildrenProps & {

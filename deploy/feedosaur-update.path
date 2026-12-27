@@ -1,0 +1,9 @@
+[Unit]
+Description=Feedosaur updates when an administrator asks for it
+
+[Path]
+# The app can only create the file. What is installed is decided by the script
+PathExists=/var/lib/feedosaur/update-now
+
+[Install]
+WantedBy=multi-user.target

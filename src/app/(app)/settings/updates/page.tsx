@@ -18,6 +18,7 @@ import {
   getUpdateSupport,
   isKnownToBeLatest,
 } from '@/lib/db/appUpdates'
+import { canUpdateNow, getUpdateProgress } from '@/lib/updates/updateNow'
 
 export const generateMetadata = createPageTitle('updates.title')
 
@@ -26,6 +27,8 @@ const UpdatesPage = async () => {
   const t = await getTranslations('updates')
   const newVersion = getAvailableUpdate()
   const support = getUpdateSupport()
+  const hasButton = canUpdateNow()
+  const progress = hasButton ? getUpdateProgress() : null
   const latest = getLatestVersion()
   const hasNotes = newVersion !== null || latest?.version === APP_VERSION
   const getCheckText = () => {
@@ -48,11 +51,18 @@ const UpdatesPage = async () => {
         notes={hasNotes ? latest?.notes : undefined}
         checkText={getCheckText()}
         waitMs={getUpdateCheckWait()}
+        updateStatus={
+          hasButton && (newVersion || progress === 'running')
+            ? { version: APP_VERSION, progress }
+            : null
+        }
       />
       {support === 'ready' && <UpdateSettings settings={getUpdateSettings()} />}
-      {support === 'notSetUp' && (
+      {support !== 'none' && !hasButton && (
         <>
-          <Typography color='secondary'>{t('notSetUp')}</Typography>
+          <Typography color='secondary'>
+            {t(support === 'ready' ? 'noButton' : 'notSetUp')}
+          </Typography>
           <Box
             component='code'
             sx={{
