@@ -6,6 +6,7 @@ import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
 import { runDueFeeds, runForever } from '@/worker/run'
+import { updateSearchIndex } from '@/worker/searchIndex'
 import { tryPlugin } from '@/worker/tryPlugin'
 
 const USAGE = `Usage:
@@ -40,6 +41,7 @@ const main = async () => {
       await runDueFeeds(controller.signal)
       await runPluginTasks(controller.signal)
       await runPlugins(controller.signal)
+      await updateSearchIndex(controller.signal)
       await refreshIcons(controller.signal)
       await cleanUpIfDue(controller.signal)
       await checkForUpdates(controller.signal)

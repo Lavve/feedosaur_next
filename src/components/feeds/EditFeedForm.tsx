@@ -22,6 +22,7 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
     handleSwitch,
     handleCategoryChange,
   } = useEditFeed(feed)
+
   return (
     <Stack component='form' action={formAction} spacing={2.5}>
       {state.error && <Alert severity='error'>{state.error}</Alert>}

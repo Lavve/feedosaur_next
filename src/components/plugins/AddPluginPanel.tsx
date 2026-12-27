@@ -9,6 +9,7 @@ const AddPluginPanel = () => {
   const t = useTranslations('plugins')
   const { state, formAction, isPending, address, handleAddressChange } =
     useFindPlugin()
+
   return (
     <Stack spacing={3}>
       <Stack component='form' action={formAction} noValidate spacing={2}>

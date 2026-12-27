@@ -5,6 +5,7 @@ import { ROUTES } from '@/constants/routes'
 
 const NotFound = () => {
   const t = useTranslations('notFound')
+
   return (
     <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', p: 8 }}>
       {/* It has fallen over */}

@@ -87,6 +87,7 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
       },
     ],
   }
+
   return (
     <Box sx={{ display: { md: 'flex' }, height: { xs: '100%', md: 'auto' } }}>
       <SettingsNav

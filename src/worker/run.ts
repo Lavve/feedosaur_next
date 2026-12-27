@@ -16,6 +16,7 @@ import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
+import { updateSearchIndex } from '@/worker/searchIndex'
 
 const BATCH_SIZE = 1000
 
@@ -64,6 +65,7 @@ export const runForever = async (signal: AbortSignal) => {
         setAppSetting(WORKER_HEARTBEAT_KEY, lastHeartbeat)
       }
       await runDueFeeds(signal)
+      await updateSearchIndex(signal)
       plugins ??= runPlugins(signal)
         .catch(error => console.error('The plugins could not be run', error))
         .finally(() => {

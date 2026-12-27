@@ -12,8 +12,8 @@ const SettingsNav = ({ groups, version }: SettingsNavProps) => {
   const t = useTranslations('settings')
   const pathname = usePathname()
   const isStart = pathname === ROUTES.settings
-  // A wide screen has room for a page beside the list, see settings/page.tsx
   const current = isStart ? ROUTES.appearance : pathname
+
   return (
     <Box
       component='nav'

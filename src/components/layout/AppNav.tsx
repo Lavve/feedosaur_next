@@ -50,6 +50,7 @@ const AppNav = () => {
     ? ROUTES.feeds
     : pathname
   const current = items.findLast(({ href }) => section.startsWith(href))
+
   return (
     <BottomNavigation
       component='nav'

@@ -42,6 +42,7 @@ const ArticleRow = ({
     isRead,
     isSaved,
   } = article
+
   return (
     <ListItem
       ref={rowRef}

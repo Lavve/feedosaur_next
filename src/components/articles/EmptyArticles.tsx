@@ -18,6 +18,7 @@ const EmptyArticles = (props: EmptyArticlesProps) => {
   const t = useTranslations('articles.empty')
   const tFeeds = useTranslations('feeds')
   const kind = getKind(props)
+
   return (
     <Stack spacing={1} sx={{ alignItems: 'center', textAlign: 'center', p: 8 }}>
       <Logo sx={{ fontSize: 96, opacity: 0.6 }} />
