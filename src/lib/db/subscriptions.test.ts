@@ -4,7 +4,9 @@ import { getDb, transaction } from '@/lib/db/client'
 import { getDueFeeds, saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
 import {
   addSubscription,
+  countFailingFeeds,
   getSubscriptionDetails,
+  getSubscriptionGroups,
   moveSubscription,
   removeSubscription,
   setSubscriptionPaused,
@@ -108,6 +110,29 @@ describe('moving to another address', () => {
     createTestFeed(userId, NEW_URL)
     const { feedId, subscriptionId } = createTestFeed(userId)
     expect(move(userId, subscriptionId, feedId)).toBe(false)
+  })
+})
+
+describe('failing', () => {
+  const fail = (feedId: number, errorCount: number) => {
+    saveFeedError(feedId, errorCount, new FeedError('dns', 'No network'))
+    const [group] = getSubscriptionGroups(userId)
+    return [group?.subscriptions[0]?.status, countFailingFeeds(userId)]
+  }
+
+  it('ignores a single error from a feed that has worked', () => {
+    const { feedId } = createTestFeed(userId)
+    saveTestArticles(feedId, ['A'])
+    getDb()
+      .prepare('UPDATE feeds SET last_article_at = ? WHERE id = ?')
+      .run(Date.now(), feedId)
+    expect(fail(feedId, 1)).toEqual(['ok', 0])
+    expect(fail(feedId, 2)).toEqual(['failing', 1])
+  })
+
+  it('shows the first error of a feed that has never worked', () => {
+    const { feedId } = createTestFeed(userId)
+    expect(fail(feedId, 1)).toEqual(['failing', 1])
   })
 })
 

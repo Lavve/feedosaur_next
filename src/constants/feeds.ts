@@ -29,6 +29,8 @@ export const AUTO_INTERVAL_WINDOW_MS = 7 * DAY_MS
 export const FETCH_INTERVALS_MINUTES = [15, 30, 60, 180, 360, 720, 1440]
 
 export const ERROR_BASE_INTERVAL_MS = 15 * MINUTE_MS
+/** Once is often only the server that had no network for a moment. */
+export const FAILING_AFTER_ERRORS = 2
 export const MAX_INTERVAL_MS = DAY_MS
 
 export const MIN_FEEDS_TO_FIND = 8

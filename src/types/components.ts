@@ -290,6 +290,7 @@ export type NavIconProps = ChildrenProps & {
   count: number
   isError?: boolean
   hasDot?: boolean
+  badgeRight?: number
 }
 
 export type AppNavProps = {

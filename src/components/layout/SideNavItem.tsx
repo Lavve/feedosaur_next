@@ -32,7 +32,12 @@ const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
             color: 'primary.main',
           }}
         >
-          <NavIcon count={item.errorCount ?? 0} isError hasDot={item.hasDot}>
+          <NavIcon
+            count={item.errorCount ?? 0}
+            isError
+            hasDot={item.hasDot}
+            badgeRight={4}
+          >
             {item.icon}
           </NavIcon>
         </ListItemIcon>

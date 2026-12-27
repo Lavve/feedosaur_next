@@ -16,9 +16,18 @@ const createPalette = (
 ) => ({
   primary: { ...primary, contrastText: colors.ON_COLOR },
   secondary: { main: colors.TEXT_SECONDARY, contrastText: colors.ON_COLOR },
-  error: { main: colors.ERROR, contrastText: colors.ON_COLOR },
+  error: {
+    main: colors.ERROR,
+    contrastText: colors.ON_COLOR,
+    container: colors.ERROR_CONTAINER,
+    onContainer: '#FFFFFF',
+  },
   warning: { main: colors.WARNING, contrastText: colors.ON_COLOR },
-  info: { main: colors.NEWS, contrastText: colors.ON_COLOR },
+  info: {
+    main: colors.NEWS,
+    dark: colors.NEWS_TEXT,
+    contrastText: colors.ON_COLOR,
+  },
   success: { main: colors.SUCCESS, contrastText: colors.ON_COLOR },
   background: { default: colors.BACKGROUND, paper: colors.SURFACE },
   text: { primary: colors.TEXT, secondary: colors.TEXT_SECONDARY },
@@ -53,18 +62,19 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
         styleOverrides: {
           root: { textTransform: 'none', fontWeight: 600, minHeight: 44 },
         },
-        variants: [
-          {
-            props: { variant: 'contained', color: 'primary' },
-            style: ({ theme }) => ({
-              backgroundColor: theme.vars?.palette.primary.container,
-              color: theme.vars?.palette.primary.onContainer,
+        variants: (['primary', 'error'] as const).map(color => ({
+          props: { variant: 'contained' as const, color },
+          style: ({ theme }: { theme: Theme }) => {
+            const { container, onContainer } = theme.vars?.palette[color] ?? {}
+            return {
+              backgroundColor: container,
+              color: onContainer,
               '&:hover': {
-                backgroundColor: `color-mix(in srgb, ${theme.vars?.palette.primary.container}, ${theme.vars?.palette.primary.onContainer} 12%)`,
+                backgroundColor: `color-mix(in srgb, ${container}, ${onContainer} 12%)`,
               },
-            }),
+            }
           },
-        ],
+        })),
       },
       MuiToggleButton: {
         styleOverrides: {
@@ -89,7 +99,8 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
             props: { variant: 'filled' as const, color },
             style: ({ theme }: { theme: Theme }) => ({
               backgroundColor: `color-mix(in srgb, ${theme.vars?.palette[color].main} 18%, transparent)`,
-              color: theme.vars?.palette[color].main,
+              color:
+                theme.vars?.palette[color][color === 'info' ? 'dark' : 'main'],
             }),
           })),
         ],

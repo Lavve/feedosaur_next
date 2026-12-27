@@ -1,5 +1,5 @@
 import type { SQLOutputValue } from 'node:sqlite'
-import { QUIET_AFTER_MS } from '@/constants/feeds'
+import { FAILING_AFTER_ERRORS, QUIET_AFTER_MS } from '@/constants/feeds'
 import { DAY_MS, MINUTE_MS } from '@/constants/time'
 import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { IS_UNREAD, IS_VISIBLE, JOIN_STATE } from '@/lib/db/articleSql'
@@ -23,6 +23,12 @@ import type {
   SubscriptionGroup,
 } from '@/types/feeds'
 import { hideCredentials } from '@/utils/urls'
+
+/** A feed that has never worked is likely wrong, so it is shown at once. */
+const IS_FAILING = `(
+  f.error_count >= ${FAILING_AFTER_ERRORS}
+  OR (f.error_count > 0 AND f.last_article_at IS NULL)
+)`
 
 type NewSubscription = {
   url: string
@@ -127,7 +133,7 @@ const getStatus = (row: Record<string, unknown>, now: number): FeedStatus => {
   if (row.paused_at !== null) {
     return 'paused'
   }
-  if (Number(row.error_count) > 0) {
+  if (row.is_failing === 1) {
     return 'failing'
   }
   if (row.last_fetched_at === null) {
@@ -150,7 +156,7 @@ export const getSubscriptionGroups = (userId: number): SubscriptionGroup[] => {
          s.id, COALESCE(s.title, f.title) AS title,
          f.id AS feed_id, fic.changed_at AS icon_version, c.id AS category_id, c.name AS category, c.color, c.icon,
          s.paused_at, f.last_fetched_at, f.last_article_at,
-         f.error_count, f.error_code, f.failing_since, f.url, f.site_url, s.site_url AS custom_site_url,
+         ${IS_FAILING} AS is_failing, f.error_code, f.failing_since, f.url, f.site_url, s.site_url AS custom_site_url,
          (SELECT COUNT(*) FROM articles a
           ${JOIN_STATE}
           WHERE a.feed_id = s.feed_id AND ${IS_VISIBLE} AND ${IS_UNREAD}
@@ -245,7 +251,7 @@ export const countFailingFeeds = (userId: number) => {
     .prepare(
       `SELECT COUNT(*) AS count FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
-       WHERE s.user_id = ? AND s.paused_at IS NULL AND f.error_count > 0`
+       WHERE s.user_id = ? AND s.paused_at IS NULL AND ${IS_FAILING}`
     )
     .get(userId)
   return Number(row?.count)

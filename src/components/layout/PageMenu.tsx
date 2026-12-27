@@ -79,6 +79,7 @@ const PageMenu = ({ title, nav }: PageMenuProps) => {
                 <NavIcon
                   count={item.errorCount ?? 0}
                   isError
+                  badgeRight={4}
                   hasDot={item.hasDot}
                 >
                   {item.icon}
