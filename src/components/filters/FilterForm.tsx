@@ -1,6 +1,6 @@
 'use client'
 
-import Add from '@mui/icons-material/Add'
+import { Add } from '@mui/icons-material'
 import {
   Alert,
   Box,

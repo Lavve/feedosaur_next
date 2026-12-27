@@ -1,9 +1,11 @@
-import FilterAltOutlined from '@mui/icons-material/FilterAltOutlined'
-import MarkEmailRead from '@mui/icons-material/MarkEmailReadOutlined'
-import MarkEmailUnread from '@mui/icons-material/MarkEmailUnreadOutlined'
-import OpenInNew from '@mui/icons-material/OpenInNew'
-import Star from '@mui/icons-material/Star'
-import StarBorder from '@mui/icons-material/StarBorder'
+import {
+  FilterAltOutlined,
+  MarkEmailReadOutlined,
+  MarkEmailUnreadOutlined,
+  OpenInNew,
+  Star,
+  StarBorder,
+} from '@mui/icons-material'
 import { Box, IconButton, Skeleton, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleLeadImage from '@/components/articles/ArticleLeadImage'
@@ -62,9 +64,9 @@ const ArticleBody = ({
           color='primary'
         >
           {isRead ? (
-            <MarkEmailUnread sx={{ fontSize: '1.25rem' }} />
+            <MarkEmailUnreadOutlined sx={{ fontSize: '1.25rem' }} />
           ) : (
-            <MarkEmailRead sx={{ fontSize: '1.25rem' }} />
+            <MarkEmailReadOutlined sx={{ fontSize: '1.25rem' }} />
           )}
         </IconButton>
         <IconButton

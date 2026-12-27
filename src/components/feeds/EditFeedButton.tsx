@@ -1,4 +1,4 @@
-import EditOutlined from '@mui/icons-material/EditOutlined'
+import { EditOutlined } from '@mui/icons-material'
 import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'

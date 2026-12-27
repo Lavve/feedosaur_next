@@ -1,4 +1,4 @@
-import SellOutlined from '@mui/icons-material/SellOutlined'
+import { SellOutlined } from '@mui/icons-material'
 import { CATEGORY_COLORS } from '@/constants/categories'
 import { CATEGORY_ICONS } from '@/lib/theme/categoryIcons'
 import type { CategoryIconProps } from '@/types/components'

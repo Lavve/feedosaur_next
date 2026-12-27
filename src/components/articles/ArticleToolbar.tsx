@@ -1,4 +1,4 @@
-import Refresh from '@mui/icons-material/Refresh'
+import { Refresh } from '@mui/icons-material'
 import { Box, IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleListMenu from '@/components/articles/ArticleListMenu'

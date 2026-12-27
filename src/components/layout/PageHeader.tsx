@@ -1,4 +1,4 @@
-import ArrowBack from '@mui/icons-material/ArrowBack'
+import { ArrowBack } from '@mui/icons-material'
 import { Box, IconButton, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SiteLink from '@/components/ui/SiteLink'

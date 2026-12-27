@@ -1,7 +1,6 @@
 'use client'
 
-import Pause from '@mui/icons-material/Pause'
-import PlayArrow from '@mui/icons-material/PlayArrow'
+import { Pause, PlayArrow } from '@mui/icons-material'
 import { Box, Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { usePauseFeed } from '@/hooks/feeds/usePauseFeed'

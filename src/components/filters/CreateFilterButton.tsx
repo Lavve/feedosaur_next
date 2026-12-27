@@ -1,4 +1,4 @@
-import FilterAltOutlined from '@mui/icons-material/FilterAltOutlined'
+import { FilterAltOutlined } from '@mui/icons-material'
 import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'

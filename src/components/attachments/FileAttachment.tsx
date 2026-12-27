@@ -1,4 +1,4 @@
-import AttachFile from '@mui/icons-material/AttachFile'
+import { AttachFile } from '@mui/icons-material'
 import {
   ListItem,
   ListItemButton,

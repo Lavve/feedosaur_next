@@ -1,8 +1,6 @@
 'use client'
 
-import SellOutlined from '@mui/icons-material/SellOutlined'
-import Settings from '@mui/icons-material/SettingsOutlined'
-import StarBorder from '@mui/icons-material/StarBorder'
+import { SellOutlined, SettingsOutlined, StarBorder } from '@mui/icons-material'
 import { BottomNavigation, BottomNavigationAction } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -10,7 +8,7 @@ import NavIcon from '@/components/layout/NavIcon'
 import Logo from '@/components/ui/Logo'
 import { ROUTES } from '@/constants/routes'
 import { useCounts } from '@/providers/CountsProvider'
-import type { AppNavProps, NavIconProps } from '@/types/components'
+import type { AppNavProps } from '@/types/components'
 import { getUnreadTotal } from '@/utils/counts'
 
 const AppNav = ({ hasUpdate }: AppNavProps) => {
@@ -19,28 +17,31 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
   const { counts } = useCounts()
   const items = [
     {
-      label: t('unread'),
+      label: t('articles'),
       href: ROUTES.home,
       icon: <Logo color='inherit' />,
       count: getUnreadTotal(counts),
+      countText: 'withUnread' as const,
     },
     {
       label: t('saved'),
       href: ROUTES.saved,
       icon: <StarBorder />,
       count: counts.saved,
+      countText: 'withCount' as const,
     },
     {
       label: t('feeds'),
       href: ROUTES.feeds,
       icon: <SellOutlined />,
       count: counts.failingFeeds,
+      countText: 'withFailing' as const,
       isError: true,
     },
     {
       label: t('settings'),
       href: ROUTES.settings,
-      icon: <Settings />,
+      icon: <SettingsOutlined />,
       count: 0,
       hasDot: hasUpdate,
     },
@@ -50,19 +51,6 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
   )
     ? ROUTES.feeds
     : pathname
-  const getName = ({
-    label,
-    count,
-    isError,
-    hasDot,
-  }: Omit<NavIconProps, 'children'> & { label: string }) => {
-    if (hasDot) {
-      return t('withUpdate', { label })
-    }
-    return count > 0
-      ? t(isError ? 'withFailing' : 'withCount', { label, count })
-      : undefined
-  }
   const current = items.findLast(({ href }) => section.startsWith(href))
 
   return (
@@ -86,7 +74,7 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
         borderColor: { xs: 'divider', md: 'divider' },
       }}
     >
-      {items.map(({ label, href, icon, count, isError, hasDot }) => (
+      {items.map(({ label, href, icon, count, countText, isError, hasDot }) => (
         <BottomNavigationAction
           key={href}
           href={href}
@@ -97,7 +85,13 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
               {icon}
             </NavIcon>
           }
-          aria-label={getName({ label, count, isError, hasDot })}
+          aria-label={
+            hasDot
+              ? t('withUpdate', { label })
+              : countText && count > 0
+                ? t(countText, { label, count })
+                : undefined
+          }
           aria-current={current?.href === href ? 'page' : undefined}
           sx={{
             flex: { md: '0 0 64px' },

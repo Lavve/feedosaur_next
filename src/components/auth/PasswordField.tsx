@@ -1,7 +1,6 @@
 'use client'
 
-import Visibility from '@mui/icons-material/Visibility'
-import VisibilityOff from '@mui/icons-material/VisibilityOff'
+import { Visibility, VisibilityOff } from '@mui/icons-material'
 import { IconButton, InputAdornment, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility'

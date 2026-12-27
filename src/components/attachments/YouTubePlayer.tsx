@@ -1,4 +1,4 @@
-import PlayCircle from '@mui/icons-material/PlayCircle'
+import { PlayCircle } from '@mui/icons-material'
 import { Box, ButtonBase } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'

@@ -1,10 +1,12 @@
-import AutoDeleteOutlined from '@mui/icons-material/AutoDeleteOutlined'
-import ExtensionOutlined from '@mui/icons-material/ExtensionOutlined'
-import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined'
-import PaletteOutlined from '@mui/icons-material/PaletteOutlined'
-import PeopleOutlined from '@mui/icons-material/PeopleOutlined'
-import PersonOutlined from '@mui/icons-material/PersonOutlined'
-import SystemUpdateAlt from '@mui/icons-material/SystemUpdateAlt'
+import {
+  AutoDeleteOutlined,
+  ExtensionOutlined,
+  MenuBookOutlined,
+  PaletteOutlined,
+  PeopleOutlined,
+  PersonOutlined,
+  SystemUpdateAlt,
+} from '@mui/icons-material'
 import { Box } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import SettingsNav from '@/components/settings/SettingsNav'

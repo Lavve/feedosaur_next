@@ -1,9 +1,11 @@
-import Check from '@mui/icons-material/Check'
-import DoneAll from '@mui/icons-material/DoneAll'
-import MoreVert from '@mui/icons-material/MoreVert'
-import Search from '@mui/icons-material/Search'
-import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined'
-import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined'
+import {
+  Check,
+  DoneAll,
+  MoreVert,
+  Search,
+  VisibilityOffOutlined,
+  VisibilityOutlined,
+} from '@mui/icons-material'
 import {
   Divider,
   IconButton,

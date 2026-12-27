@@ -1,4 +1,4 @@
-import EditOutlined from '@mui/icons-material/EditOutlined'
+import { EditOutlined } from '@mui/icons-material'
 import { Box, ButtonBase, IconButton, List, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryIcon from '@/components/categories/CategoryIcon'

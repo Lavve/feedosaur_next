@@ -1,4 +1,4 @@
-import OpenInNew from '@mui/icons-material/OpenInNew'
+import { OpenInNew } from '@mui/icons-material'
 import { Link, Typography } from '@mui/material'
 import type { SiteLinkProps } from '@/types/components'
 import { getSiteLabel } from '@/utils/siteLabel'

@@ -1,5 +1,4 @@
-import Close from '@mui/icons-material/Close'
-import Search from '@mui/icons-material/Search'
+import { Close, Search } from '@mui/icons-material'
 import { IconButton, InputAdornment, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { SearchFieldProps } from '@/types/components'

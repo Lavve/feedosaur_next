@@ -1,4 +1,4 @@
-import Done from '@mui/icons-material/Done'
+import { Done } from '@mui/icons-material'
 import {
   Box,
   FormControlLabel,

@@ -1,6 +1,6 @@
 'use client'
 
-import CloudDownloadOutlined from '@mui/icons-material/CloudDownloadOutlined'
+import { CloudDownloadOutlined } from '@mui/icons-material'
 import { IconButton, Tooltip } from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'

@@ -1,4 +1,4 @@
-import Add from '@mui/icons-material/Add'
+import { Add } from '@mui/icons-material'
 import { Button, List, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'

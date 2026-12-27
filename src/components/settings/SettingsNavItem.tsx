@@ -1,4 +1,4 @@
-import ChevronRight from '@mui/icons-material/ChevronRight'
+import { ChevronRight } from '@mui/icons-material'
 import {
   Badge,
   ListItem,

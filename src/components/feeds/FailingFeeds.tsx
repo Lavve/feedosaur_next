@@ -1,4 +1,4 @@
-import WarningAmber from '@mui/icons-material/WarningAmber'
+import { WarningAmber } from '@mui/icons-material'
 import { List, Paper, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import FailingFeedRow from '@/components/feeds/FailingFeedRow'

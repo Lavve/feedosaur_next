@@ -1,5 +1,4 @@
-import OpenInNew from '@mui/icons-material/OpenInNew'
-import Star from '@mui/icons-material/Star'
+import { OpenInNew, Star } from '@mui/icons-material'
 import {
   Box,
   ButtonBase,

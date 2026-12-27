@@ -1,5 +1,4 @@
-import Computer from '@mui/icons-material/ComputerOutlined'
-import Smartphone from '@mui/icons-material/SmartphoneOutlined'
+import { ComputerOutlined, SmartphoneOutlined } from '@mui/icons-material'
 import { Button, ListItem, ListItemIcon, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
@@ -28,7 +27,7 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
   return (
     <ListItem disableGutters divider sx={{ gap: 1 }}>
       <ListItemIcon sx={{ minWidth: 32 }}>
-        {PHONE.test(name) ? <Smartphone /> : <Computer />}
+        {PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
       </ListItemIcon>
       <ListItemText primary={name} secondary={getActivity()} />
       {device.isCurrent ? (

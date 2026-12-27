@@ -1,6 +1,6 @@
 'use client'
 
-import UploadFile from '@mui/icons-material/UploadFile'
+import { UploadFile } from '@mui/icons-material'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'

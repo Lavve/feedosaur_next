@@ -1,4 +1,4 @@
-import ContentCopy from '@mui/icons-material/ContentCopy'
+import { ContentCopy } from '@mui/icons-material'
 import {
   IconButton,
   InputAdornment,

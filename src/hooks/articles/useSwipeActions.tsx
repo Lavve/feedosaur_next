@@ -1,8 +1,10 @@
-import MarkEmailRead from '@mui/icons-material/MarkEmailReadOutlined'
-import MarkEmailUnread from '@mui/icons-material/MarkEmailUnreadOutlined'
-import OpenInNew from '@mui/icons-material/OpenInNew'
-import Star from '@mui/icons-material/Star'
-import StarBorder from '@mui/icons-material/StarBorder'
+import {
+  MarkEmailReadOutlined,
+  MarkEmailUnreadOutlined,
+  OpenInNew,
+  Star,
+  StarBorder,
+} from '@mui/icons-material'
 import type { ArticleRowProps, SwipeSide } from '@/types/components'
 import type { SwipeAction } from '@/types/userSettings'
 
@@ -21,7 +23,11 @@ export const useSwipeActions = ({
     switch (action) {
       case 'read':
         return {
-          icon: isRead ? <MarkEmailUnread /> : <MarkEmailRead />,
+          icon: isRead ? (
+            <MarkEmailUnreadOutlined />
+          ) : (
+            <MarkEmailReadOutlined />
+          ),
           onSwipe: () => onToggleRead(article),
         }
       case 'save':
