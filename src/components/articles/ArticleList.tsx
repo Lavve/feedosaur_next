@@ -15,6 +15,8 @@ import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
+import { useCheckArticles } from '@/hooks/articles/useCheckArticles'
+import { useKeepList, useKeptList } from '@/hooks/articles/useKeptList'
 import { useListDensity } from '@/hooks/articles/useListDensity'
 import { useLoadMoreAhead } from '@/hooks/articles/useLoadMoreAhead'
 import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
@@ -30,7 +32,7 @@ const ArticleList = ({
   hasFeeds,
   query,
   initialPage,
-  loadedAt,
+  loadedAt: pageLoadedAt,
   swipe,
   initialDensity,
   stepButtons,
@@ -40,6 +42,9 @@ const ArticleList = ({
 }: ArticleListProps) => {
   const t = useTranslations('articles')
   const router = useRouter()
+  const kept = useKeptList(query)
+  const loadedAt = kept?.loadedAt ?? pageLoadedAt
+  const isOutdated = kept !== null && kept.pageLoadedAt !== pageLoadedAt
   const {
     articles,
     setArticles,
@@ -49,13 +54,31 @@ const ArticleList = ({
     hasMore,
     allowMore,
     hasFailed,
-  } = useArticlePages(query, initialPage)
+  } = useArticlePages(query, kept ?? initialPage)
+  useCheckArticles(isOutdated, query, articles, setArticles)
   const { density, changeDensity } = useListDensity(initialDensity)
-  const contents = useArticleContents(articles)
+  const contents = useArticleContents(articles, kept?.contents, isOutdated)
   const { markRead, markManyRead, toggleRead, toggleSaved } =
     useArticleActions(changeArticle)
   const { listRef, openId, jump, openArticle, toggle, move, switchDensity } =
-    useOpenArticle({ articles, markRead, isSmooth, density, changeDensity })
+    useOpenArticle({
+      articles,
+      initialOpenId: kept?.openId ?? null,
+      markRead,
+      isSmooth,
+      density,
+      changeDensity,
+    })
+  useKeepList(listRef, {
+    query,
+    articles,
+    endCursor,
+    hasMore,
+    contents,
+    openId,
+    loadedAt,
+    pageLoadedAt,
+  })
   useReadOnScroll({
     isOn: marksReadOnScroll,
     listRef,
@@ -76,6 +99,7 @@ const ArticleList = ({
     loadedAt,
     articles,
     endCursor,
+    isKept: kept !== null,
     onMoreAtEnd: allowMore,
   })
   const { reload, isReloading } = useReloadArticles(countNew)

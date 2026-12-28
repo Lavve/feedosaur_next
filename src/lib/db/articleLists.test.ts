@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ARTICLES_PER_PAGE } from '@/constants/articles'
 import { DAY_MS, HOUR_MS } from '@/constants/time'
-import { getArticlePage, getNewArticles } from '@/lib/db/articleLists'
+import {
+  getArticlePage,
+  getListedArticles,
+  getNewArticles,
+} from '@/lib/db/articleLists'
 import { readAll, setRead, setSaved, undoReadAll } from '@/lib/db/articleStates'
 import { transaction } from '@/lib/db/client'
 import { getCounts } from '@/lib/db/counts'
@@ -191,4 +195,35 @@ it('finds what has come in since the list was loaded', () => {
   expect(getNewArticles(userId, UNREAD, NOW)).toEqual([
     { id: getArticleId('Older, but new here'), sortAt: NOW - DAY_MS },
   ])
+})
+
+describe('a list that the user goes back to', () => {
+  const getListed = (query: ArticleQuery = UNREAD, user = userId) =>
+    getListedArticles(
+      user,
+      query,
+      ['One', 'Two'].map(title => getArticleId(title))
+    ).map(({ title, isRead }) => ({ title, isRead }))
+
+  it('keeps what has been read, but not what belongs somewhere else', () => {
+    saveTestArticles(feed.feedId, ['One', 'Two'])
+    setRead(userId, getArticleId('One'), true)
+    expect(getListed()).toEqual([
+      { title: 'One', isRead: true },
+      { title: 'Two', isRead: false },
+    ])
+    expect(getListed({ ...UNREAD, category: 1 })).toEqual([])
+    expect(getListed(UNREAD, createTestUser('Trixie'))).toEqual([])
+  })
+
+  it('keeps only what is saved when the feed is gone', () => {
+    saveTestArticles(feed.feedId, ['One', 'Two'])
+    setSaved(userId, getArticleId('One'), true)
+    createTestFeed(createTestUser('Trixie'))
+    transaction(() => removeSubscription(userId, feed.subscriptionId))
+    expect(getListed()).toEqual([])
+    expect(getListed({ ...ALL_ARTICLES, view: 'saved' })).toEqual([
+      { title: 'One', isRead: true },
+    ])
+  })
 })

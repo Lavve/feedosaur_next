@@ -1,5 +1,5 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useTransition } from 'react'
 
 /** Next.js shows an old copy of the page when the user goes back in the browser. */
 export const useRefreshOnReturn = () => {
@@ -8,25 +8,36 @@ export const useRefreshOnReturn = () => {
   const searchParams = useSearchParams()
   const isReturning = useRef(false)
   const shown = useRef('')
+  const [isRefreshing, startTransition] = useTransition()
+
+  const refresh = useCallback(
+    () => startTransition(() => router.refresh()),
+    [router]
+  )
 
   useEffect(() => {
-    const handleReturn = () => {
+    const handleReturn = (event: PopStateEvent) => {
+      if (!event.state) {
+        return
+      }
       if (window.location.pathname + window.location.search === shown.current) {
-        router.refresh()
+        refresh()
       } else {
         isReturning.current = true
       }
     }
     window.addEventListener('popstate', handleReturn)
     return () => window.removeEventListener('popstate', handleReturn)
-  }, [router])
+  }, [refresh])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: the old copy is shown when the address changes
   useEffect(() => {
     shown.current = window.location.pathname + window.location.search
     if (isReturning.current) {
       isReturning.current = false
-      router.refresh()
+      refresh()
     }
-  }, [router, pathname, searchParams])
+  }, [refresh, pathname, searchParams])
+
+  return isRefreshing
 }

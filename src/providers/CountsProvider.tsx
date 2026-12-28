@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from 'react'
 import { useCountsState } from '@/hooks/useCountsState'
+import { useKeepPlaceInPage } from '@/hooks/useKeepPlaceInPage'
 import { useRefreshOnReturn } from '@/hooks/useRefreshOnReturn'
 import { useTidyHistory } from '@/hooks/useTidyHistory'
 import { useUnreadOutside } from '@/hooks/useUnreadOutside'
@@ -26,7 +27,7 @@ const CountsProvider = ({
   children,
 }: CountsProviderProps) => {
   const state = useCountsState(initialCounts, showsUnreadOutside)
-  useRefreshOnReturn()
+  useKeepPlaceInPage(useRefreshOnReturn())
   useTidyHistory()
   useUnreadOutside(showsUnreadOutside ? getUnreadTotal(state.counts) : 0)
 

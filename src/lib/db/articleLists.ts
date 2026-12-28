@@ -209,6 +209,32 @@ export const getArticlePage = (
   return createPage(rows, 'sort_at')
 }
 
+/** Those that still belong in a list, also when they have been read since. */
+export const getListedArticles = (
+  userId: number,
+  query: ArticleQuery,
+  ids: number[]
+): Article[] => {
+  const feeds = getFeedCondition(query)
+  const keepsSaved = query.view === 'saved' || query.view === 'search'
+  const rows = getDb()
+    .prepare(
+      `SELECT ${COLUMNS}
+       FROM articles a
+       JOIN feeds f ON f.id = a.feed_id
+       ${JOIN_ICON}
+       LEFT JOIN subscriptions s
+         ON s.feed_id = a.feed_id AND s.user_id = :userId
+       ${JOIN_STATE}
+       WHERE a.id IN (SELECT value FROM json_each(:ids)) AND ${feeds.sql}
+         AND (${keepsSaved ? 'st.saved_at IS NOT NULL' : 'FALSE'}
+           OR (s.id IS NOT NULL AND ${IS_VISIBLE}))`
+    )
+    .all({ userId, ids: JSON.stringify(ids), ...feeds.parameters })
+  const pluginData = getPluginData(rows.map(({ id }) => Number(id)))
+  return rows.map(row => toArticle(row, pluginData.get(Number(row.id))))
+}
+
 const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
   const url = toText(row.url)
   const html = removeEmptyBlocks(toText(row.html) ?? '') || null

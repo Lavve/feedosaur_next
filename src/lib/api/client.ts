@@ -1,5 +1,6 @@
 import { API_ROUTES, ROUTES } from '@/constants/routes'
 import type {
+  Article,
   ArticleChange,
   ArticleContents,
   ArticlePage,
@@ -54,6 +55,14 @@ export const fetchArticleContents = async (
   ids: number[]
 ): Promise<ArticleContents> =>
   (await request(`${API_ROUTES.articleContents}?ids=${ids.join()}`)).json()
+
+export const fetchListedArticles = async (
+  query: ArticleQuery,
+  ids: number[]
+): Promise<Article[]> => {
+  const search = addParameter(query, 'ids', ids.join())
+  return (await request(API_ROUTES.listedArticles + search)).json()
+}
 
 export const fetchNewArticles = async (
   query: ArticleQuery,

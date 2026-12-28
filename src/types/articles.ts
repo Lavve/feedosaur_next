@@ -49,6 +49,16 @@ export type ArticleContent = {
 
 export type ArticleContents = Record<number, ArticleContent>
 
+/** A list as it was when the user left it. */
+export type KeptList = ArticlePage & {
+  query: ArticleQuery
+  contents: ArticleContents
+  openId: number | null
+  /** When the articles were loaded, and when the page around them was. */
+  loadedAt: number
+  pageLoadedAt: number
+}
+
 export type ArticleChange = {
   isRead?: boolean
   isSaved?: boolean

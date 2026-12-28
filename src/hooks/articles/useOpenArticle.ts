@@ -8,6 +8,7 @@ import type { ListDensity } from '@/types/userSettings'
 
 type Options = {
   articles: Article[]
+  initialOpenId: number | null
   markRead: (article: Article) => void
   isSmooth: boolean
   density: ListDensity
@@ -16,13 +17,14 @@ type Options = {
 
 export const useOpenArticle = ({
   articles,
+  initialOpenId,
   markRead,
   isSmooth,
   density,
   changeDensity,
 }: Options) => {
   const isExpanded = density === 'expanded'
-  const [openId, setOpenId] = useState<number | null>(null)
+  const [openId, setOpenId] = useState(initialOpenId)
   const [jump, setJump] = useState<ArticleJump | null>(null)
   const { listRef, rememberPlace } = useScrollToOpen(jump, isSmooth)
   const rememberTop = useKeepPlace(listRef, density)

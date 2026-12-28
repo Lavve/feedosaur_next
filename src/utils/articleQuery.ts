@@ -1,4 +1,4 @@
-import { MAX_SEARCH_LENGTH } from '@/constants/articles'
+import { MAX_IDS_PER_REQUEST, MAX_SEARCH_LENGTH } from '@/constants/articles'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleQuery, ArticleView } from '@/types/articles'
 
@@ -18,6 +18,13 @@ export const parseArticleQuery = (params: SearchParams): ArticleQuery => ({
   order: params.order === 'oldest' ? 'oldest' : 'newest',
   search: String(params.q ?? '').slice(0, MAX_SEARCH_LENGTH),
 })
+
+export const parseIds = (text: string) =>
+  text
+    .split(',')
+    .map(Number)
+    .filter(id => Number.isSafeInteger(id) && id > 0)
+    .slice(0, MAX_IDS_PER_REQUEST)
 
 export const toQueryString = ({
   view,
@@ -41,6 +48,9 @@ export const toQueryString = ({
   const text = params.toString()
   return text && `?${text}`
 }
+
+export const isSameQuery = (a: ArticleQuery, b: ArticleQuery) =>
+  a.order === b.order && toQueryString(a) === toQueryString(b)
 
 export const getsNewArticles = ({ view }: ArticleQuery) =>
   view === 'unread' || view === 'all'

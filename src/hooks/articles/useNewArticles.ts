@@ -10,6 +10,7 @@ type Options = {
   loadedAt: number
   articles: Article[]
   endCursor: string | null
+  isKept: boolean
   onMoreAtEnd: () => void
 }
 
@@ -18,6 +19,7 @@ export const useNewArticles = ({
   loadedAt,
   articles,
   endCursor,
+  isKept,
   onMoreAtEnd,
 }: Options) => {
   const [latest, setLatest] = useState<ArticlePosition[]>([])
@@ -42,13 +44,16 @@ export const useNewArticles = ({
         check().catch(() => undefined)
       }
     }
+    if (isKept) {
+      checkIfVisible()
+    }
     const timer = setInterval(checkIfVisible, NEW_ARTICLES_POLL_MS)
     document.addEventListener('visibilitychange', checkIfVisible)
     return () => {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', checkIfVisible)
     }
-  }, [isActive, check])
+  }, [isActive, isKept, check])
 
   useEffect(() => {
     if (latest.some(item => isAfterCursor(item, endCursor, query.order))) {
