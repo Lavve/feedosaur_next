@@ -34,8 +34,11 @@
 
 ## Later
 
+- [ ] Page title not working for all pages
+- [ ] Navigation, make it more like an app
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
-- [ ] Notifications, through webhooks and similar: new articles that match a filter, feeds that fail, new versions
+- [x] Notifications about feeds that fail, and about new versions for administrators
+- [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
 - [x] Statistics for administrators: articles per day, feeds to look at and the size of the database
 - [x] An expanded list, where every article is open
 - [x] Choose how much the list of articles shows: compact, cozy or detailed
