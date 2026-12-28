@@ -36,12 +36,11 @@ export const requireAdmin = async () => {
   return user
 }
 
+/** Returns the name of the device. */
 export const startSession = async (userId: number) => {
   const requestHeaders = await headers()
-  const token = createSession(
-    userId,
-    getDeviceName(requestHeaders.get('user-agent') ?? '')
-  )
+  const deviceName = getDeviceName(requestHeaders.get('user-agent') ?? '')
+  const token = createSession(userId, deviceName)
   const cookieStore = await cookies()
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -51,6 +50,7 @@ export const startSession = async (userId: number) => {
     // Many run the app over plain HTTP at home, where a secure cookie is dropped
     secure: requestHeaders.get('x-forwarded-proto')?.startsWith('https'),
   })
+  return deviceName
 }
 
 export const endSession = async () => {

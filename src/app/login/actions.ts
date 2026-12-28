@@ -11,6 +11,8 @@ import {
 } from '@/lib/auth/loginLimiter'
 import { hashPassword, verifyPassword } from '@/lib/auth/password'
 import { endSession, startSession } from '@/lib/auth/session'
+import { transaction } from '@/lib/db/client'
+import { notifyAboutSignIn } from '@/lib/db/serverNotifications'
 import { getCredentials } from '@/lib/db/users'
 import type { AuthFormState } from '@/types/auth'
 import { getEmailError } from '@/utils/authValidation'
@@ -55,7 +57,8 @@ export const signIn = async (
   }
 
   clearLoginAttempts(email, address)
-  await startSession(credentials.id)
+  const device = await startSession(credentials.id)
+  transaction(() => notifyAboutSignIn(credentials.id, device))
   redirect(ROUTES.home)
 }
 
