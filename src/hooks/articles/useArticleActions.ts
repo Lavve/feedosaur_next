@@ -39,14 +39,6 @@ export const useArticleActions = (
     [apply, showError]
   )
 
-  const markRead = useCallback(
-    (article: Article) => {
-      if (!article.isRead) {
-        save(article, { isRead: true }, t('markRead'))
-      }
-    },
-    [save, t]
-  )
   const markManyRead = useCallback(
     async (articles: Article[]) => {
       for (const article of articles) {
@@ -74,5 +66,5 @@ export const useArticleActions = (
     [save, t]
   )
 
-  return { markRead, markManyRead, toggleRead, toggleSaved }
+  return { markManyRead, toggleRead, toggleSaved }
 }

@@ -5,7 +5,7 @@ import { useAudioPositions } from '@/hooks/player/useAudioPositions'
 import { usePlaybackSpeed } from '@/hooks/player/usePlaybackSpeed'
 import { useNotify } from '@/hooks/useNotify'
 import type { Track } from '@/types/player'
-import { getPlaceToKeep } from '@/utils/audioPosition'
+import { getPlaceToKeep, isHeard } from '@/utils/audioPosition'
 
 export const usePlayerState = (
   initialSpeed: number,
@@ -19,6 +19,7 @@ export const usePlayerState = (
   const trackRef = useRef<Track | null>(null)
   /** Where to start when the file has been read. Null once that is done. */
   const startAt = useRef<number | null>(0)
+  const wasHeard = useRef(false)
   /** Counts what the user does, so that a late answer changes nothing. */
   const moves = useRef(0)
   const [track, setTrack] = useState<Track | null>(null)
@@ -157,17 +158,18 @@ export const usePlayerState = (
       ) {
         keepPlace()
       }
+      const total = audioRef.current?.duration ?? 0
+      const isNowHeard = startAt.current === null && isHeard(seconds, total)
+      if (current && isNowHeard && !wasHeard.current) {
+        onHeard(current.articleId)
+      }
+      wasHeard.current = isNowHeard
     },
     onPlay: () => setIsPlaying(true),
     onPause: () => {
       setIsPlaying(false)
       setIsWaiting(false)
       keepPlace()
-    },
-    onEnded: () => {
-      if (trackRef.current) {
-        onHeard(trackRef.current.articleId)
-      }
     },
     onWaiting: () => setIsWaiting(true),
     onPlaying: () => setIsWaiting(false),

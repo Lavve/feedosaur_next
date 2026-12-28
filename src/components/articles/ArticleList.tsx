@@ -25,6 +25,7 @@ import { useNewArticles } from '@/hooks/articles/useNewArticles'
 import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
 import { useReadAll } from '@/hooks/articles/useReadAll'
 import { useReadOnScroll } from '@/hooks/articles/useReadOnScroll'
+import { useReadUnlessSound } from '@/hooks/articles/useReadUnlessSound'
 import { useReloadArticles } from '@/hooks/articles/useReloadArticles'
 import type { ArticleListProps } from '@/types/components'
 import { getsNewArticles } from '@/utils/articleQuery'
@@ -60,8 +61,13 @@ const ArticleList = ({
   useHeardArticle(changeArticle)
   const { density, changeDensity } = useListDensity(initialDensity)
   const contents = useArticleContents(articles, kept?.contents, isOutdated)
-  const { markRead, markManyRead, toggleRead, toggleSaved } =
-    useArticleActions(changeArticle)
+  const actions = useArticleActions(changeArticle)
+  const { toggleRead, toggleSaved } = actions
+  const { markRead, markManyRead } = useReadUnlessSound(
+    articles,
+    contents,
+    actions.markManyRead
+  )
   const { listRef, openId, jump, openArticle, toggle, move, switchDensity } =
     useOpenArticle({
       articles,

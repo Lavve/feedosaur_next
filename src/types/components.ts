@@ -425,6 +425,7 @@ export type SwitchSettingProps = {
   label: string
   help: string
   isOn: boolean
+  isDisabled?: boolean
   onChange: (isOn: boolean) => void
 }
 
@@ -470,7 +471,7 @@ export type AudioAttachmentProps = AttachmentProps & {
 
 export type PlayerProviderProps = ChildrenProps & {
   initialSpeed: number
-  marksReadWhenHeard: boolean
+  keepsUnreadUntilHeard: boolean
 }
 
 export type PlayButtonProps = {

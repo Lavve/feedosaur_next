@@ -32,5 +32,5 @@ export type UserSettings = Appearance & {
   timeStyle: TimeStyle
   showsUnreadOutside: boolean
   playbackSpeed: number
-  marksReadWhenHeard: boolean
+  keepsUnreadUntilHeard: boolean
 }

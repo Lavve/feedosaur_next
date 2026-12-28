@@ -7,11 +7,17 @@ import {
 import { useId } from 'react'
 import type { SwitchSettingProps } from '@/types/components'
 
-const SwitchSetting = ({ label, help, isOn, onChange }: SwitchSettingProps) => {
+const SwitchSetting = ({
+  label,
+  help,
+  isOn,
+  isDisabled,
+  onChange,
+}: SwitchSettingProps) => {
   const helpId = useId()
 
   return (
-    <FormControl>
+    <FormControl disabled={isDisabled}>
       <FormControlLabel
         control={
           <Switch

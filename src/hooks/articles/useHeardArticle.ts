@@ -5,7 +5,7 @@ import type { Article } from '@/types/articles'
 export const useHeardArticle = (
   changeArticle: (id: number, change: Partial<Article>) => void
 ) => {
-  const heard = useHeard()
+  const { heard } = useHeard()
   /** What was heard before the list was loaded is already in it. */
   const known = useRef(heard)
 

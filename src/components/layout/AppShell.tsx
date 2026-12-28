@@ -23,7 +23,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
     hasPullToRefresh,
     timeStyle,
     playbackSpeed,
-    marksReadWhenHeard,
+    keepsUnreadUntilHeard,
   } = user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
 
   return (
@@ -34,7 +34,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
       >
         <PlayerProvider
           initialSpeed={playbackSpeed}
-          marksReadWhenHeard={marksReadWhenHeard}
+          keepsUnreadUntilHeard={keepsUnreadUntilHeard}
         >
           <Box
             sx={{

@@ -7,6 +7,7 @@ import SwipeSetting from '@/components/settings/SwipeSetting'
 import SwitchSetting from '@/components/settings/SwitchSetting'
 import TimeStyleSetting from '@/components/settings/TimeStyleSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
+import { useIsAndroid } from '@/hooks/settings/useIsAndroid'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
 import type { ReadingSettingsProps } from '@/types/components'
@@ -14,6 +15,7 @@ import type { ReadingSettingsProps } from '@/types/components'
 const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
+  const isAndroid = useIsAndroid()
 
   return (
     <Stack sx={{ gap: 2 }}>
@@ -54,10 +56,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         onChange={marksReadOnScroll => changeSettings({ marksReadOnScroll })}
       />
       <SwitchSetting
-        label={t('readWhenHeard')}
-        help={t('readWhenHeardHelp')}
-        isOn={settings.marksReadWhenHeard}
-        onChange={marksReadWhenHeard => changeSettings({ marksReadWhenHeard })}
+        label={t('unreadUntilHeard')}
+        help={t('unreadUntilHeardHelp')}
+        isOn={settings.keepsUnreadUntilHeard}
+        onChange={keepsUnreadUntilHeard =>
+          changeSettings({ keepsUnreadUntilHeard })
+        }
       />
       <SwitchSetting
         label={t('smoothScroll')}
@@ -69,6 +73,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         label={t('pullToRefresh')}
         help={t('pullToRefreshHelp')}
         isOn={settings.hasPullToRefresh}
+        isDisabled={!isAndroid}
         onChange={hasPullToRefresh => changeSettings({ hasPullToRefresh })}
       />
       <SwitchSetting
