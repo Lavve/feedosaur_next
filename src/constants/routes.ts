@@ -50,6 +50,7 @@ export const API_ROUTES = {
   installUpdate: '/api/settings/updates/install',
   articles: '/api/articles',
   article: (id: number) => `/api/articles/${id}`,
+  audioPosition: (articleId: number) => `/api/articles/${articleId}/position`,
   articleContents: '/api/articles/content',
   listedArticles: '/api/articles/listed',
   newArticles: '/api/articles/new',

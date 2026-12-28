@@ -3,11 +3,12 @@ import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { usePlayer } from '@/providers/PlayerProvider'
 import type { PlayButtonProps } from '@/types/components'
+import { isSameTrack } from '@/utils/audioPosition'
 
 const PlayButton = ({ track }: PlayButtonProps) => {
   const t = useTranslations('player')
   const player = usePlayer()
-  const isChosen = player.track?.url === track.url
+  const isChosen = isSameTrack(player.track, track)
   const isPlaying = isChosen && player.isPlaying
 
   const handleClick = () => {

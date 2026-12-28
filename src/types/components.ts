@@ -457,11 +457,14 @@ export type AttachmentProps = {
 
 export type AttachmentListProps = {
   attachments: Attachment[]
+  audioPositions: ArticleContent['audioPositions']
   article: Article
 }
 
 export type AudioAttachmentProps = AttachmentProps & {
   article: Article
+  /** Seconds into the sound. */
+  position: number
   isOnlyOne: boolean
 }
 

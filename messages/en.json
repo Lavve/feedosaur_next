@@ -706,6 +706,7 @@
     "close": "Close the player",
     "position": "Position",
     "time": "{current} / {total}",
+    "goesOnFrom": "Continues from {time}",
     "failed": "{title} could not be played"
   },
   "plugins": {

@@ -9,7 +9,11 @@ import type { AttachmentListProps } from '@/types/components'
 
 const GRID = { display: 'grid', gap: 1.5 }
 
-const AttachmentList = ({ attachments, article }: AttachmentListProps) => {
+const AttachmentList = ({
+  attachments,
+  audioPositions,
+  article,
+}: AttachmentListProps) => {
   const t = useTranslations('articles')
   const pick = (wanted: AttachmentKind) =>
     attachments.filter(({ kind }) => kind === wanted)
@@ -42,6 +46,7 @@ const AttachmentList = ({ attachments, article }: AttachmentListProps) => {
           key={sound.url}
           attachment={sound}
           article={article}
+          position={audioPositions[sound.url] ?? 0}
           isOnlyOne={audio.length === 1}
         />
       ))}

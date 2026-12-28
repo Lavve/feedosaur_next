@@ -84,6 +84,21 @@ export const fetchFetchStatus = async (): Promise<FetchStatus> =>
 export const sendArticleChange = (id: number, change: ArticleChange) =>
   sendJson('PATCH', API_ROUTES.article(id), change)
 
+export const fetchAudioPosition = async (
+  articleId: number,
+  url: string
+): Promise<number> => {
+  const search = new URLSearchParams({ url })
+  const address = `${API_ROUTES.audioPosition(articleId)}?${search}`
+  return (await (await request(address)).json()).seconds
+}
+
+export const sendAudioPosition = (
+  articleId: number,
+  url: string,
+  seconds: number
+) => sendJson('PATCH', API_ROUTES.audioPosition(articleId), { url, seconds })
+
 export const sendArticlesRead = (ids: number[]) =>
   sendJson('POST', API_ROUTES.readArticles, { ids })
 

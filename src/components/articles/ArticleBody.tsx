@@ -26,7 +26,12 @@ const ArticleBody = ({
   const tCommon = useTranslations('common')
   const tFilters = useTranslations('filters')
   const { url, imageUrl, isRead, isSaved } = article
-  const { html, attachments = [], youTubeId } = content ?? {}
+  const {
+    html,
+    attachments = [],
+    audioPositions = {},
+    youTubeId,
+  } = content ?? {}
   const needsImage = content && !youTubeId && !HAS_MEDIA.test(html ?? '')
   const isEmpty = content && !html && !youTubeId && attachments.length === 0
 
@@ -44,7 +49,11 @@ const ArticleBody = ({
         />
       )}
       {attachments.length > 0 && (
-        <AttachmentList attachments={attachments} article={article} />
+        <AttachmentList
+          attachments={attachments}
+          audioPositions={audioPositions}
+          article={article}
+        />
       )}
       <Stack
         direction='row'

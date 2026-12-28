@@ -1,20 +1,74 @@
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { SAVE_EVERY_SECONDS } from '@/constants/player'
+import { useAudioPositions } from '@/hooks/player/useAudioPositions'
 import { useNotify } from '@/hooks/useNotify'
 import type { Track } from '@/types/player'
+import { getPlaceToKeep } from '@/utils/audioPosition'
 
 export const usePlayerState = () => {
   const t = useTranslations('player')
   const { showError } = useNotify()
+  const { getPosition, getLatest, save, fetchMoved } = useAudioPositions()
   const audioRef = useRef<HTMLAudioElement>(null)
+  const trackRef = useRef<Track | null>(null)
+  /** Where to start when the file has been read. Null once that is done. */
+  const startAt = useRef<number | null>(0)
+  /** Counts what the user does, so that a late answer changes nothing. */
+  const moves = useRef(0)
   const [track, setTrack] = useState<Track | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isWaiting, setIsWaiting] = useState(false)
 
-  const play = useCallback(() => {
+  const keepPlace = useCallback(() => {
+    const audio = audioRef.current
+    if (
+      audio &&
+      trackRef.current &&
+      startAt.current === null &&
+      Number.isFinite(audio.duration)
+    ) {
+      save(trackRef.current, getPlaceToKeep(audio.currentTime, audio.duration))
+    }
+  }, [save])
+
+  const moveTo = useCallback((seconds: number) => {
+    const audio = audioRef.current
+    if (!audio || startAt.current !== null) {
+      startAt.current = Math.max(seconds, 0)
+      return
+    }
+    const end = Number.isFinite(audio.duration) ? audio.duration : seconds
+    audio.currentTime = Math.min(Math.max(seconds, 0), end)
+  }, [])
+
+  const seekTo = useCallback(
+    (seconds: number) => {
+      moves.current++
+      moveTo(seconds)
+    },
+    [moveTo]
+  )
+
+  const seekBy = useCallback(
+    (seconds: number) =>
+      seekTo((startAt.current ?? audioRef.current?.currentTime ?? 0) + seconds),
+    [seekTo]
+  )
+
+  const play = useCallback(async () => {
+    const current = trackRef.current
     // It fails when the user stops before the file is read, and onError tells the rest
     audioRef.current?.play().catch(() => undefined)
-  }, [])
+    if (!current) {
+      return
+    }
+    const move = ++moves.current
+    const moved = await fetchMoved(current)
+    if (moved !== null && moves.current === move) {
+      moveTo(moved)
+    }
+  }, [fetchMoved, moveTo])
 
   const pause = useCallback(() => audioRef.current?.pause(), [])
 
@@ -24,34 +78,27 @@ export const usePlayerState = () => {
       if (!audio) {
         return
       }
+      keepPlace()
+      trackRef.current = next
+      startAt.current = getLatest(next)
       // Safari only allows sound that starts at once when the user presses
       audio.src = next.url
       setTrack(next)
       play()
     },
-    [play]
-  )
-
-  const seekTo = useCallback((seconds: number) => {
-    const audio = audioRef.current
-    if (audio) {
-      const end = Number.isFinite(audio.duration) ? audio.duration : seconds
-      audio.currentTime = Math.min(Math.max(seconds, 0), end)
-    }
-  }, [])
-
-  const seekBy = useCallback(
-    (seconds: number) => seekTo((audioRef.current?.currentTime ?? 0) + seconds),
-    [seekTo]
+    [keepPlace, getLatest, play]
   )
 
   const close = useCallback(() => {
     const audio = audioRef.current
+    keepPlace()
+    moves.current++
+    trackRef.current = null
     audio?.pause()
     audio?.removeAttribute('src')
     audio?.load()
     setTrack(null)
-  }, [])
+  }, [keepPlace])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -76,12 +123,41 @@ export const usePlayerState = () => {
     }
   }, [])
 
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        keepPlace()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () =>
+      document.removeEventListener('visibilitychange', handleVisibility)
+  }, [keepPlace])
+
   const audioProps = {
     ref: audioRef,
+    onLoadedMetadata: () => {
+      const audio = audioRef.current
+      if (audio && startAt.current) {
+        audio.currentTime = startAt.current
+      }
+      startAt.current = null
+    },
+    onTimeUpdate: () => {
+      const current = trackRef.current
+      const seconds = audioRef.current?.currentTime ?? 0
+      if (
+        current &&
+        Math.abs(seconds - getLatest(current)) >= SAVE_EVERY_SECONDS
+      ) {
+        keepPlace()
+      }
+    },
     onPlay: () => setIsPlaying(true),
     onPause: () => {
       setIsPlaying(false)
       setIsWaiting(false)
+      keepPlace()
     },
     onWaiting: () => setIsWaiting(true),
     onPlaying: () => setIsWaiting(false),
@@ -100,6 +176,7 @@ export const usePlayerState = () => {
       track,
       isPlaying,
       isWaiting,
+      getPosition,
       start,
       play,
       pause,
@@ -107,7 +184,18 @@ export const usePlayerState = () => {
       seekBy,
       close,
     }),
-    [track, isPlaying, isWaiting, start, play, pause, seekTo, seekBy, close]
+    [
+      track,
+      isPlaying,
+      isWaiting,
+      getPosition,
+      start,
+      play,
+      pause,
+      seekTo,
+      seekBy,
+      close,
+    ]
   )
 
   return { player, audioProps }

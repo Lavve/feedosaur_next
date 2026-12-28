@@ -44,6 +44,8 @@ export type ArticlePosition = Pick<Article, 'id' | 'sortAt'>
 export type ArticleContent = {
   html: string | null
   attachments: Attachment[]
+  /** Seconds into each sound that has been started, by its address. */
+  audioPositions: Record<string, number>
   youTubeId: string | null
 }
 

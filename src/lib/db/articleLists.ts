@@ -248,6 +248,7 @@ const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
           imageUrl: toText(row.image_url),
         })
       : [],
+    audioPositions: JSON.parse(String(row.audio_positions)),
     youTubeId: html?.includes('<iframe') ? null : getYouTubeId(url),
   }
 }
@@ -264,7 +265,9 @@ export const getArticleContents = (
            WHERE s.feed_id = a.feed_id AND s.user_id = :userId
              AND s.full_text = 1
          ) THEN COALESCE(a.full_html, a.content_html)
-         ELSE a.content_html END AS html
+         ELSE a.content_html END AS html,
+         (SELECT json_group_object(p.url, p.seconds) FROM audio_positions p
+          WHERE p.user_id = :userId AND p.article_id = a.id) AS audio_positions
        FROM articles a
        JOIN feeds f ON f.id = a.feed_id
        ${JOIN_STATE}

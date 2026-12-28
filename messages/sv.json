@@ -706,6 +706,7 @@
     "close": "Stäng spelaren",
     "position": "Plats i ljudet",
     "time": "{current} / {total}",
+    "goesOnFrom": "Fortsätter från {time}",
     "failed": "Det gick inte att spela {title}"
   },
   "plugins": {
