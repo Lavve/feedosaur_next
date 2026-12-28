@@ -582,6 +582,7 @@
     "check": "Check for updates",
     "checked": "Checked <time></time>",
     "neverChecked": "Not checked yet",
+    "interval": "Looks for new versions every {hours, plural, one {hour} other {# hours}}.",
     "checkFailed": "GitHub did not answer. Try again in a while.",
     "upToDate": "Latest version",
     "nothingNew": "No update available. {version} is the latest version.",

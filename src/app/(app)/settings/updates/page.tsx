@@ -6,7 +6,11 @@ import UpdateSettings from '@/components/settings/UpdateSettings'
 import VersionCard from '@/components/settings/VersionCard'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { UPDATE_GUIDE_URL } from '@/constants/app'
-import { SET_UP_UPDATES_COMMAND } from '@/constants/updates'
+import { HOUR_MS } from '@/constants/time'
+import {
+  SET_UP_UPDATES_COMMAND,
+  UPDATE_CHECK_INTERVAL_MS,
+} from '@/constants/updates'
 import { APP_VERSION } from '@/constants/version'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
@@ -57,6 +61,9 @@ const UpdatesPage = async () => {
             : null
         }
       />
+      <Typography variant='body2' color='secondary'>
+        {t('interval', { hours: UPDATE_CHECK_INTERVAL_MS / HOUR_MS })}
+      </Typography>
       {support === 'ready' && <UpdateSettings settings={getUpdateSettings()} />}
       {support !== 'none' && !hasButton && (
         <>

@@ -582,6 +582,7 @@
     "check": "Sök efter uppdateringar",
     "checked": "Kontrollerades <time></time>",
     "neverChecked": "Inte kontrollerat ännu",
+    "interval": "Nya versioner söks automatiskt var {hours, number}:e timme.",
     "checkFailed": "GitHub svarade inte. Försök igen om en stund.",
     "upToDate": "Senaste versionen",
     "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
