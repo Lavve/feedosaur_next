@@ -666,13 +666,13 @@
     "sources": {
       "article": "Alla flöden",
       "filter": "{count, plural, =0 {Filter} other {# filter}}",
-      "feed": "Trasiga flöden",
-      "update": "Nya versioner",
-      "signin": "Ditt konto",
-      "plugin": "Tillägg",
-      "member": "Användare",
-      "cleanup": "Städning",
-      "problem": "Servern"
+      "feed": "En gång per avbrott",
+      "update": "En gång per version",
+      "signin": "Vid varje inloggning",
+      "plugin": "En gång per version",
+      "member": "När en inbjuden har valt lösenord",
+      "cleanup": "En gång per dygn",
+      "problem": "Städning, disk och tillägg"
     },
     "problems": {
       "noTarget": "Ingen tjänst är vald, så inget skickas",

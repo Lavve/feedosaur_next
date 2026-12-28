@@ -666,13 +666,13 @@
     "sources": {
       "article": "All feeds",
       "filter": "{count, plural, =0 {Filters} one {# filter} other {# filters}}",
-      "feed": "Broken feeds",
-      "update": "New versions",
-      "signin": "Your account",
-      "plugin": "Plugins",
-      "member": "Users",
-      "cleanup": "Clean-up",
-      "problem": "The server"
+      "feed": "Once per outage",
+      "update": "Once for each version",
+      "signin": "At every sign-in",
+      "plugin": "Once for each version",
+      "member": "When someone invited has chosen a password",
+      "cleanup": "Once a day",
+      "problem": "Clean-up, disk and plugins"
     },
     "problems": {
       "noTarget": "No service is chosen, so nothing is sent",

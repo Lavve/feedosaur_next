@@ -35,6 +35,7 @@
 ## Later
 
 - [ ] Page title not working for all pages
+- [ ] Look into how an API service can be implemented in Feedosaur
 - [ ] Navigation, make it more like an app
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [x] Notifications about feeds that fail, and about new versions for administrators
