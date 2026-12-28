@@ -107,6 +107,11 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
             borderStyle: 'solid',
             borderColor: 'transparent',
             borderWidth: { xs: '0 1px', md: '1px 0' },
+            transition: theme =>
+              theme.transitions.create(['background-color', 'color']),
+            '@media (hover: hover)': {
+              '&:hover:not(.Mui-selected)': { backgroundColor: 'action.hover' },
+            },
             '&.Mui-selected': {
               // borderColor: 'primary.main',
               backgroundColor: SELECTED_BACKGROUND,
