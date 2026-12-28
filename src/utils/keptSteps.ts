@@ -1,13 +1,18 @@
-import { MAX_KEPT_STEPS } from '@/constants/navigation'
+import { MAX_KEPT_STEPS, ROWS } from '@/constants/navigation'
 import type { ArticleQuery, KeptList } from '@/types/articles'
 import type { KeptStep, Place } from '@/types/navigation'
 import { isSameQuery } from '@/utils/articleQuery'
 import { countPassedRows } from '@/utils/articleRows'
+import { markRows, showOneOf } from '@/utils/markRows'
 
 const steps = new Map<string, KeptStep>()
 
 /** The step the user goes back to, until its page is up to date again. */
-let returning: { step: string; isPlaced: boolean } | null = null
+let returning: {
+  step: string
+  isPlaced: boolean
+  markedRows: Element[]
+} | null = null
 
 /** A step keeps its key when another page takes its place. */
 export const getStep = () => {
@@ -28,10 +33,13 @@ export const isReturning = () =>
   returning !== null && returning.step === getStep()
 
 export const startReturn = () => {
-  returning = { step: getStep(), isPlaced: false }
+  returning = { step: getStep(), isPlaced: false, markedRows: [] }
 }
 
 export const endReturn = () => {
+  if (isReturning()) {
+    keep(getStep(), { opened: undefined })
+  }
   returning = null
 }
 
@@ -80,6 +88,29 @@ export const restorePlace = (page: HTMLElement) => {
   } else {
     page.scrollTop = top
     returning.isPlaced = Math.abs(page.scrollTop - top) <= 1
+  }
+}
+
+/** An article keeps its place in another way, and a menu is not a list. */
+export const keepOpened = (link: Element) => {
+  const isInRow = link.closest(ROWS) && !link.closest('nav, [data-article-id]')
+  keep(getStep(), {
+    opened: (isInRow && link.getAttribute('href')) || undefined,
+  })
+}
+
+/** Rows can be replaced when the page is refreshed, and are then marked again. */
+export const markOpened = (page: HTMLElement) => {
+  if (!returning || !isReturning()) {
+    return
+  }
+  const { step, markedRows } = returning
+  const opened = steps.get(step)?.opened
+  if (opened && !markedRows.some(row => row.isConnected)) {
+    returning.markedRows = markRows(page, opened)
+    if (markedRows.length === 0) {
+      showOneOf(returning.markedRows, page)
+    }
   }
 }
 

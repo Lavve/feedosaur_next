@@ -41,6 +41,8 @@ export const useAppNavigation = () => {
     return {
       goBack,
       goAside,
+      isOpen: (page: string) =>
+        window.location.pathname + window.location.search === page,
       isAppLike: () => window.matchMedia(APP_LIKE_MEDIA).matches,
     }
   }, [router])

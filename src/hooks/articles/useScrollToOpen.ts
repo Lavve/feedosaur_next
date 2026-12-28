@@ -1,11 +1,9 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { ArticleJump } from '@/types/articles'
+import { prefersReducedMotion } from '@/utils/prefersReducedMotion'
 
 const findRow = (list: HTMLElement | null, id: number) =>
   list?.querySelector<HTMLElement>(`[data-article-id="${id}"]`)
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * The article that was open closes at the same time, which moves everything

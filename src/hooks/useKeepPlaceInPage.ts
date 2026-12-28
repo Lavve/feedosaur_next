@@ -4,7 +4,9 @@ import {
   endReturn,
   forgetSteps,
   isReturning,
+  keepOpened,
   keepPlace,
+  markOpened,
   restorePlace,
   stopPlacing,
 } from '@/utils/keptSteps'
@@ -25,12 +27,20 @@ export const useKeepPlaceInPage = (isRefreshing: boolean) => {
       return
     }
     const handleScroll = () => keepPlace(page)
+    const handleClick = ({ target }: MouseEvent) => {
+      const link = target instanceof Element && target.closest('a[href]')
+      if (link) {
+        keepOpened(link)
+      }
+    }
     page.addEventListener('scroll', handleScroll, { passive: true })
+    page.addEventListener('click', handleClick)
     for (const name of USER_SCROLLS) {
       page.addEventListener(name, stopPlacing, { passive: true })
     }
     return () => {
       page.removeEventListener('scroll', handleScroll)
+      page.removeEventListener('click', handleClick)
       for (const name of USER_SCROLLS) {
         page.removeEventListener(name, stopPlacing)
       }
@@ -43,6 +53,7 @@ export const useKeepPlaceInPage = (isRefreshing: boolean) => {
     const page = getPage()
     if (page) {
       isReturning() ? restorePlace(page) : keepPlace(page)
+      markOpened(page)
     }
   }, [pathname, searchParams])
 
@@ -50,6 +61,7 @@ export const useKeepPlaceInPage = (isRefreshing: boolean) => {
     const page = getPage()
     if (page && wasRefreshing.current && !isRefreshing) {
       restorePlace(page)
+      markOpened(page)
       endReturn()
     }
     wasRefreshing.current = isRefreshing

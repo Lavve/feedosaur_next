@@ -16,4 +16,6 @@ export type Place = {
 export type KeptStep = {
   place?: Place
   list?: KeptList
+  /** The link that the user followed from a row in the page. */
+  opened?: string
 }

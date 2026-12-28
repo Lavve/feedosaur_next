@@ -14,7 +14,7 @@ const FeedGroup = ({ group, title, now }: FeedGroupProps) => {
   return (
     <section>
       {title && (
-        <Box sx={{ display: 'flex', alignItems: 'center', pr: 0.5 }}>
+        <Box data-row sx={{ display: 'flex', alignItems: 'center', pr: 0.5 }}>
           <Typography
             component='h2'
             variant='subtitle1'

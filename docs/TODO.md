@@ -38,7 +38,7 @@
 - [ ] Navigation, make it more like an app
   - [x] Back leaves a page instead of adding a step
   - [x] Remember the place in a list when going back
-  - [ ] Go to the top with the menu choice that is already open
+  - [x] Go to the top with the menu choice that is already open
   - [ ] Movement between pages
 - [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [x] Page titles with the page and its section, such as Feeds · Library
