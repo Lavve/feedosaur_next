@@ -2,7 +2,9 @@ import {
   AUTO_INTERVAL_WINDOW_MS,
   FETCH_NOW_MIN_AGE_MS,
 } from '@/constants/feeds'
+import { NOTIFY_AFTER_ERRORS } from '@/constants/notifications'
 import { getDb } from '@/lib/db/client'
+import { queueFailure } from '@/lib/db/notificationQueue'
 import type { FeedError } from '@/lib/feeds/errors'
 import { getErrorInterval, getNextInterval } from '@/lib/feeds/schedule'
 import type { FeedToFetch } from '@/types/feeds'
@@ -143,4 +145,7 @@ export const saveFeedError = (
       now,
       feedId
     )
+  if (errorCount === NOTIFY_AFTER_ERRORS) {
+    queueFailure(feedId)
+  }
 }

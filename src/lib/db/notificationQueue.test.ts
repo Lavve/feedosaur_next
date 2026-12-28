@@ -1,0 +1,284 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import {
+  DELIVERY_RETRY_MS,
+  NOTIFY_AFTER_ERRORS,
+} from '@/constants/notifications'
+import { DAY_MS } from '@/constants/time'
+import { getDb, transaction } from '@/lib/db/client'
+import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
+import { createFilter } from '@/lib/db/filters'
+import { getDueDeliveries, saveNotSent } from '@/lib/db/notificationDeliveries'
+import {
+  hasDueFailures,
+  notifyAboutFailures,
+  notifyAboutMatches,
+} from '@/lib/db/notificationQueue'
+import {
+  addTarget,
+  deleteTarget,
+  getTargets,
+} from '@/lib/db/notificationTargets'
+import {
+  addTemplate,
+  changeTemplate,
+  deleteTemplate,
+  getTemplates,
+  setTemplateEnabled,
+} from '@/lib/db/notificationTemplates'
+import { FeedError } from '@/lib/feeds/errors'
+import {
+  createTestFeed,
+  createTestUser,
+  saveTestArticles,
+} from '@/testing/createTestData'
+import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
+import type { FilterDraft } from '@/types/filters'
+import type { TemplateDraft, TemplatePreset } from '@/types/notifications'
+
+startWithEmptyDatabase()
+
+let userId = 0
+let feedId = 0
+
+const addTestTarget = (user = userId) =>
+  transaction(() =>
+    addTarget(
+      user,
+      { name: 'Phone', kind: 'webhook', url: 'https://example.com/hook' },
+      { appUrl: 'https://rss.example.com', locale: 'en' }
+    )
+  )
+
+const SHORT_TEMPLATE: TemplateDraft = {
+  event: 'filter',
+  name: 'Short',
+  title: 'Short: %title%',
+  body: '%url%',
+  targetIds: null,
+}
+
+const getTemplateId = (wanted: TemplatePreset) =>
+  getTemplates(userId).find(({ preset }) => preset === wanted)?.id ?? 0
+
+const addFilter = (changes: Partial<FilterDraft> = {}) =>
+  transaction(() =>
+    createFilter(userId, {
+      subscriptionId: null,
+      categoryId: null,
+      match: 'any',
+      conditions: [{ field: 'title', op: 'contains', value: 'egg' }],
+      action: 'none',
+      notifies: true,
+      name: '',
+      templateIds: [getTemplateId('filter')],
+      ...changes,
+    })
+  )
+
+const saveFirstArticles = (titles: string[]) => {
+  saveTestArticles(feedId, titles)
+  getDb()
+    .prepare('UPDATE feeds SET last_article_at = ? WHERE id = ?')
+    .run(Date.now(), feedId)
+}
+
+const getMessages = () => {
+  transaction(notifyAboutMatches)
+  return getDueDeliveries(10).map(({ message }) => message)
+}
+
+beforeEach(() => {
+  userId = createTestUser()
+  feedId = createTestFeed(userId).feedId
+  addTestTarget()
+})
+
+describe('a filter that notifies', () => {
+  it('sends one message for all new articles that match', () => {
+    saveFirstArticles(['Old egg'])
+    addFilter()
+    saveTestArticles(feedId, ['Egg 1', 'Egg 2', 'Meteorite'])
+    const [message, ...others] = getMessages()
+    expect(others).toEqual([])
+    expect(message.title).toBe('New in egg (2)')
+    expect(message.body).toContain('https://example.com/Egg%201')
+    expect(message.body).not.toMatch(/Old egg|Meteorite/)
+    expect(getMessages()).toHaveLength(1)
+  })
+
+  it('is silent about what a new feed brings', () => {
+    addFilter()
+    saveTestArticles(feedId, ['Egg'])
+    expect(getMessages()).toEqual([])
+  })
+
+  it('is silent about old articles that the feed lists again', () => {
+    saveFirstArticles(['News'])
+    addFilter()
+    saveTestArticles(feedId, [
+      { title: 'Egg', publishedAt: Date.now() - 30 * DAY_MS },
+    ])
+    expect(getMessages()).toEqual([])
+  })
+
+  it('is silent about an article that changes', () => {
+    saveFirstArticles(['News'])
+    addFilter()
+    saveTestArticles(feedId, [{ title: 'Egg', guid: 'News' }])
+    expect(getMessages()).toEqual([])
+  })
+
+  it('is silent about an article that another filter hides', () => {
+    saveFirstArticles(['News'])
+    addFilter()
+    addFilter({
+      action: 'hide',
+      notifies: false,
+      conditions: [{ field: 'title', op: 'contains', value: 'advert' }],
+    })
+    saveTestArticles(feedId, ['Egg advert', 'Egg'])
+    const [message] = getMessages()
+    expect(message.data).toMatchObject({ count: 1 })
+  })
+
+  it('is silent when the template is turned off or removed', () => {
+    saveFirstArticles(['News'])
+    addFilter()
+    setTemplateEnabled(getTemplateId('filter'), false)
+    saveTestArticles(feedId, ['Egg'])
+    expect(getMessages()).toEqual([])
+    setTemplateEnabled(getTemplateId('filter'), true)
+    expect(getMessages()).toEqual([])
+    deleteTemplate(userId, getTemplateId('filter'))
+    saveTestArticles(feedId, ['Egg 2'])
+    expect(getMessages()).toEqual([])
+  })
+
+  it('sends each of its templates to the targets of the template', () => {
+    addTestTarget()
+    const [first, second] = getTargets(userId).map(({ id }) => id)
+    transaction(() =>
+      addTemplate(userId, { ...SHORT_TEMPLATE, targetIds: [second] }, 'en')
+    )
+    const ownId = getTemplates(userId).at(-1)?.id ?? 0
+    saveFirstArticles(['News'])
+    addFilter({ templateIds: [getTemplateId('filter'), ownId] })
+    saveTestArticles(feedId, ['Egg'])
+    transaction(notifyAboutMatches)
+    const sent = getDueDeliveries(10).map(({ targetId, message }) => [
+      targetId,
+      message.title,
+    ])
+    expect(sent).toEqual([
+      [first, 'New in egg (1)'],
+      [second, 'New in egg (1)'],
+      [second, 'Short: Egg'],
+    ])
+  })
+
+  it('is silent when its template is changed to be about something else', () => {
+    saveFirstArticles(['News'])
+    addFilter()
+    const [template] = getTemplates(userId)
+    transaction(() =>
+      changeTemplate(template, { ...SHORT_TEMPLATE, event: 'signin' }, 'en')
+    )
+    saveTestArticles(feedId, ['Egg'])
+    expect(getMessages()).toEqual([])
+    expect(getTemplates(userId)[0]).toMatchObject({
+      event: 'signin',
+      preset: 'signin',
+      filterCount: 0,
+    })
+  })
+
+  it('does not send to the others when the only target is removed', () => {
+    addTestTarget()
+    const [, second] = getTargets(userId).map(({ id }) => id)
+    const template = getTemplates(userId)[0]
+    transaction(() =>
+      changeTemplate(template, { ...SHORT_TEMPLATE, targetIds: [second] }, 'en')
+    )
+    deleteTarget(userId, second)
+    saveFirstArticles(['News'])
+    addFilter()
+    saveTestArticles(feedId, ['Egg'])
+    expect(getMessages()).toEqual([])
+  })
+
+  it('only tells the one who made it', () => {
+    const other = createTestUser('Trixie')
+    createTestFeed(other)
+    addTestTarget(other)
+    saveFirstArticles(['News'])
+    addFilter()
+    saveTestArticles(feedId, ['Egg'])
+    transaction(notifyAboutMatches)
+    expect(getDueDeliveries(10).map(({ targetId }) => targetId)).toEqual(
+      getTargets(userId).map(({ id }) => id)
+    )
+  })
+})
+
+it('gives up after the last attempt', () => {
+  saveFirstArticles(['News'])
+  addFilter()
+  saveTestArticles(feedId, ['Egg'])
+  transaction(notifyAboutMatches)
+  const db = getDb()
+  for (let attempt = 0; attempt <= DELIVERY_RETRY_MS.length; attempt++) {
+    const [delivery] = getDueDeliveries(1)
+    expect(delivery.attempts).toBe(attempt)
+    transaction(() =>
+      saveNotSent(delivery, { code: 'timeout', retryAfterMs: null })
+    )
+    expect(getDueDeliveries(1)).toEqual([])
+    db.exec('UPDATE notification_deliveries SET next_at = 0')
+  }
+  expect(getDueDeliveries(1)).toEqual([])
+  expect(getTargets(userId)[0].errorCode).toBe('timeout')
+})
+
+describe('feeds that stop working', () => {
+  const fail = (id: number, times: number) => {
+    for (let count = 1; count <= times; count++) {
+      saveFeedError(id, count, new FeedError('http_503', 'Closed'))
+    }
+  }
+  const getFailureMessages = () => {
+    getDb().exec('UPDATE notification_failures SET created_at = 0')
+    transaction(notifyAboutFailures)
+    return getDueDeliveries(10).map(({ message }) => message)
+  }
+
+  it('are in one message, once', () => {
+    const second = createTestFeed(userId, 'https://rex:egg@example.org/feed')
+    fail(feedId, NOTIFY_AFTER_ERRORS)
+    fail(second.feedId, NOTIFY_AFTER_ERRORS + 3)
+    expect(hasDueFailures()).toBe(false)
+    const messages = getFailureMessages()
+    expect(messages.map(({ title }) => title)).toEqual([
+      'Feeds that do not work (2)',
+    ])
+    expect(messages[0].body).toContain('(503)')
+    expect(messages[0].data.feeds).toContainEqual(
+      expect.objectContaining({ url: 'https://example.org/feed' })
+    )
+    saveFeedError(feedId, NOTIFY_AFTER_ERRORS + 1, new FeedError('dns', ''))
+    expect(getFailureMessages()).toHaveLength(1)
+  })
+
+  it('are left out when they work again, are paused or are not wanted', () => {
+    fail(feedId, NOTIFY_AFTER_ERRORS)
+    saveFeedSuccess(feedId, null)
+    expect(getFailureMessages()).toEqual([])
+    const db = getDb()
+    db.exec('UPDATE subscriptions SET paused_at = 1')
+    fail(feedId, NOTIFY_AFTER_ERRORS)
+    expect(getFailureMessages()).toEqual([])
+    db.exec('UPDATE subscriptions SET paused_at = NULL')
+    setTemplateEnabled(getTemplateId('feed'), false)
+    fail(feedId, NOTIFY_AFTER_ERRORS)
+    expect(getFailureMessages()).toEqual([])
+  })
+})
