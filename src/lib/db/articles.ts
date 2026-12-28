@@ -1,7 +1,7 @@
 import { FORGET_REMOVED_AFTER_MS } from '@/constants/cleanup'
 import { getDb } from '@/lib/db/client'
 import { filterArticles } from '@/lib/db/filterMatches'
-import { queueMatches } from '@/lib/db/notificationQueue'
+import { queueArticles, queueMatches } from '@/lib/db/notificationQueue'
 import type { ArticleDraft } from '@/types/feeds'
 import { getServerDay } from '@/utils/getServerDay'
 
@@ -110,6 +110,7 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
   const matches = filterArticles(feedId, [...newIds, ...changedIds])
   if (newIds.size > 0 && !isFirstFetch(feedId)) {
     countNewArticles(newIds.size, now)
+    queueArticles(newIds)
     queueMatches(matches.filter(({ articleId }) => newIds.has(articleId)))
   }
   db.prepare(

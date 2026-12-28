@@ -12,6 +12,7 @@ import {
 import { ROUTES } from '@/constants/routes'
 import { getSendErrorText } from '@/i18n/sendErrorText'
 import { getCurrentUser } from '@/lib/auth/session'
+import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import {
   addTarget,
@@ -43,7 +44,7 @@ import type {
 import { getEvents } from '@/utils/notificationEvents'
 import { parseTargetDraft } from '@/utils/targetDraft'
 import { findUnknownVariable } from '@/utils/template'
-import { parseTemplateDraft } from '@/utils/templateDraft'
+import { hasSource, parseTemplateDraft } from '@/utils/templateDraft'
 import { resolveUrl } from '@/utils/urls'
 
 const getSignedOutText = async () =>
@@ -225,7 +226,19 @@ export const submitTemplate = async (
   if (chosen?.length === 0) {
     return { error: t('noTarget') }
   }
-  const checked = { ...draft, targetIds: chosen }
+  const checked = {
+    ...draft,
+    targetIds: chosen,
+    subscriptionIds: getCategoryFeeds(user.id)
+      .map(feed => feed.id)
+      .filter(feedId => draft.subscriptionIds.includes(feedId)),
+    categoryIds: getCategories(user.id)
+      .map(category => category.id)
+      .filter(categoryId => draft.categoryIds.includes(categoryId)),
+  }
+  if (!hasSource(checked)) {
+    return { error: t(draft.source === 'feeds' ? 'noFeed' : 'noCategory') }
+  }
   const locale = await getLocale()
   if (template) {
     transaction(() => changeTemplate(template, checked, locale))

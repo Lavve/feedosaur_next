@@ -17,6 +17,7 @@ const FeedPicker = ({
   feeds,
   getOtherCategory,
   chosen,
+  help,
   onChange,
 }: FeedPickerProps) => {
   const t = useTranslations('categories')
@@ -42,6 +43,7 @@ const FeedPicker = ({
           {...params}
           label={t('feeds')}
           placeholder={t('findFeeds')}
+          helperText={help}
         />
       )}
       renderValue={(value, getItemProps) =>
@@ -62,7 +64,7 @@ const FeedPicker = ({
         })
       }
       renderOption={({ key, ...optionProps }, feed, { selected }) => {
-        const other = getOtherCategory(feed)
+        const other = getOtherCategory?.(feed)
         return (
           <li key={key} {...optionProps}>
             <Checkbox

@@ -5,6 +5,7 @@ import {
   MESSAGE_TITLE_MAX_LENGTH,
 } from '@/constants/notifications'
 import { APP_VERSION } from '@/constants/version'
+import { describeArticles } from '@/lib/notifications/describeArticles'
 import { describeCleanup } from '@/lib/notifications/describeCleanup'
 import { describeFeeds } from '@/lib/notifications/describeFeeds'
 import { describeFilter } from '@/lib/notifications/describeFilter'
@@ -27,6 +28,8 @@ import { truncate } from '@/utils/text'
 
 const describe = (details: EventDetails, receiver: Receiver): Description => {
   switch (details.event) {
+    case 'article':
+      return describeArticles(details, receiver)
     case 'filter':
       return describeFilter(details, receiver)
     case 'feed':

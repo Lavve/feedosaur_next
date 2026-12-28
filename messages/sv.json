@@ -481,7 +481,8 @@
       "server": "Server"
     },
     "events": {
-      "filter": "Nya artiklar från filter",
+      "article": "Nya artiklar",
+      "filter": "Nya artiklar som matchar ett filter",
       "feed": "Flöden som slutar fungera",
       "update": "Ny version av {appName}",
       "signin": "Ny inloggning",
@@ -491,7 +492,8 @@
       "problem": "Problem på servern"
     },
     "eventHelp": {
-      "filter": "Du väljer mallen i de filter som ska avisera.",
+      "article": "Aktuellt antal olästa artiklar, högst en gång i timmen",
+      "filter": "Slå på Avisera mig i ett filter och välj mallen där.",
       "feed": "Efter flera misslyckade försök i rad, en gång per avbrott",
       "update": "En gång för varje version",
       "signin": "Varje gång någon loggar in på ditt konto med lösenordet",
@@ -509,6 +511,7 @@
       "articles": "Lista med titlar och länkar",
       "title": "Senaste artikelns titel",
       "feed": "Flödets namn",
+      "category": "Senaste artikelns kategori",
       "url": "Senaste artikelns länk",
       "unread": "Alla dina olästa",
       "date": "Dagens datum",
@@ -548,7 +551,9 @@
       "noChat": "Hittade ingen chatt. Skriv något till boten och försök igen.",
       "templateNotFound": "Mallen hittades inte",
       "noTarget": "Välj minst en tjänst",
-      "tooManyTemplates": "Du kan ha högst {max, number} mallar"
+      "tooManyTemplates": "Du kan ha högst {max, number} mallar",
+      "noFeed": "Välj minst ett flöde",
+      "noCategory": "Välj minst en kategori"
     },
     "sendErrors": {
       "unknown": "Aviseringen kunde inte skickas",
@@ -558,8 +563,13 @@
     },
     "sent": {
       "presets": {
-        "filter": {
+        "article": {
           "name": "Nya artiklar",
+          "title": "Nya artiklar (%count%)",
+          "body": "%articles%"
+        },
+        "filter": {
+          "name": "Artiklar som matchar ett filter",
           "title": "Nytt i %filter% (%count%)",
           "body": "%articles%"
         },
@@ -613,6 +623,7 @@
       "sample": {
         "filter": "Meteoriter",
         "feed": "Krita-tidningen",
+        "category": "Rymden",
         "articles": {
           "first": "Stor sten på väg hitåt",
           "second": "Experter: den missar nog"
@@ -635,7 +646,8 @@
       "test": {
         "title": "Test från %appname%",
         "body": "Det fungerar! Så här kan en avisering se ut:"
-      }
+      },
+      "noCategory": "Ingen kategori"
     },
     "works": "Fungerar",
     "notTried": "Inte provad ännu",
@@ -652,6 +664,7 @@
     "nothingToChoose": "Du har ingen tjänst att välja ännu",
     "templateOn": "På: {name}",
     "sources": {
+      "article": "Alla flöden",
       "filter": "{count, plural, =0 {Filter} other {# filter}}",
       "feed": "Trasiga flöden",
       "update": "Nya versioner",
@@ -664,12 +677,25 @@
     "problems": {
       "noTarget": "Ingen tjänst är vald, så inget skickas",
       "targetsOff": "Den valda tjänsten är avstängd, så inget skickas",
-      "noFilter": "Inget filter använder mallen ännu"
+      "noFilter": "Inget filter använder mallen ännu",
+      "noFeed": "Inget flöde är valt, så inget skickas",
+      "noCategory": "Ingen kategori är vald, så inget skickas"
     },
     "deleteTemplate": "Ta bort mall",
     "deleteTemplateTitle": "Ta bort denna mall?",
     "deleteTemplateText": "{count, plural, =0 {Den går inte att få tillbaka.} one {# filter använder den. Filtret finns kvar, men slutar avisera om det inte har en annan mall.} other {# filter använder den. Filtren finns kvar, men slutar avisera om de inte har en annan mall.}}",
-    "leavesFilters": "{count, number} filter använder mallen och slutar avisera med den när du sparar."
+    "leavesFilters": "{count, number} filter använder mallen och slutar avisera med den när du sparar.",
+    "from": "Från",
+    "articleSources": {
+      "all": "Alla flöden",
+      "feeds": "Valda flöden",
+      "categories": "Valda kategorier"
+    },
+    "categories": "Kategorier",
+    "categoriesHelp": "Välj minst en. Flöden som du lägger till där senare följer med.",
+    "noCategories": "Du har ingen kategori ännu",
+    "chosenFeeds": "{count, number} flöden",
+    "chosenCategories": "{count, number} kategorier"
   },
   "plugins": {
     "title": "Tillägg",

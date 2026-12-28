@@ -110,9 +110,9 @@ In development, copy `.env.example` to `.env.local` and change it there. On a se
 
 ## Notifications
 
-You can get a notification when a new article matches a filter and when a feed stops working. You can also be told about new sign-ins to your account. Administrators can be told about new versions, updates of plugins, people who join, the clean-up and problems on the server. Add where they go under **Settings → Notifications**: ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
+You can get a notification about new articles, either all of them or those that match a filter, and when a feed stops working. You can also be told about new sign-ins to your account. Administrators can be told about new versions, updates of plugins, people who join, the clean-up and problems on the server. Add where they go under **Settings → Notifications**: ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
 
-A **template** decides when a notification is sent, to which services and with what text. Make as many as you like, and choose templates in each filter.
+A **template** decides when a notification is sent, to which services and with what text. One about new articles can be for all feeds, or for the feeds or categories you choose. Make as many as you like, and choose templates in each filter.
 
 - **On your own network**, such as Home Assistant: add the host to `ALLOWED_PRIVATE_HOSTS`.
 - **A webhook of your own** gets a `POST` with JSON:
@@ -129,6 +129,7 @@ A **template** decides when a notification is sent, to which services and with w
       "title": "Large rock heading this way",
       "url": "https://example.com/1",
       "feed": "The Cretaceous Times",
+      "category": "Space",
       "date": "2026-12-28T09:30:00.000Z"
     }
   ],
@@ -146,6 +147,7 @@ When feeds stop working, `event` is `feed` and there is a `feeds` list with `tit
 
 | `event` | Fields |
 | --- | --- |
+| `article` | `count` and `articles`, as for a filter |
 | `signin` | `device` |
 | `plugin` | `count` and `plugins`, a list with `name` and `version` |
 | `member` | `member` |
@@ -164,7 +166,7 @@ In **Home Assistant**, the fields are in `trigger.json`:
   ```
 
 - `trigger.json.unread` is the number of unread articles.
-- `trigger.json.articles` is the list of articles from a filter, each with `title`, `url`, `feed` and `date`.
+- `trigger.json.articles` is the list of new articles, each with `title`, `url`, `feed`, `category` (`null` if the feed has none) and `date`.
 
 ## Forgotten password
 

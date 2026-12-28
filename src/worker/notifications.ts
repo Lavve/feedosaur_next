@@ -6,8 +6,10 @@ import {
   saveSent,
 } from '@/lib/db/notificationDeliveries'
 import {
+  hasDueArticles,
   hasDueFailures,
   hasMatches,
+  notifyAboutArticles,
   notifyAboutFailures,
   notifyAboutMatches,
 } from '@/lib/db/notificationQueue'
@@ -17,6 +19,9 @@ import { sendMessage } from '@/lib/notifications/sendMessage'
 export const createNotifications = () => {
   if (hasMatches()) {
     transaction(notifyAboutMatches)
+  }
+  if (hasDueArticles()) {
+    transaction(notifyAboutArticles)
   }
   if (hasDueFailures()) {
     transaction(notifyAboutFailures)

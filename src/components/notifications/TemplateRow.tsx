@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  ArticleOutlined,
   AutoDeleteOutlined,
   ErrorOutlineOutlined,
   ExtensionOutlined,
@@ -20,6 +21,7 @@ import { useRowSwitch } from '@/hooks/notifications/useRowSwitch'
 import type { TemplateRowProps } from '@/types/components'
 
 const ICONS = {
+  article: ArticleOutlined,
   filter: FilterAltOutlined,
   feed: WarningAmber,
   signin: Login,
@@ -32,12 +34,24 @@ const ICONS = {
 
 const TemplateRow = ({ template }: TemplateRowProps) => {
   const t = useTranslations('notifications')
-  const { id, event, name, filterCount, targets, problem } = template
+  const { id, event, name, filterCount, source, places, targets, problem } =
+    template
   const { isOn, toggle } = useRowSwitch(template.isEnabled, isEnabled =>
     switchTemplate(id, isEnabled)
   )
   const Icon = ICONS[event]
   const shownProblem = isOn ? problem : null
+
+  const getSourceText = () => {
+    if (source === 'all') {
+      return t(`sources.${event}`, { count: filterCount })
+    }
+    return places.length === 1
+      ? places[0]
+      : t(source === 'feeds' ? 'chosenFeeds' : 'chosenCategories', {
+          count: places.length,
+        })
+  }
 
   return (
     <ListItem disablePadding sx={{ gap: 0.5 }}>
@@ -55,9 +69,7 @@ const TemplateRow = ({ template }: TemplateRowProps) => {
         <ListItemText
           primary={name}
           secondary={
-            shownProblem
-              ? t(`problems.${shownProblem}`)
-              : t(`sources.${event}`, { count: filterCount })
+            shownProblem ? t(`problems.${shownProblem}`) : getSourceText()
           }
           slotProps={{
             secondary: {

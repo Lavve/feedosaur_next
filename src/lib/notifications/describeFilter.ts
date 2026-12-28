@@ -1,42 +1,16 @@
-import {
-  MAX_ITEMS_IN_DATA,
-  MESSAGE_TITLE_MAX_LENGTH,
-} from '@/constants/notifications'
+import { describeArticles } from '@/lib/notifications/describeArticles'
 import { FORMATS } from '@/lib/notifications/formats'
-import { listItems } from '@/lib/notifications/listItems'
 import type { Describe, FilterDetails } from '@/types/notifications'
-import { truncate } from '@/utils/text'
 
-export const describeFilter: Describe<FilterDetails> = (
-  { filterName, articles },
-  { kind, locale }
-) => {
-  const { clean, link } = FORMATS[kind]
-  const [newest] = articles
-  const toLine = ({ title, url }: (typeof articles)[number]) => {
-    const text = clean(truncate(title, MESSAGE_TITLE_MAX_LENGTH))
-    return url ? link(text, url) : `• ${text}`
-  }
+export const describeFilter: Describe<FilterDetails> = (details, receiver) => {
+  const { filterName } = details
+  const { getValues, data, ...rest } = describeArticles(details, receiver)
   return {
-    itemCount: articles.length,
+    ...rest,
     getValues: shownCount => ({
-      filter: clean(filterName),
-      count: String(articles.length),
-      articles: listItems(articles, shownCount, locale, toLine),
-      title: clean(newest.title),
-      feed: clean(newest.feed),
-      url: newest.url ?? '',
+      filter: FORMATS[receiver.kind].clean(filterName),
+      ...getValues(shownCount),
     }),
-    link: articles.length === 1 ? newest.url : null,
-    data: {
-      filter: filterName,
-      count: articles.length,
-      articles: articles
-        .slice(0, MAX_ITEMS_IN_DATA)
-        .map(({ date, ...article }) => ({
-          ...article,
-          date: new Date(date).toISOString(),
-        })),
-    },
+    data: { filter: filterName, ...data },
   }
 }

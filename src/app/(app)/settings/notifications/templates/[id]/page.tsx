@@ -7,6 +7,7 @@ import TemplateForm from '@/components/notifications/TemplateForm'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getTemplate } from '@/lib/db/notificationTemplates'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
@@ -39,10 +40,18 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
           event,
           name: name ?? presetName,
           targetIds,
+          source: template.source,
+          subscriptionIds: template.subscriptionIds,
+          categoryIds: template.categoryIds,
           ...(text ?? presetText),
         }}
         filterCount={filterCount}
         events={getEvents(user.role)}
+        feeds={getCategoryFeeds(user.id)}
+        categories={getCategories(user.id).map(category => ({
+          id: category.id,
+          name: category.name,
+        }))}
         targets={getTargets(user.id).map(target => ({
           id: target.id,
           name: target.name,

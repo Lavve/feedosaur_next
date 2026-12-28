@@ -1,11 +1,13 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { MAX_TEMPLATES, TEMPLATE_PRESETS } from '@/constants/notifications'
 import type { Locale } from '@/i18n/locales'
+import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getPresetName, getPresetText } from '@/lib/notifications/texts'
 import type { UserRole } from '@/types/auth'
 import type {
+  ArticleSource,
   NotificationEvent,
   NotificationTarget,
   NotificationTemplate,
@@ -17,9 +19,15 @@ import type {
 } from '@/types/notifications'
 import { getEvents } from '@/utils/notificationEvents'
 import { isSameTemplate } from '@/utils/template'
+import { hasSource } from '@/utils/templateDraft'
 
 const SELECT_TEMPLATES = `SELECT t.id, t.event, t.preset, t.name, t.title, t.body,
-  t.enabled, t.all_targets,
+  t.enabled, t.all_targets, t.source,
+  (SELECT json_group_array(subscription_id) FROM notification_template_feeds tf
+   WHERE tf.template_id = t.id) AS subscription_ids,
+  (SELECT json_group_array(category_id)
+   FROM notification_template_categories tc
+   WHERE tc.template_id = t.id) AS category_ids,
   (SELECT json_group_array(target_id) FROM notification_template_targets tt
    WHERE tt.template_id = t.id) AS target_ids,
   (SELECT COUNT(*) FROM filter_templates ft
@@ -42,6 +50,9 @@ const toTemplate = (
   isEnabled: row.enabled === 1,
   targetIds: row.all_targets === 1 ? null : JSON.parse(String(row.target_ids)),
   filterCount: Number(row.filter_count),
+  source: row.source as ArticleSource,
+  subscriptionIds: JSON.parse(String(row.subscription_ids)),
+  categoryIds: JSON.parse(String(row.category_ids)),
 })
 
 export const getTemplates = (userId: number) =>
@@ -63,9 +74,10 @@ export const countActiveTemplates = (userId: number, role: UserRole) =>
   ).length
 
 const getProblem = (
-  { event, targetIds, filterCount }: NotificationTemplate,
+  template: NotificationTemplate,
   targets: NotificationTarget[]
 ): TemplateProblem | null => {
+  const { event, targetIds, filterCount, source } = template
   if (targetIds?.length === 0) {
     return 'noTarget'
   }
@@ -75,7 +87,28 @@ const getProblem = (
   ) {
     return 'targetsOff'
   }
+  if (event === 'article' && !hasSource(template)) {
+    return source === 'feeds' ? 'noFeed' : 'noCategory'
+  }
   return event === 'filter' && filterCount === 0 ? 'noFilter' : null
+}
+
+const getPlaces = (
+  userId: number,
+  { source, subscriptionIds, categoryIds }: NotificationTemplate
+) => {
+  switch (source) {
+    case 'all':
+      return []
+    case 'feeds':
+      return getCategoryFeeds(userId)
+        .filter(({ id }) => subscriptionIds.includes(id))
+        .map(({ title }) => title)
+    case 'categories':
+      return getCategories(userId)
+        .filter(({ id }) => categoryIds.includes(id))
+        .map(({ name }) => name)
+  }
 }
 
 export const getTemplateSummaries = (
@@ -95,6 +128,8 @@ export const getTemplateSummaries = (
         name: name ?? getPresetName(preset, locale),
         isEnabled,
         filterCount,
+        source: template.source,
+        places: getPlaces(userId, template),
         targets: targets
           .filter(
             target =>
@@ -134,7 +169,7 @@ export const addPresetTemplates = (userId: number) => {
 
 /** A text that is not changed is not saved, so it follows the language. */
 const toColumns = (
-  { name, title, body, targetIds }: TemplateDraft,
+  { name, title, body, targetIds, source }: TemplateDraft,
   preset: TemplatePreset,
   locale: Locale
 ) => {
@@ -147,20 +182,28 @@ const toColumns = (
     title: isPresetText ? null : title,
     body: isPresetText ? null : body,
     allTargets: targetIds === null ? 1 : 0,
+    source,
   }
 }
 
-const saveTargetIds = (id: number, targetIds: number[] | null) => {
+const saveChosen = (
+  id: number,
+  { targetIds, subscriptionIds, categoryIds }: TemplateDraft
+) => {
   const db = getDb()
-  db.prepare(
-    'DELETE FROM notification_template_targets WHERE template_id = ?'
-  ).run(id)
-  const insert = db.prepare(
-    `INSERT INTO notification_template_targets (template_id, target_id)
-     VALUES (?, ?)`
-  )
-  for (const targetId of targetIds ?? []) {
-    insert.run(id, targetId)
+  const chosen = [
+    ['notification_template_targets', 'target_id', targetIds ?? []],
+    ['notification_template_feeds', 'subscription_id', subscriptionIds],
+    ['notification_template_categories', 'category_id', categoryIds],
+  ] as const
+  for (const [table, column, chosenIds] of chosen) {
+    db.prepare(`DELETE FROM ${table} WHERE template_id = ?`).run(id)
+    const insert = db.prepare(
+      `INSERT INTO ${table} (template_id, ${column}) VALUES (?, ?)`
+    )
+    for (const chosenId of chosenIds) {
+      insert.run(id, chosenId)
+    }
   }
 }
 
@@ -177,11 +220,12 @@ export const addTemplate = (
   const { lastInsertRowid } = getDb()
     .prepare(
       `INSERT INTO notification_templates
-         (user_id, event, preset, name, title, body, all_targets)
-       VALUES (:userId, :event, :event, :name, :title, :body, :allTargets)`
+         (user_id, event, preset, name, title, body, all_targets, source)
+       VALUES (:userId, :event, :event, :name, :title, :body, :allTargets,
+         :source)`
     )
     .run({ userId, event, ...toColumns(draft, event, locale) })
-  saveTargetIds(Number(lastInsertRowid), draft.targetIds)
+  saveChosen(Number(lastInsertRowid), draft)
   return true
 }
 
@@ -198,13 +242,13 @@ export const changeTemplate = (
   const db = getDb()
   db.prepare(
     `UPDATE notification_templates SET event = :event, preset = :preset, name = :name, title = :title,
-         body = :body, all_targets = :allTargets
+         body = :body, all_targets = :allTargets, source = :source
        WHERE id = :id`
   ).run({ id, event: draft.event, preset, ...toColumns(draft, preset, locale) })
   if (draft.event !== 'filter') {
     db.prepare('DELETE FROM filter_templates WHERE template_id = ?').run(id)
   }
-  saveTargetIds(id, draft.targetIds)
+  saveChosen(id, draft)
 }
 
 export const setTemplateEnabled = (id: number, isEnabled: boolean) => {

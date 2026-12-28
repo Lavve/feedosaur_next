@@ -46,6 +46,7 @@ import type {
   Template,
   TemplateDraft,
   TemplateOption,
+  TemplateSource,
   TemplateSummary,
   TemplateValues,
   TemplateVariable,
@@ -759,6 +760,8 @@ export type TemplateFormProps = {
   filterCount: number
   events: NotificationEvent[]
   targets: CheckboxItem[]
+  feeds: CategoryFeed[]
+  categories: CheckboxItem[]
   startNames: Record<NotificationEvent, string>
   startTexts: Record<NotificationEvent, Template>
   sampleValues: Record<NotificationEvent, TemplateValues>
@@ -768,6 +771,12 @@ export type EventFieldProps = {
   events: NotificationEvent[]
   value: NotificationEvent
   onChange: (event: NotificationEvent) => void
+}
+
+export type SourceFieldsProps = TemplateSource & {
+  feeds: CategoryFeed[]
+  categories: CheckboxItem[]
+  onChange: (changes: Partial<TemplateSource>) => void
 }
 
 export type TemplateRowProps = {
@@ -873,8 +882,10 @@ export type IconPickerProps = {
 
 export type FeedPickerProps = {
   feeds: CategoryFeed[]
-  getOtherCategory: (feed: CategoryFeed) => string | undefined
+  /** The category that the feed would be moved from. */
+  getOtherCategory?: (feed: CategoryFeed) => string | undefined
   chosen: number[]
+  help?: string
   onChange: (chosen: number[]) => void
 }
 

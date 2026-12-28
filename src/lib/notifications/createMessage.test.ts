@@ -12,7 +12,13 @@ const createFacts = (
 ): FilterDetails => ({
   event: 'filter',
   filterName: 'Eggs',
-  articles: titles.map(title => ({ title, url, feed: 'Nest', date: 0 })),
+  articles: titles.map(title => ({
+    title,
+    url,
+    feed: 'Nest',
+    category: null,
+    date: 0,
+  })),
 })
 
 const CONTEXT = { unread: 3, appUrl: 'https://rss.example.com', time: 0 }

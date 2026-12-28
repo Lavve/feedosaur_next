@@ -18,6 +18,7 @@ import {
   findUnknownVariable,
   isSameTemplate,
 } from '@/utils/template'
+import { hasSource } from '@/utils/templateDraft'
 
 const MAX_LENGTHS: Record<keyof Template, number> = {
   title: TEMPLATE_TITLE_MAX_LENGTH,
@@ -52,7 +53,10 @@ export const useTemplateForm = ({
     event !== draft.event ||
     values.name !== draft.name ||
     !isSameTemplate(values, draft) ||
-    toKey(targetIds) !== toKey(draft.targetIds)
+    toKey(targetIds) !== toKey(draft.targetIds) ||
+    values.source !== draft.source ||
+    toKey(values.subscriptionIds) !== toKey(draft.subscriptionIds) ||
+    toKey(values.categoryIds) !== toKey(draft.categoryIds)
 
   const change = (changes: Partial<TemplateDraft>) =>
     setValues(current => ({ ...current, ...changes }))
@@ -111,6 +115,7 @@ export const useTemplateForm = ({
       values.body.trim() !== '' &&
       values.name.trim() !== '' &&
       targetIds?.length !== 0 &&
+      (event !== 'article' || hasSource(values)) &&
       (id === null || hasChanges),
     titleRef,
     bodyRef,

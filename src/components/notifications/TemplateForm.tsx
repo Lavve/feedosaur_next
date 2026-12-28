@@ -3,6 +3,7 @@
 import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import EventField from '@/components/notifications/EventField'
+import SourceFields from '@/components/notifications/SourceFields'
 import TemplateField from '@/components/notifications/TemplateField'
 import TemplatePreview from '@/components/notifications/TemplatePreview'
 import TemplateTargets from '@/components/notifications/TemplateTargets'
@@ -55,6 +56,16 @@ const TemplateForm = (props: TemplateFormProps) => {
         <Alert severity='warning'>
           {t('leavesFilters', { count: props.filterCount })}
         </Alert>
+      )}
+      {values.event === 'article' && (
+        <SourceFields
+          feeds={props.feeds}
+          categories={props.categories}
+          source={values.source}
+          subscriptionIds={values.subscriptionIds}
+          categoryIds={values.categoryIds}
+          onChange={change}
+        />
       )}
       <TemplateTargets
         targets={props.targets}

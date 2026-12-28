@@ -10,6 +10,7 @@ export const TARGET_KINDS = [
 ] as const
 export const TARGET_STEPS = [1, 2, 3] as const
 export const NOTIFICATION_EVENTS = [
+  'article',
   'filter',
   'feed',
   'signin',
@@ -22,11 +23,14 @@ export const NOTIFICATION_EVENTS = [
 
 /** Those of the server are only for administrators. */
 export const EVENT_GROUPS = {
-  articles: ['filter'],
+  articles: ['article', 'filter'],
   feeds: ['feed'],
   account: ['signin'],
   server: ['update', 'plugin', 'member', 'cleanup', 'problem'],
 } as const satisfies Record<string, (typeof NOTIFICATION_EVENTS)[number][]>
+
+/** Saved in the database. Where the new articles of a template come from. */
+export const ARTICLE_SOURCES = ['all', 'feeds', 'categories'] as const
 
 /** What every user starts with. The texts are in notifications.sent.presets. */
 export const TEMPLATE_PRESETS = {
@@ -51,12 +55,22 @@ const SHARED_VARIABLES = [
 ] as const
 
 export const TEMPLATE_VARIABLES = {
+  article: [
+    'count',
+    'articles',
+    'title',
+    'feed',
+    'category',
+    'url',
+    ...SHARED_VARIABLES,
+  ],
   filter: [
     'filter',
     'count',
     'articles',
     'title',
     'feed',
+    'category',
     'url',
     ...SHARED_VARIABLES,
   ],
@@ -121,6 +135,9 @@ export const MAX_ITEMS_IN_DATA = 50
 /** About two hours, since every attempt waits twice as long as the last. */
 export const NOTIFY_AFTER_ERRORS = 4
 export const FAILURES_WAIT_MS = 15 * MINUTE_MS
+
+/** The feeds are fetched at different times, so this is how often at most. */
+export const ARTICLES_WAIT_MS = HOUR_MS
 
 export const DELIVERY_TIMEOUT_MS = 10_000
 export const DELIVERY_BATCH_SIZE = 20

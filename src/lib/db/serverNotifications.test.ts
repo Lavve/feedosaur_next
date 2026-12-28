@@ -21,6 +21,7 @@ import { getPresetText } from '@/lib/notifications/texts'
 import { createTestUser } from '@/testing/createTestData'
 import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
 import type { NotificationEvent } from '@/types/notifications'
+import { ALL_FEEDS } from '@/utils/templateDraft'
 
 startWithEmptyDatabase()
 
@@ -40,7 +41,13 @@ const addTestTemplate = (id: number, event: NotificationEvent) =>
   transaction(() =>
     addTemplate(
       id,
-      { event, name: event, targetIds: null, ...getPresetText(event, 'en') },
+      {
+        event,
+        name: event,
+        targetIds: null,
+        ...ALL_FEEDS,
+        ...getPresetText(event, 'en'),
+      },
       'en'
     )
   )

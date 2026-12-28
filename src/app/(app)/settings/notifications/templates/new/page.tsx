@@ -5,9 +5,11 @@ import TemplateForm from '@/components/notifications/TemplateForm'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getEvents } from '@/utils/notificationEvents'
+import { ALL_FEEDS } from '@/utils/templateDraft'
 
 export const generateMetadata = createPageTitle('notifications.newTemplate')
 
@@ -27,9 +29,15 @@ const NewTemplatePage = async () => {
           event: 'filter',
           name: '',
           targetIds: null,
+          ...ALL_FEEDS,
           ...texts.startTexts.filter,
         }}
         events={getEvents(user.role)}
+        feeds={getCategoryFeeds(user.id)}
+        categories={getCategories(user.id).map(category => ({
+          id: category.id,
+          name: category.name,
+        }))}
         targets={getTargets(user.id).map(({ id, name }) => ({ id, name }))}
       />
     </PageContent>

@@ -23,20 +23,20 @@ export const createSample = (
   event: NotificationEvent,
   locale: Locale
 ): EventDetails => {
-  const { filter, feed, otherFeed, articles, changes, plugin } =
+  const { filter, feed, category, otherFeed, articles, changes, plugin } =
     getSentTexts(locale).sample
+  const sampleArticles = Object.values(articles).map((title, index) => ({
+    title,
+    url: `${SAMPLE_SITE}/${index + 1}`,
+    feed,
+    category,
+    date: Date.now(),
+  }))
   switch (event) {
+    case 'article':
+      return { event, articles: sampleArticles }
     case 'filter':
-      return {
-        event,
-        filterName: filter,
-        articles: Object.values(articles).map((title, index) => ({
-          title,
-          url: `${SAMPLE_SITE}/${index + 1}`,
-          feed,
-          date: Date.now(),
-        })),
-      }
+      return { event, filterName: filter, articles: sampleArticles }
     case 'feed':
       return {
         event,

@@ -1,4 +1,5 @@
 import type {
+  ARTICLE_SOURCES,
   NOTIFICATION_EVENTS,
   TARGET_KINDS,
   TEMPLATE_PRESETS,
@@ -8,6 +9,7 @@ import type { Locale } from '@/i18n/locales'
 
 export type TargetKind = (typeof TARGET_KINDS)[number]
 export type NotificationEvent = (typeof NOTIFICATION_EVENTS)[number]
+export type ArticleSource = (typeof ARTICLE_SOURCES)[number]
 export type TemplateVariable =
   (typeof TEMPLATE_VARIABLES)[NotificationEvent][number]
 
@@ -48,28 +50,35 @@ export type Template = { title: string; body: string }
 
 export type TemplatePreset = NotificationEvent | keyof typeof TEMPLATE_PRESETS
 
-export type TemplateDraft = Template & {
-  event: NotificationEvent
-  name: string
-  /** Null = all of them, also those that are added later. */
-  targetIds: number[] | null
+/** Only the ids of the chosen source are saved. */
+export type TemplateSource = {
+  source: ArticleSource
+  subscriptionIds: number[]
+  categoryIds: number[]
 }
 
-export type NotificationTemplate = Pick<
-  TemplateDraft,
-  'event' | 'targetIds'
-> & {
-  id: number
-  preset: TemplatePreset
-  /** Null = as in the preset, in the language of the user. */
-  name: string | null
-  text: Template | null
-  isEnabled: boolean
-  filterCount: number
-}
+export type TemplateDraft = Template &
+  TemplateSource & {
+    event: NotificationEvent
+    name: string
+    /** Null = all of them, also those that are added later. */
+    targetIds: number[] | null
+  }
+
+export type NotificationTemplate = TemplateSource &
+  Pick<TemplateDraft, 'event' | 'targetIds'> & {
+    id: number
+    preset: TemplatePreset
+    /** Null = as in the preset, in the language of the user. */
+    name: string | null
+    text: Template | null
+    isEnabled: boolean
+    filterCount: number
+  }
 
 /** Why a template that is on sends nothing. */
-export type TemplateProblem = 'noTarget' | 'targetsOff' | 'noFilter'
+export type TemplateProblem =
+  'noTarget' | 'targetsOff' | 'noFilter' | 'noFeed' | 'noCategory'
 
 export type TemplateSummary = {
   id: number
@@ -77,6 +86,9 @@ export type TemplateSummary = {
   name: string
   isEnabled: boolean
   filterCount: number
+  source: ArticleSource
+  /** The names of the chosen feeds or categories. */
+  places: string[]
   /** Those that are on. */
   targets: Pick<NotificationTarget, 'name' | 'kind'>[]
   problem: TemplateProblem | null
@@ -90,14 +102,16 @@ export type NotifiedArticle = {
   title: string
   url: string | null
   feed: string
+  category: string | null
   date: number
 }
 
 /** The articles are sorted with the newest first, and there is at least one. */
-export type FilterDetails = {
+export type ArticleDetails = { event: 'article'; articles: NotifiedArticle[] }
+
+export type FilterDetails = Pick<ArticleDetails, 'articles'> & {
   event: 'filter'
   filterName: string
-  articles: NotifiedArticle[]
 }
 
 export type FailedFeed = {
@@ -141,6 +155,7 @@ export type ServerProblem =
 export type ProblemDetails = { event: 'problem'; problem: ServerProblem }
 
 export type EventDetails =
+  | ArticleDetails
   | FilterDetails
   | FeedDetails
   | SignInDetails

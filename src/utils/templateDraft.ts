@@ -1,10 +1,37 @@
 import {
+  ARTICLE_SOURCES,
   NOTIFICATION_EVENTS,
   TEMPLATE_BODY_MAX_LENGTH,
   TEMPLATE_NAME_MAX_LENGTH,
   TEMPLATE_TITLE_MAX_LENGTH,
 } from '@/constants/notifications'
-import type { TemplateDraft } from '@/types/notifications'
+import type { TemplateDraft, TemplateSource } from '@/types/notifications'
+
+export const ALL_FEEDS: TemplateSource = {
+  source: 'all',
+  subscriptionIds: [],
+  categoryIds: [],
+}
+
+export const hasSource = ({
+  source,
+  subscriptionIds,
+  categoryIds,
+}: TemplateSource) =>
+  source === 'all' ||
+  (source === 'feeds' ? subscriptionIds : categoryIds).length > 0
+
+const toIds = (value: unknown) =>
+  Array.isArray(value) ? value.map(Number) : []
+
+const parseSource = (input: TemplateSource): TemplateSource => {
+  const source = ARTICLE_SOURCES.find(item => item === input.source) ?? 'all'
+  return {
+    source,
+    subscriptionIds: source === 'feeds' ? toIds(input.subscriptionIds) : [],
+    categoryIds: source === 'categories' ? toIds(input.categoryIds) : [],
+  }
+}
 
 /** Null when something is missing or too long. */
 export const parseTemplateDraft = (
@@ -24,6 +51,13 @@ export const parseTemplateDraft = (
     name.length <= TEMPLATE_NAME_MAX_LENGTH &&
     title.length <= TEMPLATE_TITLE_MAX_LENGTH &&
     body.length <= TEMPLATE_BODY_MAX_LENGTH
-    ? { event, name, title, body, targetIds }
+    ? {
+        event,
+        name,
+        title,
+        body,
+        targetIds,
+        ...(event === 'article' ? parseSource(input) : ALL_FEEDS),
+      }
     : null
 }

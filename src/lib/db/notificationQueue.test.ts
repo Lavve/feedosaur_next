@@ -4,12 +4,15 @@ import {
   NOTIFY_AFTER_ERRORS,
 } from '@/constants/notifications'
 import { DAY_MS } from '@/constants/time'
+import { getCategories, saveCategory } from '@/lib/db/categories'
 import { getDb, transaction } from '@/lib/db/client'
 import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
 import { createFilter } from '@/lib/db/filters'
 import { getDueDeliveries, saveNotSent } from '@/lib/db/notificationDeliveries'
 import {
+  hasDueArticles,
   hasDueFailures,
+  notifyAboutArticles,
   notifyAboutFailures,
   notifyAboutMatches,
 } from '@/lib/db/notificationQueue'
@@ -29,11 +32,13 @@ import { FeedError } from '@/lib/feeds/errors'
 import {
   createTestFeed,
   createTestUser,
+  getArticleId,
   saveTestArticles,
 } from '@/testing/createTestData'
 import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
 import type { FilterDraft } from '@/types/filters'
 import type { TemplateDraft, TemplatePreset } from '@/types/notifications'
+import { ALL_FEEDS } from '@/utils/templateDraft'
 
 startWithEmptyDatabase()
 
@@ -55,6 +60,7 @@ const SHORT_TEMPLATE: TemplateDraft = {
   title: 'Short: %title%',
   body: '%url%',
   targetIds: null,
+  ...ALL_FEEDS,
 }
 
 const getTemplateId = (wanted: TemplatePreset) =>
@@ -217,6 +223,113 @@ describe('a filter that notifies', () => {
     expect(getDueDeliveries(10).map(({ targetId }) => targetId)).toEqual(
       getTargets(userId).map(({ id }) => id)
     )
+  })
+})
+
+describe('all new articles', () => {
+  const addArticleTemplate = (changes: Partial<TemplateDraft> = {}) =>
+    transaction(() =>
+      addTemplate(
+        userId,
+        {
+          event: 'article',
+          name: 'All',
+          title: 'New: %count%',
+          body: '%articles%',
+          targetIds: null,
+          ...ALL_FEEDS,
+          ...changes,
+        },
+        'en'
+      )
+    )
+  const getArticleMessages = () => {
+    getDb().exec('UPDATE notification_articles SET created_at = 0')
+    if (hasDueArticles()) {
+      transaction(notifyAboutArticles)
+    }
+    return getDueDeliveries(10).map(({ message }) => message)
+  }
+
+  it('are in one message for all feeds, once', () => {
+    const second = createTestFeed(userId, 'https://example.org/feed', 'Space')
+    addArticleTemplate()
+    saveFirstArticles(['Old'])
+    saveTestArticles(second.feedId, ['First fetch'])
+    getDb().exec('UPDATE feeds SET last_article_at = 1')
+    saveTestArticles(feedId, ['Egg'])
+    saveTestArticles(second.feedId, ['Meteorite'])
+    expect(hasDueArticles()).toBe(false)
+    const messages = getArticleMessages()
+    expect(messages.map(({ title }) => title)).toEqual(['New: 2'])
+    expect(messages[0].body).not.toMatch(/Old|First fetch/)
+    expect(messages[0].data.articles).toMatchObject([
+      { title: 'Meteorite', category: 'Space' },
+      { title: 'Egg', category: null },
+    ])
+    expect(getArticleMessages()).toHaveLength(1)
+  })
+
+  it('leave out what is hidden or has been read', () => {
+    addArticleTemplate()
+    saveFirstArticles(['Old'])
+    addFilter({ action: 'hide', notifies: false })
+    saveTestArticles(feedId, ['Egg', 'Read', 'Meteorite'])
+    getDb()
+      .prepare(
+        `INSERT INTO article_states (user_id, article_id, is_read)
+         VALUES (?, ?, 1)`
+      )
+      .run(userId, getArticleId('Read'))
+    const [message] = getArticleMessages()
+    expect(message.data).toMatchObject({
+      event: 'article',
+      articles: [{ title: 'Meteorite' }],
+    })
+  })
+
+  it('are only from the chosen feeds or categories', () => {
+    const { subscriptionId } = createTestFeed(userId, 'https://a.example/feed')
+    const space = createTestFeed(userId, 'https://b.example/feed', 'Space')
+    const [category] = getCategories(userId)
+    addArticleTemplate({
+      title: 'Feed: %title%',
+      source: 'feeds',
+      subscriptionIds: [subscriptionId],
+    })
+    addArticleTemplate({
+      title: 'Category: %title%',
+      source: 'categories',
+      categoryIds: [category.id],
+    })
+    getDb().exec('UPDATE feeds SET last_article_at = 1')
+    saveTestArticles(feedId, ['Egg'])
+    saveTestArticles(space.feedId, ['Meteorite'])
+    expect(getArticleMessages().map(({ title }) => title)).toEqual([
+      'Category: Meteorite',
+    ])
+  })
+
+  it('follow a category that becomes a part of another', () => {
+    createTestFeed(userId, 'https://a.example/feed', 'Space')
+    createTestFeed(userId, 'https://b.example/feed', 'Rocks')
+    const [rocks, space] = getCategories(userId)
+    addArticleTemplate({ source: 'categories', categoryIds: [space.id] })
+    transaction(() =>
+      saveCategory(userId, rocks.id, {
+        name: 'Space',
+        color: null,
+        icon: null,
+        subscriptionIds: [],
+      })
+    )
+    expect(getTemplates(userId).at(-1)?.categoryIds).toEqual([rocks.id])
+  })
+
+  it('are not saved when nobody wants to know', () => {
+    saveFirstArticles(['Old'])
+    saveTestArticles(feedId, ['Egg'])
+    expect(getArticleMessages()).toEqual([])
   })
 })
 

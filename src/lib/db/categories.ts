@@ -99,6 +99,12 @@ const mergeInto = (userId: number, id: number, otherId: number) => {
   db.prepare(
     'UPDATE filters SET category_id = ? WHERE user_id = ? AND category_id = ?'
   ).run(id, userId, otherId)
+  db.prepare(
+    `INSERT INTO notification_template_categories (template_id, category_id)
+     SELECT template_id, ? FROM notification_template_categories
+     WHERE category_id = ?
+     ON CONFLICT DO NOTHING`
+  ).run(id, otherId)
   for (const feed of getCategoryFeeds(userId)) {
     if (feed.categoryId === otherId) {
       setSubscriptionCategory(userId, feed.id, id)
