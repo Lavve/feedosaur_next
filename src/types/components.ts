@@ -38,6 +38,18 @@ import type {
   FilterPlaces,
 } from '@/types/filters'
 import type {
+  NotificationEvent,
+  NotificationTarget,
+  TargetDraft,
+  TargetFields,
+  TargetKind,
+  Template,
+  TemplateDraft,
+  TemplateSummary,
+  TemplateValues,
+  TemplateVariable,
+} from '@/types/notifications'
+import type {
   ActivePlugin,
   InstalledPluginInfo,
   ManagedPlugin,
@@ -693,6 +705,102 @@ export type FilterFormProps = {
   draft: FilterDraft
   places: FilterPlaces
   returnTo: string
+}
+
+export type TargetRowProps = {
+  target: NotificationTarget
+  isAdmin: boolean
+}
+
+export type TargetFormProps = {
+  id: number | null
+  draft: TargetDraft
+}
+
+export type KindPickerProps = {
+  value: TargetKind
+  onChange: (value: TargetKind) => void
+}
+
+export type TargetKindProps = {
+  kind: TargetKind
+}
+
+export type TargetFieldsProps = {
+  fields: TargetFields
+  onChange: (changes: Partial<TargetFields>) => void
+}
+
+export type TelegramFieldsProps = TargetFieldsProps & { isSaved: boolean }
+
+export type RemoveTargetProps = {
+  id: number
+}
+
+export type TemplateFormProps = {
+  id: number | null
+  draft: TemplateDraft
+  /** How many filters use it now. */
+  filterCount: number
+  events: NotificationEvent[]
+  targets: CheckboxItem[]
+  startNames: Record<NotificationEvent, string>
+  startTexts: Record<NotificationEvent, Template>
+  sampleValues: Record<NotificationEvent, TemplateValues>
+}
+
+export type EventFieldProps = {
+  events: NotificationEvent[]
+  value: NotificationEvent
+  onChange: (event: NotificationEvent) => void
+}
+
+export type TemplateRowProps = {
+  template: TemplateSummary
+}
+
+export type TargetsChipProps = Pick<TemplateSummary, 'targets'>
+
+export type TemplateTargetsProps = {
+  targets: CheckboxItem[]
+  targetIds: number[] | null
+  onChange: (targetIds: number[] | null) => void
+}
+
+export type RemoveTemplateProps = {
+  id: number
+  filterCount: number
+}
+
+type CheckboxItem = { id: number; name: string }
+
+export type CheckboxListProps = {
+  label: string
+  items: CheckboxItem[]
+  chosen: number[]
+  help?: string
+  error: string | null
+  onChange: (chosen: number[]) => void
+}
+
+export type TemplateFieldProps = {
+  label: string
+  value: string
+  maxLength: number
+  unknownVariable: string | null
+  isMultiline?: boolean
+  inputRef: Ref<HTMLInputElement>
+  onChange: (value: string) => void
+  onFocus: () => void
+}
+
+export type VariableButtonsProps = {
+  event: NotificationEvent
+  onInsert: (variable: TemplateVariable) => void
+}
+
+export type TemplatePreviewProps = {
+  template: Template
 }
 
 export type ConditionFieldsProps = {

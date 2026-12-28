@@ -11,6 +11,7 @@ export const FILTER_ACTIONS = ['hide', 'mark_read', 'save'] as const
 
 export const FILTER_MAX_CONDITIONS = 20
 export const FILTER_MAX_VALUE_LENGTH = 500
+export const FILTER_NAME_MAX_LENGTH = 60
 
 export const FILTER_PREVIEW_ARTICLES = 5
 

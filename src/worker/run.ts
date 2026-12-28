@@ -15,6 +15,7 @@ import { checkForAppUpdateIfDue } from '@/worker/appUpdates'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
+import { createNotifications, sendNotifications } from '@/worker/notifications'
 import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
 import { updateSearchIndex } from '@/worker/searchIndex'
@@ -57,6 +58,7 @@ export const runForever = async (signal: AbortSignal) => {
   let icons: Promise<void> | null = null
   let plugins: Promise<void> | null = null
   let tasks: Promise<void> | null = null
+  let notifications: Promise<void> | null = null
   while (!signal.aborted) {
     let pause = WORKER_POLL_MS
     try {
@@ -65,6 +67,12 @@ export const runForever = async (signal: AbortSignal) => {
         setAppSetting(WORKER_HEARTBEAT_KEY, lastHeartbeat)
       }
       await runDueFeeds(signal)
+      createNotifications()
+      notifications ??= sendNotifications(signal)
+        .catch(error => console.error('Notifications were not sent', error))
+        .finally(() => {
+          notifications = null
+        })
       await updateSearchIndex(signal)
       plugins ??= runPlugins(signal)
         .catch(error => console.error('The plugins could not be run', error))
@@ -95,6 +103,6 @@ export const runForever = async (signal: AbortSignal) => {
     }
     await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
-  await Promise.all([icons, plugins, tasks])
+  await Promise.all([icons, plugins, tasks, notifications])
   console.log('The worker has stopped')
 }

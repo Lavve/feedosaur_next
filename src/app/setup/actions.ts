@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { hashPassword } from '@/lib/auth/password'
 import { startSession } from '@/lib/auth/session'
+import { transaction } from '@/lib/db/client'
 import { createFirstAdmin, hasUsers } from '@/lib/db/users'
 import type { AuthFormState } from '@/types/auth'
 import {
@@ -37,7 +38,9 @@ export const setUp = async (
   }
 
   const passwordHash = await hashPassword(password)
-  const userId = createFirstAdmin({ name, email, passwordHash })
+  const userId = transaction(() =>
+    createFirstAdmin({ name, email, passwordHash })
+  )
   if (userId === null) {
     redirect(ROUTES.login)
   }

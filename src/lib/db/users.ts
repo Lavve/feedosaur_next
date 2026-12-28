@@ -1,6 +1,7 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { getDb } from '@/lib/db/client'
+import { addPresetTemplates } from '@/lib/db/notificationTemplates'
 import { deleteAllSessions } from '@/lib/db/sessions'
 import type { User, UserRole } from '@/types/auth'
 import type { ManagedUser, UserChanges, UserDraft } from '@/types/users'
@@ -22,7 +23,13 @@ export const getCredentials = (email: string): Credentials | null => {
     : null
 }
 
+const addStartData = (id: number) => {
+  addPresetTemplates(id)
+  return id
+}
+
 /**
+ * Must run in a transaction.
  * Creates the admin of a new installation. Returns null when a user already
  * exists; checked in the same statement, so two visitors cannot both succeed.
  */
@@ -38,7 +45,7 @@ export const createFirstAdmin = (
        RETURNING id`
     )
     .get(user.email, user.name, user.passwordHash, role, Date.now())
-  return row ? Number(row.id) : null
+  return row ? addStartData(Number(row.id)) : null
 }
 
 export const changeUser = (
@@ -78,6 +85,7 @@ export const getManagedUser = (id: number) => {
   return row ? toManagedUser(row) : null
 }
 
+/** Must run in a transaction. */
 export const addUser = ({ name, email, role }: UserDraft) => {
   const row = getDb()
     .prepare(
@@ -87,7 +95,7 @@ export const addUser = ({ name, email, role }: UserDraft) => {
        RETURNING id`
     )
     .get(email, name, role, Date.now())
-  return row ? Number(row.id) : null
+  return row ? addStartData(Number(row.id)) : null
 }
 
 /** Must run in a transaction. */

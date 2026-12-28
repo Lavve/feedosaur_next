@@ -14,7 +14,9 @@ export const ALL_ARTICLES: ArticleQuery = {
 export const UNREAD: ArticleQuery = { ...ALL_ARTICLES, view: 'unread' }
 
 export const createTestUser = (name = 'Rex') => {
-  const id = addUser({ name, email: `${name}@example.com`, role: 'user' })
+  const id = transaction(() =>
+    addUser({ name, email: `${name}@example.com`, role: 'user' })
+  )
   if (id === null) {
     throw new Error(`There is already a user named ${name}`)
   }

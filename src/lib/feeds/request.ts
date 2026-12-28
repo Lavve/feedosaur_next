@@ -85,6 +85,38 @@ const assertAllowedRedirect = (url: URL) => {
 }
 
 /**
+ * Sends to an address that a user has entered. Never returns what the site
+ * answers, and never follows a redirect.
+ */
+export const sendJson = async (
+  address: string,
+  body: unknown,
+  timeoutMs: number
+) => {
+  if (!URL.canParse(address)) {
+    throw new FeedError('invalid_url', 'The address is not valid')
+  }
+  const { url, authorization } = splitCredentials(new URL(address))
+  assertAllowedUrl(url)
+  const response = await fetch(url, {
+    method: 'POST',
+    dispatcher: feedAgent,
+    redirect: 'manual',
+    headers: {
+      'user-agent': USER_AGENT,
+      'content-type': 'application/json',
+      ...(authorization && { authorization }),
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs),
+  })
+  await response.body?.cancel()
+  if (!response.ok) {
+    throw createHttpError(response.status, getRetryAfter(response))
+  }
+}
+
+/**
  * Everything that is fetched from other sites goes through here, so that the
  * server never opens an address that is not allowed. Returns null when nothing
  * has changed since the last time.

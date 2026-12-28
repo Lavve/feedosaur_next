@@ -375,6 +375,289 @@
     "categories": "Categories",
     "feeds": "Feeds"
   },
+  "notifications": {
+    "title": "Notifications",
+    "summary": "{targets, plural, =0 {No service} one {# service} other {# services}} · {templates, plural, =0 {no template} one {# template} other {# templates}}",
+    "help": "Your notifications are sent here.",
+    "targets": "Services",
+    "add": "Add service",
+    "empty": "Add a service to get notifications on your phone or in a chat. The easiest is ntfy.",
+    "newTitle": "New service",
+    "editTitle": "Edit service",
+    "isOn": "Send to {name}",
+    "kind": "Choose a service",
+    "kinds": {
+      "ntfy": "ntfy",
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack",
+      "webhook": "Your own webhook"
+    },
+    "kindHelp": {
+      "ntfy": "On your phone. The easiest, and needs no account.",
+      "telegram": "If you already use Telegram.",
+      "discord": "In a channel, also for several people.",
+      "slack": "In a channel, such as one at work.",
+      "webhook": "For something of your own, such as Home Assistant."
+    },
+    "steps": {
+      "title": "How to do it",
+      "ntfy": {
+        "1": "Install the ntfy app on your <android>Android</android> or <iphone>iPhone</iphone>.",
+        "2": "Subscribe in the app to the topic below.",
+        "3": "Press Send a test. The notification should arrive on your phone."
+      },
+      "telegram": {
+        "1": "Write /newbot to <botfather>@BotFather</botfather> in Telegram. You get a token, which you paste below.",
+        "2": "Open your new bot, press Start and write something to it. For a group: add the bot to the group instead.",
+        "3": "Press Find chat and then Send a test."
+      },
+      "discord": {
+        "1": "Open the settings of the channel in Discord and choose Integrations and Webhooks.",
+        "2": "Create a webhook and copy its address.",
+        "3": "Paste the address below and press Send a test."
+      },
+      "slack": {
+        "1": "Create an app at <slack>api.slack.com/apps</slack> and turn on Incoming Webhooks.",
+        "2": "Add a webhook, choose a channel and copy the address.",
+        "3": "Paste the address below and press Send a test."
+      },
+      "webhook": {
+        "1": "Create an address that takes a POST with JSON. <fields>This is what is sent</fields>.",
+        "2": "If it is on your own network, an administrator must first add it to ALLOWED_PRIVATE_HOSTS.",
+        "3": "Paste the address below and press Send a test."
+      }
+    },
+    "topic": "Topic",
+    "topicHelp": "Works like a password: anyone who knows it can read the notifications.",
+    "topicInvalid": "Use only a–z, numbers, - and _",
+    "copyTopic": "Copy the topic",
+    "topicCopied": "Topic copied",
+    "ownServer": "Your own server",
+    "ownServerHelp": "Otherwise ntfy.sh is used, which is free.",
+    "server": "Server",
+    "needsLogin": "The server needs a sign-in",
+    "needsLoginHelp": "If you have a token, leave the username empty.",
+    "username": "Username",
+    "password": "Password or token",
+    "token": "Token from BotFather",
+    "tokenHelp": "Do not share it. Anyone who has it can control the bot.",
+    "findChat": "Find chat",
+    "chatFound": "Sent to {name}",
+    "chatChosen": "Connected to a chat",
+    "chatMissing": "No chat is chosen yet",
+    "name": "Name",
+    "url": "Address",
+    "urlSecret": "Do not share the address. Anyone who has it can send to it.",
+    "homeAssistant": "Example for Home Assistant",
+    "homeAssistantHelp": "Create an automation with the trigger Webhook. Add an action, choose to edit it in YAML and paste this.",
+    "copyExample": "Copy the example",
+    "exampleCopied": "Example copied",
+    "save": "Save",
+    "test": "Send a test",
+    "testSent": "The test has been sent",
+    "lastFailed": "The last attempt failed: {reason}",
+    "delete": "Remove service",
+    "deleteTitle": "Remove this service?",
+    "deleteText": "Notifications that wait to be sent to it are lost. Your templates and filters stay.",
+    "templates": "Templates",
+    "eventGroups": {
+      "articles": "Articles",
+      "feeds": "Feeds",
+      "account": "Account",
+      "server": "Server"
+    },
+    "events": {
+      "filter": "New articles from filters",
+      "feed": "Feeds that stop working",
+      "update": "New version of {appName}",
+      "signin": "New sign-in",
+      "plugin": "Update of a plugin",
+      "member": "Someone has joined",
+      "cleanup": "The clean-up is done",
+      "problem": "Problems on the server"
+    },
+    "eventHelp": {
+      "filter": "You choose the template in the filters that should notify you.",
+      "feed": "After several failed attempts in a row, once each time",
+      "update": "Once for each version",
+      "signin": "Every time someone signs in to your account with the password",
+      "plugin": "Once for each new version",
+      "member": "When someone you have invited has chosen a password",
+      "cleanup": "Once a day, when the clean-up went well",
+      "problem": "When the clean-up fails, the disk is almost full or a plugin is turned off after errors"
+    },
+    "templateTitle": "Title",
+    "templateBody": "Text",
+    "variables": "Insert at the cursor",
+    "variableNames": {
+      "filter": "Name of the filter",
+      "count": "Number of items",
+      "articles": "List of titles and links",
+      "title": "Title of the latest article",
+      "feed": "Name of the feed",
+      "url": "Link to the latest article",
+      "unread": "All your unread articles",
+      "date": "Today's date",
+      "time": "Time of day",
+      "appname": "Name of the app",
+      "appversion": "Version of the app",
+      "appurl": "Address of the app",
+      "feeds": "List of names and reasons",
+      "error": "Why it does not work",
+      "feedurl": "Address of the feed",
+      "newversion": "The new version",
+      "changes": "List of what is new",
+      "releaseurl": "Link to all versions",
+      "device": "Browser and system",
+      "plugins": "List of names and versions",
+      "plugin": "Name of the plugin",
+      "pluginversion": "New version of the plugin",
+      "member": "Name of the person",
+      "removedarticles": "Removed articles",
+      "removedbackups": "Removed backups",
+      "databasesize": "Size of the database",
+      "freespace": "Free on the disk",
+      "problem": "What is wrong"
+    },
+    "preview": "Preview",
+    "reset": "Reset",
+    "errors": {
+      "invalid": "Fill in all fields",
+      "url": "The address must start with http:// or https://",
+      "topic": "The topic is missing or has characters that are not allowed",
+      "notFound": "The service was not found",
+      "tooMany": "You can have at most {max, number} services",
+      "unknownVariable": "{variable} does not exist",
+      "templateMissing": "Fill in all fields",
+      "telegram": "Fill in the token and find the chat",
+      "token": "Telegram does not know this token",
+      "noChat": "Found no chat. Write something to the bot and try again.",
+      "templateNotFound": "The template was not found",
+      "noTarget": "Choose at least one service",
+      "tooManyTemplates": "You can have at most {max, number} templates"
+    },
+    "sendErrors": {
+      "unknown": "The notification could not be sent",
+      "http_400": "The service did not understand the notification (400). Check that the address belongs to the right service.",
+      "http_404": "The service does not have this address (404)",
+      "http_410": "The service has removed this address (410)"
+    },
+    "sent": {
+      "presets": {
+        "filter": {
+          "name": "New articles",
+          "title": "New in %filter% (%count%)",
+          "body": "%articles%"
+        },
+        "feed": {
+          "name": "Feeds that stop working",
+          "title": "Feeds that do not work (%count%)",
+          "body": "%feeds%"
+        },
+        "update": {
+          "name": "New version of %appname%",
+          "title": "%appname% %newversion% is available",
+          "body": "%changes%\n\n%releaseurl%"
+        },
+        "count": {
+          "name": "Example: Only the number",
+          "title": "%filter%: %count% new",
+          "body": "You have %unread% unread articles"
+        },
+        "short": {
+          "name": "Example: Short with a link",
+          "title": "%title%",
+          "body": "%filter% (%count%)\n%url%"
+        },
+        "signin": {
+          "name": "New sign-in",
+          "title": "New sign-in to %appname%",
+          "body": "%device%, %date% %time%\n\nWas it not you? Change your password and sign out the device."
+        },
+        "plugin": {
+          "name": "Update of a plugin",
+          "title": "Plugins to update (%count%)",
+          "body": "%plugins%"
+        },
+        "member": {
+          "name": "Someone has joined",
+          "title": "%member% has joined",
+          "body": "The account on %appname% is ready to use."
+        },
+        "cleanup": {
+          "name": "The clean-up is done",
+          "title": "The clean-up is done",
+          "body": "Removed articles: %removedarticles%\nRemoved backups: %removedbackups%\nFree on the disk: %freespace%"
+        },
+        "problem": {
+          "name": "Problems on the server",
+          "title": "Problem on the server",
+          "body": "%problem%"
+        }
+      },
+      "more": "… and %count% more",
+      "sample": {
+        "filter": "Meteorites",
+        "feed": "The Cretaceous Times",
+        "articles": {
+          "first": "Large rock heading this way",
+          "second": "Experts: it will probably miss"
+        },
+        "otherFeed": "The Jurassic Post",
+        "changes": {
+          "first": "Eggs hatch faster",
+          "second": "Meteorites are blocked"
+        },
+        "plugin": "Egg counter"
+      },
+      "unknownDevice": "Unknown device",
+      "unknownSize": "unknown",
+      "problems": {
+        "cleanup": "The clean-up failed: %reason%",
+        "disk": "The disk is almost full. Only %freespace% is free.",
+        "plugin": "The plugin %plugin% was turned off after several errors: %reason%"
+      },
+      "blockedAddress": "The address leads to a local network and is blocked",
+      "test": {
+        "title": "Test from %appname%",
+        "body": "It works! This is what a notification can look like:"
+      }
+    },
+    "works": "Works",
+    "notTried": "Not tried yet",
+    "nothingSent": "No service is on, so nothing is sent yet.",
+    "templatesHelp": "Each template is a notification: when it is sent, where and with what text.",
+    "newTemplate": "New template",
+    "editTemplate": "Edit template",
+    "when": "When",
+    "sentTo": "Sent to {names}",
+    "sendToAll": "Send to all services",
+    "sendToAllHelp": "Also those that you add later.",
+    "sendTo": "Send to",
+    "chooseTarget": "Choose at least one service",
+    "nothingToChoose": "You have no service to choose yet",
+    "templateOn": "On: {name}",
+    "sources": {
+      "filter": "{count, plural, =0 {Filters} one {# filter} other {# filters}}",
+      "feed": "Broken feeds",
+      "update": "New versions",
+      "signin": "Your account",
+      "plugin": "Plugins",
+      "member": "Users",
+      "cleanup": "Clean-up",
+      "problem": "The server"
+    },
+    "problems": {
+      "noTarget": "No service is chosen, so nothing is sent",
+      "targetsOff": "The chosen service is off, so nothing is sent",
+      "noFilter": "No filter uses this template yet"
+    },
+    "deleteTemplate": "Remove template",
+    "deleteTemplateTitle": "Remove this template?",
+    "deleteTemplateText": "{count, plural, =0 {You cannot get it back.} one {# filter uses it. The filter stays, but stops notifying you if it has no other template.} other {# filters use it. The filters stay, but stop notifying you if they have no other template.}}",
+    "leavesFilters": "{count, plural, one {# filter uses this template and stops} other {# filters use this template and stop}} notifying you with it when you save."
+  },
   "plugins": {
     "title": "Plugins",
     "help": "For everyone on this server. Articles get what a plugin adds within a few seconds of turning it on. Open the list again to see it.",

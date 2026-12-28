@@ -4,6 +4,7 @@ import { checkFeed } from '@/worker/checkFeed'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
+import { createNotifications, sendNotifications } from '@/worker/notifications'
 import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
 import { runDueFeeds, runForever } from '@/worker/run'
@@ -49,6 +50,8 @@ const main = async () => {
       await checkForUpdates(controller.signal)
       await checkForAppUpdateIfDue()
       measureStorageIfDue()
+      createNotifications()
+      await sendNotifications(controller.signal)
     } else {
       await runForever(controller.signal)
     }

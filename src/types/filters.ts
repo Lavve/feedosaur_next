@@ -29,6 +29,8 @@ export type Filter = FilterDraft & {
   matchCount: number
 }
 
+export type FilterMatch = { filterId: number; articleId: number }
+
 export type FilterableArticle = {
   title: string
   author: string | null

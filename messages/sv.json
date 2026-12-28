@@ -375,6 +375,289 @@
     "categories": "Kategorier",
     "feeds": "Flöden"
   },
+  "notifications": {
+    "title": "Aviseringar",
+    "summary": "{targets, plural, =0 {Ingen tjänst} one {# tjänst} other {# tjänster}} · {templates, plural, =0 {ingen mall} one {# mall} other {# mallar}}",
+    "help": "Hit skickas dina aviseringar.",
+    "targets": "Tjänster",
+    "add": "Lägg till tjänst",
+    "empty": "Lägg till en tjänst för att få aviseringar i mobilen eller i en chatt. Enklast är ntfy.",
+    "newTitle": "Ny tjänst",
+    "editTitle": "Redigera tjänst",
+    "isOn": "Skicka till {name}",
+    "kind": "Välj tjänst",
+    "kinds": {
+      "ntfy": "ntfy",
+      "telegram": "Telegram",
+      "discord": "Discord",
+      "slack": "Slack",
+      "webhook": "Egen webhook"
+    },
+    "kindHelp": {
+      "ntfy": "Notiser i mobilen. Enklast, och kräver inget konto.",
+      "telegram": "För dig som redan använder Telegram.",
+      "discord": "I en kanal, gärna för flera personer.",
+      "slack": "I en kanal, till exempel på jobbet.",
+      "webhook": "För något eget, till exempel Home Assistant."
+    },
+    "steps": {
+      "title": "Så gör du",
+      "ntfy": {
+        "1": "Installera appen ntfy på din <android>Android</android> eller <iphone>iPhone</iphone>.",
+        "2": "Prenumerera i appen på ämnet här nedanför.",
+        "3": "Tryck på Skicka test. Notisen ska komma i mobilen."
+      },
+      "telegram": {
+        "1": "Skriv /newbot till <botfather>@BotFather</botfather> i Telegram. Du får en token, som du klistrar in här nedanför.",
+        "2": "Öppna din nya bot, tryck på Starta och skriv något till den. För en grupp: lägg till boten i gruppen i stället.",
+        "3": "Tryck på Hämta chatt och sedan på Skicka test."
+      },
+      "discord": {
+        "1": "Öppna kanalens inställningar i Discord och välj Integrationer och Webhooks.",
+        "2": "Skapa en webhook och kopiera dess adress.",
+        "3": "Klistra in adressen här nedanför och tryck på Skicka test."
+      },
+      "slack": {
+        "1": "Skapa en app på <slack>api.slack.com/apps</slack> och slå på Incoming Webhooks.",
+        "2": "Lägg till en webhook, välj kanal och kopiera adressen.",
+        "3": "Klistra in adressen här nedanför och tryck på Skicka test."
+      },
+      "webhook": {
+        "1": "Skapa en adress som tar emot POST med JSON. <fields>Här står vad som skickas</fields>.",
+        "2": "Finns den i ditt eget nätverk måste en administratör först lägga till den i ALLOWED_PRIVATE_HOSTS.",
+        "3": "Klistra in adressen här nedanför och tryck på Skicka test."
+      }
+    },
+    "topic": "Ämne",
+    "topicHelp": "Fungerar som ett lösenord: alla som kan det kan läsa aviseringarna.",
+    "topicInvalid": "Använd bara a–z, siffror, - och _",
+    "copyTopic": "Kopiera ämnet",
+    "topicCopied": "Ämnet är kopierat",
+    "ownServer": "Egen server",
+    "ownServerHelp": "Annars används ntfy.sh, som är gratis.",
+    "server": "Server",
+    "needsLogin": "Servern kräver inloggning",
+    "needsLoginHelp": "Har du en token lämnar du användarnamnet tomt.",
+    "username": "Användarnamn",
+    "password": "Lösenord eller token",
+    "token": "Token från BotFather",
+    "tokenHelp": "Dela den inte. Den som har den kan styra boten.",
+    "findChat": "Hämta chatt",
+    "chatFound": "Skickas till {name}",
+    "chatChosen": "Kopplad till en chatt",
+    "chatMissing": "Ingen chatt är vald ännu",
+    "name": "Namn",
+    "url": "Adress",
+    "urlSecret": "Dela inte adressen. Den som har den kan skicka till den.",
+    "homeAssistant": "Exempel för Home Assistant",
+    "homeAssistantHelp": "Skapa en automation med utlösaren Webhook. Lägg till en åtgärd, välj att redigera den i YAML och klistra in det här.",
+    "copyExample": "Kopiera exemplet",
+    "exampleCopied": "Exemplet är kopierat",
+    "save": "Spara",
+    "test": "Skicka test",
+    "testSent": "Testet är skickat",
+    "lastFailed": "Senaste försöket misslyckades: {reason}",
+    "delete": "Ta bort tjänst",
+    "deleteTitle": "Ta bort denna tjänst?",
+    "deleteText": "Aviseringar som väntar på att skickas till den försvinner. Dina mallar och filter finns kvar.",
+    "templates": "Mallar",
+    "eventGroups": {
+      "articles": "Artiklar",
+      "feeds": "Flöden",
+      "account": "Konto",
+      "server": "Server"
+    },
+    "events": {
+      "filter": "Nya artiklar från filter",
+      "feed": "Flöden som slutar fungera",
+      "update": "Ny version av {appName}",
+      "signin": "Ny inloggning",
+      "plugin": "Uppdatering av tillägg",
+      "member": "Någon har gått med",
+      "cleanup": "Städningen är klar",
+      "problem": "Problem på servern"
+    },
+    "eventHelp": {
+      "filter": "Du väljer mallen i de filter som ska avisera.",
+      "feed": "Efter flera misslyckade försök i rad, en gång per avbrott",
+      "update": "En gång för varje version",
+      "signin": "Varje gång någon loggar in på ditt konto med lösenordet",
+      "plugin": "En gång för varje ny version",
+      "member": "När någon du har bjudit in har valt sitt lösenord",
+      "cleanup": "En gång per dygn, när städningen har gått bra",
+      "problem": "När städningen misslyckas, disken nästan är full eller ett tillägg stängs av efter fel"
+    },
+    "templateTitle": "Rubrik",
+    "templateBody": "Text",
+    "variables": "Lägg in där markören står",
+    "variableNames": {
+      "filter": "Filtrets namn",
+      "count": "Antal",
+      "articles": "Lista med titlar och länkar",
+      "title": "Senaste artikelns titel",
+      "feed": "Flödets namn",
+      "url": "Senaste artikelns länk",
+      "unread": "Alla dina olästa",
+      "date": "Dagens datum",
+      "time": "Klockslag",
+      "appname": "Appens namn",
+      "appversion": "Appens version",
+      "appurl": "Appens adress",
+      "feeds": "Lista med namn och orsak",
+      "error": "Varför det inte fungerar",
+      "feedurl": "Flödets adress",
+      "newversion": "Den nya versionen",
+      "changes": "Lista med nyheter, på engelska",
+      "releaseurl": "Länk till alla versioner",
+      "device": "Webbläsare och system",
+      "plugins": "Lista med namn och version",
+      "plugin": "Tilläggets namn",
+      "pluginversion": "Tilläggets nya version",
+      "member": "Personens namn",
+      "removedarticles": "Borttagna artiklar",
+      "removedbackups": "Borttagna säkerhetskopior",
+      "databasesize": "Databasens storlek",
+      "freespace": "Ledigt på disken",
+      "problem": "Vad som är fel"
+    },
+    "preview": "Förhandsvisning",
+    "reset": "Återställ",
+    "errors": {
+      "invalid": "Fyll i alla fält",
+      "url": "Adressen måste börja med http:// eller https://",
+      "topic": "Ämnet saknas eller har fel tecken",
+      "notFound": "Tjänsten hittades inte",
+      "tooMany": "Du kan ha högst {max, number} tjänster",
+      "unknownVariable": "{variable} finns inte",
+      "templateMissing": "Fyll i alla fält",
+      "telegram": "Fyll i token och hämta chatten",
+      "token": "Telegram känner inte igen token",
+      "noChat": "Hittade ingen chatt. Skriv något till boten och försök igen.",
+      "templateNotFound": "Mallen hittades inte",
+      "noTarget": "Välj minst en tjänst",
+      "tooManyTemplates": "Du kan ha högst {max, number} mallar"
+    },
+    "sendErrors": {
+      "unknown": "Aviseringen kunde inte skickas",
+      "http_400": "Tjänsten förstod inte aviseringen (400). Kontrollera att adressen hör till rätt tjänst.",
+      "http_404": "Adressen finns inte hos tjänsten (404)",
+      "http_410": "Adressen är borttagen hos tjänsten (410)"
+    },
+    "sent": {
+      "presets": {
+        "filter": {
+          "name": "Nya artiklar",
+          "title": "Nytt i %filter% (%count%)",
+          "body": "%articles%"
+        },
+        "feed": {
+          "name": "Flöden som slutar fungera",
+          "title": "Flöden som inte fungerar (%count%)",
+          "body": "%feeds%"
+        },
+        "update": {
+          "name": "Ny version av %appname%",
+          "title": "%appname% %newversion% finns tillgänglig",
+          "body": "%changes%\n\n%releaseurl%"
+        },
+        "count": {
+          "name": "Exempel: Bara antal",
+          "title": "%filter%: %count% nya",
+          "body": "Du har %unread% olästa artiklar"
+        },
+        "short": {
+          "name": "Exempel: Kort med länk",
+          "title": "%title%",
+          "body": "%filter% (%count%)\n%url%"
+        },
+        "signin": {
+          "name": "Ny inloggning",
+          "title": "Ny inloggning på %appname%",
+          "body": "%device%, %date% %time%\n\nVar det inte du? Byt lösenord och logga ut enheten."
+        },
+        "plugin": {
+          "name": "Uppdatering av tillägg",
+          "title": "Tillägg att uppdatera (%count%)",
+          "body": "%plugins%"
+        },
+        "member": {
+          "name": "Någon har gått med",
+          "title": "%member% har gått med",
+          "body": "Kontot på %appname% är klart att använda."
+        },
+        "cleanup": {
+          "name": "Städningen är klar",
+          "title": "Städningen är klar",
+          "body": "Borttagna artiklar: %removedarticles%\nBorttagna säkerhetskopior: %removedbackups%\nLedigt på disken: %freespace%"
+        },
+        "problem": {
+          "name": "Problem på servern",
+          "title": "Problem på servern",
+          "body": "%problem%"
+        }
+      },
+      "more": "… och %count% till",
+      "sample": {
+        "filter": "Meteoriter",
+        "feed": "Krita-tidningen",
+        "articles": {
+          "first": "Stor sten på väg hitåt",
+          "second": "Experter: den missar nog"
+        },
+        "otherFeed": "Jurabladet",
+        "changes": {
+          "first": "Eggs hatch faster",
+          "second": "Meteorites are blocked"
+        },
+        "plugin": "Äggräknaren"
+      },
+      "unknownDevice": "Okänd enhet",
+      "unknownSize": "okänt",
+      "problems": {
+        "cleanup": "Städningen misslyckades: %reason%",
+        "disk": "Disken är nästan full. Bara %freespace% är ledigt.",
+        "plugin": "Tillägget %plugin% stängdes av efter flera fel: %reason%"
+      },
+      "blockedAddress": "Adressen går till ett lokalt nätverk och är spärrad",
+      "test": {
+        "title": "Test från %appname%",
+        "body": "Det fungerar! Så här kan en avisering se ut:"
+      }
+    },
+    "works": "Fungerar",
+    "notTried": "Inte provad ännu",
+    "nothingSent": "Ingen tjänst är på, så inget skickas ännu.",
+    "templatesHelp": "Varje mall är en avisering: när den skickas, vart och med vilken text.",
+    "newTemplate": "Ny mall",
+    "editTemplate": "Redigera mall",
+    "when": "När",
+    "sentTo": "Skickas till {names}",
+    "sendToAll": "Skicka till alla tjänster",
+    "sendToAllHelp": "Även sådana du lägger till senare.",
+    "sendTo": "Skicka till",
+    "chooseTarget": "Välj minst en tjänst",
+    "nothingToChoose": "Du har ingen tjänst att välja ännu",
+    "templateOn": "På: {name}",
+    "sources": {
+      "filter": "{count, plural, =0 {Filter} other {# filter}}",
+      "feed": "Trasiga flöden",
+      "update": "Nya versioner",
+      "signin": "Ditt konto",
+      "plugin": "Tillägg",
+      "member": "Användare",
+      "cleanup": "Städning",
+      "problem": "Servern"
+    },
+    "problems": {
+      "noTarget": "Ingen tjänst är vald, så inget skickas",
+      "targetsOff": "Den valda tjänsten är avstängd, så inget skickas",
+      "noFilter": "Inget filter använder mallen ännu"
+    },
+    "deleteTemplate": "Ta bort mall",
+    "deleteTemplateTitle": "Ta bort denna mall?",
+    "deleteTemplateText": "{count, plural, =0 {Den går inte att få tillbaka.} one {# filter använder den. Filtret finns kvar, men slutar avisera om det inte har en annan mall.} other {# filter använder den. Filtren finns kvar, men slutar avisera om de inte har en annan mall.}}",
+    "leavesFilters": "{count, number} filter använder mallen och slutar avisera med den när du sparar."
+  },
   "plugins": {
     "title": "Tillägg",
     "help": "För alla på denna server. Det som ett tillägg bidrar med syns i artiklarna inom några sekunder efter att det har slagits på. Öppna listan igen för att se det.",

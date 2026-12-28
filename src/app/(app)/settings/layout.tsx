@@ -3,6 +3,7 @@ import {
   ExtensionOutlined,
   InsightsOutlined,
   MenuBookOutlined,
+  NotificationsOutlined,
   PaletteOutlined,
   PeopleOutlined,
   PersonOutlined,
@@ -17,6 +18,8 @@ import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCleanupSettings } from '@/lib/db/cleanup'
+import { countActiveTargets } from '@/lib/db/notificationTargets'
+import { countActiveTemplates } from '@/lib/db/notificationTemplates'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { countUsers } from '@/lib/db/users'
@@ -27,6 +30,7 @@ import type { SideNavGroup } from '@/types/sideNav'
 const SettingsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
   const t = await getTranslations('settings')
+  const tNotifications = await getTranslations('notifications')
   const tUsers = await getTranslations('users')
   const tPlugins = await getTranslations('plugins')
   const tStatistics = await getTranslations('statistics')
@@ -56,6 +60,15 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
         label: t('reading'),
         text: t('readingSummary'),
         icon: <MenuBookOutlined />,
+      },
+      {
+        href: ROUTES.notifications,
+        label: tNotifications('title'),
+        text: tNotifications('summary', {
+          targets: countActiveTargets(user.id),
+          templates: countActiveTemplates(user.id, user.role),
+        }),
+        icon: <NotificationsOutlined />,
       },
       {
         href: ROUTES.profile,

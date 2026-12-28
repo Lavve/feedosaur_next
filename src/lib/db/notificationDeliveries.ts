@@ -1,0 +1,128 @@
+import {
+  DELIVERY_MAX_WAIT_MS,
+  DELIVERY_RETRY_MS,
+} from '@/constants/notifications'
+import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
+import { getDb } from '@/lib/db/client'
+import {
+  getTargets,
+  saveTargetError,
+  saveTargetWorks,
+} from '@/lib/db/notificationTargets'
+import { getTemplates } from '@/lib/db/notificationTemplates'
+import { getUserSettings } from '@/lib/db/userSettings'
+import { createMessage } from '@/lib/notifications/createMessage'
+import { getPresetText } from '@/lib/notifications/texts'
+import type {
+  Delivery,
+  Notice,
+  NotificationMessage,
+  TargetKind,
+} from '@/types/notifications'
+
+const countUnread = (userId: number) =>
+  Number(
+    getDb()
+      .prepare(
+        `SELECT COUNT(*) AS count ${FROM_SUBSCRIBED}
+         WHERE ${IS_VISIBLE} AND ${IS_UNREAD}`
+      )
+      .get({ userId })?.count
+  )
+
+const addDelivery = (
+  targetId: number,
+  message: NotificationMessage,
+  now: number
+) => {
+  getDb()
+    .prepare(
+      `INSERT INTO notification_deliveries
+         (target_id, message, next_at, created_at) VALUES (?, ?, ?, ?)`
+    )
+    .run(targetId, JSON.stringify(message), now, now)
+}
+
+/** Must run in a transaction. */
+export const notifyUser = (userId: number, notices: Notice[]) => {
+  const targets = getTargets(userId).filter(({ isEnabled }) => isEnabled)
+  const templates = getTemplates(userId).filter(({ isEnabled }) => isEnabled)
+  if (targets.length === 0 || templates.length === 0 || notices.length === 0) {
+    return
+  }
+  const time = Date.now()
+  const unread = countUnread(userId)
+  const { language } = getUserSettings(userId)
+  for (const { details, templateIds } of notices) {
+    const chosen = templates.filter(
+      ({ id, event }) =>
+        event === details.event && (templateIds?.includes(id) ?? true)
+    )
+    for (const { preset, text, targetIds } of chosen) {
+      for (const { id, kind, appUrl, ...target } of targets) {
+        if (targetIds && !targetIds.includes(id)) {
+          continue
+        }
+        const locale = language ?? target.locale
+        const message = createMessage(
+          details,
+          { unread, appUrl, time },
+          { kind, locale },
+          text ?? getPresetText(preset, locale)
+        )
+        addDelivery(id, message, time)
+      }
+    }
+  }
+}
+
+export const getDueDeliveries = (limit: number): Delivery[] =>
+  getDb()
+    .prepare(
+      `SELECT d.id, d.target_id, d.message, d.attempts, t.kind, t.url
+       FROM notification_deliveries d
+       JOIN notification_targets t ON t.id = d.target_id
+       WHERE d.next_at <= ? ORDER BY d.next_at, d.id LIMIT ?`
+    )
+    .all(Date.now(), limit)
+    .map(row => ({
+      id: Number(row.id),
+      targetId: Number(row.target_id),
+      kind: row.kind as TargetKind,
+      url: String(row.url),
+      attempts: Number(row.attempts),
+      message: JSON.parse(String(row.message)),
+    }))
+
+const deleteDelivery = (id: number) => {
+  getDb().prepare('DELETE FROM notification_deliveries WHERE id = ?').run(id)
+}
+
+/** Must run in a transaction. */
+export const saveSent = ({ id, targetId }: Delivery) => {
+  deleteDelivery(id)
+  saveTargetWorks(targetId)
+}
+
+/** Must run in a transaction. */
+export const saveNotSent = (
+  { id, targetId, attempts }: Delivery,
+  { code, retryAfterMs }: { code: string; retryAfterMs: number | null }
+) => {
+  saveTargetError(targetId, code)
+  const waitMs = DELIVERY_RETRY_MS.at(attempts)
+  if (waitMs === undefined) {
+    deleteDelivery(id)
+    return
+  }
+  getDb()
+    .prepare(
+      `UPDATE notification_deliveries SET attempts = attempts + 1, next_at = ?
+       WHERE id = ?`
+    )
+    .run(
+      Date.now() +
+        Math.max(waitMs, Math.min(retryAfterMs ?? 0, DELIVERY_MAX_WAIT_MS)),
+      id
+    )
+}
