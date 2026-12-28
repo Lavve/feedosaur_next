@@ -2,6 +2,7 @@ import { closeDb } from '@/lib/db/client'
 import { checkForAppUpdateIfDue } from '@/worker/appUpdates'
 import { checkFeed } from '@/worker/checkFeed'
 import { cleanUpIfDue } from '@/worker/cleanUp'
+import { checkFreeDiskSpace } from '@/worker/diskSpace'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { createNotifications, sendNotifications } from '@/worker/notifications'
@@ -50,6 +51,7 @@ const main = async () => {
       await checkForUpdates(controller.signal)
       await checkForAppUpdateIfDue()
       measureStorageIfDue()
+      checkFreeDiskSpace()
       createNotifications()
       await sendNotifications(controller.signal)
     } else {

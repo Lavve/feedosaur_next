@@ -13,6 +13,7 @@ import type { FeedToFetch } from '@/types/feeds'
 import { hideCredentials } from '@/utils/urls'
 import { checkForAppUpdateIfDue } from '@/worker/appUpdates'
 import { cleanUpIfDue } from '@/worker/cleanUp'
+import { checkFreeDiskSpace } from '@/worker/diskSpace'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { createNotifications, sendNotifications } from '@/worker/notifications'
@@ -96,6 +97,7 @@ export const runForever = async (signal: AbortSignal) => {
         await checkForUpdates(signal)
         await checkForAppUpdateIfDue()
         measureStorageIfDue()
+        checkFreeDiskSpace()
       }
     } catch (error) {
       console.error('Something went wrong, trying again soon', error)

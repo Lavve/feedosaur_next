@@ -7,8 +7,9 @@ import { hashPassword } from '@/lib/auth/password'
 import { endSession, startSession } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import { getPasswordLinkUser, takePasswordLink } from '@/lib/db/passwordLinks'
+import { notifyAboutMember } from '@/lib/db/serverNotifications'
 import { deleteAllSessions } from '@/lib/db/sessions'
-import { changePasswordHash } from '@/lib/db/users'
+import { changePasswordHash, getManagedUser } from '@/lib/db/users'
 import type { AuthFormState } from '@/types/auth'
 import { getNewPasswordError } from '@/utils/authValidation'
 import { getText } from '@/utils/formData'
@@ -32,6 +33,10 @@ export const choosePassword = async (
   const user = transaction(() => {
     const taken = takePasswordLink(String(token))
     if (taken) {
+      // The link can also be for someone who has forgotten the password
+      if (!getManagedUser(taken.id)?.hasPassword) {
+        notifyAboutMember(taken.name)
+      }
       changePasswordHash(taken.id, passwordHash)
       deleteAllSessions(taken.id)
     }

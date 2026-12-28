@@ -3,11 +3,16 @@ import { PLUGIN_MAX_FAILURES } from '@/constants/plugins'
 import { transaction } from '@/lib/db/client'
 import {
   getInstalledCode,
+  getInstalledPlugin,
   getPluginsToCheck,
   saveInstalledError,
   saveLatestVersion,
 } from '@/lib/db/installedPlugins'
 import { getPluginState, savePluginState } from '@/lib/db/plugins'
+import {
+  notifyAboutPluginUpdates,
+  reportProblem,
+} from '@/lib/db/serverNotifications'
 import { fetchManifest } from '@/lib/plugins/fetchPlugin'
 import type { PluginArticle, PluginInfo } from '@/types/plugins'
 import { getInstalledKey } from '@/utils/installedPluginKey'
@@ -26,6 +31,8 @@ const turnOff = (plugin: PluginInfo, id: number, reason: string) => {
   transaction(() => {
     savePluginState(plugin, { isEnabled: false })
     saveInstalledError(id, reason)
+    const name = getInstalledPlugin(id)?.manifest.name ?? plugin.id
+    reportProblem({ code: 'plugin', name, reason })
   })
 }
 
@@ -75,4 +82,5 @@ export const checkForUpdates = async (signal: AbortSignal) => {
       )
     }
   }
+  transaction(notifyAboutPluginUpdates)
 }
