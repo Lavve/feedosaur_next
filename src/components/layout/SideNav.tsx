@@ -40,7 +40,7 @@ const SideNav = ({ cookie, startsNarrow }: SideNavProps) => {
         flexShrink: 0,
         position: 'sticky',
         top: 0,
-        height: '100dvh',
+        height: 'calc(100dvh - var(--player-height))',
         overflowX: 'hidden',
         overflowY: 'auto',
         borderRight: 1,

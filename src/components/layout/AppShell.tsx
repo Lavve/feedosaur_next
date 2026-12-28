@@ -1,5 +1,6 @@
 import { Box } from '@mui/material'
 import AppNav from '@/components/layout/AppNav'
+import PlayerBar from '@/components/player/PlayerBar'
 import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
@@ -7,6 +8,7 @@ import { getCounts } from '@/lib/db/counts'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import CountsProvider from '@/providers/CountsProvider'
+import PlayerProvider from '@/providers/PlayerProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
 import TimeProvider from '@/providers/TimeProvider'
 import type { Counts } from '@/types/articles'
@@ -26,30 +28,45 @@ const AppShell = async ({ children }: ChildrenProps) => {
         initialCounts={user ? getCounts(user.id) : NO_COUNTS}
         showsUnreadOutside={user !== null && showsUnreadOutside}
       >
-        <Box
-          sx={{
-            height: '100dvh',
-            display: 'flex',
-            flexDirection: { xs: 'column-reverse', md: 'row' },
-          }}
-        >
-          <AppNav
-            hasUpdate={user?.role === 'admin' && getAvailableUpdate() !== null}
-          />
+        <PlayerProvider>
           <Box
-            component='main'
             sx={{
-              flex: 1,
-              minWidth: 0,
-              overflowY: 'auto',
-              overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
+              height: '100dvh',
+              display: 'flex',
+              flexDirection: { xs: 'column-reverse', md: 'row' },
             }}
           >
-            <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
-              <div data-page>{children}</div>
-            </TimeProvider>
+            <AppNav
+              hasUpdate={
+                user?.role === 'admin' && getAvailableUpdate() !== null
+              }
+            />
+            <Box
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                minHeight: 0,
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              <Box
+                component='main'
+                sx={{
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: 'auto',
+                  overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
+                }}
+              >
+                <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
+                  <div data-page>{children}</div>
+                </TimeProvider>
+              </Box>
+              <PlayerBar />
+            </Box>
           </Box>
-        </Box>
+        </PlayerProvider>
       </CountsProvider>
     </PluginsProvider>
   )

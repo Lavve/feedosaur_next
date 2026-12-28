@@ -53,6 +53,7 @@ import type {
   TemplateValues,
   TemplateVariable,
 } from '@/types/notifications'
+import type { Track } from '@/types/player'
 import type {
   ActivePlugin,
   InstalledPluginInfo,
@@ -456,6 +457,20 @@ export type AttachmentProps = {
 
 export type AttachmentListProps = {
   attachments: Attachment[]
+  article: Article
+}
+
+export type AudioAttachmentProps = AttachmentProps & {
+  article: Article
+  isOnlyOne: boolean
+}
+
+export type PlayButtonProps = {
+  track: Track
+}
+
+export type PlayerPositionProps = {
+  track: Track
 }
 
 export type YouTubePlayerProps = {

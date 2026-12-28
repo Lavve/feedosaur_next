@@ -697,6 +697,17 @@
     "chosenFeeds": "{count, number} feeds",
     "chosenCategories": "{count, number} categories"
   },
+  "player": {
+    "title": "Player",
+    "play": "Play {title}",
+    "pause": "Pause {title}",
+    "back": "{seconds} seconds back",
+    "forward": "{seconds} seconds forward",
+    "close": "Close the player",
+    "position": "Position",
+    "time": "{current} / {total}",
+    "failed": "{title} could not be played"
+  },
   "plugins": {
     "title": "Plugins",
     "help": "For everyone on this server. Articles get what a plugin adds within a few seconds of turning it on. Open the list again to see it.",

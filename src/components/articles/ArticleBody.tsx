@@ -43,7 +43,9 @@ const ArticleBody = ({
           dangerouslySetInnerHTML={{ __html: html }}
         />
       )}
-      {attachments.length > 0 && <AttachmentList attachments={attachments} />}
+      {attachments.length > 0 && (
+        <AttachmentList attachments={attachments} article={article} />
+      )}
       <Stack
         direction='row'
         sx={{

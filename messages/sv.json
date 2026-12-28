@@ -697,6 +697,17 @@
     "chosenFeeds": "{count, number} flöden",
     "chosenCategories": "{count, number} kategorier"
   },
+  "player": {
+    "title": "Spelare",
+    "play": "Spela {title}",
+    "pause": "Pausa {title}",
+    "back": "{seconds} sekunder bakåt",
+    "forward": "{seconds} sekunder framåt",
+    "close": "Stäng spelaren",
+    "position": "Plats i ljudet",
+    "time": "{current} / {total}",
+    "failed": "Det gick inte att spela {title}"
+  },
   "plugins": {
     "title": "Tillägg",
     "help": "För alla på denna server. Det som ett tillägg bidrar med syns i artiklarna inom några sekunder efter att det har slagits på. Öppna listan igen för att se det.",
