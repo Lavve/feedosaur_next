@@ -2,6 +2,7 @@
 
 import { Alert, Button, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import BackLink from '@/components/ui/BackLink'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import PasswordLink from '@/components/users/PasswordLink'
 import RoleField from '@/components/users/RoleField'
@@ -19,6 +20,7 @@ const AddUserForm = () => {
       <Stack spacing={2}>
         <PasswordLink token={token} name={values.name.trim()} />
         <Button
+          component={BackLink}
           href={ROUTES.users}
           variant='contained'
           sx={{ alignSelf: { sm: 'flex-start' } }}

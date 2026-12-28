@@ -24,6 +24,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 import MenuChoice from '@/components/ui/MenuChoice'
+import MenuLink from '@/components/ui/MenuLink'
 import { ROUTES } from '@/constants/routes'
 import { LIST_DENSITIES } from '@/constants/userSettings'
 import { useArticleOrder } from '@/hooks/articles/useArticleOrder'
@@ -86,7 +87,7 @@ const ArticleListMenu = ({
         </MenuItem>
         {isFeedList && (
           <MenuItem
-            component={Link}
+            component={MenuLink}
             href={
               ROUTES.home +
               toQueryString({ ...query, view: isAll ? 'unread' : 'all' })

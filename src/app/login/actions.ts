@@ -1,6 +1,6 @@
 'use server'
 
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { LOGIN_WAIT_MINUTES, PASSWORD_MAX_LENGTH } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
@@ -59,7 +59,7 @@ export const signIn = async (
   clearLoginAttempts(email, address)
   const device = await startSession(credentials.id)
   transaction(() => notifyAboutSignIn(credentials.id, device))
-  redirect(ROUTES.home)
+  redirect(ROUTES.home, RedirectType.replace)
 }
 
 export const signOut = async () => {

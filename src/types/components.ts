@@ -1,6 +1,8 @@
 import type { InputLabelProps, OutlinedTextFieldProps } from '@mui/material'
+import type Link from 'next/link'
 import type {
   ChangeEvent,
+  ComponentProps,
   InputHTMLAttributes,
   KeyboardEvent,
   ReactNode,
@@ -234,6 +236,13 @@ export type PageTitleProps = {
 export type PageMenuProps = {
   title: string
   nav: SideNavContent
+}
+
+export type AppLinkProps = Omit<
+  ComponentProps<typeof Link>,
+  'href' | 'onNavigate'
+> & {
+  href: string
 }
 
 export type PageHeaderProps = {

@@ -1,6 +1,6 @@
 'use server'
 
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { hashPassword } from '@/lib/auth/password'
@@ -45,5 +45,5 @@ export const setUp = async (
     redirect(ROUTES.login)
   }
   await startSession(userId)
-  redirect(ROUTES.home)
+  redirect(ROUTES.home, RedirectType.replace)
 }

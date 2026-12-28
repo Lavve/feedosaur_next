@@ -10,6 +10,7 @@ import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import NavIcon from '@/components/layout/NavIcon'
 import Logo from '@/components/ui/Logo'
+import MenuLink from '@/components/ui/MenuLink'
 import { ROUTES } from '@/constants/routes'
 import { SELECTED_BACKGROUND } from '@/constants/theme'
 import { useCounts } from '@/providers/CountsProvider'
@@ -82,6 +83,7 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
       {items.map(({ label, href, icon, count, countText, isError, hasDot }) => (
         <BottomNavigationAction
           key={href}
+          component={MenuLink}
           href={href}
           value={href}
           label={label}

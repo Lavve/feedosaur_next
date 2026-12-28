@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -87,7 +87,7 @@ export const saveUserAccess = async (
     })
   )
   revalidatePath(ROUTES.settings, 'layout')
-  redirect(ROUTES.users)
+  redirect(ROUTES.users, RedirectType.replace)
 }
 
 export const submitPasswordLink = async (
@@ -104,5 +104,5 @@ export const removeUser = async (id: number): Promise<{ error: string }> => {
   }
   transaction(() => deleteUser(id))
   revalidatePath(ROUTES.settings, 'layout')
-  redirect(ROUTES.users)
+  redirect(ROUTES.users, RedirectType.replace)
 }

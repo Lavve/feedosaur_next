@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { CATEGORY_NAME_MAX_LENGTH } from '@/constants/categories'
 import {
@@ -129,7 +129,7 @@ export const addFeed = async (
     errorCount: 0,
   })
   revalidateAll()
-  redirect(ROUTES.feeds)
+  redirect(ROUTES.feeds, RedirectType.replace)
 }
 
 const importAll = (userId: number, feeds: OpmlFeed[]) =>
@@ -278,7 +278,8 @@ export const editFeed = async (
   redirect(
     getText(formData, 'returnTo') === 'articles'
       ? getFeedArticlesPath(id)
-      : ROUTES.feeds
+      : ROUTES.feeds,
+    RedirectType.replace
   )
 }
 
@@ -291,7 +292,7 @@ export const removeFeed = async (
   }
   transaction(() => removeSubscription(user.id, Number(subscriptionId)))
   revalidateAll()
-  redirect(ROUTES.feeds)
+  redirect(ROUTES.feeds, RedirectType.replace)
 }
 
 export const pauseFeed = async (

@@ -1,7 +1,7 @@
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useRef, useState, useTransition } from 'react'
 import { saveFilter } from '@/app/(app)/(feeds)/filters/actions'
+import { useAppNavigation } from '@/hooks/useAppNavigation'
 import { useNotify } from '@/hooks/useNotify'
 import type { FilterFormProps } from '@/types/components'
 import type { FilterCondition, FilterDraft } from '@/types/filters'
@@ -21,7 +21,7 @@ export const useFilterForm = ({
   templates,
 }: FilterFormProps) => {
   const t = useTranslations('filters')
-  const router = useRouter()
+  const { goBack } = useAppNavigation()
   const { showSuccess } = useNotify()
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string>()
@@ -71,7 +71,7 @@ export const useFilterForm = ({
         return
       }
       showSuccess(t('savedDone', { count: result.count }))
-      router.push(returnTo)
+      goBack(returnTo)
     })
 
   return {

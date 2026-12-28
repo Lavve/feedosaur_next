@@ -1,9 +1,9 @@
 'use client'
 
 import { Box, Chip } from '@mui/material'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import CategoryIcon from '@/components/categories/CategoryIcon'
+import MenuLink from '@/components/ui/MenuLink'
 import { ROUTES } from '@/constants/routes'
 import { useCounts } from '@/providers/CountsProvider'
 import type { CategoryChipsProps } from '@/types/components'
@@ -40,7 +40,7 @@ const CategoryChips = ({ query }: CategoryChipsProps) => {
         return (
           <Chip
             key={value}
-            component={Link}
+            component={MenuLink}
             href={ROUTES.home + toQueryString({ ...query, category: value })}
             clickable
             size='small'

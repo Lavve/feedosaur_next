@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import {
   MAX_TARGETS,
@@ -52,7 +52,7 @@ const getSignedOutText = async () =>
 
 const showNotifications = () => {
   revalidatePath(ROUTES.home, 'layout')
-  redirect(ROUTES.notifications)
+  redirect(ROUTES.notifications, RedirectType.replace)
 }
 
 const getContext = async (origin: string) => ({

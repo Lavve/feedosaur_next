@@ -10,11 +10,11 @@ import {
   MenuItem,
   Typography,
 } from '@mui/material'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 import SignOutDialog from '@/components/auth/SignOutDialog'
 import NavIcon from '@/components/layout/NavIcon'
+import MenuLink from '@/components/ui/MenuLink'
 import { useSignOut } from '@/hooks/auth/useSignOut'
 import { useMenu } from '@/hooks/useMenu'
 import type { PageMenuProps } from '@/types/components'
@@ -73,7 +73,7 @@ const PageMenu = ({ title, nav }: PageMenuProps) => {
           ...group.items.map(item => (
             <MenuItem
               key={item.href}
-              component={Link}
+              component={MenuLink}
               href={item.href}
               onClick={close}
               selected={item.href === currentHref}

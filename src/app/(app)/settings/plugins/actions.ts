@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -127,7 +127,7 @@ export const installPlugin = async (
     return { error: await getReason(cause) }
   }
   revalidate()
-  redirect(ROUTES.plugins)
+  redirect(ROUTES.plugins, RedirectType.replace)
 }
 
 export const checkPlugin = async (
@@ -175,5 +175,5 @@ export const removePlugin = async (id: number): Promise<Failure> => {
     removeUnknownPluginData()
   })
   revalidate()
-  redirect(ROUTES.plugins)
+  redirect(ROUTES.plugins, RedirectType.replace)
 }

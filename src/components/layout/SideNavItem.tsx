@@ -6,6 +6,7 @@ import {
   Tooltip,
 } from '@mui/material'
 import NavIcon from '@/components/layout/NavIcon'
+import MenuLink from '@/components/ui/MenuLink'
 import { SELECTED_BACKGROUND } from '@/constants/theme'
 import type { SideNavItemProps } from '@/types/components'
 
@@ -13,6 +14,7 @@ const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
   <ListItem disablePadding>
     <Tooltip title={isNarrow ? item.label : ''} placement='right'>
       <ListItemButton
+        component={MenuLink}
         href={item.href}
         aria-current={isCurrent ? 'page' : undefined}
         sx={{

@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -17,7 +17,7 @@ const getSignedOutText = async () =>
 
 const showCategories = () => {
   revalidatePath(ROUTES.home, 'layout')
-  redirect(ROUTES.categories)
+  redirect(ROUTES.categories, RedirectType.replace)
 }
 
 export const submitCategory = async (

@@ -56,6 +56,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 The app must feel fast and be easy to move around in. This comes before new features.
 
 - Navigation responds at once: use `next/link`, and show a `loading.tsx` or the list that is already there instead of a blank page.
+- Back works as in an app. A page belongs to a level, see `getLevel()` in `src/utils/historySteps.ts`: the articles, the pages in the menus, and what is opened from them. Use `MenuLink` between pages on the same level, `BackLink` or `goBack()` to leave a page, and `RedirectType.replace` in a Server Action that saves or removes. A normal link is for going deeper.
 - Marking as read, saving and similar actions update the UI right away and are undone if the server says no.
 - Keep components on the server unless they need interaction.
 - Lists load in pages, and images load lazily with a fixed size so that nothing jumps.

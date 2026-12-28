@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -72,5 +72,5 @@ export const removeFilter = async (id: number): Promise<{ error: string }> => {
   }
   deleteFilter(user.id, Number(id))
   revalidateAll()
-  redirect(ROUTES.filters)
+  redirect(ROUTES.filters, RedirectType.replace)
 }
