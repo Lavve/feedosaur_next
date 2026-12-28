@@ -12,6 +12,11 @@ export type Place = {
   row: { id: string; top: number } | null
 }
 
+/** How a page was chosen, when the address does not tell. */
+export type Way = 'back' | 'aside'
+
+export type Motion = 'forward' | 'back'
+
 /** What is remembered about a step in the history. */
 export type KeptStep = {
   place?: Place

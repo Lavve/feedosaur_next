@@ -16,7 +16,9 @@ const SideNavLayout = async ({
     <SideNavProvider {...content}>
       <Box sx={{ display: { md: 'flex' } }}>
         <SideNav cookie={cookie} startsNarrow={(await cookies()).has(cookie)} />
-        <Box sx={{ flex: 1, minWidth: 0 }}>{children}</Box>
+        <Box data-page sx={{ flex: 1, minWidth: 0 }}>
+          {children}
+        </Box>
       </Box>
     </SideNavProvider>
   )

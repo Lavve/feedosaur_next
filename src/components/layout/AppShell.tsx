@@ -46,7 +46,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
             }}
           >
             <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
-              {children}
+              <div data-page>{children}</div>
             </TimeProvider>
           </Box>
         </Box>

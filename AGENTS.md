@@ -57,7 +57,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 
 - Navigation responds at once: use `next/link`, and show a `loading.tsx` or the list that is already there instead of a blank page.
 - Back works as in an app. A page belongs to a level, see `getLevel()` in `src/utils/historySteps.ts`: the articles, the pages in the menus, and what is opened from them. Use `MenuLink` between pages on the same level, `BackLink` or `goBack()` to leave a page, and `RedirectType.replace` in a Server Action that saves or removes. A normal link is for going deeper.
-- Going back shows the same part of the page, see `src/utils/keptSteps.ts`, and marks the row that was opened: an `li`, or something else with `data-row`. The list of articles is also kept as it was, and then checked against the server. Everything is forgotten when the app is loaded again or the user signs out.
+- Going back shows the same part of the page, see `src/utils/keptSteps.ts`, and marks the row that was opened: an `li`, or something else with `data-row`. A page slides in when it is opened or left, but not between the menus, see `src/utils/pageMotion.ts`. What moves is the innermost `data-page`. The list of articles is also kept as it was, and then checked against the server. Everything is forgotten when the app is loaded again or the user signs out.
 - Marking as read, saving and similar actions update the UI right away and are undone if the server says no.
 - Keep components on the server unless they need interaction.
 - Lists load in pages, and images load lazily with a fixed size so that nothing jumps.

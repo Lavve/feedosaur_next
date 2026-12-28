@@ -34,7 +34,10 @@ const isPage = (address: string, page: string) => {
   )
 }
 
-/** The closest earlier step with the page, unless another part is in between. */
+/**
+ * The closest earlier step with the page, unless another part is in between.
+ * When something was opened from another menu page, that is the one to go to.
+ */
 export const findEarlierStep = (
   steps: HistoryStep[],
   current: number,
@@ -48,8 +51,11 @@ export const findEarlierStep = (
     if (isPage(url, page)) {
       return index
     }
-    if (getLevel(url) <= getLevel(page)) {
-      return null
+    const level = getLevel(url)
+    if (level <= getLevel(page)) {
+      return index === current - 1 && level === 1 && getLevel(page) === 1
+        ? index
+        : null
     }
   }
   return null

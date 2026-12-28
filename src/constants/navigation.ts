@@ -8,3 +8,7 @@ export const MAX_KEPT_STEPS = 20
 export const ROWS = 'li, [data-row]'
 
 export const ROW_MARK_MS = 3000
+
+export const PAGE_MOTION_MS = 200
+
+export const PAGE_MOTION_PX = 32

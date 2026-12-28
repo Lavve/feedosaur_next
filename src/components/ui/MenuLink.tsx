@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useAppNavigation } from '@/hooks/useAppNavigation'
 import type { AppLinkProps } from '@/types/components'
+import { setWay } from '@/utils/pageMotion'
 import { scrollToTop } from '@/utils/scrollToTop'
 
 /**
@@ -19,7 +20,12 @@ const MenuLink = ({ href, ...props }: AppLinkProps) => {
       onNavigate={event => {
         if (isOpen(href) && scrollToTop()) {
           event.preventDefault()
-        } else if (isAppLike()) {
+          return
+        }
+        if (!isOpen(href)) {
+          setWay('aside')
+        }
+        if (isAppLike()) {
           event.preventDefault()
           goAside(href)
         }

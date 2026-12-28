@@ -7,6 +7,7 @@ import {
   findStepToReplace,
   getLevel,
 } from '@/utils/historySteps'
+import { setWay } from '@/utils/pageMotion'
 import { passStep } from '@/utils/passStep'
 
 export const useAppNavigation = () => {
@@ -17,6 +18,7 @@ export const useAppNavigation = () => {
     const goBack = (page: string) => {
       const { steps, current } = getHistorySteps()
       const earlier = findEarlierStep(steps, current, page)
+      setWay('back')
       if (earlier === null) {
         router.replace(page)
       } else {

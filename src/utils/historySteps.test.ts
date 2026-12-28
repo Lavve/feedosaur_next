@@ -39,10 +39,21 @@ describe('findEarlierStep', () => {
     ).toBe(0)
   })
 
-  it('does not skip another part of the app', () => {
+  it('finds another list, when the page was opened from there', () => {
+    expect(findEarlier(['/', '/feeds', '/categories/3'], '/categories')).toBe(1)
     expect(
       findEarlier(['/feeds', '/settings/statistics', '/feeds/3'], '/feeds')
+    ).toBe(1)
+  })
+
+  it('does not skip another part of the app', () => {
+    expect(
+      findEarlier(
+        ['/categories', '/feeds', '/feeds/3', '/categories/3'],
+        '/categories'
+      )
     ).toBeNull()
+    expect(findEarlier(['/feeds', '/', '/feeds/3'], '/feeds')).toBeNull()
   })
 
   it('does not go to a page that has to be loaded again', () => {

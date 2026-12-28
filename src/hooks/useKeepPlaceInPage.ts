@@ -10,6 +10,7 @@ import {
   restorePlace,
   stopPlacing,
 } from '@/utils/keptSteps'
+import { getMotion, showMotion, takeWay } from '@/utils/pageMotion'
 
 const getPage = () => document.querySelector('main')
 
@@ -20,6 +21,7 @@ export const useKeepPlaceInPage = (isRefreshing: boolean) => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const wasRefreshing = useRef(false)
+  const shown = useRef('')
 
   useEffect(() => {
     const page = getPage()
@@ -55,6 +57,12 @@ export const useKeepPlaceInPage = (isRefreshing: boolean) => {
       isReturning() ? restorePlace(page) : keepPlace(page)
       markOpened(page)
     }
+    const address = window.location.pathname + window.location.search
+    const motion = getMotion(shown.current, address, takeWay(), isReturning())
+    if (page && motion && shown.current) {
+      showMotion(page, motion)
+    }
+    shown.current = address
   }, [pathname, searchParams])
 
   useLayoutEffect(() => {
