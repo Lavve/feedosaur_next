@@ -35,12 +35,12 @@
 ## Later
 
 - [ ] Look into how an API service can be implemented in Feedosaur
+- [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [x] Navigation, make it more like an app
   - [x] Back leaves a page instead of adding a step
   - [x] Remember the place in a list when going back
   - [x] Go to the top with the menu choice that is already open
   - [x] Movement between pages
-- [ ] Podcasts: remember the position, change the speed, keep playing while browsing
 - [x] Page titles with the page and its section, such as Feeds · Library
 - [x] Notifications about feeds that fail, and about new versions for administrators
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates

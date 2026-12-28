@@ -35,6 +35,9 @@ jobs:
     permissions:
       contents: write
       packages: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      new: ${{ steps.version.outputs.new }}
     env:
       IMAGE: ghcr.io/lavve/feedosaur
     steps:
@@ -79,3 +82,23 @@ jobs:
           bash .github/release-notes.sh > "$RUNNER_TEMP/notes.md"
           gh release create "v$VERSION" --target "$GITHUB_SHA" \
             --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+  notify:
+    if: >-
+      always() && github.event_name == 'push' &&
+      (contains(needs.*.result, 'failure') || needs.publish.outputs.new == 'true')
+    needs: [test, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tell Telegram
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESULT: ${{ needs.publish.result }}
+          VERSION: ${{ needs.publish.outputs.version }}
+        run: bash .github/notify-telegram.sh

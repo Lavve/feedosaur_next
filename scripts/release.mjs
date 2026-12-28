@@ -96,7 +96,7 @@ const getNextVersion = pushed => {
     : `${month}.1`
 }
 
-const getSubjects = () => {
+const getMessages = () => {
   let last = ''
   try {
     last = git('describe', '--tags', '--abbrev=0', '--match', 'v*')
@@ -104,20 +104,20 @@ const getSubjects = () => {
     // Nothing has been released yet
   }
   const range = last ? `${last}..HEAD` : 'HEAD'
-  return git('log', '--reverse', '--format=%s', range)
-    .split('\n')
+  return git('log', '--reverse', '--format=%B', range)
+    .split(/\r?\n/)
     .filter(Boolean)
 }
 
 /** The same choice as in .github/release-notes.sh. */
-const showNotes = subjects => {
+const showNotes = messages => {
   const sections = [
     ['New', /^feat(?:\([^)]*\))?!?: *(.*)/],
     ['Fixed', /^fix(?:\([^)]*\))?!?: *(.*)/],
   ]
   let isEmpty = true
   for (const [title, pattern] of sections) {
-    const lines = subjects.flatMap(subject => subject.match(pattern)?.[1] ?? [])
+    const lines = messages.flatMap(line => line.match(pattern)?.[1] ?? [])
     if (lines.length > 0) {
       isEmpty = false
       console.log(`  ${bold(title)}`)
@@ -150,8 +150,8 @@ console.log(
 
 checkGit()
 const pushed = JSON.parse(git('show', `${UPSTREAM}:package.json`)).version
-const subjects = getSubjects()
-if (subjects.length === 0) {
+const messages = getMessages()
+if (messages.length === 0) {
   stop(`Nothing has changed since ${pushed}.`)
 }
 
@@ -169,7 +169,7 @@ const { version } = JSON.parse(text)
 const next = getNextVersion(pushed)
 
 console.log(`\n  ${dim(pushed)} → ${bold(next)}\n`)
-showNotes(subjects)
+showNotes(messages)
 if (!hasTag(`v${pushed}`)) {
   console.log(
     `  ${yellow('!')} ${pushed} is not finished on GitHub. Look under Actions first\n`
