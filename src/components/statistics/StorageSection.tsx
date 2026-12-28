@@ -1,8 +1,8 @@
 import { StorageOutlined } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import StatSection from '@/components/statistics/StatSection'
 import StorageRow from '@/components/statistics/StorageRow'
+import PageSection from '@/components/ui/PageSection'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { ROUTES } from '@/constants/routes'
 import { STORAGE_PARTS } from '@/constants/statistics'
@@ -17,7 +17,7 @@ const StorageSection = ({ use }: StorageSectionProps) => {
     : 0
 
   return (
-    <StatSection
+    <PageSection
       icon={<StorageOutlined />}
       title={t('storage')}
       text={
@@ -47,7 +47,7 @@ const StorageSection = ({ use }: StorageSectionProps) => {
       <Button href={ROUTES.cleanup} sx={{ mt: 1, ml: -1 }}>
         {t('cleanup')}
       </Button>
-    </StatSection>
+    </PageSection>
   )
 }
 

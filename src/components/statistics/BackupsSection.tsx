@@ -1,7 +1,7 @@
 import { SettingsBackupRestore } from '@mui/icons-material'
 import { Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import StatSection from '@/components/statistics/StatSection'
+import PageSection from '@/components/ui/PageSection'
 import { ROUTES } from '@/constants/routes'
 import { useSizeText } from '@/hooks/useSizeText'
 import type { BackupsSectionProps } from '@/types/components'
@@ -11,7 +11,7 @@ const BackupsSection = ({ count, bytes, keptCount }: BackupsSectionProps) => {
   const formatSize = useSizeText()
 
   return (
-    <StatSection
+    <PageSection
       icon={<SettingsBackupRestore />}
       title={t('backups')}
       text={t('backupsHelp')}
@@ -27,7 +27,7 @@ const BackupsSection = ({ count, bytes, keptCount }: BackupsSectionProps) => {
       <Button href={ROUTES.cleanup} sx={{ mt: 1, ml: -1 }}>
         {t('backupsChoose')}
       </Button>
-    </StatSection>
+    </PageSection>
   )
 }
 

@@ -526,10 +526,12 @@ export type StatTileProps = ChildrenProps & {
   hasProblem: boolean
 }
 
-export type StatSectionProps = ChildrenProps & {
+export type PageSectionProps = {
   icon: ReactNode
   title: string
   text?: ReactNode
+  action?: ReactNode
+  children?: ReactNode
 }
 
 export type StatusTilesProps = {

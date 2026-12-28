@@ -2,7 +2,7 @@ import { TroubleshootOutlined } from '@mui/icons-material'
 import { Button, List } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import StatFeedRow from '@/components/statistics/StatFeedRow'
-import StatSection from '@/components/statistics/StatSection'
+import PageSection from '@/components/ui/PageSection'
 import { QUIET_AFTER_MS } from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
 import { DAY_MS } from '@/constants/time'
@@ -20,7 +20,7 @@ const FeedsToCheck = ({ failing, quiet, now }: FeedsToCheckProps) => {
   const isEmpty = failing.count + quiet.count === 0
 
   return (
-    <StatSection
+    <PageSection
       icon={<TroubleshootOutlined />}
       title={t('toCheck')}
       text={
@@ -57,7 +57,7 @@ const FeedsToCheck = ({ failing, quiet, now }: FeedsToCheckProps) => {
           {t('moreFeeds', { count: moreCount })}
         </Button>
       )}
-    </StatSection>
+    </PageSection>
   )
 }
 

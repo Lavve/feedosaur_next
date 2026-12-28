@@ -7,9 +7,9 @@ import ArticleChart from '@/components/statistics/ArticleChart'
 import BackupsSection from '@/components/statistics/BackupsSection'
 import FeedsToCheck from '@/components/statistics/FeedsToCheck'
 import StatFeedRow from '@/components/statistics/StatFeedRow'
-import StatSection from '@/components/statistics/StatSection'
 import StatusTiles from '@/components/statistics/StatusTiles'
 import StorageSection from '@/components/statistics/StorageSection'
+import PageSection from '@/components/ui/PageSection'
 import { STATISTICS_DAYS } from '@/constants/statistics'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
@@ -49,7 +49,7 @@ const StatisticsPage = async () => {
         databaseSize={getDatabaseSize()}
         freeSpace={getFreeDiskSpace()}
       />
-      <StatSection
+      <PageSection
         icon={<BarChart />}
         title={t('newArticles')}
         text={
@@ -59,14 +59,14 @@ const StatisticsPage = async () => {
         }
       >
         {total > 0 && <ArticleChart days={days} />}
-      </StatSection>
+      </PageSection>
       <FeedsToCheck
         failing={getFailingFeeds(admin.id)}
         quiet={getQuietFeeds(admin.id)}
         now={Date.now()}
       />
       {busiest.length > 0 && (
-        <StatSection
+        <PageSection
           icon={<TrendingUp />}
           title={t('busiest')}
           text={t('busiestHelp', { days: STATISTICS_DAYS })}
@@ -80,7 +80,7 @@ const StatisticsPage = async () => {
               />
             ))}
           </List>
-        </StatSection>
+        </PageSection>
       )}
       <StorageSection use={getStorageUse()} />
       {backups.count > 0 && (
