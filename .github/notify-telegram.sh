@@ -13,12 +13,11 @@ page="https://github.com/$GITHUB_REPOSITORY"
 if [ "$RESULT" = success ]; then
   notes="$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
   # Headings are written with ## in the release, which Telegram shows as it is
-  notes="$(sed -E 's/^## //; s/^- /• /; s/\r$//' <<< "$notes" | cat -s)"
+  notes="$(sed -E 's/\r$//; /^$/d; s/^## /\n/; s/^- /• /' <<< "$notes")"
   # Telegram takes 4096 characters
   text="✅ Feedosaur $VERSION is released
-
-${notes:0:3500}
-
+${notes:+${notes:0:3500}
+}
 $page/releases/tag/v$VERSION"
 else
   text="❌ Feedosaur${VERSION:+ $VERSION} could not be built
