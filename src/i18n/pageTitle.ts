@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { APP_NAME } from '@/constants/app'
 
 type TitleKey =
   | 'auth.signInTitle'
@@ -26,7 +27,6 @@ type TitleKey =
   | 'plugins.manageTitle'
   | 'profile.title'
   | 'search.title'
-  | 'settings.title'
   | 'settings.appearance'
   | 'settings.reading'
   | 'settings.cleanup'
@@ -36,8 +36,27 @@ type TitleKey =
   | 'users.newTitle'
   | 'users.editTitle'
 
+/** The part of the main menu that the page is in. The others get the name of the app. */
+const SECTIONS: Partial<Record<string, 'nav.library' | 'nav.settings'>> = {
+  feeds: 'nav.library',
+  categories: 'nav.library',
+  filters: 'nav.library',
+  settings: 'nav.settings',
+  notifications: 'nav.settings',
+  plugins: 'nav.settings',
+  profile: 'nav.settings',
+  statistics: 'nav.settings',
+  updates: 'nav.settings',
+  users: 'nav.settings',
+}
+
 export const createPageTitle =
   (key: TitleKey) => async (): Promise<Metadata> => {
     const t = await getTranslations()
-    return { title: t(key) }
+    const page = t(key)
+    if (page.includes(APP_NAME)) {
+      return { title: page }
+    }
+    const section = SECTIONS[key.split('.')[0]]
+    return { title: `${page} · ${section ? t(section) : APP_NAME}` }
   }
