@@ -39,6 +39,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   timeStyle: value => TIME_STYLES.some(style => style === value),
   showsUnreadOutside: isBoolean,
   playbackSpeed: value => PLAYBACK_SPEEDS.some(speed => speed === value),
+  marksReadWhenHeard: isBoolean,
 }
 
 export const parseUserSettings = (

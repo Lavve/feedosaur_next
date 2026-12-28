@@ -38,8 +38,8 @@
   - [x] Keep playing while browsing
   - [x] Remember the position
   - [x] Change the speed
-  - [ ] Maybe a setting that marks the article as read when the episode ends
-  - [ ] Maybe a setting that plays the next episode by itself
+  - [x] Add a setting that marks the article as read when the episode ends
+  - [ ] Add a setting that plays the next episode by itself
 - [ ] Look into how an API service can be implemented in Feedosaur
 - [x] Navigation, make it more like an app
   - [x] Back leaves a page instead of adding a step

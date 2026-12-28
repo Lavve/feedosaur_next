@@ -1,6 +1,6 @@
 'use client'
 
-import { Stack } from '@mui/material'
+import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import StepButtonsSetting from '@/components/settings/StepButtonsSetting'
 import SwipeSetting from '@/components/settings/SwipeSetting'
@@ -25,16 +25,24 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         value={settings.timeStyle}
         onChange={timeStyle => changeSettings({ timeStyle })}
       />
-      <SwipeSetting
-        label={t('swipeRight')}
-        value={settings.swipeRight}
-        onChange={swipeRight => changeSettings({ swipeRight })}
-      />
-      <SwipeSetting
-        label={t('swipeLeft')}
-        value={settings.swipeLeft}
-        onChange={swipeLeft => changeSettings({ swipeLeft })}
-      />
+      <Box
+        sx={{
+          display: 'flex',
+          gap: 2,
+          flexDirection: { xs: 'column', sm: 'row' },
+        }}
+      >
+        <SwipeSetting
+          label={t('swipeLeft')}
+          value={settings.swipeLeft}
+          onChange={swipeLeft => changeSettings({ swipeLeft })}
+        />
+        <SwipeSetting
+          label={t('swipeRight')}
+          value={settings.swipeRight}
+          onChange={swipeRight => changeSettings({ swipeRight })}
+        />
+      </Box>
       <StepButtonsSetting
         value={settings.stepButtons}
         onChange={stepButtons => changeSettings({ stepButtons })}
@@ -44,6 +52,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         help={t('readOnScrollHelp')}
         isOn={settings.marksReadOnScroll}
         onChange={marksReadOnScroll => changeSettings({ marksReadOnScroll })}
+      />
+      <SwitchSetting
+        label={t('readWhenHeard')}
+        help={t('readWhenHeardHelp')}
+        isOn={settings.marksReadWhenHeard}
+        onChange={marksReadWhenHeard => changeSettings({ marksReadWhenHeard })}
       />
       <SwitchSetting
         label={t('smoothScroll')}

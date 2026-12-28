@@ -10,6 +10,9 @@ export type Track = {
   position: number
 }
 
+/** A new object every time, since an article can be heard again. */
+export type HeardArticle = { id: number }
+
 export type AudioTime = {
   current: number
   /** Null for a live stream, and before the file has been read. */

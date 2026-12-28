@@ -470,6 +470,7 @@ export type AudioAttachmentProps = AttachmentProps & {
 
 export type PlayerProviderProps = ChildrenProps & {
   initialSpeed: number
+  marksReadWhenHeard: boolean
 }
 
 export type PlayButtonProps = {

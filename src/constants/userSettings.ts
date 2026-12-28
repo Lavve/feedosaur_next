@@ -17,6 +17,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   timeStyle: 'relative',
   showsUnreadOutside: true,
   playbackSpeed: 1,
+  marksReadWhenHeard: false,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

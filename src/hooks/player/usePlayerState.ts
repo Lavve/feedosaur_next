@@ -7,7 +7,10 @@ import { useNotify } from '@/hooks/useNotify'
 import type { Track } from '@/types/player'
 import { getPlaceToKeep } from '@/utils/audioPosition'
 
-export const usePlayerState = (initialSpeed: number) => {
+export const usePlayerState = (
+  initialSpeed: number,
+  onHeard: (articleId: number) => void
+) => {
   const t = useTranslations('player')
   const { showError } = useNotify()
   const { getPosition, getLatest, save, fetchMoved } = useAudioPositions()
@@ -160,6 +163,11 @@ export const usePlayerState = (initialSpeed: number) => {
       setIsPlaying(false)
       setIsWaiting(false)
       keepPlace()
+    },
+    onEnded: () => {
+      if (trackRef.current) {
+        onHeard(trackRef.current.articleId)
+      }
     },
     onWaiting: () => setIsWaiting(true),
     onPlaying: () => setIsWaiting(false),

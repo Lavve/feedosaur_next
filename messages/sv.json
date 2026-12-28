@@ -135,7 +135,7 @@
     "next": "Nästa artikel",
     "save": "Spara",
     "open": "Öppna original",
-    "toggleRead": "Markera som läst eller oläst",
+    "toggleRead": "Växla läst/oläst",
     "reload": "Ladda om listan",
     "search": "Sök",
     "help": "Visa denna lista"
@@ -861,6 +861,8 @@
     },
     "readOnScroll": "Markera artiklar som lästa när du skrollar förbi",
     "readOnScrollHelp": "En artikel blir läst när hela har passerat skärmens överkant. Den ligger kvar i listan. Gäller inte sparade artiklar eller sökningen.",
+    "readWhenHeard": "Markera artikeln som läst när ett poddavsnitt är slut",
+    "readWhenHeardHelp": "Bra om du markerar avsnitt som olästa tills du har lyssnat klart. En artikel blir annars läst redan när du öppnar den.",
     "smoothScroll": "Mjuk scroll mellan artiklar",
     "smoothScrollHelp": "Sidan glider till artikeln du öppnar i stället för att hoppa dit. Den hoppar ändå om din enhet är inställd på minskad rörelse.",
     "pullToRefresh": "Dra neråt för att ladda om",
@@ -873,7 +875,7 @@
       "always": "Alltid"
     },
     "swipeActions": {
-      "read": "Markera som läst eller oläst",
+      "read": "Växla läst/oläst",
       "save": "Spara",
       "open": "Öppna originalartikeln",
       "nothing": "Inget"

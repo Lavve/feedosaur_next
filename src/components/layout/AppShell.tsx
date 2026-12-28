@@ -18,8 +18,13 @@ const NO_COUNTS: Counts = { categories: [], saved: 0, failingFeeds: 0 }
 
 const AppShell = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
-  const { showsUnreadOutside, hasPullToRefresh, timeStyle, playbackSpeed } =
-    user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
+  const {
+    showsUnreadOutside,
+    hasPullToRefresh,
+    timeStyle,
+    playbackSpeed,
+    marksReadWhenHeard,
+  } = user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
 
   return (
     <PluginsProvider plugins={user ? getActivePlugins() : []}>
@@ -27,7 +32,10 @@ const AppShell = async ({ children }: ChildrenProps) => {
         initialCounts={user ? getCounts(user.id) : NO_COUNTS}
         showsUnreadOutside={user !== null && showsUnreadOutside}
       >
-        <PlayerProvider initialSpeed={playbackSpeed}>
+        <PlayerProvider
+          initialSpeed={playbackSpeed}
+          marksReadWhenHeard={marksReadWhenHeard}
+        >
           <Box
             sx={{
               height: '100dvh',

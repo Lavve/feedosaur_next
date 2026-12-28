@@ -16,6 +16,7 @@ import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
 import { useCheckArticles } from '@/hooks/articles/useCheckArticles'
+import { useHeardArticle } from '@/hooks/articles/useHeardArticle'
 import { useKeepList, useKeptList } from '@/hooks/articles/useKeptList'
 import { useListDensity } from '@/hooks/articles/useListDensity'
 import { useLoadMoreAhead } from '@/hooks/articles/useLoadMoreAhead'
@@ -56,6 +57,7 @@ const ArticleList = ({
     hasFailed,
   } = useArticlePages(query, kept ?? initialPage)
   useCheckArticles(isOutdated, query, articles, setArticles)
+  useHeardArticle(changeArticle)
   const { density, changeDensity } = useListDensity(initialDensity)
   const contents = useArticleContents(articles, kept?.contents, isOutdated)
   const { markRead, markManyRead, toggleRead, toggleSaved } =

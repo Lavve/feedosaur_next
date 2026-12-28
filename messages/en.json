@@ -135,7 +135,7 @@
     "next": "Next article",
     "save": "Save",
     "open": "Open the original",
-    "toggleRead": "Mark as read or unread",
+    "toggleRead": "Toggle read/unread",
     "reload": "Reload the list",
     "search": "Search",
     "help": "Show this list"
@@ -861,6 +861,8 @@
     },
     "readOnScroll": "Mark articles as read when scrolling past them",
     "readOnScrollHelp": "An article is marked as read when all of it has passed the top of the screen. It stays in the list. Not in saved articles or in search.",
+    "readWhenHeard": "Mark the article as read when a podcast episode ends",
+    "readWhenHeardHelp": "Useful if you mark episodes as unread until you have heard all of them. An article is otherwise marked as read as soon as you open it.",
     "smoothScroll": "Glide between articles",
     "smoothScrollHelp": "The page glides to the article you open, instead of jumping there. It still jumps if your device is set to reduce motion.",
     "pullToRefresh": "Pull down to reload",
@@ -873,7 +875,7 @@
       "always": "Always"
     },
     "swipeActions": {
-      "read": "Mark as read or unread",
+      "read": "Toggle read/unread",
       "save": "Save",
       "open": "Open the original",
       "nothing": "Nothing"
