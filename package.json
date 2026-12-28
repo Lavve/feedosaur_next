@@ -10,7 +10,8 @@
   },
   "scripts": {
     "dev": "next dev --port 3200",
-    "version:next": "node scripts/next-version.mjs",
+    "release": "node scripts/release.mjs",
+    "release:dry": "node scripts/release.mjs --dry-run",
     "update:interactive": "pnpm up --i",
     "build": "next build && pnpm worker:build",
     "start": "next start --port 3200",
