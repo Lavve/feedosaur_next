@@ -37,6 +37,9 @@ const addFilter = (changes: Partial<FilterDraft> = {}, user = userId) => {
       match: 'any',
       conditions: [{ field: 'title', op: 'contains', value: 'advert' }],
       action: 'hide',
+      notifies: false,
+      name: '',
+      templateIds: [],
       ...changes,
     })
   )

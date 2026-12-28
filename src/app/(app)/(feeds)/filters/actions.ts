@@ -13,6 +13,7 @@ import {
   deleteFilter,
   getFilter,
 } from '@/lib/db/filters'
+import { getTemplates } from '@/lib/db/notificationTemplates'
 import { getSubscriptionDetails } from '@/lib/db/subscriptions'
 import type { FilterDraft, SaveFilterResult } from '@/types/filters'
 import { parseFilterDraft } from '@/utils/filterDraft'
@@ -47,8 +48,18 @@ export const saveFilter = async (
   if (id !== null && !filter) {
     return { error: t('notFound') }
   }
+  const templateIds = getTemplates(user.id)
+    .filter(({ event }) => event === 'filter')
+    .map(({ id }) => id)
+    .filter(id => draft.templateIds.includes(id))
+  if (draft.notifies && templateIds.length === 0) {
+    return { error: t('noTemplate') }
+  }
+  const checked = { ...draft, templateIds }
   const count = transaction(() =>
-    filter ? changeFilter(user.id, filter, draft) : createFilter(user.id, draft)
+    filter
+      ? changeFilter(user.id, filter, checked)
+      : createFilter(user.id, checked)
   )
   revalidateAll()
   return { count }

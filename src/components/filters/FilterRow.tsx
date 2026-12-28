@@ -20,6 +20,10 @@ const FilterRow = ({ filter }: FilterRowProps) => {
   const summary = new Intl.ListFormat(locale, {
     type: filter.match === 'all' ? 'conjunction' : 'disjunction',
   }).format(conditions)
+  const actions = [
+    filter.action !== 'none' && t(`actions.${filter.action}`),
+    filter.notifies && t('notifies'),
+  ].filter(text => text !== false)
 
   return (
     <ListItem
@@ -43,7 +47,7 @@ const FilterRow = ({ filter }: FilterRowProps) => {
         <ListItemText
           primary={summary}
           secondary={t('details', {
-            action: t(`actions.${filter.action}`),
+            action: actions.join(' · '),
             feed: filter.placeName ?? t('allFeeds'),
             count: filter.matchCount,
           })}

@@ -13,6 +13,7 @@ import {
 import { useTranslations } from 'next-intl'
 import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
+import NotifyFields from '@/components/filters/NotifyFields'
 import PlaceField from '@/components/filters/PlaceField'
 import { FILTER_ACTIONS, FILTER_MAX_CONDITIONS } from '@/constants/filters'
 import { useFilterForm } from '@/hooks/filters/useFilterForm'
@@ -22,6 +23,8 @@ const FilterForm = (props: FilterFormProps) => {
   const t = useTranslations('filters')
   const {
     draft,
+    name,
+    templateIds,
     rows,
     error,
     isPending,
@@ -99,6 +102,15 @@ const FilterForm = (props: FilterFormProps) => {
           ))}
         </ToggleButtonGroup>
       </Box>
+      <NotifyFields
+        isOn={draft.notifies}
+        isPossible={draft.action !== 'hide'}
+        name={name}
+        templates={props.templates}
+        templateIds={templateIds}
+        hasTargets={props.hasTargets}
+        onChange={change}
+      />
       <Button
         type='submit'
         variant='contained'

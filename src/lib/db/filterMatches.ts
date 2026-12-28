@@ -2,7 +2,12 @@ import type { SQLOutputValue } from 'node:sqlite'
 import { FILTER_PREVIEW_ARTICLES } from '@/constants/filters'
 import { getDb } from '@/lib/db/client'
 import { createMatcher } from '@/lib/filters/createMatcher'
-import type { FilterAction, FilterDraft, FilterPreview } from '@/types/filters'
+import type {
+  FilterAction,
+  FilterDraft,
+  FilterMatch,
+  FilterPreview,
+} from '@/types/filters'
 
 type StoredFilter = FilterDraft & { id: number; userId: number }
 
@@ -97,6 +102,7 @@ const addMatch = (
   if (changes > 0 && filter.action === 'save') {
     saveForUser(filter.userId, articleId, now)
   }
+  return changes > 0
 }
 
 /** Must run in a transaction. */
@@ -135,7 +141,8 @@ export const applyFilter = (filter: StoredFilter) => {
 const getActiveFilters = (feedId: number, userId: number | null) =>
   getDb()
     .prepare(
-      `SELECT fi.id, fi.user_id, fi.match, fi.conditions, fi.action
+      `SELECT fi.id, fi.user_id, fi.match, fi.conditions, fi.action,
+         fi.notifies
        FROM filters fi
        JOIN subscriptions s ON s.user_id = fi.user_id AND s.feed_id = :feedId
        WHERE fi.enabled = 1
@@ -150,12 +157,13 @@ const getActiveFilters = (feedId: number, userId: number | null) =>
       match: row.match as FilterDraft['match'],
       conditions: JSON.parse(String(row.conditions)),
       action: row.action as FilterAction,
+      notifies: row.notifies === 1,
     }))
 
-/** Must run in a transaction. */
+/** Must run in a transaction. Returns the matches that users want to know of. */
 export const filterArticles = (feedId: number, articleIds: number[]) => {
   const filters = articleIds.length > 0 ? getActiveFilters(feedId, null) : []
-  runFilters(filters, articleIds)
+  return runFilters(filters, articleIds)
 }
 
 export const forgetCategoryMatches = (
@@ -194,8 +202,9 @@ const runFilters = (
   filters: ReturnType<typeof getActiveFilters>,
   articleIds: number[]
 ) => {
+  const toNotify: FilterMatch[] = []
   if (filters.length === 0) {
-    return
+    return toNotify
   }
   const db = getDb()
   const now = Date.now()
@@ -218,11 +227,12 @@ const runFilters = (
     }
     const article = toFilterable(row)
     for (const { filter, matches } of matchers) {
-      if (matches(article)) {
-        addMatch(filter, id, now)
-      } else {
+      if (!matches(article)) {
         remove.run(id, filter.id)
+      } else if (addMatch(filter, id, now) && filter.notifies) {
+        toNotify.push({ filterId: filter.id, articleId: id })
       }
     }
   }
+  return toNotify
 }

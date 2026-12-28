@@ -1,19 +1,24 @@
 import { FORGET_REMOVED_AFTER_MS } from '@/constants/cleanup'
 import { getDb } from '@/lib/db/client'
 import { filterArticles } from '@/lib/db/filterMatches'
+import { queueMatches } from '@/lib/db/notificationQueue'
 import type { ArticleDraft } from '@/types/feeds'
 import { getServerDay } from '@/utils/getServerDay'
 
-/** The first fetch is left out, since it brings everything the feed lists. */
-const countNewArticles = (feedId: number, count: number, now: number) => {
+/** The first fetch brings everything that the feed lists, so nothing is new. */
+const isFirstFetch = (feedId: number) =>
+  getDb()
+    .prepare('SELECT 1 FROM feeds WHERE id = ? AND last_article_at IS NULL')
+    .get(feedId) !== undefined
+
+const countNewArticles = (count: number, now: number) => {
   getDb()
     .prepare(
       `INSERT INTO article_counts (day, count)
-       SELECT :day, :count FROM feeds
-       WHERE id = :feedId AND last_article_at IS NOT NULL
+       VALUES (:day, :count)
        ON CONFLICT (day) DO UPDATE SET count = count + excluded.count`
     )
-    .run({ feedId, count, day: getServerDay(now) })
+    .run({ count, day: getServerDay(now) })
 }
 
 /** Must run in a transaction. */
@@ -47,9 +52,8 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
     'UPDATE articles SET published_at = ?, sort_at = ? WHERE id = ?'
   )
 
-  const toFilter: number[] = []
-  let newArticles = 0
-  let changedArticles = 0
+  const newIds = new Set<number>()
+  const changedIds: number[] = []
   for (const article of articles) {
     const { guid, url, title, author, contentHtml, imageUrl } = article
     if (markRemovedAsSeen.run(now, feedId, guid).changes > 0) {
@@ -73,8 +77,7 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
         article.fingerprint,
         article.raw
       )
-      toFilter.push(Number(lastInsertRowid))
-      newArticles++
+      newIds.add(Number(lastInsertRowid))
       continue
     }
     const { publishedAt } = article
@@ -101,16 +104,16 @@ export const saveArticles = (feedId: number, articles: ArticleDraft[]) => {
         url,
         Number(existing.id)
       )
-      toFilter.push(Number(existing.id))
-      changedArticles++
+      changedIds.push(Number(existing.id))
     }
   }
-  if (newArticles > 0) {
-    countNewArticles(feedId, newArticles, now)
+  const matches = filterArticles(feedId, [...newIds, ...changedIds])
+  if (newIds.size > 0 && !isFirstFetch(feedId)) {
+    countNewArticles(newIds.size, now)
+    queueMatches(matches.filter(({ articleId }) => newIds.has(articleId)))
   }
-  filterArticles(feedId, toFilter)
   db.prepare(
     'DELETE FROM removed_articles WHERE feed_id = ? AND last_seen_at < ?'
   ).run(feedId, now - FORGET_REMOVED_AFTER_MS)
-  return { newArticles, changedArticles }
+  return { newArticles: newIds.size, changedArticles: changedIds.length }
 }

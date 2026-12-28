@@ -18,6 +18,7 @@ export const useFilterForm = ({
   id,
   draft: initialDraft,
   returnTo,
+  templates,
 }: FilterFormProps) => {
   const t = useTranslations('filters')
   const router = useRouter()
@@ -28,13 +29,23 @@ export const useFilterForm = ({
   const [rows, setRows] = useState<Row[]>(
     initialDraft.conditions.map((condition, key) => ({ ...condition, key }))
   )
+  const firstChoice =
+    templates.find(({ isSending }) => isSending) ?? templates.at(0)
   const [rest, setRest] = useState({
     subscriptionId: initialDraft.subscriptionId,
     categoryId: initialDraft.categoryId,
     match: initialDraft.match,
     action: initialDraft.action,
+    notifies: initialDraft.notifies,
+    name: initialDraft.name,
+    templateIds: initialDraft.notifies
+      ? initialDraft.templateIds
+      : firstChoice
+        ? [firstChoice.id]
+        : [],
   })
 
+  const notifies = rest.notifies && rest.action !== 'hide'
   const draft: FilterDraft = {
     subscriptionId: rest.subscriptionId,
     categoryId: rest.categoryId,
@@ -45,6 +56,9 @@ export const useFilterForm = ({
       value: value.trim(),
     })),
     action: rest.action,
+    notifies,
+    name: rest.name.trim(),
+    templateIds: notifies ? rest.templateIds.toSorted((a, b) => a - b) : [],
   }
   const isComplete = draft.conditions.every(({ value }) => value !== '')
   const hasChanges = JSON.stringify(draft) !== JSON.stringify(initialDraft)
@@ -62,11 +76,17 @@ export const useFilterForm = ({
 
   return {
     draft,
+    name: rest.name,
+    templateIds: rest.templateIds,
     rows,
     error,
     isPending,
     isComplete,
-    canSave: isComplete && (id === null || hasChanges),
+    canSave:
+      isComplete &&
+      (!notifies || draft.templateIds.length > 0) &&
+      (draft.action !== 'none' || draft.notifies) &&
+      (id === null || hasChanges),
     save,
     change: (changes: Partial<typeof rest>) =>
       setRest(current => ({ ...current, ...changes })),

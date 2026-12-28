@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import FilterForm from '@/components/filters/FilterForm'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -6,6 +6,8 @@ import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getArticleForFilter, getFilterPlaces } from '@/lib/db/filters'
+import { countActiveTargets } from '@/lib/db/notificationTargets'
+import { getTemplateOptions } from '@/lib/db/notificationTemplates'
 import type { SearchParamsProps } from '@/types/components'
 import type { FilterDraft } from '@/types/filters'
 
@@ -33,13 +35,23 @@ const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
       { field: 'title', op: 'contains', value: article?.title ?? '' },
     ],
     action: 'hide',
+    notifies: false,
+    name: '',
+    templateIds: [],
   }
   const returnTo = article ? ROUTES.home : ROUTES.filters
 
   return (
     <PageContent>
       <PageHeader title={t('newTitle')} backHref={returnTo} />
-      <FilterForm id={null} draft={draft} places={places} returnTo={returnTo} />
+      <FilterForm
+        id={null}
+        draft={draft}
+        places={places}
+        returnTo={returnTo}
+        templates={getTemplateOptions(user.id, user.role, await getLocale())}
+        hasTargets={countActiveTargets(user.id) > 0}
+      />
     </PageContent>
   )
 }

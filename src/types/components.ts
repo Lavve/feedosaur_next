@@ -45,6 +45,7 @@ import type {
   TargetKind,
   Template,
   TemplateDraft,
+  TemplateOption,
   TemplateSummary,
   TemplateValues,
   TemplateVariable,
@@ -705,6 +706,20 @@ export type FilterFormProps = {
   draft: FilterDraft
   places: FilterPlaces
   returnTo: string
+  templates: TemplateOption[]
+  hasTargets: boolean
+}
+
+export type NotifyFieldsProps = {
+  isOn: boolean
+  isPossible: boolean
+  name: string
+  templates: TemplateOption[]
+  templateIds: number[]
+  hasTargets: boolean
+  onChange: (
+    changes: Partial<Pick<FilterDraft, 'notifies' | 'name' | 'templateIds'>>
+  ) => void
 }
 
 export type TargetRowProps = {

@@ -348,7 +348,8 @@
     "actions": {
       "hide": "Dölj",
       "mark_read": "Markera som läst",
-      "save": "Spara"
+      "save": "Spara",
+      "none": "Inget"
     },
     "condition": "{field} {operator} “{value}”",
     "details": "{action} · {feed} · {count, plural, one {# artikel} other {# artiklar}}",
@@ -359,6 +360,13 @@
     "matchAll": "Alla",
     "matchAny": "Något",
     "action": "Vad som ska göras",
+    "notifies": "Avisera mig",
+    "notifiesHelp": "Om nya artiklar som matchar, från och med nu.",
+    "notifiesHidden": "Går inte för artiklar som döljs.",
+    "noTargets": "Du har ingen tjänst som är på, så inget skickas ännu.",
+    "addTarget": "Lägg till",
+    "name": "Namn i aviseringen",
+    "nameHelp": "Valfritt. Annars visas det du söker efter.",
     "previewHelp": "Skriv något för att se vilka artiklar det matchar.",
     "matches": "Matchar {count, number} av {total, plural, one {# artikel} other {# artiklar}}",
     "andMore": "och {count, number} till",
@@ -370,10 +378,15 @@
     "errors": {
       "invalid": "Fyll i alla villkor",
       "notFound": "Filter hittades inte",
-      "placeNotFound": "Flödet eller kategorin hittades inte"
+      "placeNotFound": "Flödet eller kategorin hittades inte",
+      "noTemplate": "Välj minst en mall"
     },
     "categories": "Kategorier",
-    "feeds": "Flöden"
+    "feeds": "Flöden",
+    "showSetting": "Visa",
+    "templates": "Mallar för aviseringen",
+    "noTemplates": "Du har ingen mall för filter. Skapa en först.",
+    "templatesOff": "Mallen är avstängd eller saknar tjänst, så inget skickas."
   },
   "notifications": {
     "title": "Aviseringar",

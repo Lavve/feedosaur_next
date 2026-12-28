@@ -7,7 +7,7 @@ export const FILTER_OPERATORS = [
   'equals',
 ] as const
 
-export const FILTER_ACTIONS = ['hide', 'mark_read', 'save'] as const
+export const FILTER_ACTIONS = ['hide', 'mark_read', 'save', 'none'] as const
 
 export const FILTER_MAX_CONDITIONS = 20
 export const FILTER_MAX_VALUE_LENGTH = 500

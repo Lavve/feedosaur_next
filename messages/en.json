@@ -348,7 +348,8 @@
     "actions": {
       "hide": "Hide",
       "mark_read": "Mark read",
-      "save": "Save"
+      "save": "Save",
+      "none": "Nothing"
     },
     "condition": "{field} {operator} “{value}”",
     "details": "{action} · {feed} · {count, plural, one {# article} other {# articles}}",
@@ -359,6 +360,13 @@
     "matchAll": "All",
     "matchAny": "Any",
     "action": "What to do",
+    "notifies": "Notify me",
+    "notifiesHelp": "About new articles that match, from now on.",
+    "notifiesHidden": "Not possible for articles that are hidden.",
+    "noTargets": "You have no service that is on, so nothing is sent yet.",
+    "addTarget": "Add",
+    "name": "Name in the notification",
+    "nameHelp": "Optional. Otherwise it shows what you search for.",
     "previewHelp": "Write something to see which articles it matches.",
     "matches": "Matches {count, number} of {total, plural, one {# article} other {# articles}}",
     "andMore": "and {count, number} more",
@@ -370,10 +378,15 @@
     "errors": {
       "invalid": "Fill in every condition",
       "notFound": "The filter was not found",
-      "placeNotFound": "The feed or the category was not found"
+      "placeNotFound": "The feed or the category was not found",
+      "noTemplate": "Choose at least one template"
     },
     "categories": "Categories",
-    "feeds": "Feeds"
+    "feeds": "Feeds",
+    "showSetting": "Show",
+    "templates": "Templates for the notification",
+    "noTemplates": "You have no template for filters. Make one first.",
+    "templatesOff": "The template is off or has no service, so nothing is sent."
   },
   "notifications": {
     "title": "Notifications",

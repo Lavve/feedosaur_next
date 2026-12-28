@@ -20,6 +20,11 @@ export type FilterDraft = {
   match: 'all' | 'any'
   conditions: FilterCondition[]
   action: FilterAction
+  notifies: boolean
+  /** Only used in notifications. Empty = made from the conditions. */
+  name: string
+  /** The templates for its notifications. Empty when it does not notify. */
+  templateIds: number[]
 }
 
 export type Filter = FilterDraft & {

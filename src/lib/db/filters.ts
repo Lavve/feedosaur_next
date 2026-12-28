@@ -11,6 +11,9 @@ import type {
 
 const SELECT_FILTERS = `SELECT fi.id, fi.subscription_id, fi.category_id, fi.match,
   fi.conditions, fi.action, fi.enabled,
+  fi.notifies, fi.name,
+  (SELECT json_group_array(template_id) FROM filter_templates
+   WHERE filter_id = fi.id) AS template_ids,
   COALESCE(c.name, s.title, f.title) AS place_name,
   (SELECT COUNT(*) FROM filter_matches fm
    JOIN articles a ON a.id = fm.article_id
@@ -30,6 +33,9 @@ const toFilter = (row: Record<string, SQLOutputValue>): Filter => ({
   match: row.match as FilterDraft['match'],
   conditions: JSON.parse(String(row.conditions)),
   action: row.action as FilterAction,
+  notifies: row.notifies === 1,
+  name: String(row.name ?? ''),
+  templateIds: JSON.parse(String(row.template_ids)),
   isEnabled: row.enabled === 1,
   placeName: row.place_name === null ? null : String(row.place_name),
   matchCount: Number(row.match_count),
@@ -80,6 +86,17 @@ const clearMatches = (id: number) => {
   getDb().prepare('DELETE FROM filter_matches WHERE filter_id = ?').run(id)
 }
 
+const saveTemplateIds = (id: number, templateIds: number[]) => {
+  const db = getDb()
+  db.prepare('DELETE FROM filter_templates WHERE filter_id = ?').run(id)
+  const insert = db.prepare(
+    'INSERT INTO filter_templates (filter_id, template_id) VALUES (?, ?)'
+  )
+  for (const templateId of templateIds) {
+    insert.run(id, templateId)
+  }
+}
+
 /** Must run in a transaction. */
 export const createFilter = (userId: number, draft: FilterDraft) => {
   const now = Date.now()
@@ -87,8 +104,8 @@ export const createFilter = (userId: number, draft: FilterDraft) => {
     .prepare(
       `INSERT INTO filters
          (user_id, subscription_id, category_id, match, conditions, action,
-          created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+          notifies, name, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       userId,
@@ -97,10 +114,14 @@ export const createFilter = (userId: number, draft: FilterDraft) => {
       draft.match,
       JSON.stringify(draft.conditions),
       draft.action,
+      draft.notifies ? 1 : 0,
+      draft.name || null,
       now,
       now
     )
-  return applyFilter({ ...draft, id: Number(lastInsertRowid), userId })
+  const id = Number(lastInsertRowid)
+  saveTemplateIds(id, draft.templateIds)
+  return applyFilter({ ...draft, id, userId })
 }
 
 /** Must run in a transaction. */
@@ -112,7 +133,7 @@ export const changeFilter = (
   getDb()
     .prepare(
       `UPDATE filters SET subscription_id = ?, category_id = ?, match = ?, conditions = ?,
-         action = ?, enabled = 1, updated_at = ?
+         action = ?, notifies = ?, name = ?, enabled = 1, updated_at = ?
        WHERE user_id = ? AND id = ?`
     )
     .run(
@@ -121,10 +142,13 @@ export const changeFilter = (
       draft.match,
       JSON.stringify(draft.conditions),
       draft.action,
+      draft.notifies ? 1 : 0,
+      draft.name || null,
       Date.now(),
       userId,
       id
     )
+  saveTemplateIds(id, draft.templateIds)
   if (action !== draft.action) {
     // The new action has not been done for the articles that matched before
     clearMatches(id)
