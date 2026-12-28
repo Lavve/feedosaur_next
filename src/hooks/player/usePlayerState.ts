@@ -2,15 +2,17 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SAVE_EVERY_SECONDS } from '@/constants/player'
 import { useAudioPositions } from '@/hooks/player/useAudioPositions'
+import { usePlaybackSpeed } from '@/hooks/player/usePlaybackSpeed'
 import { useNotify } from '@/hooks/useNotify'
 import type { Track } from '@/types/player'
 import { getPlaceToKeep } from '@/utils/audioPosition'
 
-export const usePlayerState = () => {
+export const usePlayerState = (initialSpeed: number) => {
   const t = useTranslations('player')
   const { showError } = useNotify()
   const { getPosition, getLatest, save, fetchMoved } = useAudioPositions()
   const audioRef = useRef<HTMLAudioElement>(null)
+  const { speed, changeSpeed } = usePlaybackSpeed(audioRef, initialSpeed)
   const trackRef = useRef<Track | null>(null)
   /** Where to start when the file has been read. Null once that is done. */
   const startAt = useRef<number | null>(0)
@@ -176,24 +178,28 @@ export const usePlayerState = () => {
       track,
       isPlaying,
       isWaiting,
+      speed,
       getPosition,
       start,
       play,
       pause,
       seekTo,
       seekBy,
+      changeSpeed,
       close,
     }),
     [
       track,
       isPlaying,
       isWaiting,
+      speed,
       getPosition,
       start,
       play,
       pause,
       seekTo,
       seekBy,
+      changeSpeed,
       close,
     ]
   )

@@ -706,6 +706,8 @@
     "close": "Stäng spelaren",
     "position": "Plats i ljudet",
     "time": "{current} / {total}",
+    "speed": "{speed, number}×",
+    "speedIs": "Hastighet: {speed, number}×",
     "goesOnFrom": "Fortsätter från {time}",
     "failed": "Det gick inte att spela {title}"
   },

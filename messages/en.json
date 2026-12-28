@@ -706,6 +706,8 @@
     "close": "Close the player",
     "position": "Position",
     "time": "{current} / {total}",
+    "speed": "{speed, number}×",
+    "speedIs": "Speed: {speed, number}×",
     "goesOnFrom": "Continues from {time}",
     "failed": "{title} could not be played"
   },

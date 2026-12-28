@@ -3,7 +3,7 @@
 import { createContext, useContext } from 'react'
 import { useMediaSession } from '@/hooks/player/useMediaSession'
 import { usePlayerState } from '@/hooks/player/usePlayerState'
-import type { ChildrenProps } from '@/types/components'
+import type { PlayerProviderProps } from '@/types/components'
 
 export type Player = ReturnType<typeof usePlayerState>['player']
 
@@ -17,8 +17,8 @@ export const usePlayer = () => {
   return player
 }
 
-const PlayerProvider = ({ children }: ChildrenProps) => {
-  const { player, audioProps } = usePlayerState()
+const PlayerProvider = ({ initialSpeed, children }: PlayerProviderProps) => {
+  const { player, audioProps } = usePlayerState(initialSpeed)
   useMediaSession(player)
 
   return (

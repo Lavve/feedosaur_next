@@ -31,4 +31,5 @@ export type UserSettings = Appearance & {
   hasPullToRefresh: boolean
   timeStyle: TimeStyle
   showsUnreadOutside: boolean
+  playbackSpeed: number
 }

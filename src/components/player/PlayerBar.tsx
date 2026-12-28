@@ -5,6 +5,7 @@ import { Box, IconButton, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PlayButton from '@/components/player/PlayButton'
 import PlayerPosition from '@/components/player/PlayerPosition'
+import SpeedMenu from '@/components/player/SpeedMenu'
 import { SKIP_BACK_SECONDS, SKIP_FORWARD_SECONDS } from '@/constants/player'
 import { usePlayer } from '@/providers/PlayerProvider'
 
@@ -54,6 +55,7 @@ const PlayerBar = () => {
       >
         <Forward30 />
       </IconButton>
+      <SpeedMenu />
       <IconButton onClick={close} aria-label={t('close')}>
         <Close fontSize='small' />
       </IconButton>

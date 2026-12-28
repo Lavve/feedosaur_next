@@ -9,9 +9,11 @@ const MenuChoice = ({ icon, label, isSelected, onClick }: MenuChoiceProps) => (
     selected={isSelected}
     onClick={onClick}
   >
-    <ListItemIcon sx={{ color: isSelected ? 'primary.main' : undefined }}>
-      {icon}
-    </ListItemIcon>
+    {icon && (
+      <ListItemIcon sx={{ color: isSelected ? 'primary.main' : undefined }}>
+        {icon}
+      </ListItemIcon>
+    )}
     <ListItemText
       slotProps={{ primary: { sx: { fontWeight: isSelected ? 600 : 400 } } }}
     >

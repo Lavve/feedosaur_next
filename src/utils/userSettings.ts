@@ -1,3 +1,4 @@
+import { PLAYBACK_SPEEDS } from '@/constants/player'
 import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
@@ -37,6 +38,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   hasPullToRefresh: isBoolean,
   timeStyle: value => TIME_STYLES.some(style => style === value),
   showsUnreadOutside: isBoolean,
+  playbackSpeed: value => PLAYBACK_SPEEDS.some(speed => speed === value),
 }
 
 export const parseUserSettings = (

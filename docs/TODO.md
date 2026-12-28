@@ -37,7 +37,7 @@
 - [ ] Podcasts
   - [x] Keep playing while browsing
   - [x] Remember the position
-  - [ ] Change the speed
+  - [x] Change the speed
   - [ ] Maybe a setting that marks the article as read when the episode ends
   - [ ] Maybe a setting that plays the next episode by itself
 - [ ] Look into how an API service can be implemented in Feedosaur

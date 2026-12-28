@@ -370,7 +370,7 @@ export type ArticleListMenuProps = {
 }
 
 export type MenuChoiceProps = {
-  icon: ReactNode
+  icon?: ReactNode
   label: string
   isSelected: boolean
   onClick: () => void
@@ -466,6 +466,10 @@ export type AudioAttachmentProps = AttachmentProps & {
   /** Seconds into the sound. */
   position: number
   isOnlyOne: boolean
+}
+
+export type PlayerProviderProps = ChildrenProps & {
+  initialSpeed: number
 }
 
 export type PlayButtonProps = {
