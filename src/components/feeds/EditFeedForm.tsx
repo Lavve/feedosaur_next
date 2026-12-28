@@ -11,10 +11,17 @@ import {
 } from '@/constants/feeds'
 import { useEditFeed } from '@/hooks/feeds/useEditFeed'
 import { useTimeText } from '@/hooks/useTimeText'
+import { getFeedErrorText } from '@/i18n/feedErrorText'
 import type { EditFeedFormProps } from '@/types/components'
 
-const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
+const EditFeedForm = ({
+  feed,
+  categories,
+  returnTo,
+  isAdmin,
+}: EditFeedFormProps) => {
   const t = useTranslations('feeds')
+  const tErrors = useTranslations('feedErrors')
   const { formatInterval } = useTimeText()
   const {
     state,
@@ -92,8 +99,10 @@ const EditFeedForm = ({ feed, categories, returnTo }: EditFeedFormProps) => {
       {feed.fullArticles && (
         <FullArticlesField
           isOn={values.fullArticles === 'on'}
-          errorCode={
-            feed.fullArticles.isOn ? feed.fullArticles.errorCode : null
+          reason={
+            feed.fullArticles.isOn && feed.fullArticles.errorCode !== null
+              ? getFeedErrorText(tErrors, feed.fullArticles.errorCode, isAdmin)
+              : null
           }
           onChange={handleSwitch}
         />

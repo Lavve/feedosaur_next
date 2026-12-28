@@ -36,7 +36,7 @@ const FeedsToCheck = ({ failing, quiet, now }: FeedsToCheckProps) => {
               key={feed.id}
               feed={feed}
               text={tFeeds('failingFor', {
-                reason: getFeedErrorText(tErrors, feed.errorCode),
+                reason: getFeedErrorText(tErrors, feed.errorCode, true),
                 duration: formatDuration(now - (feed.failingSince ?? now)),
               })}
             />

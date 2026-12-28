@@ -29,6 +29,7 @@ import { discoverFeeds } from '@/lib/feeds/discoverFeeds'
 import { toFeedError } from '@/lib/feeds/errors'
 import { parseOpml } from '@/lib/feeds/parseOpml'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
+import type { User } from '@/types/auth'
 import type {
   AddFeedState,
   EditFeedState,
@@ -47,8 +48,12 @@ import { resolveUrl } from '@/utils/urls'
 const getSignedOutText = async () =>
   (await getTranslations('common'))('signedOut')
 
-const getReason = async (error: unknown) =>
-  getFeedErrorText(await getTranslations('feedErrors'), toFeedError(error).code)
+const getReason = async (error: unknown, { role }: User) =>
+  getFeedErrorText(
+    await getTranslations('feedErrors'),
+    toFeedError(error).code,
+    role === 'admin'
+  )
 
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
@@ -86,7 +91,7 @@ export const findFeeds = async (
       })),
     }
   } catch (error) {
-    return { error: await getReason(error) }
+    return { error: await getReason(error, user) }
   }
 }
 
@@ -195,7 +200,7 @@ export const refetchFeed = async (
   try {
     return await refreshFeed(feed)
   } catch (error) {
-    return { error: await getReason(error) }
+    return { error: await getReason(error, user) }
   } finally {
     revalidateAll()
   }
@@ -240,7 +245,7 @@ export const editFeed = async (
     try {
       moved = await findNewAddress(address)
     } catch (error) {
-      return { error: await getReason(error) }
+      return { error: await getReason(error, user) }
     }
     if (!moved) {
       return { error: t('severalFeeds') }

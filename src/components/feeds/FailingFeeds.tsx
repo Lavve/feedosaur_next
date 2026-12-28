@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import FailingFeedRow from '@/components/feeds/FailingFeedRow'
 import type { FailingFeedsProps } from '@/types/components'
 
-const FailingFeeds = ({ feeds, now }: FailingFeedsProps) => {
+const FailingFeeds = ({ feeds, now, isAdmin }: FailingFeedsProps) => {
   const t = useTranslations('feeds')
 
   return (
@@ -30,7 +30,12 @@ const FailingFeeds = ({ feeds, now }: FailingFeedsProps) => {
       </Typography>
       <List disablePadding>
         {feeds.map(feed => (
-          <FailingFeedRow key={feed.id} feed={feed} now={now} />
+          <FailingFeedRow
+            key={feed.id}
+            feed={feed}
+            now={now}
+            isAdmin={isAdmin}
+          />
         ))}
       </List>
     </Paper>

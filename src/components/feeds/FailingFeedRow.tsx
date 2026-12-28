@@ -8,7 +8,7 @@ import { useTimeText } from '@/hooks/useTimeText'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
 import type { FailingFeedRowProps } from '@/types/components'
 
-const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
+const FailingFeedRow = ({ feed, now, isAdmin }: FailingFeedRowProps) => {
   const t = useTranslations('feeds')
   const tErrors = useTranslations('feedErrors')
   const { formatDuration } = useTimeText()
@@ -20,7 +20,7 @@ const FailingFeedRow = ({ feed, now }: FailingFeedRowProps) => {
       <ListItemText
         primary={feed.title}
         secondary={t('failingFor', {
-          reason: getFeedErrorText(tErrors, feed.errorCode),
+          reason: getFeedErrorText(tErrors, feed.errorCode, isAdmin),
           duration,
         })}
         slotProps={{ primary: { noWrap: true } }}

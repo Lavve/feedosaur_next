@@ -40,6 +40,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
         feed={feed}
         categories={getCategoryNames(user.id)}
         returnTo={returnTo}
+        isAdmin={user.role === 'admin'}
       />
       <Box>
         <CreateFilterButton from='feed' id={feed.id} />

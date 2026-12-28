@@ -28,7 +28,13 @@ const FeedsPage = async () => {
         </Alert>
       )}
       {waiting > 0 && <RefreshWhileWaiting count={waiting} />}
-      {failing.length > 0 && <FailingFeeds feeds={failing} now={Date.now()} />}
+      {failing.length > 0 && (
+        <FailingFeeds
+          feeds={failing}
+          now={Date.now()}
+          isAdmin={user.role === 'admin'}
+        />
+      )}
       {all.length > 0 && <FeedList groups={groups} now={Date.now()} />}
     </>
   )

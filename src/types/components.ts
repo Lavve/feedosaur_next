@@ -274,11 +274,13 @@ export type FeedIconProps = {
 export type FailingFeedsProps = {
   feeds: Subscription[]
   now: number
+  isAdmin: boolean
 }
 
 export type FailingFeedRowProps = {
   feed: Subscription
   now: number
+  isAdmin: boolean
 }
 
 export type RefreshWhenFailingProps = {
@@ -481,7 +483,8 @@ export type EditFeedButtonProps = {
 
 export type FullArticlesFieldProps = {
   isOn: boolean
-  errorCode: string | null
+  /** Why the last article could not be fetched. */
+  reason: string | null
   onChange: (event: ChangeEvent<HTMLInputElement>) => void
 }
 
@@ -489,6 +492,7 @@ export type EditFeedFormProps = {
   feed: SubscriptionDetails
   categories: string[]
   returnTo: 'articles' | 'feeds'
+  isAdmin: boolean
 }
 
 export type RemoveFeedProps = {

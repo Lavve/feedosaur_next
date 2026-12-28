@@ -53,7 +53,7 @@ const AddFeedForm = ({
           {canFetchArticles && (
             <FullArticlesField
               isOn={hasFullArticles}
-              errorCode={null}
+              reason={null}
               onChange={handleFullArticlesChange}
             />
           )}
