@@ -71,21 +71,17 @@ Put the app behind a reverse proxy with a certificate first. Android only instal
 
 ## In the browser
 
-The extension for Chrome and Edge adds the feeds of the site you are on, and shows the number of unread on its icon. It has to be built first, with Node.js 22.18 or later and pnpm:
-
-```sh
-git clone https://github.com/Lavve/feedosaur_next.git
-cd feedosaur_next
-pnpm install
-pnpm extension:build
-```
+The extension for Chrome and Edge adds the feeds of the site you are on, and shows the number of unread on its icon.
 
 1. Create a key in Feedosaur under **Settings → API**, with the access **Read and change**.
-2. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and the folder `dist/extension`. The folder `extension` is only the source, and gives an error that `version` is missing.
-4. Click the icon, and fill in the address of your Feedosaur and the key.
+2. Download [feedosaur-extension.zip](https://github.com/Lavve/feedosaur_next/releases/latest/download/feedosaur-extension.zip) and unzip it in a folder that you keep, since the browser reads the extension from there.
+3. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
+4. Choose **Load unpacked** and the folder.
+5. Click the icon, and fill in the address of your Feedosaur and the key.
 
-After an update, build it again and press the reload button of Feedosaur on the page with extensions. The key is kept in the browser without encryption, so use one of its own that you can remove.
+It does not update itself. For a new version, replace the files in the same folder and press the reload button of Feedosaur on the page with extensions. The key is kept in the browser without encryption, so use one of its own that you can remove.
+
+To build it yourself, run `pnpm install` and `pnpm extension:build`, and load the folder `dist/extension`. The folder `extension` is only the source, and gives an error that `version` is missing.
 
 ## Plugins
 

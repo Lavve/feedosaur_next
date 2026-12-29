@@ -41,7 +41,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 
 ## Browser extension
 
-`extension/` is a program of its own that uses the public API. `pnpm extension:build` puts it in `dist/extension`, which is loaded in Chrome or Edge as an unpacked extension.
+`extension/` is a program of its own that uses the public API. `pnpm extension:build` puts it in `dist/extension`, which is loaded in Chrome or Edge as an unpacked extension. Every release has it as `feedosaur-extension.zip`, and the README links to that name.
 
 - It has no React or MUI, so that it opens at once. Its colors are copied from `src/constants/theme.ts`.
 - Its texts are in `extension/_locales/`, in the format of the browser, and not in `messages/`.

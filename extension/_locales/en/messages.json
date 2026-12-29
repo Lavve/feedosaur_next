@@ -30,7 +30,7 @@
     "message": "Account"
   },
   "disconnect": {
-    "message": "Disconnect"
+    "message": "Remove connection"
   },
   "notConnected": {
     "message": "Feedosaur: click to connect"

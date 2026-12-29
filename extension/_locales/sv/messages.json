@@ -30,7 +30,7 @@
     "message": "Konto"
   },
   "disconnect": {
-    "message": "Koppla från"
+    "message": "Ta bort anslutningen"
   },
   "notConnected": {
     "message": "Feedosaur: klicka för att ansluta"

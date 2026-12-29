@@ -1,12 +1,6 @@
 # To do
 
-## Bugs
-
-- [ ] Bug: notifications does not work
-
 ## Planned
-
-- [ ] Browser extension: a zip file, so that nobody has to build it
 
 # Done
 
@@ -48,6 +42,7 @@
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
 - [x] Notifications about feeds that fail, and about new versions for administrators
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
+- [x] Bug: notifications does not work
 
 ## Look and navigation
 
@@ -93,6 +88,7 @@
   - [x] Review the security, and a page that shows the documentation
 - [x] A browser extension for Chrome and Edge, in `extension/`
   - [x] Add several feeds at once, a summary of the site, and a choice of language
+  - [x] A zip file, so that nobody has to build it
   - [x] Installation in the README
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
