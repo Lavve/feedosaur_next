@@ -4,8 +4,11 @@ import { usePathname } from 'next/navigation'
 import { createContext, useContext, useMemo } from 'react'
 import type { SideNavProviderProps } from '@/types/components'
 import type { SideNavContent } from '@/types/sideNav'
+import { findCurrentItem } from '@/utils/findCurrentItem'
 
-const SideNavContext = createContext<SideNavContent | null>(null)
+type SideNavState = SideNavContent & { currentHref?: string }
+
+const SideNavContext = createContext<SideNavState | null>(null)
 
 /** Null on pages without a menu. */
 export const useSideNav = () => useContext(SideNavContext)
@@ -18,11 +21,7 @@ const SideNavProvider = ({
   children,
 }: SideNavProviderProps) => {
   const pathname = usePathname()
-  const items = groups.flatMap(group => group.items)
-  // The start page shows the first one
-  const current =
-    items.findLast(({ href }) => pathname.startsWith(href)) ?? items[0]
-  const currentHref = current?.href
+  const currentHref = findCurrentItem({ groups }, pathname)?.href
   const content = useMemo(
     () => ({ title, groups, hasSignOut, link, currentHref }),
     [title, groups, hasSignOut, link, currentHref]

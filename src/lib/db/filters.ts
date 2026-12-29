@@ -51,6 +51,13 @@ export const getFilters = (userId: number) =>
     .all(userId)
     .map(toFilter)
 
+export const countFilters = (userId: number) =>
+  Number(
+    getDb()
+      .prepare('SELECT COUNT(*) AS count FROM filters WHERE user_id = ?')
+      .get(userId)?.count
+  )
+
 export const getFilter = (userId: number, id: number) => {
   const row = getDb()
     .prepare(`${SELECT_FILTERS} WHERE fi.user_id = ? AND fi.id = ?`)

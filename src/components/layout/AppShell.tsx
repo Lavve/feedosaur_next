@@ -7,6 +7,8 @@ import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCounts } from '@/lib/db/counts'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
+import { getLibraryNav } from '@/lib/nav/getLibraryNav'
+import { getSettingsNav } from '@/lib/nav/getSettingsNav'
 import CountsProvider from '@/providers/CountsProvider'
 import PlayerProvider from '@/providers/PlayerProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
@@ -46,6 +48,12 @@ const AppShell = async ({ children }: ChildrenProps) => {
             }}
           >
             <AppNav
+              menus={
+                user && {
+                  library: await getLibraryNav(user),
+                  settings: await getSettingsNav(user),
+                }
+              }
               hasUpdate={
                 user?.role === 'admin' && getAvailableUpdate() !== null
               }

@@ -99,7 +99,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Grey text on Typography: `color='secondary'` (not `'text.secondary'`)
 - Colors come from the theme, and must work in both light and dark mode. Text has a contrast of at least 4.5:1, also on a colored chip
 - Muted colors: buttons and chips use the `container` tone, never a large area of `main`. Errors must stand out clearly
-- Pages with a menu of their own, such as settings, use `SideNavLayout`. It shows the menu at the side on wide screens, and in the title from `PageHeader` on phones
+- Pages with a menu of their own, such as settings, use `SideNavLayout`. It shows the menu at the side on wide screens, and `AppNav` shows the same menu above the main menu on phones. A new page is added in `src/lib/nav/`. The summaries are hidden on screens that are too low for them, which `getNavMenuHeight()` works out from the number of rows
 - Text fields with a limit: `LimitedTextField`, with the limit in `src/constants/`. Check it on the server too
 - One file = one React component
 - Arrow functions in components and hooks

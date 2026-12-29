@@ -1,4 +1,8 @@
-import type { InputLabelProps, OutlinedTextFieldProps } from '@mui/material'
+import type {
+  BottomNavigationActionProps,
+  InputLabelProps,
+  OutlinedTextFieldProps,
+} from '@mui/material'
 import type Link from 'next/link'
 import type {
   ChangeEvent,
@@ -271,8 +275,7 @@ export type SideNavLayoutProps = SideNavProviderProps & {
   id: keyof typeof NARROW_NAV_COOKIES
 }
 
-export type SideNavProviderProps = ChildrenProps &
-  Omit<SideNavContent, 'currentHref'>
+export type SideNavProviderProps = ChildrenProps & SideNavContent
 
 export type SideNavProps = {
   cookie: string
@@ -281,12 +284,15 @@ export type SideNavProps = {
 
 export type PageTitleProps = {
   title: string
-  hasMenu: boolean
 }
 
-export type PageMenuProps = {
-  title: string
-  nav: SideNavContent
+export type NavMenuProps = {
+  id: string
+  menu: SideNavContent
+  anchor: HTMLElement | null
+  isOpen: boolean
+  isCurrentSection: boolean
+  onClose: () => void
 }
 
 export type AppLinkProps = Omit<
@@ -396,6 +402,24 @@ export type NavIconProps = ChildrenProps & {
 
 export type AppNavProps = {
   hasUpdate: boolean
+  /** Null for those who are not signed in. */
+  menus: { library: SideNavContent; settings: SideNavContent } | null
+}
+
+/** The rest comes from BottomNavigation, which adds it to its children. */
+export type AppNavItemProps = Omit<
+  BottomNavigationActionProps,
+  'icon' | 'label'
+> & {
+  href: string
+  label: string
+  icon: ReactNode
+  count: number
+  countText?: 'withUnread' | 'withCount' | 'withFailing'
+  isError?: boolean
+  hasDot?: boolean
+  isCurrent: boolean
+  menu?: SideNavContent
 }
 
 export type ArticleListProps = {

@@ -27,7 +27,7 @@ const PageHeader = ({
         </IconButton>
       )}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <PageTitle title={title} hasMenu={!backHref} />
+        <PageTitle title={title} />
         {siteUrl && <SiteLink url={siteUrl} />}
       </Box>
       {children}

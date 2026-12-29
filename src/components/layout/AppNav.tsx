@@ -5,19 +5,17 @@ import {
   SettingsOutlined,
   StarBorder,
 } from '@mui/icons-material'
-import { BottomNavigation, BottomNavigationAction } from '@mui/material'
+import { BottomNavigation } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import NavIcon from '@/components/layout/NavIcon'
+import AppNavItem from '@/components/layout/AppNavItem'
 import Logo from '@/components/ui/Logo'
-import MenuLink from '@/components/ui/MenuLink'
 import { ROUTES } from '@/constants/routes'
-import { SELECTED_BACKGROUND } from '@/constants/theme'
 import { useCounts } from '@/providers/CountsProvider'
 import type { AppNavProps } from '@/types/components'
 import { getUnreadTotal } from '@/utils/counts'
 
-const AppNav = ({ hasUpdate }: AppNavProps) => {
+const AppNav = ({ hasUpdate, menus }: AppNavProps) => {
   const t = useTranslations('nav')
   const pathname = usePathname()
   const { counts } = useCounts()
@@ -43,6 +41,7 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
       count: counts.failingFeeds,
       countText: 'withFailing' as const,
       isError: true,
+      menu: menus?.library,
     },
     {
       label: t('settings'),
@@ -50,6 +49,7 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
       icon: <SettingsOutlined />,
       count: 0,
       hasDot: hasUpdate,
+      menu: menus?.settings,
     },
   ]
   const section = [ROUTES.filters, ROUTES.categories].some(route =>
@@ -80,45 +80,12 @@ const AppNav = ({ hasUpdate }: AppNavProps) => {
         borderColor: { xs: 'divider', md: 'divider' },
       }}
     >
-      {items.map(({ label, href, icon, count, countText, isError, hasDot }) => (
-        <BottomNavigationAction
-          key={href}
-          component={MenuLink}
-          href={href}
-          value={href}
-          label={label}
-          icon={
-            <NavIcon count={count} isError={isError} hasDot={hasDot}>
-              {icon}
-            </NavIcon>
-          }
-          aria-label={
-            hasDot
-              ? t('withUpdate', { label })
-              : countText && count > 0
-                ? t(countText, { label, count })
-                : undefined
-          }
-          aria-current={current?.href === href ? 'page' : undefined}
-          sx={{
-            flex: { md: '0 0 64px' },
-            minWidth: 0,
-            py: { xs: 0.5 },
-            '& .MuiBottomNavigationAction-label, & .MuiBottomNavigationAction-label.Mui-selected':
-              { fontSize: { xs: '0.75rem' }, lineHeight: { xs: 1.4 } },
-            borderStyle: 'solid',
-            borderColor: 'transparent',
-            borderWidth: { xs: '0 1px', md: '1px 0' },
-            transition: theme =>
-              theme.transitions.create(['background-color', 'color']),
-            '@media (hover: hover)': {
-              '&:hover:not(.Mui-selected)': { backgroundColor: 'action.hover' },
-            },
-            '&.Mui-selected': {
-              // borderColor: 'primary.main',
-              backgroundColor: SELECTED_BACKGROUND,
-            },
-          }}
+      {items.map(item => (
+        <AppNavItem
+          key={item.href}
+          value={item.href}
+          isCurrent={current?.href === item.href}
+          {...item}
         />
       ))}
     </BottomNavigation>

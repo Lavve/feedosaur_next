@@ -12,3 +12,17 @@ export const ROW_MARK_MS = 3000
 export const PAGE_MOTION_MS = 200
 
 export const PAGE_MOTION_PX = 32
+
+/** Sizes in the menus above the main menu. */
+export const NAV_MENU = {
+  ROW_REM: 3.25,
+  /** Without a summary. */
+  LOW_ROW_REM: 2.5,
+  TITLE_REM: 2,
+  DIVIDER_PX: 17,
+  /** The space inside the menu, and its border. */
+  EDGES_PX: 18,
+  GAP_PX: 8,
+  /** The least that Popover leaves at the edge of the screen. */
+  MARGIN_PX: 16,
+} as const
