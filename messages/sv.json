@@ -107,6 +107,7 @@
       "searchText": "Sök i titlar och texter för alla dina artiklar. Sätt \"ord i citattecken\" för att hitta dem sida vid sida",
       "notFoundTitle": "Inga fossil hittade",
       "notFoundText": "Ingen artikel har alla dessa ord",
+      "notFoundShortText": "Ingen artikel har alla dessa ord. Skriv minst tre bokstäver för att även hitta delar av ord.",
       "allTitle": "Inget här ännu",
       "allText": "Flödena har inga artiklar."
     },
@@ -127,7 +128,10 @@
   "search": {
     "title": "Sök",
     "field": "Sök artiklar",
-    "searching": "Söker"
+    "searching": "Söker",
+    "hits": "Träffar",
+    "showAll": "Visa alla träffar",
+    "failed": "Det gick inte att söka"
   },
   "shortcuts": {
     "title": "Tangentbordsgenvägar",

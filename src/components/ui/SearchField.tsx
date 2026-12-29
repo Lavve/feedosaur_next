@@ -11,6 +11,8 @@ const SearchField = ({
   onClear,
   inputRef,
   maxLength,
+  autoFocus,
+  combobox,
 }: SearchFieldProps) => {
   const t = useTranslations('common')
 
@@ -22,6 +24,7 @@ const SearchField = ({
       inputRef={inputRef}
       placeholder={label}
       fullWidth
+      autoFocus={autoFocus}
       autoComplete='off'
       slotProps={{
         htmlInput: {
@@ -29,6 +32,7 @@ const SearchField = ({
           enterKeyHint: 'search',
           spellCheck: false,
           maxLength,
+          ...combobox,
         },
         input: {
           startAdornment: (

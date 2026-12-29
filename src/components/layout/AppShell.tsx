@@ -13,6 +13,7 @@ import CountsProvider from '@/providers/CountsProvider'
 import FetchProvider from '@/providers/FetchProvider'
 import PlayerProvider from '@/providers/PlayerProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
+import SearchProvider from '@/providers/SearchProvider'
 import TimeProvider from '@/providers/TimeProvider'
 import type { Counts } from '@/types/articles'
 import type { ChildrenProps } from '@/types/components'
@@ -81,7 +82,9 @@ const AppShell = async ({ children }: ChildrenProps) => {
                   }}
                 >
                   <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
-                    <div data-page>{children}</div>
+                    <SearchProvider>
+                      <div data-page>{children}</div>
+                    </SearchProvider>
                   </TimeProvider>
                 </Box>
                 <PlayerBar />

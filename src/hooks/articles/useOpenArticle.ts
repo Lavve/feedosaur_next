@@ -90,6 +90,7 @@ export const useOpenArticle = ({
     openId,
     jump,
     openArticle: articles.find(({ id }) => id === openId),
+    open,
     toggle,
     close: openId === null || isExpanded ? undefined : close,
     move,

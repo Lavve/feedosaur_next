@@ -3,14 +3,12 @@
 import { Box, Button, CircularProgress, List } from '@mui/material'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useCallback } from 'react'
 import ArticleRow from '@/components/articles/ArticleRow'
 import ArticleStepButtons from '@/components/articles/ArticleStepButtons'
 import ArticleToolbar from '@/components/articles/ArticleToolbar'
 import EmptyArticles from '@/components/articles/EmptyArticles'
 import NewArticlesButton from '@/components/articles/NewArticlesButton'
 import ShortcutsDialog from '@/components/articles/ShortcutsDialog'
-import { ROUTES } from '@/constants/routes'
 import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
@@ -23,6 +21,7 @@ import { useLoadMoreAhead } from '@/hooks/articles/useLoadMoreAhead'
 import { useLoadMoreOnScroll } from '@/hooks/articles/useLoadMoreOnScroll'
 import { useNewArticles } from '@/hooks/articles/useNewArticles'
 import { useOpenArticle } from '@/hooks/articles/useOpenArticle'
+import { useOpenChosen } from '@/hooks/articles/useOpenChosen'
 import { useReadAll } from '@/hooks/articles/useReadAll'
 import { useReadOnScroll } from '@/hooks/articles/useReadOnScroll'
 import { useReadUnlessSound } from '@/hooks/articles/useReadUnlessSound'
@@ -73,6 +72,7 @@ const ArticleList = ({
     openId,
     jump,
     openArticle,
+    open,
     toggle,
     close,
     move,
@@ -85,6 +85,10 @@ const ArticleList = ({
     density,
     changeDensity,
   })
+  // In an expanded list, texts that load later would push the article away
+  const isSteady =
+    density !== 'expanded' || articles.every(({ id }) => contents[id])
+  useOpenChosen(query.view === 'search' && isSteady, articles, open)
   useKeepList(listRef, {
     query,
     articles,
@@ -121,7 +125,6 @@ const ArticleList = ({
   const { reload, isReloading } = useReloadArticles(countNew)
   const endRef = useLoadMoreOnScroll(loadMore)
   useLoadMoreAhead(articles, openId, loadMore)
-  const openSearch = useCallback(() => router.push(ROUTES.search), [router])
   const { isHelpOpen, closeHelp } = useArticleShortcuts({
     openArticle,
     close,
@@ -129,7 +132,6 @@ const ArticleList = ({
     toggleRead,
     toggleSaved,
     reload: getsNewArticles(query) ? reload : undefined,
-    search: query.view === 'search' ? undefined : openSearch,
   })
 
   return (

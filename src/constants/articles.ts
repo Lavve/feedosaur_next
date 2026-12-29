@@ -11,6 +11,11 @@ export const UNDO_VISIBLE_MS = 10_000
 
 export const SEARCH_DELAY_MS = 300
 
+/** Shorter words are only found as whole words. */
+export const SHORTEST_PART = 3
+
+export const SEARCH_HITS = 6
+
 export const MAX_SEARCH_LENGTH = 200
 
 export const MAX_READ_IDS = 500

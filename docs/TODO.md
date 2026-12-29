@@ -3,7 +3,6 @@
 ## Planned
 
 - [ ] Browser extension: write the texts and make the screenshots for the Chrome Web Store
-- [ ] Search opens in a slim, centered dialog or a search bar, instead of on a page of its own
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
@@ -19,6 +18,7 @@
 - [x] Order of articles: newest or oldest first
 - [x] Full text as a plugin: fetch the whole article from the site
 - [x] Article search
+  - [x] A dialog that shows matches while typing, also with Ctrl+K
 - [x] Fetch new articles now, with a button or R
 - [x] Swipe an article to mark it as read or save it
 - [x] A setting that marks articles as read when scrolling past them

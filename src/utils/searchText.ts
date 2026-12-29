@@ -1,11 +1,10 @@
 import { decodeHTML } from 'entities'
+import { SHORTEST_PART } from '@/constants/articles'
 
 const INLINE_TAG =
   /<\/?(?:a|abbr|b|code|em|font|i|mark|s|small|span|strong|sub|sup|u|wbr)\b[^>]*>/gi
 
 const SOFT_HYPHEN = /\u00AD/g
-
-const SHORTEST_PART = 3
 
 const SEARCH_TERM = /"([^"]*)"?|[^\s"]+/g
 

@@ -5,6 +5,7 @@ import type {
 } from '@mui/material'
 import type Link from 'next/link'
 import type {
+  AriaAttributes,
   ChangeEvent,
   ComponentProps,
   InputHTMLAttributes,
@@ -336,6 +337,27 @@ export type SearchFieldProps = {
   onClear: () => void
   inputRef?: Ref<HTMLInputElement>
   maxLength?: number
+  autoFocus?: boolean
+  combobox?: AriaAttributes & { role: 'combobox' }
+}
+
+export type SearchBoxProps = {
+  onShowHits: (search: string, article?: Article) => void
+}
+
+export type SearchDialogProps = SearchBoxProps & {
+  open: boolean
+  onClose: () => void
+}
+
+export type SearchHitProps = {
+  id: string
+  article: Article
+  isActive: boolean
+  onFocus: () => void
+  onBlur: () => void
+  onKeyDown: (event: KeyboardEvent<HTMLElement>) => void
+  onClick: () => void
 }
 
 export type FeedGroupProps = {

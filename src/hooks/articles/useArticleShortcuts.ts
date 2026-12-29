@@ -10,7 +10,6 @@ type Actions = {
   toggleRead: (article: Article) => void
   toggleSaved: (article: Article) => void
   reload: (() => void) | undefined
-  search: (() => void) | undefined
 }
 
 export const useArticleShortcuts = ({
@@ -20,7 +19,6 @@ export const useArticleShortcuts = ({
   toggleRead,
   toggleSaved,
   reload,
-  search,
 }: Actions) => {
   const [isHelpOpen, setIsHelpOpen] = useState(false)
 
@@ -43,11 +41,6 @@ export const useArticleShortcuts = ({
       ...(close && { escape: close }),
     }
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (search && isCtrlShortcut(event, 'k')) {
-        event.preventDefault()
-        search()
-        return
-      }
       if (isCtrlShortcut(event, 'h')) {
         // Also when it closes, or the browser would show its history
         event.preventDefault()
@@ -62,7 +55,7 @@ export const useArticleShortcuts = ({
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openArticle, close, move, toggleRead, toggleSaved, reload, search])
+  }, [openArticle, close, move, toggleRead, toggleSaved, reload])
 
   return { isHelpOpen, closeHelp: () => setIsHelpOpen(false) }
 }

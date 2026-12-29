@@ -62,6 +62,19 @@ export const fetchArticlePage = async (
   return (await request(url)).json()
 }
 
+export const searchArticles = async (
+  search: string,
+  signal: AbortSignal
+): Promise<ArticlePage> => {
+  const query = toQueryString({
+    view: 'search',
+    category: null,
+    subscriptionId: null,
+    search,
+  })
+  return (await request(API_ROUTES.articles + query, { signal })).json()
+}
+
 export const fetchArticleContents = async (
   ids: number[]
 ): Promise<ArticleContents> =>

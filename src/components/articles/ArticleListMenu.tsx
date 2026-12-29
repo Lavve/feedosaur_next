@@ -20,7 +20,6 @@ import {
   MenuItem,
   Tooltip,
 } from '@mui/material'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 import MenuChoice from '@/components/ui/MenuChoice'
@@ -29,6 +28,7 @@ import { ROUTES } from '@/constants/routes'
 import { LIST_DENSITIES } from '@/constants/userSettings'
 import { useArticleOrder } from '@/hooks/articles/useArticleOrder'
 import { useMenu } from '@/hooks/useMenu'
+import { useSearch } from '@/providers/SearchProvider'
 import type { ArticleOrder } from '@/types/articles'
 import type { ArticleListMenuProps } from '@/types/components'
 import { getsNewArticles, toQueryString } from '@/utils/articleQuery'
@@ -55,6 +55,7 @@ const ArticleListMenu = ({
   const menuId = useId()
   const { anchor, isOpen, open, close } = useMenu()
   const changeOrder = useArticleOrder()
+  const { openSearch } = useSearch()
   const isFeedList = getsNewArticles(query)
   const isAll = query.view === 'all'
 
@@ -79,7 +80,12 @@ const ArticleListMenu = ({
         onClose={close}
         variant='menu'
       >
-        <MenuItem component={Link} href={ROUTES.search} onClick={close}>
+        <MenuItem
+          onClick={() => {
+            close()
+            openSearch()
+          }}
+        >
           <ListItemIcon>
             <Search />
           </ListItemIcon>
