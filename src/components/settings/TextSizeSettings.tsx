@@ -34,7 +34,13 @@ const TextSizeSettings = (props: TextSizeSettingsProps) => {
         style={{ fontSize: example[TEXT_SIZE_VARIABLE] }}
         sx={{ p: 2, borderRadius: 1, backgroundColor: 'background.paper' }}
       >
-        <p style={{ whiteSpace: 'pre-line' }}>{t('textSizeExample')}</p>
+        <Box sx={{ textWrap: 'pretty' }}>
+          {t('textSizeExample')
+            .split('\n')
+            .map(paragraph => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+        </Box>
       </Box>
       <Typography variant='body2' color='secondary'>
         {t('textSizeHelp')}
