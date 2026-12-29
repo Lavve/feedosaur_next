@@ -17,7 +17,7 @@ const getServerAccess = (server: string) => ({
 })
 
 export const requestAccess = (server: string) =>
-  chrome.permissions.request(getServerAccess(server))
+  chrome.permissions.request(getServerAccess(server)).catch(() => false)
 
 export const removeAccess = (server: string) =>
   chrome.permissions.remove(getServerAccess(server)).catch(() => false)

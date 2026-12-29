@@ -19,5 +19,5 @@
   "background": { "service_worker": "background.js" },
   "options_ui": { "page": "options.html", "open_in_tab": true },
   "permissions": ["activeTab", "alarms", "storage"],
-  "optional_host_permissions": ["http://*/*", "https://*/*"]
+  "optional_host_permissions": ["*://*/*"]
 }
