@@ -39,6 +39,14 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - A body is read with `readBody()` or `readBytes()`, which stop when it is too large. Passwords in the addresses of feeds are never shown.
 - Passwords, users, keys, plugins and updates of the server are never in the API, so that a leaked key cannot take over an account or the server.
 
+## Browser extension
+
+`extension/` is a program of its own that uses the public API. `pnpm extension:build` puts it in `dist/extension`, which is loaded in Chrome or Edge as an unpacked extension.
+
+- It has no React or MUI, so that it opens at once. Its colors are copied from `src/constants/theme.ts`.
+- Its texts are in `extension/_locales/`, in the format of the browser, and not in `messages/`.
+- It asks for access to the server of the user only, and never sends anything about a page before the user clicks the icon.
+
 ## Data model
 
 `db/migrations/` is the source of truth. Read the comments in `0001_init.sql` first.
@@ -135,6 +143,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 | Plugins | `src/plugins/<id>/` |
 | Pure functions | `src/utils/` |
 | Help for tests | `src/testing/` |
+| Browser extension | `extension/` |
 
 ## Decisions
 

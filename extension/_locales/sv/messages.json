@@ -1,0 +1,64 @@
+{
+  "description": {
+    "message": "Visar hur många olästa artiklar du har i Feedosaur."
+  },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "intro": {
+    "message": "Anslut tillägget till din egen Feedosaur. En nyckel skapar du i Feedosaur, under Inställningar → API."
+  },
+  "server": {
+    "message": "Adress"
+  },
+  "serverHelp": {
+    "message": "Adressen du öppnar Feedosaur med"
+  },
+  "key": {
+    "message": "API-nyckel"
+  },
+  "keyHelp": {
+    "message": "Det räcker med en nyckel som bara får läsa för att se antalet olästa. Nyckeln sparas okrypterad i den här webbläsaren."
+  },
+  "connect": {
+    "message": "Anslut"
+  },
+  "connectedTo": {
+    "message": "Ansluten till"
+  },
+  "account": {
+    "message": "Konto"
+  },
+  "disconnect": {
+    "message": "Koppla från"
+  },
+  "notConnected": {
+    "message": "Feedosaur: klicka för att ansluta"
+  },
+  "unread": {
+    "message": "Feedosaur, olästa: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidServer": {
+    "message": "Skriv en adress, till exempel https://rss.example.com"
+  },
+  "notAllowed": {
+    "message": "Tillägget behöver din tillåtelse för att kontakta servern."
+  },
+  "unauthorized": {
+    "message": "API-nyckeln fungerar inte. Kontrollera att den är hel och inte har tagits bort."
+  },
+  "unreachable": {
+    "message": "Feedosaur svarar inte. Kontrollera adressen och att servern är igång."
+  },
+  "notFeedosaur": {
+    "message": "Det finns ingen Feedosaur på den här adressen."
+  },
+  "moved": {
+    "message": "Servern skickar besökare till en annan adress. Använd den som syns när Feedosaur är öppen."
+  }
+}

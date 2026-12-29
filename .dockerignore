@@ -3,6 +3,7 @@
 .next
 data
 dist
+extension
 node_modules
 .env*
 *.tsbuildinfo

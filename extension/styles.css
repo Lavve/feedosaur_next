@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f5f5f4, #181818);
+  --surface: light-dark(#ffffff, #212121);
+  --divider: light-dark(#d6d6d3, #343434);
+  --border: light-dark(#7f7f7a, #84847f);
+  --text: light-dark(#292927, #dededb);
+  --text-secondary: light-dark(#5f5f5a, #a6a6a1);
+  --primary: light-dark(#58613a, #a5ae7f);
+  --container: light-dark(#dde2c8, #3b4229);
+  --on-container: light-dark(#3a4222, #d5dbbc);
+  --error: light-dark(#b3261e, #e3a095);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px / 1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 24px;
+}
+
+label,
+dt {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.help {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+dl {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+dd + dt {
+  margin-top: 16px;
+}
+
+a {
+  color: var(--primary);
+}
+
+button {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--container);
+  color: var(--on-container);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.secondary {
+  border-color: var(--border);
+  background: none;
+  color: inherit;
+}
+
+#error {
+  margin: 24px 0 0;
+  color: var(--error);
+}

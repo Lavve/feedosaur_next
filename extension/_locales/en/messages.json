@@ -1,0 +1,64 @@
+{
+  "description": {
+    "message": "Shows how many unread articles you have in Feedosaur."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "intro": {
+    "message": "Connect the extension to your own Feedosaur. You create a key in Feedosaur, under Settings → API."
+  },
+  "server": {
+    "message": "Address"
+  },
+  "serverHelp": {
+    "message": "The address you use to open Feedosaur"
+  },
+  "key": {
+    "message": "API key"
+  },
+  "keyHelp": {
+    "message": "A key that may only read is enough to see the number of unread. The key is kept in this browser without encryption."
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "connectedTo": {
+    "message": "Connected to"
+  },
+  "account": {
+    "message": "Account"
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "notConnected": {
+    "message": "Feedosaur: click to connect"
+  },
+  "unread": {
+    "message": "Feedosaur, unread: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidServer": {
+    "message": "Write an address, such as https://rss.example.com"
+  },
+  "notAllowed": {
+    "message": "The extension needs your permission to contact the server."
+  },
+  "unauthorized": {
+    "message": "The API key does not work. Check that it is complete and has not been removed."
+  },
+  "unreachable": {
+    "message": "Feedosaur does not answer. Check the address and that the server is running."
+  },
+  "notFeedosaur": {
+    "message": "There is no Feedosaur at this address."
+  },
+  "moved": {
+    "message": "The server sends visitors to another address. Use the one you see when Feedosaur is open."
+  }
+}

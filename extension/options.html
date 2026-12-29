@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Feedosaur</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1><img src="icons/48.png" alt="" width="40" height="40" />Feedosaur</h1>
+      <form id="form" hidden novalidate>
+        <p data-text="intro"></p>
+        <label for="server" data-text="server"></label>
+        <input
+          id="server"
+          type="url"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="https://rss.example.com"
+          aria-describedby="server-help error"
+        />
+        <p id="server-help" class="help" data-text="serverHelp"></p>
+        <label for="key" data-text="key"></label>
+        <input
+          id="key"
+          type="password"
+          autocomplete="off"
+          placeholder="feedosaur_…"
+          aria-describedby="key-help error"
+        />
+        <p id="key-help" class="help" data-text="keyHelp"></p>
+        <button id="connect" disabled data-text="connect"></button>
+      </form>
+      <section id="connected" hidden>
+        <dl>
+          <dt data-text="connectedTo"></dt>
+          <dd><a id="connected-server"></a></dd>
+          <dt data-text="account"></dt>
+          <dd id="connected-user"></dd>
+        </dl>
+        <button id="disconnect" class="secondary" data-text="disconnect"></button>
+      </section>
+      <p id="error" role="alert"></p>
+    </main>
+  </body>
+</html>
