@@ -54,7 +54,7 @@ dt {
   font-weight: 600;
 }
 
-input:not([type='radio']),
+input:not([type='checkbox']),
 select {
   width: 100%;
   min-height: 48px;
@@ -126,6 +126,21 @@ button:disabled {
   color: var(--error);
 }
 
+#language-row {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--divider);
+}
+
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .popup {
   width: 340px;
   font-size: 0.875rem;
@@ -156,7 +171,7 @@ button:disabled {
 }
 
 .popup main {
-  padding: 16px;
+  padding: 16px 16px 0;
 }
 
 .popup main p {
@@ -168,17 +183,13 @@ button:disabled {
   display: none;
 }
 
-.popup form + #error:not(:empty) {
-  margin-top: 16px;
-}
-
-.popup form[hidden] + #error:not(:empty) {
-  margin-top: 0;
+.popup main p:not(:empty) {
+  margin-bottom: 16px;
 }
 
 fieldset {
   min-width: 0;
-  margin: 0 0 16px;
+  margin: 0;
   padding: 0;
   border: 0;
 }
@@ -187,16 +198,32 @@ legend {
   padding: 0;
 }
 
-#feeds {
-  max-height: 260px;
-  overflow-y: auto;
+#summary {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+
+#summary > * {
+  display: block;
+  margin: 0;
+}
+
+#address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#all-row {
+  border-bottom: 1px solid var(--divider);
 }
 
 .choice {
   display: flex;
   gap: 12px;
   margin: 0;
-  padding: 8px 4px;
+  padding: 6px 4px;
   font-weight: 400;
   cursor: pointer;
 }
@@ -222,11 +249,33 @@ legend {
 
 .choice .help {
   margin-top: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.8125rem;
 }
 
+#actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--divider);
+  background: var(--background);
+}
+
 #category-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-bottom: 16px;
+}
+
+#category-row label {
+  margin: 0;
+}
+
+#category-row select {
+  min-height: 40px;
 }
 
 #add {

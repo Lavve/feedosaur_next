@@ -73,7 +73,7 @@
     "message": "Looking for feeds…"
   },
   "chooseFeed": {
-    "message": "Feed"
+    "message": "Feeds"
   },
   "latest": {
     "message": "Latest: $TITLE$",
@@ -96,7 +96,15 @@
     "message": "Add"
   },
   "adding": {
-    "message": "Adding…"
+    "message": "Adding $DONE$ of $COUNT$…",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
   },
   "added": {
     "message": "$TITLE$ has been added.",
@@ -110,12 +118,67 @@
     "message": "Open a site that you want to subscribe to, and click the icon again."
   },
   "alreadyAdded": {
-    "message": "You already have the feed of this site."
+    "message": "You already have everything from this site."
   },
   "noFeed": {
     "message": "No feed was found. The site may not have one, or it does not let Feedosaur in."
   },
   "readOnly": {
     "message": "The API key may only read. Connect with one that may also change to add feeds."
+  },
+  "selectAll": {
+    "message": "Select all"
+  },
+  "oneFeed": {
+    "message": "1 feed"
+  },
+  "feedCount": {
+    "message": "$COUNT$ feeds",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "alreadyCount": {
+    "message": "you have $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addCount": {
+    "message": "Add $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addedCount": {
+    "message": "$COUNT$ feeds have been added.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAdded": {
+    "message": "Could not be added: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooMany": {
+    "message": "Too many in a short time. Wait a minute and try again."
+  },
+  "language": {
+    "message": "Language"
+  },
+  "browserLanguage": {
+    "message": "Same as the browser"
   }
 }

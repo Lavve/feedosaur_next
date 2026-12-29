@@ -15,21 +15,31 @@
       </a>
     </header>
     <main>
+      <div id="summary" hidden>
+        <strong id="address"></strong>
+        <span id="counts" class="help"></span>
+      </div>
       <p id="status" role="status"></p>
+      <p id="error" role="alert"></p>
       <form id="form" hidden>
-        <fieldset>
-          <legend data-text="chooseFeed"></legend>
+        <fieldset id="fields">
+          <legend class="screen-reader-only" data-text="chooseFeed"></legend>
+          <label id="all-row" class="choice">
+            <input id="all" type="checkbox" />
+            <span data-text="selectAll"></span>
+          </label>
           <div id="feeds"></div>
         </fieldset>
-        <div id="category-row">
-          <label for="category" data-text="category"></label>
-          <select id="category">
-            <option value="" data-text="noCategory"></option>
-          </select>
+        <div id="actions">
+          <div id="category-row">
+            <label for="category" data-text="category"></label>
+            <select id="category">
+              <option value="" data-text="noCategory"></option>
+            </select>
+          </div>
+          <button id="add"></button>
         </div>
-        <button id="add" data-text="add"></button>
       </form>
-      <p id="error" role="alert"></p>
     </main>
     <footer>
       <button id="settings" class="link" data-text="settings"></button>

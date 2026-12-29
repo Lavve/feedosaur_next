@@ -1,3 +1,4 @@
+import { ADD_FEEDS, type AddRequest, type AddStep } from './addFeeds'
 import { callApi } from './callApi'
 import { type Connection, getConnection } from './connection'
 import { getServer } from './getServer'
@@ -20,6 +21,10 @@ const categoryField = find<HTMLSelectElement>('category')
 const addButton = find<HTMLButtonElement>('add')
 const statusText = find('status')
 const errorText = find('error')
+const fields = find<HTMLFieldSetElement>('fields')
+const allBox = find<HTMLInputElement>('all')
+
+let feeds: Feed[] = []
 
 const showError = (key: TextKey | null) => {
   statusText.textContent = ''
@@ -34,12 +39,11 @@ const createText = (className: string, text: string) => {
 }
 
 const createChoice = (feed: Feed, isChosen: boolean) => {
-  const radio = document.createElement('input')
-  radio.type = 'radio'
-  radio.name = 'feed'
-  radio.value = feed.url
-  radio.checked = isChosen
-  radio.disabled = feed.isAdded
+  const box = document.createElement('input')
+  box.type = 'checkbox'
+  box.value = feed.url
+  box.checked = isChosen
+  box.disabled = feed.isAdded
 
   const texts = document.createElement('span')
   texts.append(createText('title', feed.title))
@@ -52,7 +56,7 @@ const createChoice = (feed: Feed, isChosen: boolean) => {
 
   const label = document.createElement('label')
   label.className = 'choice'
-  label.append(radio, texts)
+  label.append(box, texts)
   return label
 }
 
@@ -85,50 +89,125 @@ const getCategories = async (connection: Connection) => {
   return data?.categories ?? []
 }
 
-const showForm = (feeds: Feed[], categories: Category[]) => {
-  const chosen = feeds.find(feed => !feed.isAdded)
-  feedList.append(...feeds.map(feed => createChoice(feed, feed === chosen)))
+const getBoxes = () => [
+  ...feedList.querySelectorAll<HTMLInputElement>('input:enabled'),
+]
+
+const getChosenUrls = () =>
+  getBoxes()
+    .filter(box => box.checked)
+    .map(box => box.value)
+
+const updateChoices = () => {
+  const count = getChosenUrls().length
+  const total = getBoxes().length
+  allBox.checked = count === total
+  allBox.indeterminate = count > 0 && count < total
+  addButton.disabled = count === 0
+  addButton.textContent =
+    count > 1 ? getText('addCount', String(count)) : getText('add')
+}
+
+const showAddress = (address: string) => {
+  const { host, pathname } = new URL(address)
+  find('address').textContent = host + pathname.replace(/\/$/, '')
+  find('summary').hidden = false
+}
+
+const showFeeds = (chosenUrls: string[]) => {
+  const added = feeds.filter(({ isAdded }) => isAdded).length
+  const counts = [
+    feeds.length === 1
+      ? getText('oneFeed')
+      : getText('feedCount', String(feeds.length)),
+  ]
+  if (added > 0) {
+    counts.push(getText('alreadyCount', String(added)))
+  }
+  find('counts').textContent = counts.join(' · ')
+  feedList.replaceChildren(
+    ...feeds.map(feed => createChoice(feed, chosenUrls.includes(feed.url)))
+  )
+  find('all-row').hidden = getBoxes().length < 2
+  updateChoices()
+}
+
+const showCategories = (categories: Category[]) => {
   categoryField.append(
     ...categories.map(({ id, name }) => new Option(name, String(id)))
   )
   find('category-row').hidden = categories.length === 0
-  statusText.textContent = ''
-  form.hidden = false
-  addButton.focus()
 }
 
-const add = async (connection: Connection) => {
-  const chosen = form.querySelector<HTMLInputElement>('input:checked')
-  if (!chosen) {
-    return
-  }
-  showError(null)
-  addButton.disabled = true
-  addButton.textContent = getText('adding')
-  const { data, problem } = await callApi<{ title: string }>(
-    connection,
-    'feeds',
-    {
-      body: {
-        url: chosen.value,
-        categoryId: Number(categoryField.value) || null,
-      },
-      isExpected: ({ title }) => typeof title === 'string',
-    }
+const sendFeeds = (
+  request: AddRequest,
+  onStep: (steps: AddStep[]) => void
+): Promise<AddStep[]> =>
+  new Promise(resolve => {
+    const steps: AddStep[] = []
+    const port = chrome.runtime.connect({ name: ADD_FEEDS })
+    port.onMessage.addListener((step: AddStep) => {
+      steps.push(step)
+      onStep(steps)
+    })
+    port.onDisconnect.addListener(() => resolve(steps))
+    port.postMessage(request)
+  })
+
+const getTitles = (urls: string[]) =>
+  feeds.filter(({ url }) => urls.includes(url)).map(({ title }) => title)
+
+const showResult = async (urls: string[], steps: AddStep[]) => {
+  const added = steps
+    .filter(({ problem }) => problem === null || problem === 'alreadyAdded')
+    .map(({ url }) => url)
+  const failed = urls.filter(url => !added.includes(url))
+  feeds = feeds.map(feed =>
+    added.includes(feed.url) ? { ...feed, isAdded: true } : feed
   )
-  addButton.disabled = false
-  addButton.textContent = getText('add')
-  if (problem) {
-    showError(problem)
-    return
+  showFeeds(failed)
+  window.scrollTo(0, 0)
+  if (failed.length > 0) {
+    const problem =
+      steps.findLast(({ url }) => failed.includes(url))?.problem ??
+      'unreachable'
+    errorText.textContent =
+      problem === 'noFeed' || problem === 'alreadyAdded'
+        ? getText('notAdded', getTitles(failed).join(', '))
+        : getText(problem)
+  } else {
+    form.hidden = getBoxes().length === 0
+    statusText.textContent =
+      added.length === 1
+        ? getText('added', ...getTitles(added))
+        : getText('addedCount', String(added.length))
   }
-  form.hidden = true
-  statusText.textContent = getText('added', data.title)
   await showUnread()
 }
 
+const add = async () => {
+  const urls = getChosenUrls()
+  const showProgress = (done: number) => {
+    addButton.textContent = getText(
+      'adding',
+      String(Math.min(done + 1, urls.length)),
+      String(urls.length)
+    )
+  }
+  showError(null)
+  fields.disabled = true
+  addButton.disabled = true
+  showProgress(0)
+  const steps = await sendFeeds(
+    { urls, categoryId: Number(categoryField.value) || null },
+    ({ length }) => showProgress(length)
+  )
+  fields.disabled = false
+  await showResult(urls, steps)
+}
+
 const start = async () => {
-  fillTexts()
+  await fillTexts()
   const connection = await getConnection()
   if (!connection) {
     await chrome.runtime.openOptionsPage()
@@ -141,7 +220,14 @@ const start = async () => {
   )
   form.addEventListener('submit', event => {
     event.preventDefault()
-    add(connection)
+    add()
+  })
+  feedList.addEventListener('change', updateChoices)
+  allBox.addEventListener('change', () => {
+    for (const box of getBoxes()) {
+      box.checked = allBox.checked
+    }
+    updateChoices()
   })
   showUnread()
 
@@ -150,6 +236,7 @@ const start = async () => {
     statusText.textContent = getText('notAPage')
     return
   }
+  showAddress(address)
   statusText.textContent = getText('searching')
   const [{ data, problem }, categories] = await Promise.all([
     findFeeds(connection, address),
@@ -157,11 +244,15 @@ const start = async () => {
   ])
   if (problem) {
     showError(problem)
-  } else if (data.feeds.every(({ isAdded }) => isAdded)) {
-    statusText.textContent = getText('alreadyAdded')
-  } else {
-    showForm(data.feeds, categories)
+    return
   }
+  feeds = data.feeds
+  const first = feeds.find(({ isAdded }) => !isAdded)
+  statusText.textContent = first ? '' : getText('alreadyAdded')
+  form.hidden = !first
+  showCategories(categories)
+  showFeeds(first ? [first.url] : [])
+  addButton.focus()
 }
 
 start()

@@ -9,7 +9,7 @@ const PROBLEMS = {
   feed_failed: 'noFeed',
   invalid_request: 'noFeed',
   already_exists: 'alreadyAdded',
-  too_many_requests: 'unreachable',
+  too_many_requests: 'tooMany',
   internal_error: 'unreachable',
 } as const
 

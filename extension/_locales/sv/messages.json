@@ -73,7 +73,7 @@
     "message": "Letar efter flöden…"
   },
   "chooseFeed": {
-    "message": "Flöde"
+    "message": "Flöden"
   },
   "latest": {
     "message": "Senast: $TITLE$",
@@ -96,7 +96,15 @@
     "message": "Lägg till"
   },
   "adding": {
-    "message": "Lägger till…"
+    "message": "Lägger till $DONE$ av $COUNT$…",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
   },
   "added": {
     "message": "$TITLE$ är tillagt.",
@@ -110,12 +118,67 @@
     "message": "Öppna en webbplats som du vill prenumerera på och klicka på ikonen igen."
   },
   "alreadyAdded": {
-    "message": "Du har redan flödet från den här webbplatsen."
+    "message": "Du har redan allt från den här webbplatsen."
   },
   "noFeed": {
     "message": "Inget flöde hittades. Webbplatsen kanske inte har något, eller så släpper den inte in Feedosaur."
   },
   "readOnly": {
     "message": "API-nyckeln får bara läsa. Anslut med en som också får ändra för att lägga till flöden."
+  },
+  "selectAll": {
+    "message": "Välj alla"
+  },
+  "oneFeed": {
+    "message": "1 flöde"
+  },
+  "feedCount": {
+    "message": "$COUNT$ flöden",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "alreadyCount": {
+    "message": "$COUNT$ har du redan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addCount": {
+    "message": "Lägg till $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addedCount": {
+    "message": "$COUNT$ flöden är tillagda.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAdded": {
+    "message": "Gick inte att lägga till: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooMany": {
+    "message": "För många på kort tid. Vänta en minut och försök igen."
+  },
+  "language": {
+    "message": "Språk"
+  },
+  "browserLanguage": {
+    "message": "Samma som webbläsaren"
   }
 }

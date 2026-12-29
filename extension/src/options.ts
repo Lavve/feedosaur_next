@@ -8,7 +8,12 @@ import {
   saveConnection,
 } from './connection'
 import { getServer } from './getServer'
-import { getText, type TextKey } from './getText'
+import {
+  chooseLanguage,
+  getChosenLanguage,
+  getText,
+  type TextKey,
+} from './getText'
 import { fillTexts, find } from './page'
 
 const form = find<HTMLFormElement>('form')
@@ -17,8 +22,12 @@ const keyField = find<HTMLInputElement>('key')
 const connectButton = find<HTMLButtonElement>('connect')
 const connected = find('connected')
 const errorText = find('error')
+const languageField = find<HTMLSelectElement>('language')
+
+let error: TextKey | null = null
 
 const showError = (key: TextKey | null) => {
+  error = key
   errorText.textContent = key && getText(key)
 }
 
@@ -78,9 +87,15 @@ const disconnect = async () => {
   keyField.focus()
 }
 
-const start = async () => {
-  fillTexts()
+const showTexts = async () => {
+  await fillTexts()
   document.title = `${getText('settings')} · Feedosaur`
+  showError(error)
+}
+
+const start = async () => {
+  languageField.value = (await getChosenLanguage()) ?? ''
+  await showTexts()
   const connection = await getConnection()
   showConnection(connection)
   if (connection) {
@@ -95,6 +110,10 @@ form.addEventListener('submit', async event => {
   connectButton.disabled = true
   showError(await connect().catch(() => 'unreachable' as const))
   updateButton()
+})
+languageField.addEventListener('change', async () => {
+  await chooseLanguage(languageField.value)
+  await showTexts()
 })
 find('disconnect').addEventListener('click', disconnect)
 start()

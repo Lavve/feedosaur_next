@@ -35,8 +35,10 @@
 ## Later
 
 - [ ] Bug: notifications does not work
+- [ ] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
 - [ ] A browser extension for Chrome and Edge, in `extension/`
   - [ ] A zip file, so that nobody has to build it
+  - [x] Add several feeds at once, a summary of the site, and a choice of language
   - [x] Installation in the README
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon

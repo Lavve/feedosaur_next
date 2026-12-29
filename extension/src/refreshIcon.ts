@@ -1,7 +1,7 @@
 import { LIGHT_COLORS, PRIMARY_COLORS } from '@/constants/theme'
 import { callApi } from './callApi'
 import { getConnection } from './connection'
-import { getText } from './getText'
+import { getText, loadLanguage } from './getText'
 
 const MAX_COUNT = 999
 
@@ -28,6 +28,7 @@ const showCount = async (unread: number) => {
 
 export const refreshIcon = async (): Promise<number | null> => {
   const run = ++latestRun
+  await loadLanguage()
   const connection = await getConnection()
   if (!connection) {
     await showOnIcon('', getText('notConnected'))
@@ -43,7 +44,7 @@ export const refreshIcon = async (): Promise<number | null> => {
   }
   if (!problem) {
     await showCount(data.unread)
-  } else if (problem === 'unreachable') {
+  } else if (problem === 'unreachable' || problem === 'tooMany') {
     await chrome.action.setTitle({ title: getText(problem) })
   } else {
     await setBadgeColors(LIGHT_COLORS.ERROR, LIGHT_COLORS.ON_COLOR)
