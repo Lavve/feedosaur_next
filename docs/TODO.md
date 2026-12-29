@@ -2,7 +2,7 @@
 
 ## Planned
 
-- [ ] Browser extension: write the texts and make the screenshots for the Chrome Web Store
+- [ ] Browser extension: publish it in the Chrome Web Store, with what is in `docs/chrome-web-store/`
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
@@ -103,6 +103,7 @@
   - [x] Installation in the README
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
+  - [x] Texts, screenshots and a privacy policy for the Chrome Web Store
 
 ## Server
 

@@ -20,6 +20,9 @@
   "keyHelp": {
     "message": "Nyckeln behöver kunna läsa och ändra för att lägga till flöden. För att bara se antalet olästa räcker en som får läsa. Den sparas okrypterad i den här webbläsaren."
   },
+  "sentData": {
+    "message": "När du klickar på ikonen skickas adressen till sidan du är på till din Feedosaur, som letar efter flöden där. Tillägget skickar inget till någon annan."
+  },
   "connect": {
     "message": "Anslut"
   },

@@ -1,0 +1,140 @@
+# Chrome Web Store
+
+What to fill in when the browser extension is published, in the order of the [dashboard](https://chrome.google.com/webstore/devconsole).
+
+## Package
+
+Upload `feedosaur-extension.zip` from the latest [release](https://github.com/Lavve/feedosaur_next/releases/latest). The name, the summary and the icon come from it. Every upload needs a higher version than the last one, which a new release always has.
+
+## Store listing
+
+| Field | Value |
+| --- | --- |
+| Category | News & Weather |
+| Language | English |
+| Small promo tile | `small-promo-tile.png` |
+| Homepage URL | https://github.com/Lavve/feedosaur_next |
+| Support URL | https://github.com/Lavve/feedosaur_next/issues |
+| Mature content | No |
+
+Choose the language above the description to fill in the Swedish text and pictures. The pictures in `en` are for all languages, and those in `sv` are localized.
+
+### Description, English
+
+```text
+Add the feeds of the site you are on to your own Feedosaur, and see on the icon how many articles you have left to read.
+
+Feedosaur is a free RSS reader that you run on your own server. You need one to use this extension.
+
+• Click the icon to see which feeds the site has, and what they last wrote about
+• Add one, several or all of them, and choose a category
+• See the number of unread articles without opening a new tab
+• Light and dark, in English and Swedish
+
+HOW TO START
+1. Create an API key in your RSS reader, under Settings → API. Choose the access "Read and change".
+2. Click the icon of the extension.
+3. Fill in the address of your server and the key.
+
+PRIVACY
+The address of a page is only sent when you click the icon, and only to your own server. There are no ads and no tracking. The key is kept in your browser without encryption, so create one just for the extension. You can remove it at any time.
+
+The source code is open: https://github.com/Lavve/feedosaur_next
+```
+
+### Description, Swedish
+
+```text
+Lägg till flödena från sidan du är på i din egen Feedosaur, och se på ikonen hur många artiklar du har kvar att läsa.
+
+Feedosaur är en gratis RSS-läsare som du kör på din egen server. Du behöver en för att använda tillägget.
+
+• Klicka på ikonen för att se vilka flöden sidan har, och vad de senast skrev om
+• Lägg till ett, flera eller alla, och välj kategori
+• Se antalet olästa artiklar utan att öppna en ny flik
+• Ljust och mörkt, på svenska och engelska
+
+SÅ KOMMER DU IGÅNG
+1. Skapa en API-nyckel i din RSS-läsare, under Inställningar → API. Välj åtkomsten "Läsa och ändra".
+2. Klicka på tilläggets ikon.
+3. Fyll i adressen till din server och nyckeln.
+
+INTEGRITET
+Adressen till en sida skickas bara när du klickar på ikonen, och bara till din egen server. Det finns ingen reklam och ingen spårning. Nyckeln sparas okrypterad i webbläsaren, så skapa en som bara är till för tillägget. Du kan ta bort den när du vill.
+
+Källkoden är öppen: https://github.com/Lavve/feedosaur_next
+```
+
+### Screenshots
+
+| File | Shows |
+| --- | --- |
+| `1-add-feeds.png` | The feeds of a site |
+| `2-unread.png` | The number of unread on the icon, beside Feedosaur |
+| `3-choose-feeds.png` | Several feeds and a category, in dark mode |
+| `4-connect.png` | How the extension is connected |
+
+The sites in them are made up. The windows of the extension and Feedosaur are real, placed in a drawn browser.
+
+## Privacy
+
+**Single purpose**
+
+```text
+Connects the browser to the user's own Feedosaur server, an RSS reader, to subscribe to the feeds of the current site and show the number of unread articles.
+```
+
+**activeTab**
+
+```text
+When the user clicks the icon, the extension reads the address of the current tab and sends it to the user's own Feedosaur server, which looks for feeds there. The content of the page is not read.
+```
+
+**alarms**
+
+```text
+Refreshes the number of unread articles on the icon every five minutes.
+```
+
+**storage**
+
+```text
+Keeps the address of the user's server, the API key, the name of the account and the chosen language in the browser.
+```
+
+**Host permissions**
+
+```text
+Feedosaur is self-hosted, so the address of the server is different for every user and cannot be listed in advance. The permission is optional: the extension asks for access to one single host, the server that the user fills in, when the user presses Connect. The access is removed when the user removes the connection.
+```
+
+**Remote code:** No, I am not using remote code.
+
+**Data usage:** choose these, and certify the three statements below them.
+
+| Type | Why |
+| --- | --- |
+| Personally identifiable information | The name of the account is shown and saved |
+| Authentication information | The API key is saved and sent to the user's server |
+| Web history | The address of the current page is sent to the user's server on click |
+
+**Privacy policy URL**
+
+```text
+https://github.com/Lavve/feedosaur_next/blob/main/extension/PRIVACY.md
+```
+
+## Test instructions
+
+The reviewers cannot see anything without a server. Make a separate user on a Feedosaur that is reached over HTTPS, with a few feeds and a key of its own, and remove both after the review. Never write the key in this file.
+
+```text
+The extension needs a Feedosaur server. Use this one:
+Address: <address>
+API key: <key>
+
+1. Click the icon. The settings open. Fill in the address and the key, press Connect and allow access to the server.
+2. The icon now shows the number of unread articles.
+3. Open https://www.theverge.com and click the icon. Its feeds are listed.
+4. Choose one and press Add.
+```

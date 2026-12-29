@@ -20,6 +20,9 @@
   "keyHelp": {
     "message": "The key must be able to read and change to add feeds. To only see the number of unread, one that may read is enough. It is kept in this browser without encryption."
   },
+  "sentData": {
+    "message": "When you click the icon, the address of the page you are on is sent to your Feedosaur, which looks for feeds there. The extension sends nothing to anyone else."
+  },
   "connect": {
     "message": "Connect"
   },
