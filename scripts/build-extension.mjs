@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { build } from 'esbuild'
 
 const SOURCE = 'extension'
@@ -18,8 +18,11 @@ const getTextKeys = async language =>
     .sort()
     .join()
 
-if ((await getTextKeys('en')) !== (await getTextKeys('sv'))) {
-  throw new Error('The languages of the extension do not have the same texts')
+const originalKeys = await getTextKeys('en')
+for (const language of await readdir(`${SOURCE}/_locales`)) {
+  if ((await getTextKeys(language)) !== originalKeys) {
+    throw new Error(`The extension does not have the same texts in ${language}`)
+  }
 }
 
 await rm(TARGET, { recursive: true, force: true })

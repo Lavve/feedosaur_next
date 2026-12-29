@@ -8,7 +8,7 @@ Thanks for helping Feedosaur survive. Small fixes, translations and ideas are al
 
 ## Languages
 
-You do not need to know how to code. The texts are in [`messages/`](messages), one file for every language, and `en.json` is the original. Every plugin has its own texts, in `src/plugins/<name>/messages/`.
+You do not need to know how to code. The texts are in [`messages/`](messages), one file for every language, and `en.json` is the original. Every plugin has its own texts, in `src/plugins/<name>/messages/`, and so does the [browser extension](#the-browser-extension).
 
 ### Correct a text
 
@@ -46,6 +46,45 @@ A few tips:
 - Keep buttons short, since they have to fit on a phone.
 - Buttons, settings and errors are plain. The jokes are on empty pages, and a joke that works in your language is better than an exact translation.
 - Write `{appName}` instead of Feedosaur.
+
+### The browser extension
+
+Its texts are in [`extension/_locales/`](extension/_locales), in a folder for every language, and `en/messages.json` is the original. The file looks different, since the browser decides the format:
+
+```json
+"unreadCount": {
+  "message": "$COUNT$ unread",
+  "placeholders": {
+    "count": {
+      "content": "$1"
+    }
+  }
+}
+```
+
+Translate only what is to the right of `"message"`. Keep words between dollar signs, such as `$COUNT$`, but move them if you need to. Leave `placeholders` as it is. Here you write Feedosaur, and not `{appName}`.
+
+`description` is also shown in the Chrome Web Store, and can have 132 characters at most.
+
+To add a language:
+
+1. Copy the folder `extension/_locales/en` to a new one named after the code of the language, with two letters, such as `extension/_locales/de`.
+2. Translate all the texts. None can be left out here.
+3. Add the language to [`extension/src/getText.ts`](extension/src/getText.ts), in two places:
+
+   ```ts
+   import de from '../_locales/de/messages.json'
+
+   const LANGUAGES = { en, sv, de }
+   ```
+
+4. Add it to the list in [`extension/options.html`](extension/options.html), with its own name for itself:
+
+   ```html
+   <option value="de" lang="de">Deutsch</option>
+   ```
+
+The text for the store is in [`docs/chrome-web-store/`](docs/chrome-web-store/README.md), if you want to translate that too.
 
 ## Plugins
 
