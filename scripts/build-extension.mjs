@@ -3,7 +3,13 @@ import { build } from 'esbuild'
 
 const SOURCE = 'extension'
 const TARGET = 'dist/extension'
-const COPIED = ['_locales', 'icons', 'options.html', 'styles.css']
+const COPIED = [
+  '_locales',
+  'icons',
+  'options.html',
+  'popup.html',
+  'styles.css',
+]
 
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'))
 
@@ -30,7 +36,9 @@ await writeFile(
 )
 
 await build({
-  entryPoints: [`${SOURCE}/src/background.ts`, `${SOURCE}/src/options.ts`],
+  entryPoints: ['background', 'options', 'popup'].map(
+    name => `${SOURCE}/src/${name}.ts`
+  ),
   outdir: TARGET,
   bundle: true,
   target: 'chrome126',

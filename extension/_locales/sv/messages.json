@@ -1,6 +1,6 @@
 {
   "description": {
-    "message": "Visar hur många olästa artiklar du har i Feedosaur."
+    "message": "Prenumerera på sidan du är på, och se hur många olästa artiklar du har i Feedosaur."
   },
   "settings": {
     "message": "Inställningar"
@@ -18,7 +18,7 @@
     "message": "API-nyckel"
   },
   "keyHelp": {
-    "message": "Det räcker med en nyckel som bara får läsa för att se antalet olästa. Nyckeln sparas okrypterad i den här webbläsaren."
+    "message": "Nyckeln behöver kunna läsa och ändra för att lägga till flöden. För att bara se antalet olästa räcker en som får läsa. Den sparas okrypterad i den här webbläsaren."
   },
   "connect": {
     "message": "Anslut"
@@ -60,5 +60,62 @@
   },
   "moved": {
     "message": "Servern skickar besökare till en annan adress. Använd den som syns när Feedosaur är öppen."
+  },
+  "unreadCount": {
+    "message": "$COUNT$ olästa",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searching": {
+    "message": "Letar efter flöden…"
+  },
+  "chooseFeed": {
+    "message": "Flöde"
+  },
+  "latest": {
+    "message": "Senast: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "isAdded": {
+    "message": "Redan tillagt"
+  },
+  "category": {
+    "message": "Kategori"
+  },
+  "noCategory": {
+    "message": "Ingen"
+  },
+  "add": {
+    "message": "Lägg till"
+  },
+  "adding": {
+    "message": "Lägger till…"
+  },
+  "added": {
+    "message": "$TITLE$ är tillagt.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAPage": {
+    "message": "Öppna en webbplats som du vill prenumerera på och klicka på ikonen igen."
+  },
+  "alreadyAdded": {
+    "message": "Du har redan flödet från den här webbplatsen."
+  },
+  "noFeed": {
+    "message": "Inget flöde hittades. Webbplatsen kanske inte har något, eller så släpper den inte in Feedosaur."
+  },
+  "readOnly": {
+    "message": "API-nyckeln får bara läsa. Anslut med en som också får ändra för att lägga till flöden."
   }
 }

@@ -34,9 +34,11 @@
 
 ## Later
 
+- [ ] Bug: notifications does not work
 - [ ] A browser extension for Chrome and Edge, in `extension/`
-  - [ ] Find and add the feeds of a page
-  - [ ] Installation in the README, and a zip file
+  - [ ] A zip file, so that nobody has to build it
+  - [x] Installation in the README
+  - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
 - [x] Persistent toast when force-fetching feed(s) from /feeds view
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll

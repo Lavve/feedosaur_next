@@ -1,6 +1,6 @@
 {
   "description": {
-    "message": "Shows how many unread articles you have in Feedosaur."
+    "message": "Subscribe to the site you are on, and see how many unread articles you have in Feedosaur."
   },
   "settings": {
     "message": "Settings"
@@ -18,7 +18,7 @@
     "message": "API key"
   },
   "keyHelp": {
-    "message": "A key that may only read is enough to see the number of unread. The key is kept in this browser without encryption."
+    "message": "The key must be able to read and change to add feeds. To only see the number of unread, one that may read is enough. It is kept in this browser without encryption."
   },
   "connect": {
     "message": "Connect"
@@ -60,5 +60,62 @@
   },
   "moved": {
     "message": "The server sends visitors to another address. Use the one you see when Feedosaur is open."
+  },
+  "unreadCount": {
+    "message": "$COUNT$ unread",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searching": {
+    "message": "Looking for feeds…"
+  },
+  "chooseFeed": {
+    "message": "Feed"
+  },
+  "latest": {
+    "message": "Latest: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "isAdded": {
+    "message": "Already added"
+  },
+  "category": {
+    "message": "Category"
+  },
+  "noCategory": {
+    "message": "None"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "adding": {
+    "message": "Adding…"
+  },
+  "added": {
+    "message": "$TITLE$ has been added.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAPage": {
+    "message": "Open a site that you want to subscribe to, and click the icon again."
+  },
+  "alreadyAdded": {
+    "message": "You already have the feed of this site."
+  },
+  "noFeed": {
+    "message": "No feed was found. The site may not have one, or it does not let Feedosaur in."
+  },
+  "readOnly": {
+    "message": "The API key may only read. Connect with one that may also change to add feeds."
   }
 }

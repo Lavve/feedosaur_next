@@ -1,8 +1,22 @@
 import type { Connection } from './connection'
 
 const TIMEOUT_MS = 15_000
+const SEARCH_TIMEOUT_MS = 60_000
 
-export type Problem = 'unauthorized' | 'unreachable' | 'notFeedosaur' | 'moved'
+const PROBLEMS = {
+  unauthorized: 'unauthorized',
+  read_only_key: 'readOnly',
+  feed_failed: 'noFeed',
+  invalid_request: 'noFeed',
+  already_exists: 'alreadyAdded',
+  too_many_requests: 'unreachable',
+  internal_error: 'unreachable',
+} as const
+
+export type Problem =
+  (typeof PROBLEMS)[keyof typeof PROBLEMS] | 'notFeedosaur' | 'moved'
+
+type Options<T> = { isExpected: (data: T) => boolean; body?: unknown }
 
 type Result<T> = { data: T; problem: null } | { data: null; problem: Problem }
 
@@ -11,7 +25,7 @@ const fail = (problem: Problem) => ({ data: null, problem })
 export const callApi = async <T>(
   { server, key }: Pick<Connection, 'server' | 'key'>,
   path: string,
-  isExpected: (data: T) => boolean
+  { isExpected, body }: Options<T>
 ): Promise<Result<T>> => {
   if (!/^[\w-]+$/.test(key)) {
     return fail('unauthorized')
@@ -19,10 +33,15 @@ export const callApi = async <T>(
   let response: Response
   try {
     response = await fetch(`${server}/api/v1/${path}`, {
-      headers: { authorization: `Bearer ${key}` },
+      method: body ? 'POST' : 'GET',
+      headers: {
+        authorization: `Bearer ${key}`,
+        ...(body !== undefined && { 'content-type': 'application/json' }),
+      },
+      body: JSON.stringify(body),
       credentials: 'omit',
       cache: 'no-store',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(body ? SEARCH_TIMEOUT_MS : TIMEOUT_MS),
     })
   } catch {
     return fail('unreachable')
@@ -30,14 +49,15 @@ export const callApi = async <T>(
   if (new URL(response.url).origin !== server) {
     return fail('moved')
   }
-  if (response.status === 401) {
-    return fail('unauthorized')
+  const data = await response.json().catch(() => null)
+  if (response.ok) {
+    return data && isExpected(data)
+      ? { data, problem: null }
+      : fail('notFeedosaur')
   }
-  if (response.status >= 500 || response.status === 429) {
-    return fail('unreachable')
+  const code: keyof typeof PROBLEMS | undefined = data?.error?.code
+  if (code && code in PROBLEMS) {
+    return fail(PROBLEMS[code])
   }
-  const data: T | null = await response.json().catch(() => null)
-  return response.ok && data && isExpected(data)
-    ? { data, problem: null }
-    : fail('notFeedosaur')
+  return fail(response.status >= 500 ? 'unreachable' : 'notFeedosaur')
 }

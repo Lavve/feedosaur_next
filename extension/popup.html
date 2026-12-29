@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Feedosaur</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header>
+      <a id="open" target="_blank">
+        <img src="icons/48.png" alt="" width="28" height="28" />
+        <strong>Feedosaur</strong>
+        <span id="unread"></span>
+      </a>
+    </header>
+    <main>
+      <p id="status" role="status"></p>
+      <form id="form" hidden>
+        <fieldset>
+          <legend data-text="chooseFeed"></legend>
+          <div id="feeds"></div>
+        </fieldset>
+        <div id="category-row">
+          <label for="category" data-text="category"></label>
+          <select id="category">
+            <option value="" data-text="noCategory"></option>
+          </select>
+        </div>
+        <button id="add" data-text="add"></button>
+      </form>
+      <p id="error" role="alert"></p>
+    </main>
+    <footer>
+      <button id="settings" class="link" data-text="settings"></button>
+    </footer>
+  </body>
+</html>

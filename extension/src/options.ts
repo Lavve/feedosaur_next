@@ -9,9 +9,7 @@ import {
 } from './connection'
 import { getServer } from './getServer'
 import { getText, type TextKey } from './getText'
-
-const find = <T extends HTMLElement = HTMLElement>(id: string) =>
-  document.getElementById(id) as T
+import { fillTexts, find } from './page'
 
 const form = find<HTMLFormElement>('form')
 const serverField = find<HTMLInputElement>('server')
@@ -25,11 +23,9 @@ const showError = (key: TextKey | null) => {
 }
 
 const getAccount = (connection: Pick<Connection, 'server' | 'key'>) =>
-  callApi<{ user: { name: string } }>(
-    connection,
-    'me',
-    ({ user }) => typeof user?.name === 'string'
-  )
+  callApi<{ user: { name: string } }>(connection, 'me', {
+    isExpected: ({ user }) => typeof user?.name === 'string',
+  })
 
 const updateButton = () => {
   connectButton.disabled = !serverField.value.trim() || !keyField.value.trim()
@@ -83,10 +79,7 @@ const disconnect = async () => {
 }
 
 const start = async () => {
-  document.documentElement.lang = chrome.i18n.getUILanguage()
-  for (const element of document.querySelectorAll<HTMLElement>('[data-text]')) {
-    element.textContent = getText(element.dataset.text as TextKey)
-  }
+  fillTexts()
   document.title = `${getText('settings')} · Feedosaur`
   const connection = await getConnection()
   showConnection(connection)
