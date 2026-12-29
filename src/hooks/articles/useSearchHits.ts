@@ -81,6 +81,11 @@ export const useSearchHits = (
         return index < last ? index + 1 : Math.min(0, last)
       })
     }
+    if (event.key === 'Tab') {
+      // The browser then goes on from the marked match, and not from the field
+      const activeId = inputRef.current?.getAttribute('aria-activedescendant')
+      document.getElementById(activeId ?? '')?.focus()
+    }
     if (event.key === 'Enter') {
       event.preventDefault()
       const article = found?.articles[activeIndex]
