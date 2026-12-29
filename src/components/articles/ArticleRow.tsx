@@ -65,6 +65,7 @@ const ArticleRow = ({
       sx={{
         display: 'block',
         backgroundColor: isOpen ? 'background.paper' : undefined,
+        pb: isOpen ? 0 : undefined,
         transition: theme => theme.transitions.create('background-color'),
         '@media (hover: hover)': {
           '&:hover': {
