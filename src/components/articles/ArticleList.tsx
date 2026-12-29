@@ -151,9 +151,18 @@ const ArticleList = ({
           onReload={reload}
         />
       )}
-      <NewArticlesButton count={missedCount} onClick={() => router.refresh()} />
-      {articles.length === 0 && (
-        <EmptyArticles query={query} hasFeeds={hasFeeds} />
+      {articles.length === 0 ? (
+        <EmptyArticles
+          query={query}
+          hasFeeds={hasFeeds}
+          newCount={missedCount}
+          onShowNew={() => router.refresh()}
+        />
+      ) : (
+        <NewArticlesButton
+          count={missedCount}
+          onClick={() => router.refresh()}
+        />
       )}
       <List
         ref={listRef}

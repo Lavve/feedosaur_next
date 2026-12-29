@@ -5,7 +5,6 @@
 - [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
 - [ ] Browser extension: "New category" with a name in the list, when the store has approved the first version
 - [ ] Nice screenshots of the app in the README
-- [ ] Empty article list with new articles waiting: replace "Feedosaur has nothing left to eat" with a heading about the new articles, and put the button below it
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
@@ -27,6 +26,7 @@
 - [x] A setting that marks articles as read when scrolling past them
 - [x] Decide where "Show read articles" and "Mark all as read" belong
 - [x] Ask before all articles are marked as read
+- [x] An empty list tells when new articles are waiting, with the button below the heading
 - [x] Attachments: video, sound, images and other files
 - [x] Podcasts
   - [x] Keep playing while browsing

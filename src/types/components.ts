@@ -602,6 +602,8 @@ export type CategoryChipsProps = {
 export type EmptyArticlesProps = {
   query: ArticleQuery
   hasFeeds: boolean
+  newCount: number
+  onShowNew: () => void
 }
 
 export type NewArticlesButtonProps = {

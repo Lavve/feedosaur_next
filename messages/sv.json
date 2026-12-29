@@ -104,6 +104,8 @@
       "savedText": "Artiklar som du sparar hamnar här.",
       "noFeedsTitle": "{appName} är hungrig",
       "noFeedsText": "Lägg till ett flöde för att få något att läsa.",
+      "newTitle": "{appName} har hittat mer att äta",
+      "showNew": "Visa {count, plural, one {# ny artikel} other {# nya artiklar}}",
       "unreadTitle": "{appName} har inget kvar att äta",
       "unreadText": "Nya artiklar visas här så fort de trillar in",
       "searchTitle": "Vad gräver du efter?",
