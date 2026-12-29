@@ -2,7 +2,8 @@
 
 ## Planned
 
-- [ ] Browser extension: publish it in the Chrome Web Store, with what is in `docs/chrome-web-store/`
+- [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
+- [ ] Make it possible to create new categories from Add feed view
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
@@ -104,6 +105,7 @@
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
   - [x] Texts, screenshots and a privacy policy for the Chrome Web Store
+  - [x] Sent to the Chrome Web Store for review
 
 ## Server
 

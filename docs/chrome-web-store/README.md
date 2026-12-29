@@ -4,7 +4,7 @@ What to fill in when the browser extension is published, in the order of the [da
 
 ## Package
 
-Upload `feedosaur-extension.zip` from the latest [release](https://github.com/Lavve/feedosaur_next/releases/latest). The name, the summary and the icon come from it. Every upload needs a higher version than the last one, which a new release always has.
+Upload `feedosaur-extension.zip` from the latest [release](https://github.com/Lavve/feedosaur_next/releases/latest). The name and the summary come from it. Every upload needs a higher version than the last one, which a new release always has.
 
 ## Store listing
 
@@ -12,6 +12,7 @@ Upload `feedosaur-extension.zip` from the latest [release](https://github.com/La
 | --- | --- |
 | Category | News & Weather |
 | Language | English |
+| Store icon | `extension/icons/128.png` |
 | Small promo tile | `small-promo-tile.png` |
 | Homepage URL | https://github.com/Lavve/feedosaur_next |
 | Support URL | https://github.com/Lavve/feedosaur_next/issues |
@@ -126,15 +127,23 @@ https://github.com/Lavve/feedosaur_next/blob/main/extension/PRIVACY.md
 
 ## Test instructions
 
-The reviewers cannot see anything without a server. Make a separate user on a Feedosaur that is reached over HTTPS, with a few feeds and a key of its own, and remove both after the review. Never write the key in this file.
+The reviewers cannot see anything without a server. Make a separate user on a Feedosaur that is reached from the internet over HTTPS, with a few feeds and a key of its own, and remove both after the review. Never write the key in this file.
+
+| Field | Value |
+| --- | --- |
+| Username | The address of the server, such as `https://rss.example.com` |
+| Password | The API key, with the access **Read and change** |
+
+**Additional instructions**, 500 characters at most:
 
 ```text
-The extension needs a Feedosaur server. Use this one:
-Address: <address>
-API key: <key>
+Username is the server address and Password is an API key. There is no login.
 
-1. Click the icon. The settings open. Fill in the address and the key, press Connect and allow access to the server.
-2. The icon now shows the number of unread articles.
-3. Open https://www.theverge.com and click the icon. Its feeds are listed.
-4. Choose one and press Add.
+1. Click the extension icon. Its settings open.
+2. Enter the Username as "Address" and the Password as "API key". Press Connect and allow access to the server.
+3. The icon shows the number of unread articles.
+4. Open https://github.blog and click the icon. The feeds of the site are listed.
+5. Choose one and press Add.
+
+Feedosaur is a self-hosted RSS reader, so every user has a server of their own.
 ```
