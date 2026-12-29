@@ -43,7 +43,7 @@ const ApiDocsPage = async () => {
       {getApiDocs().map(group => (
         <ApiGroup key={group.name} group={group} />
       ))}
-      <ApiFields title={t('errors')} fields={ERRORS} />
+      <ApiFields title='Errors' fields={ERRORS} />
     </PageContent>
   )
 }

@@ -816,14 +816,7 @@
     "removed": "Key removed",
     "docs": {
       "title": "Documentation",
-      "help": "Postman and similar tools can read <link>the same content as a file</link>.",
-      "needsWrite": "The key must be allowed to change things.",
-      "parameters": "Parameters",
-      "body": "Send",
-      "answer": "Answer",
-      "errors": "Errors",
-      "required": "required",
-      "example": "Example"
+      "help": "Postman and similar tools can read <link>the same content as a file</link>."
     },
     "errors": {
       "nameMissing": "Enter a name"

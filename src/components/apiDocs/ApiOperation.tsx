@@ -9,14 +9,12 @@ import {
   Stack,
   Typography,
 } from '@mui/material'
-import { useTranslations } from 'next-intl'
 import ApiExample from '@/components/apiDocs/ApiExample'
 import ApiFields from '@/components/apiDocs/ApiFields'
 import CodeText from '@/components/apiDocs/CodeText'
 import type { ApiOperationProps } from '@/types/components'
 
 const ApiOperation = ({ operation }: ApiOperationProps) => {
-  const t = useTranslations('apiKeys.docs')
   const { method, path, summary, description, needsWrite } = operation
   const { parameters, body, answer, errors } = operation
 
@@ -55,22 +53,20 @@ const ApiOperation = ({ operation }: ApiOperationProps) => {
             </Typography>
           )}
           {needsWrite && (
-            <Typography variant='body2'>{t('needsWrite')}</Typography>
+            <Typography variant='body2' lang='en'>
+              The key must be allowed to change things.
+            </Typography>
           )}
           <ApiExample operation={operation} />
           {parameters.length > 0 && (
-            <ApiFields title={t('parameters')} fields={parameters} />
+            <ApiFields title='Parameters' fields={parameters} />
           )}
-          {body.length > 0 && <ApiFields title={t('body')} fields={body} />}
-          <ApiFields
-            title={t('answer')}
-            text={answer.text}
-            fields={answer.fields}
-          />
+          {body.length > 0 && <ApiFields title='Send' fields={body} />}
+          <ApiFields title='Answer' text={answer.text} fields={answer.fields} />
           {errors.length > 0 && (
             <div>
-              <Typography component='h4' variant='subtitle2'>
-                {t('errors')}
+              <Typography component='h4' variant='subtitle2' lang='en'>
+                Errors
               </Typography>
               {errors.map(error => (
                 <Typography

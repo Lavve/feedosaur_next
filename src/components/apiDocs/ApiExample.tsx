@@ -8,7 +8,7 @@ const ApiExample = ({ operation }: ApiOperationProps) => {
 
   return (
     <CopyField
-      label={t('docs.example')}
+      label='Example'
       value={['curl', ...options, window.location.origin + path].join(' ')}
       copyLabel={t('copyExample')}
       copiedText={t('exampleCopied')}

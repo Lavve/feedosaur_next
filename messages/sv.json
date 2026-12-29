@@ -816,14 +816,7 @@
     "removed": "Nyckel borttagen",
     "docs": {
       "title": "Dokumentation",
-      "help": "Beskrivningarna är på engelska. Postman och liknande verktyg kan läsa <link>samma innehåll som en fil</link>.",
-      "needsWrite": "Nyckeln måste få ändra.",
-      "parameters": "Parametrar",
-      "body": "Skicka",
-      "answer": "Svar",
-      "errors": "Fel",
-      "required": "krävs",
-      "example": "Exempel"
+      "help": "Beskrivningarna är på engelska. Postman och liknande verktyg kan läsa <link>samma innehåll som en fil</link>."
     },
     "errors": {
       "nameMissing": "Skriv ett namn"
