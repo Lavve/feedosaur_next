@@ -100,7 +100,8 @@ export const FEED_PATHS = {
       summary: 'Add a feed, from its own address or that of its site',
       description: SLOW,
       requestBody: describeBody(
-        describeInput({ url: ADDRESS, ...FEED_INPUT }, ['url'])
+        describeInput({ url: ADDRESS, ...FEED_INPUT }, ['url']),
+        { url: 'example.com', categoryId: 1 }
       ),
       responses: {
         201: describeJson('The new feed', ref('Feed')),
@@ -120,7 +121,9 @@ export const FEED_PATHS = {
       tags: ['Feeds'],
       summary: 'Find the feeds of a site, without adding any',
       description: SLOW,
-      requestBody: describeBody(describeInput({ url: ADDRESS }, ['url'])),
+      requestBody: describeBody(describeInput({ url: ADDRESS }, ['url']), {
+        url: 'example.com',
+      }),
       responses: {
         200: describeJson(
           'What was found',
@@ -187,7 +190,8 @@ export const FEED_PATHS = {
             description: 'How often it is fetched. Null is automatic',
           },
           isPaused: BOOLEAN,
-        })
+        }),
+        { title: 'News', intervalMinutes: 60 }
       ),
       responses: {
         200: describeJson('The feed as it is now', ref('Feed')),
@@ -248,7 +252,7 @@ export const FEED_PATHS = {
       tags: ['Feeds'],
       summary: 'All feeds and their categories as an OPML file',
       description:
-        'The addresses are complete, also with a password in them if there is one.',
+        'If the address of a feed has a password in it, the password is left out. The file that is exported in the app has it.',
       responses: {
         200: { description: 'The file', content: OPML },
         ...describeErrors(),
@@ -258,7 +262,7 @@ export const FEED_PATHS = {
       operationId: 'importOpml',
       tags: ['Feeds'],
       summary: 'Add the feeds in an OPML file. They are fetched afterwards',
-      description: `The body is the file itself, with at most ${OPML_MAX_FEEDS} feeds and ${OPML_MAX_BYTES} bytes.`,
+      description: `The body is the file itself, with at most ${OPML_MAX_FEEDS} feeds and ${OPML_MAX_BYTES} bytes. At most ${API_MAX_FETCHES_PER_WINDOW} files a minute.`,
       requestBody: { required: true, content: OPML },
       responses: {
         200: describeJson(
@@ -292,7 +296,11 @@ export const FEED_PATHS = {
       operationId: 'addCategory',
       tags: ['Categories'],
       summary: 'Add a category',
-      requestBody: describeBody(describeInput(CATEGORY_INPUT, ['name'])),
+      requestBody: describeBody(describeInput(CATEGORY_INPUT, ['name']), {
+        name: 'News',
+        color: 'teal',
+        feedIds: [1, 2],
+      }),
       responses: {
         201: describeJson('The new category', ref('Category')),
         ...describeErrors('invalid_request', 'read_only_key', 'already_exists'),
@@ -315,7 +323,9 @@ export const FEED_PATHS = {
       tags: ['Categories'],
       summary: 'Change a category. What is left out stays as it is',
       parameters: [PATH_ID],
-      requestBody: describeBody(describeInput(CATEGORY_INPUT)),
+      requestBody: describeBody(describeInput(CATEGORY_INPUT), {
+        name: 'Local news',
+      }),
       responses: {
         200: describeJson('The category as it is now', ref('Category')),
         ...describeErrors(

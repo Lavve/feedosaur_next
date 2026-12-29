@@ -33,9 +33,10 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - What is published is a promise: add fields, but never remove or rename them, and never change a code in `API_ERRORS`. Choose the fields of an answer by hand, so that a change inside the app does not reach it.
 - What is sent is read with `src/lib/api/apiInput.ts`, which refuses names it does not know. Otherwise a misspelled `feedId` would mean all feeds. A route throws an `ApiFailure`.
 - Errors are in English. Times are ISO 8601.
-- Everything is described in `src/lib/api/openApi.ts`. A test compares it with the routes.
+- Everything is described in `src/lib/api/openApi.ts`, with an example of what to send. A test compares it with the routes. The page under Settings → API is made from it.
 - A request that makes the server ask another site calls `limitFetches()` first. One that goes through all articles calls `limitScans()`.
 - Logic is shared with the pages, in `src/lib/`. Never copy it from a Server Action.
+- A body is read with `readBody()` or `readBytes()`, which stop when it is too large. Passwords in the addresses of feeds are never shown.
 - Passwords, users, keys, plugins and updates of the server are never in the API, so that a leaked key cannot take over an account or the server.
 
 ## Data model

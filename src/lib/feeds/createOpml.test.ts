@@ -26,3 +26,7 @@ it('writes a file that can be imported again', () => {
     { title: 'Eggs', category: null, url: feeds[1].feedUrl },
   ])
 })
+
+it('writes a file also when there are no feeds', () => {
+  expect(createOpml([], 0)).toContain('<opml version="2.0">')
+})

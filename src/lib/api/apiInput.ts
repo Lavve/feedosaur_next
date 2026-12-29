@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server'
+import { API_MAX_BODY_BYTES } from '@/constants/api'
 import { ApiFailure } from '@/lib/api/ApiFailure'
 
 export type Input = Record<string, unknown>
@@ -19,11 +20,32 @@ const checkNames = (input: Input, names: string[]) => {
   return input
 }
 
-export const readQuery = (request: NextRequest, names: string[]) =>
-  checkNames(Object.fromEntries(request.nextUrl.searchParams), names)
+export const readQuery = (request: NextRequest, names: string[]) => {
+  const { searchParams } = request.nextUrl
+  const query = Object.fromEntries(searchParams)
+  if (Object.keys(query).length < searchParams.size) {
+    throw invalid('Each parameter may only be sent once')
+  }
+  return checkNames(query, names)
+}
+
+/** Stops as soon as it is too much, since the length can be left out. */
+export const readBytes = async (request: NextRequest, maxBytes: number) => {
+  const chunks: Uint8Array<ArrayBuffer>[] = []
+  let size = 0
+  for await (const chunk of request.body ?? []) {
+    size += chunk.byteLength
+    if (size > maxBytes) {
+      throw invalid(`The body may be at most ${maxBytes} bytes`)
+    }
+    chunks.push(chunk)
+  }
+  return new Blob(chunks)
+}
 
 export const readBody = async (request: NextRequest, names: string[]) => {
-  const body: unknown = await request.json().catch(() => null)
+  const bytes = await readBytes(request, API_MAX_BODY_BYTES)
+  const body: unknown = await new Response(bytes).json().catch(() => null)
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     throw invalid('The body must be a JSON object')
   }

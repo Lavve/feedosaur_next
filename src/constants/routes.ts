@@ -17,6 +17,7 @@ export const ROUTES = {
   editTemplate: (id: number) => `/settings/notifications/templates/${id}`,
   apiKeys: '/settings/api',
   newApiKey: '/settings/api/new',
+  apiDocs: '/settings/api/docs',
   statistics: '/settings/statistics',
   plugins: '/settings/plugins',
   addPlugin: '/settings/plugins/add',

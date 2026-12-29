@@ -77,7 +77,10 @@ export const FILTER_PATHS = {
       tags: ['Filters'],
       summary: 'Add a filter, which is used at once on all articles',
       description: SCAN,
-      requestBody: describeBody(describeInput(FILTER_INPUT, ['conditions'])),
+      requestBody: describeBody(describeInput(FILTER_INPUT, ['conditions']), {
+        conditions: [{ field: 'title', op: 'word', value: 'advert' }],
+        action: 'hide',
+      }),
       responses: {
         201: describeJson('The new filter', ref('Filter')),
         ...describeErrors('invalid_request', 'read_only_key'),
@@ -90,7 +93,10 @@ export const FILTER_PATHS = {
       tags: ['Filters'],
       summary: 'See which articles a filter would match, without adding it',
       description: SCAN,
-      requestBody: describeBody(describeInput(FILTER_INPUT, ['conditions'])),
+      requestBody: describeBody(describeInput(FILTER_INPUT, ['conditions']), {
+        conditions: [{ field: 'title', op: 'word', value: 'advert' }],
+        action: 'hide',
+      }),
       responses: {
         200: describeJson(
           'How many of all articles match, and the latest of them',
@@ -135,7 +141,8 @@ export const FILTER_PATHS = {
           conditions: CONDITIONS,
           action: ACTION,
           isEnabled: BOOLEAN,
-        })
+        }),
+        { isEnabled: false }
       ),
       responses: {
         200: describeJson('The filter as it is now', ref('Filter')),

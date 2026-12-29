@@ -116,7 +116,8 @@ export const ARTICLE_PATHS = {
             isSaved: BOOLEAN,
           },
           ['ids']
-        )
+        ),
+        { ids: [1, 2], isRead: true }
       ),
       responses: {
         200: describeJson(
@@ -166,7 +167,8 @@ export const ARTICLE_PATHS = {
             description:
               'Leave articles that were fetched after this time, which the user may not have seen. Now, if left out',
           },
-        })
+        }),
+        { feedId: 1 }
       ),
       responses: {
         200: describeJson(
@@ -182,7 +184,9 @@ export const ARTICLE_PATHS = {
       operationId: 'undoReadAllArticles',
       tags: ['Articles'],
       summary: 'Undo when all were marked as read',
-      requestBody: describeBody(describeInput({ batch: TEXT }, ['batch'])),
+      requestBody: describeBody(describeInput({ batch: TEXT }, ['batch']), {
+        batch: '3e2b6f0e-7a51-4c1b-9d0f-2f6f2f0c8a11',
+      }),
       responses: {
         ...DONE,
         ...describeErrors('invalid_request', 'read_only_key'),
@@ -206,7 +210,8 @@ export const ARTICLE_PATHS = {
       summary: 'Mark an article as read or unread, or save it',
       parameters: [PATH_ID],
       requestBody: describeBody(
-        describeInput({ isRead: BOOLEAN, isSaved: BOOLEAN })
+        describeInput({ isRead: BOOLEAN, isSaved: BOOLEAN }),
+        { isSaved: true }
       ),
       responses: {
         ...DONE,
@@ -235,7 +240,8 @@ export const ARTICLE_PATHS = {
             },
           },
           ['url', 'seconds']
-        )
+        ),
+        { url: 'https://example.com/episode.mp3', seconds: 90 }
       ),
       responses: {
         ...DONE,
@@ -296,7 +302,10 @@ export const ARTICLE_SCHEMAS = {
         title: TEXT,
       }),
       categoryId: INTEGER_OR_NULL,
-      content: ref('Content'),
+      content: {
+        ...ref('Content'),
+        description: 'Only when it is asked for, or for a single article',
+      },
     },
     ['content']
   ),

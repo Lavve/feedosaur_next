@@ -781,7 +781,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {Inga nycklar} one {# nyckel} other {# nycklar}}",
-    "help": "Med en nyckel kan andra program använda ditt konto i {appName}. Vad de kan göra beskrivs i <link>den här filen</link>, som Postman och liknande verktyg kan läsa.",
+    "help": "Med en nyckel kan andra program använda ditt konto i {appName}. Vad de kan göra beskrivs i <link>dokumentationen</link>.",
     "empty": "Du har inga nycklar än.",
     "add": "Skapa",
     "newTitle": "Skapa nyckel",
@@ -814,6 +814,17 @@
     "removeTitle": "Ta bort {name}?",
     "removeText": "Det som använder nyckeln slutar fungera direkt. Det går inte att ångra.",
     "removed": "Nyckel borttagen",
+    "docs": {
+      "title": "Dokumentation",
+      "help": "Beskrivningarna är på engelska. Postman och liknande verktyg kan läsa <link>samma innehåll som en fil</link>.",
+      "needsWrite": "Nyckeln måste få ändra.",
+      "parameters": "Parametrar",
+      "body": "Skicka",
+      "answer": "Svar",
+      "errors": "Fel",
+      "required": "krävs",
+      "example": "Exempel"
+    },
     "errors": {
       "nameMissing": "Skriv ett namn"
     }

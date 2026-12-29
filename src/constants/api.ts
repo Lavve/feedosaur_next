@@ -22,6 +22,9 @@ export const API_VIEWS = ['unread', 'all', 'saved'] as const
 export const API_ARTICLES_PER_PAGE = 30
 export const API_MAX_ARTICLES_PER_PAGE = 100
 
+/** Enough for the longest list of ids and the largest filter. */
+export const API_MAX_BODY_BYTES = 256 * 1024
+
 export const API_MAX_URL_LENGTH = 4000
 export const API_MAX_BATCH_LENGTH = 100
 export const API_MAX_SECONDS = 1_000_000

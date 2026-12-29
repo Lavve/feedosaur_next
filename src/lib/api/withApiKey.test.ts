@@ -1,6 +1,11 @@
 import { NextRequest } from 'next/server'
 import { afterEach, expect, it, vi } from 'vitest'
-import { API_MAX_PER_WINDOW, API_WINDOW_MS } from '@/constants/api'
+import {
+  API_MAX_BODY_BYTES,
+  API_MAX_PER_WINDOW,
+  API_WINDOW_MS,
+} from '@/constants/api'
+import { readBody, readQuery } from '@/lib/api/apiInput'
 import { withApiKey } from '@/lib/api/withApiKey'
 import { createApiKey, deleteApiKey, getApiKeys } from '@/lib/db/apiKeys'
 import { transaction } from '@/lib/db/client'
@@ -77,4 +82,40 @@ it('makes a key that asks too often wait, but not the others', async () => {
   expect((await send(withKey(calm))).status).toBe(200)
   vi.advanceTimersByTime(API_WINDOW_MS)
   expect((await send(withKey(busy))).status).toBe(200)
+})
+
+it('refuses a body that is too large, also when its length is not told', async () => {
+  const key = createApiKey(createTestUser(), { name: 'Home', access: 'write' })
+  const read = withApiKey(async request =>
+    Response.json(await readBody(request, ['name']))
+  )
+  const sendBody = (body: string) =>
+    read(
+      new NextRequest('https://example.com/api/v1/me', {
+        method: 'POST',
+        headers: withKey(key),
+        body: new Blob([body]).stream(),
+        duplex: 'half',
+      }),
+      { params: Promise.resolve({}) }
+    )
+
+  expect(await (await sendBody('{"name":"Rex"}')).json()).toEqual({
+    name: 'Rex',
+  })
+  const large = JSON.stringify({ name: 'x'.repeat(API_MAX_BODY_BYTES) })
+  expect((await sendBody(large)).status).toBe(400)
+})
+
+it('refuses a parameter that is sent twice', async () => {
+  const key = createApiKey(createTestUser(), { name: 'Home', access: 'read' })
+  const read = withApiKey(request =>
+    Response.json(readQuery(request, ['feedId']))
+  )
+  const url = 'https://example.com/api/v1/articles?feedId=1&feedId=2'
+  const request = new NextRequest(url, { headers: withKey(key) })
+
+  expect((await read(request, { params: Promise.resolve({}) })).status).toBe(
+    400
+  )
 })

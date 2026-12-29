@@ -32,9 +32,10 @@ export const describeJson = (description: string, schema: object) => ({
   content: { 'application/json': { schema } },
 })
 
-export const describeBody = (schema: object) => ({
+/** The example is also shown in the documentation in the app. */
+export const describeBody = (schema: object, example: object) => ({
   required: true,
-  content: { 'application/json': { schema } },
+  content: { 'application/json': { schema, example } },
 })
 
 export const DONE = { 204: { description: 'Done' } }

@@ -1,3 +1,4 @@
+import { NextRequest } from 'next/server'
 import { beforeEach, expect, it, vi } from 'vitest'
 import {
   PATCH as changeCategory,
@@ -6,6 +7,7 @@ import {
 import { POST as addCategory } from '@/app/api/v1/categories/route'
 import { DELETE, GET, PATCH } from '@/app/api/v1/feeds/[id]/route'
 import { POST as addFeed } from '@/app/api/v1/feeds/route'
+import { GET as exportOpml } from '@/app/api/v1/opml/route'
 import { API_MAX_FETCHES_PER_WINDOW, API_WINDOW_MS } from '@/constants/api'
 import { createApiKey } from '@/lib/db/apiKeys'
 import { getSubscribedFeed } from '@/lib/db/subscriptions'
@@ -67,6 +69,15 @@ it('changes only what is sent', async () => {
 it('neither shows nor loses the password in an address', async () => {
   const { body } = await callApi(GET, { key, params: { id: bones } })
   expect(body.url).toBe('https://example.com/feed')
+
+  const file = await exportOpml(
+    new NextRequest('https://example.com/api/v1/opml', {
+      headers: { authorization: `Bearer ${key}` },
+    }),
+    { params: Promise.resolve({}) }
+  )
+  const opml = await file.text()
+  expect(opml).toContain('xmlUrl="https://example.com/feed"')
 
   await change({ url: body.url, title: 'Mine' })
   expect(getSubscribedFeed(rex, Number(bones))?.url).toBe(SECRET)

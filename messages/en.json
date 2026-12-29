@@ -781,7 +781,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {No keys} one {# key} other {# keys}}",
-    "help": "With a key, other programs can use your {appName} account. What they can do is described in <link>this file</link>, which Postman and similar tools can read.",
+    "help": "With a key, other programs can use your {appName} account. What they can do is described in the <link>documentation</link>.",
     "empty": "You have no keys yet.",
     "add": "Create",
     "newTitle": "Create key",
@@ -814,6 +814,17 @@
     "removeTitle": "Remove {name}?",
     "removeText": "What uses the key stops working at once. This cannot be undone.",
     "removed": "Key removed",
+    "docs": {
+      "title": "Documentation",
+      "help": "Postman and similar tools can read <link>the same content as a file</link>.",
+      "needsWrite": "The key must be allowed to change things.",
+      "parameters": "Parameters",
+      "body": "Send",
+      "answer": "Answer",
+      "errors": "Errors",
+      "required": "required",
+      "example": "Example"
+    },
     "errors": {
       "nameMissing": "Enter a name"
     }

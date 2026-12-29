@@ -10,6 +10,11 @@ import type {
   SyntheticEvent,
 } from 'react'
 import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
+import type {
+  ApiDocsField,
+  ApiDocsGroup,
+  ApiDocsOperation,
+} from '@/types/apiDocs'
 import type { ApiKey } from '@/types/apiKeys'
 import type {
   Article,
@@ -139,6 +144,25 @@ export type CopyFieldProps = {
   value: string
   copyLabel: string
   copiedText: string
+  isCode?: boolean
+}
+
+export type CodeTextProps = {
+  text: string
+}
+
+export type ApiGroupProps = {
+  group: ApiDocsGroup
+}
+
+export type ApiOperationProps = {
+  operation: ApiDocsOperation
+}
+
+export type ApiFieldsProps = {
+  title: string
+  text?: string
+  fields: ApiDocsField[]
 }
 
 export type AddApiKeyFormProps = {

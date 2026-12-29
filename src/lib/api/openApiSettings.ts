@@ -71,11 +71,14 @@ export const SETTINGS_PATHS = {
       summary: 'Change settings. What is left out stays as it is',
       description:
         'A page that is already open shows them when it is reloaded.',
-      requestBody: describeBody({
-        type: 'object',
-        additionalProperties: false,
-        properties: SETTINGS,
-      }),
+      requestBody: describeBody(
+        {
+          type: 'object',
+          additionalProperties: false,
+          properties: SETTINGS,
+        },
+        { themeMode: 'dark', playbackSpeed: 1.5 }
+      ),
       responses: {
         200: describeJson('The settings as they are now', ref('Settings')),
         ...describeErrors('invalid_request', 'read_only_key'),

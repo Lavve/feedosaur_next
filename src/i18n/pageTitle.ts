@@ -5,6 +5,7 @@ import { APP_NAME } from '@/constants/app'
 type TitleKey =
   | 'apiKeys.title'
   | 'apiKeys.newTitle'
+  | 'apiKeys.docs.title'
   | 'auth.signInTitle'
   | 'auth.setupPageTitle'
   | 'auth.inviteTitle'

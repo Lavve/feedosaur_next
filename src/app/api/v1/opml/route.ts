@@ -1,5 +1,7 @@
 import { OPML_MAX_BYTES, OPML_MAX_FEEDS } from '@/constants/feeds'
 import { ApiFailure } from '@/lib/api/ApiFailure'
+import { readBytes } from '@/lib/api/apiInput'
+import { limitFetches } from '@/lib/api/requestLimiter'
 import { withApiKey } from '@/lib/api/withApiKey'
 import { createOpmlResponse } from '@/lib/feeds/createOpmlResponse'
 import { importFeeds } from '@/lib/feeds/manageFeeds'
@@ -13,16 +15,14 @@ const PROBLEMS = {
 }
 
 export const GET = withApiKey((_request, { user }) =>
-  createOpmlResponse(user.id)
+  createOpmlResponse(user.id, { hasPasswords: false })
 )
 
-export const POST = withApiKey(async (request, { user }) => {
-  if (Number(request.headers.get('content-length')) > OPML_MAX_BYTES) {
-    throw new ApiFailure('invalid_request', PROBLEMS.fileTooLarge)
-  }
-  const feeds = await readOpml(await request.blob())
+export const POST = withApiKey(async (request, { user, key }) => {
+  const feeds = await readOpml(await readBytes(request, OPML_MAX_BYTES))
   if (typeof feeds === 'string') {
     throw new ApiFailure('invalid_request', PROBLEMS[feeds])
   }
+  limitFetches(key.id)
   return Response.json(importFeeds(user.id, feeds))
 })
