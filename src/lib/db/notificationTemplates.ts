@@ -1,5 +1,9 @@
 import type { SQLOutputValue } from 'node:sqlite'
-import { MAX_TEMPLATES, TEMPLATE_PRESETS } from '@/constants/notifications'
+import {
+  MAX_TEMPLATES,
+  NOTIFICATION_EVENTS,
+  TEMPLATE_PRESETS,
+} from '@/constants/notifications'
 import type { Locale } from '@/i18n/locales'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
@@ -7,6 +11,7 @@ import { getTargets } from '@/lib/db/notificationTargets'
 import { getPresetName, getPresetText } from '@/lib/notifications/texts'
 import type { UserRole } from '@/types/auth'
 import type {
+  ArticleFrequency,
   ArticleSource,
   NotificationEvent,
   NotificationTarget,
@@ -22,7 +27,7 @@ import { isSameTemplate } from '@/utils/template'
 import { hasSource } from '@/utils/templateDraft'
 
 const SELECT_TEMPLATES = `SELECT t.id, t.event, t.preset, t.name, t.title, t.body,
-  t.enabled, t.all_targets, t.source,
+  t.enabled, t.all_targets, t.source, t.frequency, t.sent_at,
   (SELECT json_group_array(subscription_id) FROM notification_template_feeds tf
    WHERE tf.template_id = t.id) AS subscription_ids,
   (SELECT json_group_array(category_id)
@@ -51,6 +56,8 @@ const toTemplate = (
   targetIds: row.all_targets === 1 ? null : JSON.parse(String(row.target_ids)),
   filterCount: Number(row.filter_count),
   source: row.source as ArticleSource,
+  frequency: row.frequency as ArticleFrequency,
+  sentAt: row.sent_at === null ? null : Number(row.sent_at),
   subscriptionIds: JSON.parse(String(row.subscription_ids)),
   categoryIds: JSON.parse(String(row.category_ids)),
 })
@@ -119,6 +126,11 @@ export const getTemplateSummaries = (
   const targets = getTargets(userId)
   return getTemplates(userId)
     .filter(({ event }) => getEvents(role).includes(event))
+    .sort(
+      (a, b) =>
+        NOTIFICATION_EVENTS.indexOf(a.event) -
+        NOTIFICATION_EVENTS.indexOf(b.event)
+    )
     .map(template => {
       const { id, event, preset, name, isEnabled, targetIds, filterCount } =
         template
@@ -127,6 +139,7 @@ export const getTemplateSummaries = (
         event,
         name: name ?? getPresetName(preset, locale),
         isEnabled,
+        sentAt: template.sentAt,
         filterCount,
         source: template.source,
         places: getPlaces(userId, template),
@@ -169,7 +182,7 @@ export const addPresetTemplates = (userId: number) => {
 
 /** A text that is not changed is not saved, so it follows the language. */
 const toColumns = (
-  { name, title, body, targetIds, source }: TemplateDraft,
+  { name, title, body, targetIds, source, frequency }: TemplateDraft,
   preset: TemplatePreset,
   locale: Locale
 ) => {
@@ -183,6 +196,7 @@ const toColumns = (
     body: isPresetText ? null : body,
     allTargets: targetIds === null ? 1 : 0,
     source,
+    frequency,
   }
 }
 
@@ -220,13 +234,20 @@ export const addTemplate = (
   const { lastInsertRowid } = getDb()
     .prepare(
       `INSERT INTO notification_templates
-         (user_id, event, preset, name, title, body, all_targets, source)
+         (user_id, event, preset, name, title, body, all_targets, source,
+          frequency)
        VALUES (:userId, :event, :event, :name, :title, :body, :allTargets,
-         :source)`
+         :source, :frequency)`
     )
     .run({ userId, event, ...toColumns(draft, event, locale) })
   saveChosen(Number(lastInsertRowid), draft)
   return true
+}
+
+export const dropArticles = (templateId: number) => {
+  getDb()
+    .prepare('DELETE FROM notification_template_articles WHERE template_id = ?')
+    .run(templateId)
 }
 
 /**
@@ -242,19 +263,39 @@ export const changeTemplate = (
   const db = getDb()
   db.prepare(
     `UPDATE notification_templates SET event = :event, preset = :preset, name = :name, title = :title,
-         body = :body, all_targets = :allTargets, source = :source
+         body = :body, all_targets = :allTargets, source = :source,
+         frequency = :frequency
        WHERE id = :id`
   ).run({ id, event: draft.event, preset, ...toColumns(draft, preset, locale) })
   if (draft.event !== 'filter') {
     db.prepare('DELETE FROM filter_templates WHERE template_id = ?').run(id)
   }
+  if (draft.event !== 'article') {
+    dropArticles(id)
+  }
   saveChosen(id, draft)
 }
 
+/** Must run in a transaction. */
 export const setTemplateEnabled = (id: number, isEnabled: boolean) => {
   getDb()
     .prepare('UPDATE notification_templates SET enabled = ? WHERE id = ?')
     .run(isEnabled ? 1 : 0, id)
+  if (!isEnabled) {
+    dropArticles(id)
+  }
+}
+
+export const saveTemplateNotified = (id: number, time: number) => {
+  getDb()
+    .prepare('UPDATE notification_templates SET notified_at = ? WHERE id = ?')
+    .run(time, id)
+}
+
+export const saveTemplateSent = (id: number) => {
+  getDb()
+    .prepare('UPDATE notification_templates SET sent_at = ? WHERE id = ?')
+    .run(Date.now(), id)
 }
 
 export const deleteTemplate = (userId: number, id: number) => {

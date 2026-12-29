@@ -264,7 +264,7 @@ export const switchTemplate = async (
       ),
     }
   }
-  setTemplateEnabled(template.id, isEnabled === true)
+  transaction(() => setTemplateEnabled(template.id, isEnabled === true))
   revalidatePath(ROUTES.home, 'layout')
   return { error: null }
 }

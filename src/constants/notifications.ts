@@ -1,4 +1,4 @@
-import { HOUR_MS, MINUTE_MS } from '@/constants/time'
+import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/constants/time'
 
 /** Saved in the database. */
 export const TARGET_KINDS = [
@@ -32,9 +32,13 @@ export const EVENT_GROUPS = {
 /** Saved in the database. Where the new articles of a template come from. */
 export const ARTICLE_SOURCES = ['all', 'feeds', 'categories'] as const
 
+/** Saved in the database. The shortest time between two about new articles. */
+export const ARTICLE_FREQUENCIES = { now: 0, hour: HOUR_MS, day: DAY_MS }
+
 /** What every user starts with. The texts are in notifications.sent.presets. */
 export const TEMPLATE_PRESETS = {
   filter: { event: 'filter', isEnabled: true },
+  article: { event: 'article', isEnabled: false },
   feed: { event: 'feed', isEnabled: true },
   update: { event: 'update', isEnabled: true },
   problem: { event: 'problem', isEnabled: true },
@@ -136,8 +140,8 @@ export const MAX_ITEMS_IN_DATA = 50
 export const NOTIFY_AFTER_ERRORS = 4
 export const FAILURES_WAIT_MS = 15 * MINUTE_MS
 
-/** The feeds are fetched at different times, so this is how often at most. */
-export const ARTICLES_WAIT_MS = HOUR_MS
+/** Feeds that are fetched at almost the same time share a message. */
+export const ARTICLES_WAIT_MS = MINUTE_MS
 
 export const DELIVERY_TIMEOUT_MS = 10_000
 export const DELIVERY_BATCH_SIZE = 20

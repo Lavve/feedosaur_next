@@ -3,6 +3,7 @@
 import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import EventField from '@/components/notifications/EventField'
+import FrequencyField from '@/components/notifications/FrequencyField'
 import SourceFields from '@/components/notifications/SourceFields'
 import TemplateField from '@/components/notifications/TemplateField'
 import TemplatePreview from '@/components/notifications/TemplatePreview'
@@ -58,14 +59,20 @@ const TemplateForm = (props: TemplateFormProps) => {
         </Alert>
       )}
       {values.event === 'article' && (
-        <SourceFields
-          feeds={props.feeds}
-          categories={props.categories}
-          source={values.source}
-          subscriptionIds={values.subscriptionIds}
-          categoryIds={values.categoryIds}
-          onChange={change}
-        />
+        <>
+          <FrequencyField
+            value={values.frequency}
+            onChange={frequency => change({ frequency })}
+          />
+          <SourceFields
+            feeds={props.feeds}
+            categories={props.categories}
+            source={values.source}
+            subscriptionIds={values.subscriptionIds}
+            categoryIds={values.categoryIds}
+            onChange={change}
+          />
+        </>
       )}
       <TemplateTargets
         targets={props.targets}

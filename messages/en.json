@@ -498,7 +498,7 @@
       "problem": "Problems on the server"
     },
     "eventHelp": {
-      "article": "Current unread articles, at most once an hour",
+      "article": "Current unread articles",
       "filter": "Turn on Notify me in a filter and choose the template there.",
       "feed": "After several failed attempts in a row, once each time",
       "update": "Once for each version",
@@ -657,6 +657,20 @@
     },
     "works": "Works",
     "notTried": "Not tried yet",
+    "lastSent": "Sent <time></time>",
+    "neverSent": "Has not sent anything yet",
+    "showFilters": "Show filters",
+    "frequency": "How often",
+    "frequencies": {
+      "now": "Right away",
+      "hour": "At most once an hour",
+      "day": "At most once a day"
+    },
+    "frequencyHelp": {
+      "now": "About a minute after the articles have been fetched",
+      "hour": "The first is sent right away. What comes within an hour after that waits for the next.",
+      "day": "The first is sent right away. What comes within a day after that waits for the next."
+    },
     "nothingSent": "No service is on, so nothing is sent yet.",
     "templatesHelp": "Each template is a notification: when it is sent, where and with what text.",
     "newTemplate": "New template",
@@ -683,7 +697,7 @@
     "problems": {
       "noTarget": "No service is chosen, so nothing is sent",
       "targetsOff": "The chosen service is off, so nothing is sent",
-      "noFilter": "No filter uses this template yet",
+      "noFilter": "No filter uses this template, so nothing is sent",
       "noFeed": "No feed is chosen, so nothing is sent",
       "noCategory": "No category is chosen, so nothing is sent"
     },

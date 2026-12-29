@@ -9,7 +9,7 @@ import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getEvents } from '@/utils/notificationEvents'
-import { ALL_FEEDS } from '@/utils/templateDraft'
+import { ALL_FEEDS, DEFAULT_FREQUENCY } from '@/utils/templateDraft'
 
 export const generateMetadata = createPageTitle('notifications.newTemplate')
 
@@ -29,6 +29,7 @@ const NewTemplatePage = async () => {
           event: 'filter',
           name: texts.startNames.filter,
           targetIds: null,
+          frequency: DEFAULT_FREQUENCY,
           ...ALL_FEEDS,
           ...texts.startTexts.filter,
         }}

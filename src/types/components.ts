@@ -50,6 +50,7 @@ import type {
   FilterPlaces,
 } from '@/types/filters'
 import type {
+  ArticleFrequency,
   NotificationEvent,
   NotificationTarget,
   TargetDraft,
@@ -891,6 +892,11 @@ export type SourceFieldsProps = TemplateSource & {
   feeds: CategoryFeed[]
   categories: CheckboxItem[]
   onChange: (changes: Partial<TemplateSource>) => void
+}
+
+export type FrequencyFieldProps = {
+  value: ArticleFrequency
+  onChange: (frequency: ArticleFrequency) => void
 }
 
 export type TemplateRowProps = {

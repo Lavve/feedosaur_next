@@ -1,11 +1,18 @@
 import {
+  ARTICLE_FREQUENCIES,
   ARTICLE_SOURCES,
   NOTIFICATION_EVENTS,
   TEMPLATE_BODY_MAX_LENGTH,
   TEMPLATE_NAME_MAX_LENGTH,
   TEMPLATE_TITLE_MAX_LENGTH,
 } from '@/constants/notifications'
-import type { TemplateDraft, TemplateSource } from '@/types/notifications'
+import type {
+  ArticleFrequency,
+  TemplateDraft,
+  TemplateSource,
+} from '@/types/notifications'
+
+export const DEFAULT_FREQUENCY: ArticleFrequency = 'hour'
 
 export const ALL_FEEDS: TemplateSource = {
   source: 'all',
@@ -33,6 +40,11 @@ const parseSource = (input: TemplateSource): TemplateSource => {
   }
 }
 
+const parseFrequency = (value: string): ArticleFrequency =>
+  Object.hasOwn(ARTICLE_FREQUENCIES, value)
+    ? (value as ArticleFrequency)
+    : DEFAULT_FREQUENCY
+
 /** Null when something is missing or too long. */
 export const parseTemplateDraft = (
   input: TemplateDraft
@@ -57,6 +69,10 @@ export const parseTemplateDraft = (
         title,
         body,
         targetIds,
+        frequency:
+          event === 'article'
+            ? parseFrequency(String(input.frequency))
+            : DEFAULT_FREQUENCY,
         ...(event === 'article' ? parseSource(input) : ALL_FEEDS),
       }
     : null

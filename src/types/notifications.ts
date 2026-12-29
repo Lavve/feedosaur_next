@@ -1,4 +1,5 @@
 import type {
+  ARTICLE_FREQUENCIES,
   ARTICLE_SOURCES,
   NOTIFICATION_EVENTS,
   TARGET_KINDS,
@@ -10,6 +11,7 @@ import type { Locale } from '@/i18n/locales'
 export type TargetKind = (typeof TARGET_KINDS)[number]
 export type NotificationEvent = (typeof NOTIFICATION_EVENTS)[number]
 export type ArticleSource = (typeof ARTICLE_SOURCES)[number]
+export type ArticleFrequency = keyof typeof ARTICLE_FREQUENCIES
 export type TemplateVariable =
   (typeof TEMPLATE_VARIABLES)[NotificationEvent][number]
 
@@ -63,16 +65,19 @@ export type TemplateDraft = Template &
     name: string
     /** Null = all of them, also those that are added later. */
     targetIds: number[] | null
+    /** Only used for new articles. */
+    frequency: ArticleFrequency
   }
 
 export type NotificationTemplate = TemplateSource &
-  Pick<TemplateDraft, 'event' | 'targetIds'> & {
+  Pick<TemplateDraft, 'event' | 'targetIds' | 'frequency'> & {
     id: number
     preset: TemplatePreset
     /** Null = as in the preset, in the language of the user. */
     name: string | null
     text: Template | null
     isEnabled: boolean
+    sentAt: number | null
     filterCount: number
   }
 
@@ -85,6 +90,7 @@ export type TemplateSummary = {
   event: NotificationEvent
   name: string
   isEnabled: boolean
+  sentAt: number | null
   filterCount: number
   source: ArticleSource
   /** The names of the chosen feeds or categories. */
@@ -195,6 +201,8 @@ export type NotificationMessage = Template & {
 export type Delivery = {
   id: number
   targetId: number
+  /** Null when it has been removed. */
+  templateId: number | null
   kind: TargetKind
   url: string
   attempts: number

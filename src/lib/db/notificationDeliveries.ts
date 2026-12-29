@@ -9,7 +9,11 @@ import {
   saveTargetError,
   saveTargetWorks,
 } from '@/lib/db/notificationTargets'
-import { getTemplates } from '@/lib/db/notificationTemplates'
+import {
+  getTemplates,
+  saveTemplateNotified,
+  saveTemplateSent,
+} from '@/lib/db/notificationTemplates'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { createMessage } from '@/lib/notifications/createMessage'
 import { getPresetText } from '@/lib/notifications/texts'
@@ -32,15 +36,17 @@ const countUnread = (userId: number) =>
 
 const addDelivery = (
   targetId: number,
+  templateId: number,
   message: NotificationMessage,
   now: number
 ) => {
   getDb()
     .prepare(
       `INSERT INTO notification_deliveries
-         (target_id, message, next_at, created_at) VALUES (?, ?, ?, ?)`
+         (target_id, template_id, message, next_at, created_at)
+       VALUES (?, ?, ?, ?, ?)`
     )
-    .run(targetId, JSON.stringify(message), now, now)
+    .run(targetId, templateId, JSON.stringify(message), now, now)
 }
 
 /** Must run in a transaction. */
@@ -58,7 +64,7 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
       ({ id, event }) =>
         event === details.event && (templateIds?.includes(id) ?? true)
     )
-    for (const { preset, text, targetIds } of chosen) {
+    for (const { id: templateId, preset, text, targetIds } of chosen) {
       for (const { id, kind, appUrl, ...target } of targets) {
         if (targetIds && !targetIds.includes(id)) {
           continue
@@ -70,7 +76,8 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
           { kind, locale },
           text ?? getPresetText(preset, locale)
         )
-        addDelivery(id, message, time)
+        addDelivery(id, templateId, message, time)
+        saveTemplateNotified(templateId, time)
       }
     }
   }
@@ -79,7 +86,7 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
 export const getDueDeliveries = (limit: number): Delivery[] =>
   getDb()
     .prepare(
-      `SELECT d.id, d.target_id, d.message, d.attempts, t.kind, t.url
+      `SELECT d.id, d.target_id, d.template_id, d.message, d.attempts, t.kind, t.url
        FROM notification_deliveries d
        JOIN notification_targets t ON t.id = d.target_id
        WHERE d.next_at <= ? ORDER BY d.next_at, d.id LIMIT ?`
@@ -88,6 +95,7 @@ export const getDueDeliveries = (limit: number): Delivery[] =>
     .map(row => ({
       id: Number(row.id),
       targetId: Number(row.target_id),
+      templateId: row.template_id === null ? null : Number(row.template_id),
       kind: row.kind as TargetKind,
       url: String(row.url),
       attempts: Number(row.attempts),
@@ -99,9 +107,12 @@ const deleteDelivery = (id: number) => {
 }
 
 /** Must run in a transaction. */
-export const saveSent = ({ id, targetId }: Delivery) => {
+export const saveSent = ({ id, targetId, templateId }: Delivery) => {
   deleteDelivery(id)
   saveTargetWorks(targetId)
+  if (templateId !== null) {
+    saveTemplateSent(templateId)
+  }
 }
 
 /** Must run in a transaction. */

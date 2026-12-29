@@ -3,12 +3,16 @@ import {
   DELIVERY_RETRY_MS,
   NOTIFY_AFTER_ERRORS,
 } from '@/constants/notifications'
-import { DAY_MS } from '@/constants/time'
+import { DAY_MS, HOUR_MS } from '@/constants/time'
 import { getCategories, saveCategory } from '@/lib/db/categories'
 import { getDb, transaction } from '@/lib/db/client'
 import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
 import { createFilter } from '@/lib/db/filters'
-import { getDueDeliveries, saveNotSent } from '@/lib/db/notificationDeliveries'
+import {
+  getDueDeliveries,
+  saveNotSent,
+  saveSent,
+} from '@/lib/db/notificationDeliveries'
 import {
   hasDueArticles,
   hasDueFailures,
@@ -38,7 +42,7 @@ import {
 import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
 import type { FilterDraft } from '@/types/filters'
 import type { TemplateDraft, TemplatePreset } from '@/types/notifications'
-import { ALL_FEEDS } from '@/utils/templateDraft'
+import { ALL_FEEDS, DEFAULT_FREQUENCY } from '@/utils/templateDraft'
 
 startWithEmptyDatabase()
 
@@ -60,6 +64,7 @@ const SHORT_TEMPLATE: TemplateDraft = {
   title: 'Short: %title%',
   body: '%url%',
   targetIds: null,
+  frequency: DEFAULT_FREQUENCY,
   ...ALL_FEEDS,
 }
 
@@ -237,6 +242,7 @@ describe('all new articles', () => {
           title: 'New: %count%',
           body: '%articles%',
           targetIds: null,
+          frequency: DEFAULT_FREQUENCY,
           ...ALL_FEEDS,
           ...changes,
         },
@@ -244,7 +250,7 @@ describe('all new articles', () => {
       )
     )
   const getArticleMessages = () => {
-    getDb().exec('UPDATE notification_articles SET created_at = 0')
+    getDb().exec('UPDATE notification_template_articles SET created_at = 0')
     if (hasDueArticles()) {
       transaction(notifyAboutArticles)
     }
@@ -326,11 +332,58 @@ describe('all new articles', () => {
     expect(getTemplates(userId).at(-1)?.categoryIds).toEqual([rocks.id])
   })
 
+  it('are sent as often as each template wants', () => {
+    addArticleTemplate({ title: 'Now %count%', frequency: 'now' })
+    addArticleTemplate({ title: 'Hour %count%', frequency: 'hour' })
+    addArticleTemplate({ title: 'Day %count%', frequency: 'day' })
+    saveFirstArticles(['Old'])
+    const getNewTitles = (articles: string[], passedMs: number) => {
+      const db = getDb()
+      db.exec('DELETE FROM notification_deliveries')
+      db.prepare(
+        'UPDATE notification_templates SET notified_at = notified_at - ?'
+      ).run(passedMs)
+      saveTestArticles(feedId, articles)
+      return getArticleMessages().map(({ title }) => title)
+    }
+    expect(getNewTitles(['Egg 1'], 0)).toEqual(['Now 1', 'Hour 1', 'Day 1'])
+    expect(getNewTitles(['Egg 2'], 0)).toEqual(['Now 1'])
+    expect(getNewTitles(['Egg 3'], HOUR_MS)).toEqual(['Now 1', 'Hour 2'])
+    expect(getNewTitles(['Egg 4'], DAY_MS)).toEqual([
+      'Now 1',
+      'Hour 1',
+      'Day 3',
+    ])
+  })
+
+  it('that waited are forgotten when the template is turned off', () => {
+    addArticleTemplate()
+    const id = getTemplates(userId).at(-1)?.id ?? 0
+    saveFirstArticles(['Old'])
+    saveTestArticles(feedId, ['Egg'])
+    setTemplateEnabled(id, false)
+    setTemplateEnabled(id, true)
+    expect(getArticleMessages()).toEqual([])
+  })
+
   it('are not saved when nobody wants to know', () => {
     saveFirstArticles(['Old'])
     saveTestArticles(feedId, ['Egg'])
     expect(getArticleMessages()).toEqual([])
   })
+})
+
+it('remembers when a template last reached a target', () => {
+  saveFirstArticles(['News'])
+  addFilter()
+  saveTestArticles(feedId, ['Egg'])
+  transaction(notifyAboutMatches)
+  const getSentAt = () =>
+    getTemplates(userId).find(({ preset }) => preset === 'filter')?.sentAt
+  expect(getSentAt()).toBeNull()
+  const [delivery] = getDueDeliveries(1)
+  transaction(() => saveSent(delivery))
+  expect(getSentAt()).toBeGreaterThan(0)
 })
 
 it('gives up after the last attempt', () => {

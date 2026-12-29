@@ -1,14 +1,18 @@
 import type { SQLOutputValue } from 'node:sqlite'
-import { ARTICLES_WAIT_MS, FAILURES_WAIT_MS } from '@/constants/notifications'
+import {
+  ARTICLE_FREQUENCIES,
+  ARTICLES_WAIT_MS,
+  FAILURES_WAIT_MS,
+} from '@/constants/notifications'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
-import { getTemplates } from '@/lib/db/notificationTemplates'
+import { dropArticles, getTemplate } from '@/lib/db/notificationTemplates'
 import type { FilterCondition, FilterMatch } from '@/types/filters'
 import type {
+  ArticleFrequency,
   EventDetails,
   FilterDetails,
-  Notice,
   NotificationTemplate,
   NotifiedArticle,
 } from '@/types/notifications'
@@ -96,32 +100,49 @@ export const notifyAboutMatches = () => {
   db.exec('DELETE FROM notification_matches')
 }
 
-/** Only when somebody wants to know about all new articles. */
+/** Only for the templates that want to know about all new articles. */
 export const queueArticles = (articleIds: Iterable<number>) => {
-  const db = getDb()
-  const isWanted = db
-    .prepare(
-      `SELECT 1 FROM notification_templates
-       WHERE event = 'article' AND enabled = 1 LIMIT 1`
-    )
-    .get()
-  if (!isWanted) {
-    return
-  }
-  const insert = db.prepare(
-    `INSERT INTO notification_articles (article_id, created_at) VALUES (?, ?)
+  const insert = getDb().prepare(
+    `INSERT INTO notification_template_articles
+       (template_id, article_id, created_at)
+     SELECT t.id, a.id, :now FROM articles a
+     JOIN subscriptions s ON s.feed_id = a.feed_id
+     JOIN users u ON u.id = s.user_id
+     JOIN notification_templates t ON t.user_id = u.id
+     WHERE a.id = :id AND t.event = 'article' AND t.enabled = 1
+       AND u.disabled_at IS NULL
      ON CONFLICT DO NOTHING`
   )
   const now = Date.now()
   for (const id of articleIds) {
-    insert.run(id, now)
+    insert.run({ id, now })
   }
 }
 
-export const hasDueArticles = () =>
-  getDb()
-    .prepare('SELECT 1 FROM notification_articles WHERE created_at <= ?')
-    .get(Date.now() - ARTICLES_WAIT_MS) !== undefined
+const getDueTemplates = () => {
+  const now = Date.now()
+  return getDb()
+    .prepare(
+      `SELECT t.id, t.user_id, t.frequency, t.notified_at
+       FROM notification_templates t
+       JOIN users u ON u.id = t.user_id
+       WHERE t.event = 'article' AND t.enabled = 1 AND u.disabled_at IS NULL
+         AND EXISTS (
+           SELECT 1 FROM notification_template_articles ta
+           WHERE ta.template_id = t.id AND ta.created_at <= ?
+         )`
+    )
+    .all(now - ARTICLES_WAIT_MS)
+    .filter(
+      ({ frequency, notified_at }) =>
+        Number(notified_at) +
+          ARTICLE_FREQUENCIES[frequency as ArticleFrequency] <=
+        now
+    )
+    .map(row => ({ id: Number(row.id), userId: Number(row.user_id) }))
+}
+
+export const hasDueArticles = () => getDueTemplates().length > 0
 
 const isFrom = (
   { source, subscriptionIds, categoryIds }: NotificationTemplate,
@@ -134,46 +155,29 @@ const isFrom = (
 
 /** Must run in a transaction. What has been read while it waited is left out. */
 export const notifyAboutArticles = () => {
-  const db = getDb()
-  const users = db
-    .prepare(
-      `SELECT DISTINCT u.id FROM users u
-       JOIN notification_templates t ON t.user_id = u.id
-       WHERE t.event = 'article' AND t.enabled = 1 AND u.disabled_at IS NULL`
-    )
-    .all()
-  const findArticles = db.prepare(
+  const findArticles = getDb().prepare(
     `SELECT a.title, a.url, a.sort_at, COALESCE(s.title, f.title) AS feed_title,
        s.id AS subscription_id, s.category_id, c.name AS category
      ${FROM_SUBSCRIBED}
-     JOIN notification_articles na ON na.article_id = a.id
+     JOIN notification_template_articles ta
+       ON ta.article_id = a.id AND ta.template_id = :templateId
      LEFT JOIN categories c ON c.id = s.category_id
      WHERE a.sort_at >= s.unread_from AND ${IS_VISIBLE} AND ${IS_UNREAD}
      ORDER BY a.sort_at DESC, a.id DESC`
   )
-  for (const { id } of users) {
-    const userId = Number(id)
-    const rows = findArticles.all({ userId })
-    const notices = getTemplates(userId)
-      .filter(({ event }) => event === 'article')
-      .map((template): Notice => {
-        const articles = rows
-          .filter(row => isFrom(template, row))
-          .map(toArticle)
-        return {
-          details: { event: 'article', articles },
-          templateIds: [template.id],
-        }
-      })
-    notifyUser(
-      userId,
-      notices.filter(
-        ({ details }) =>
-          details.event === 'article' && details.articles.length > 0
-      )
-    )
+  for (const { id, userId } of getDueTemplates()) {
+    const template = getTemplate(userId, id)
+    const articles = findArticles
+      .all({ userId, templateId: id })
+      .filter(row => template && isFrom(template, row))
+      .map(toArticle)
+    if (articles.length > 0) {
+      notifyUser(userId, [
+        { details: { event: 'article', articles }, templateIds: [id] },
+      ])
+    }
+    dropArticles(id)
   }
-  db.exec('DELETE FROM notification_articles')
 }
 
 export const queueFailure = (feedId: number) => {

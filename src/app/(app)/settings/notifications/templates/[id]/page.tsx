@@ -40,6 +40,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
           event,
           name: name ?? presetName,
           targetIds,
+          frequency: template.frequency,
           source: template.source,
           subscriptionIds: template.subscriptionIds,
           categoryIds: template.categoryIds,

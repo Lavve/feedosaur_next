@@ -41,6 +41,7 @@
   - [x] Installation in the README
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
+- [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
 - [x] Show the current step and a progress bar while a new version is installed, one step at a time: getting it, installing packages, building, restarting
 - [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
 - [x] Persistent toast when force-fetching feed(s) from /feeds view
