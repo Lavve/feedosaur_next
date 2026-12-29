@@ -61,6 +61,8 @@ const toArticle = (
   feedTitle: String(row.feed_title),
   feedIcon: getIconAddress(row),
   category: getCategory(row),
+  subscriptionId:
+    row.subscription_id === null ? null : Number(row.subscription_id),
   imageUrl: toText(row.image_url),
   excerpt: createExcerpt(toText(row.html_start)),
   sortAt: Number(row.sort_at),
@@ -107,9 +109,10 @@ const getCursorCondition = (
 
 const createPage = (
   rows: Record<string, SQLOutputValue>[],
-  column: string
+  column: string,
+  limit: number
 ): ArticlePage => {
-  const page = rows.slice(0, ARTICLES_PER_PAGE)
+  const page = rows.slice(0, limit)
   const last = page.at(-1)
   const pluginData = getPluginData(page.map(({ id }) => Number(id)))
   return {
@@ -117,14 +120,15 @@ const createPage = (
     endCursor: last
       ? createCursor(Number(last[column]), Number(last.id))
       : null,
-    hasMore: rows.length > ARTICLES_PER_PAGE,
+    hasMore: rows.length > limit,
   }
 }
 
 const getSavedPage = (
   userId: number,
   order: ArticleOrder,
-  cursor: string | null
+  cursor: string | null,
+  limit: number
 ) => {
   const after = getCursorCondition(cursor, 'st.saved_at', order)
   const direction = getDirection(order)
@@ -141,18 +145,19 @@ const getSavedPage = (
        ORDER BY st.saved_at ${direction}, a.id ${direction}
        LIMIT :limit`
     )
-    .all({ userId, limit: ARTICLES_PER_PAGE + 1, ...after.parameters })
-  return createPage(rows, 'saved_at')
+    .all({ userId, limit: limit + 1, ...after.parameters })
+  return createPage(rows, 'saved_at', limit)
 }
 
 const getFoundPage = (
   userId: number,
   { search = '', order }: ArticleQuery,
-  cursor: string | null
+  cursor: string | null,
+  limit: number
 ) => {
   const match = toSearchMatch(search)
   if (!match) {
-    return createPage([], 'sort_at')
+    return createPage([], 'sort_at', limit)
   }
   const after = getCursorCondition(cursor, 'a.sort_at', order)
   const direction = getDirection(order)
@@ -172,20 +177,21 @@ const getFoundPage = (
        ORDER BY a.sort_at ${direction}, a.id ${direction}
        LIMIT :limit`
     )
-    .all({ userId, match, limit: ARTICLES_PER_PAGE + 1, ...after.parameters })
-  return createPage(rows, 'sort_at')
+    .all({ userId, match, limit: limit + 1, ...after.parameters })
+  return createPage(rows, 'sort_at', limit)
 }
 
 export const getArticlePage = (
   userId: number,
   query: ArticleQuery,
-  cursor: string | null = null
+  cursor: string | null = null,
+  limit = ARTICLES_PER_PAGE
 ): ArticlePage => {
   if (query.view === 'saved') {
-    return getSavedPage(userId, query.order, cursor)
+    return getSavedPage(userId, query.order, cursor, limit)
   }
   if (query.view === 'search') {
-    return getFoundPage(userId, query, cursor)
+    return getFoundPage(userId, query, cursor, limit)
   }
   const feeds = getFeedCondition(query)
   const after = getCursorCondition(cursor, 'a.sort_at', query.order)
@@ -202,11 +208,11 @@ export const getArticlePage = (
     )
     .all({
       userId,
-      limit: ARTICLES_PER_PAGE + 1,
+      limit: limit + 1,
       ...feeds.parameters,
       ...after.parameters,
     })
-  return createPage(rows, 'sort_at')
+  return createPage(rows, 'sort_at', limit)
 }
 
 /** Those that still belong in a list, also when they have been read since. */
@@ -234,6 +240,45 @@ export const getListedArticles = (
   const pluginData = getPluginData(rows.map(({ id }) => Number(id)))
   return rows.map(row => toArticle(row, pluginData.get(Number(row.id))))
 }
+
+/** All that the user may see, in the order of the ids. */
+export const getArticlesById = (userId: number, ids: number[]) => {
+  const articles = getListedArticles(
+    userId,
+    { view: 'saved', category: null, subscriptionId: null, order: 'newest' },
+    ids
+  )
+  const byId = new Map(articles.map(article => [article.id, article]))
+  return ids.flatMap(id => byId.get(id) ?? [])
+}
+
+export const getArticleIds = (
+  userId: number,
+  query: ArticleQuery,
+  since: number
+) => {
+  const feeds = getFeedCondition(query)
+  return getDb()
+    .prepare(
+      `SELECT a.id
+       ${FROM_SUBSCRIBED}
+       WHERE ${feeds.sql} AND a.first_seen_at > :since AND ${IS_VISIBLE}
+         AND ${query.view === 'unread' ? IS_UNREAD : 'TRUE'}
+       ORDER BY a.sort_at DESC, a.id DESC`
+    )
+    .all({ userId, since, ...feeds.parameters })
+    .map(({ id }) => Number(id))
+}
+
+export const getSavedIds = (userId: number) =>
+  getDb()
+    .prepare(
+      `SELECT article_id FROM article_states
+       WHERE user_id = ? AND saved_at IS NOT NULL
+       ORDER BY saved_at DESC, article_id DESC`
+    )
+    .all(userId)
+    .map(row => Number(row.article_id))
 
 const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
   const url = toText(row.url)

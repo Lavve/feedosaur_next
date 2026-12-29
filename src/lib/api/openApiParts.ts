@@ -1,0 +1,66 @@
+import { API_ERRORS } from '@/constants/api'
+import type { ApiErrorCode } from '@/types/apiKeys'
+
+const COMMON_ERRORS: ApiErrorCode[] = [
+  'unauthorized',
+  'too_many_requests',
+  'internal_error',
+]
+
+export const ref = (schema: string) => ({
+  $ref: `#/components/schemas/${schema}`,
+})
+
+export const describeErrors = (...codes: ApiErrorCode[]) =>
+  Object.fromEntries(
+    [...codes, ...COMMON_ERRORS].map(code => {
+      const { status, message } = API_ERRORS[code]
+      return [
+        status,
+        {
+          description: `\`${code}\`: ${message}`,
+          content: { 'application/json': { schema: ref('Error') } },
+        },
+      ]
+    })
+  )
+
+export const describeJson = (description: string, schema: object) => ({
+  description,
+  content: { 'application/json': { schema } },
+})
+
+export const describeBody = (schema: object) => ({
+  required: true,
+  content: { 'application/json': { schema } },
+})
+
+export const DONE = { 204: { description: 'Done' } }
+
+/** Every field is always there, unless it is named as optional. */
+export const describeObject = (
+  properties: Record<string, object>,
+  optional: string[] = []
+) => ({
+  type: 'object',
+  required: Object.keys(properties).filter(name => !optional.includes(name)),
+  properties,
+})
+
+export const describeInput = (
+  properties: Record<string, object>,
+  required: string[] = []
+) => ({ type: 'object', additionalProperties: false, required, properties })
+
+export const describeQuery = (
+  name: string,
+  description: string,
+  schema: object
+) => ({ name, in: 'query', description, schema })
+
+export const PATH_ID = {
+  name: 'id',
+  in: 'path',
+  required: true,
+  schema: { type: 'integer' },
+}

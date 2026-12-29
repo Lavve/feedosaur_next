@@ -2,7 +2,11 @@ import { randomUUID } from 'node:crypto'
 import { getFeedCondition } from '@/lib/db/articleLists'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
-import type { ArticleQuery, ReadAllResult } from '@/types/articles'
+import type {
+  ArticleChange,
+  ArticleQuery,
+  ReadAllResult,
+} from '@/types/articles'
 
 export const canAccessArticle = (userId: number, articleId: number) =>
   getDb()
@@ -43,6 +47,24 @@ export const setSaved = (
          saved_at = excluded.saved_at`
     )
     .run(userId, articleId, isSaved ? Date.now() : null)
+}
+
+/** Must run in a transaction. Returns how many the user has access to. */
+export const changeArticles = (
+  userId: number,
+  ids: number[],
+  { isRead, isSaved }: ArticleChange
+) => {
+  const allowed = ids.filter(id => canAccessArticle(userId, id))
+  for (const id of allowed) {
+    if (isRead !== undefined) {
+      setRead(userId, id, isRead)
+    }
+    if (isSaved !== undefined) {
+      setSaved(userId, id, isSaved)
+    }
+  }
+  return allowed.length
 }
 
 export const readAll = (

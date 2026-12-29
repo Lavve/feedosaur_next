@@ -34,7 +34,7 @@ const TextSizeSettings = (props: TextSizeSettingsProps) => {
         style={{ fontSize: example[TEXT_SIZE_VARIABLE] }}
         sx={{ p: 2, borderRadius: 1, backgroundColor: 'background.paper' }}
       >
-        <p>{t('textSizeExample')}</p>
+        <p style={{ whiteSpace: 'pre-line' }}>{t('textSizeExample')}</p>
       </Box>
       <Typography variant='body2' color='secondary'>
         {t('textSizeHelp')}

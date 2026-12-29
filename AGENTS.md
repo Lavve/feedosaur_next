@@ -31,7 +31,8 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 
 - Routes are wrapped in `withApiKey()`, which never reads the cookie. A key does not work on any other route.
 - What is published is a promise: add fields, but never remove or rename them, and never change a code in `API_ERRORS`. Choose the fields of an answer by hand, so that a change inside the app does not reach it.
-- Errors are made with `apiError()`, in English. Times are ISO 8601.
+- What is sent is read with `src/lib/api/apiInput.ts`, which refuses names it does not know. Otherwise a misspelled `feedId` would mean all feeds. A route throws an `ApiFailure`.
+- Errors are in English. Times are ISO 8601.
 - Everything is described in `src/lib/api/openApi.ts`. A test compares it with the routes.
 - Logic is shared with the pages, in `src/lib/`. Never copy it from a Server Action.
 - Passwords, users, keys, plugins and updates of the server are never in the API, so that a leaked key cannot take over an account or the server.

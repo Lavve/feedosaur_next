@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server'
+import { ApiFailure } from '@/lib/api/ApiFailure'
 import { apiError } from '@/lib/api/apiError'
 import { registerApiRequest } from '@/lib/api/requestLimiter'
 import { getApiCaller } from '@/lib/db/apiKeys'
@@ -25,11 +26,15 @@ export const withApiKey =
       const key = getKey(request)
       const caller = key ? getApiCaller(key) : null
       if (!caller) {
-        return apiError('unauthorized', { 'www-authenticate': 'Bearer' })
+        return apiError('unauthorized', {
+          headers: { 'www-authenticate': 'Bearer' },
+        })
       }
       const wait = registerApiRequest(caller.key.id)
       if (wait > 0) {
-        return apiError('too_many_requests', { 'retry-after': String(wait) })
+        return apiError('too_many_requests', {
+          headers: { 'retry-after': String(wait) },
+        })
       }
       if (caller.key.access === 'read' && !READING.includes(request.method)) {
         return apiError('read_only_key')
@@ -38,6 +43,9 @@ export const withApiKey =
       response.headers.set('cache-control', 'no-store')
       return response
     } catch (error) {
+      if (error instanceof ApiFailure) {
+        return apiError(error.code, { message: error.message })
+      }
       console.error('The API failed', error)
       return apiError('internal_error')
     }

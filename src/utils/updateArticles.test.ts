@@ -8,6 +8,7 @@ const createArticle = (id: number, change: Partial<Article> = {}): Article => ({
   url: null,
   author: null,
   feedTitle: 'Bones',
+  subscriptionId: 1,
   feedIcon: null,
   category: null,
   imageUrl: null,

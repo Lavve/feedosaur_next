@@ -34,9 +34,10 @@
 
 ## Later
 
+- [ ] Make subpages of /feeds and /settings easier to access on sm devices
 - [ ] A REST API for other programs
   - [x] Keys, errors, limits and who the key belongs to
-  - [ ] Articles, search, sync, counts and podcasts
+  - [x] Articles, search, sync, counts and podcasts
   - [ ] Feeds and categories, with OPML
   - [ ] Filters and settings
   - [ ] Review the security, and a page that shows the documentation

@@ -22,6 +22,8 @@ export type Article = {
   feedTitle: string
   feedIcon: string | null
   category: number | 'none' | null
+  /** Null for a saved article from a feed that the user has left. */
+  subscriptionId: number | null
   imageUrl: string | null
   excerpt: string | null
   sortAt: number

@@ -14,8 +14,18 @@ export const API_KEY_TOUCH_INTERVAL_MS = 5 * 60 * 1000
 export const API_WINDOW_MS = 60 * 1000
 export const API_MAX_PER_WINDOW = 120
 
+export const API_VIEWS = ['unread', 'all', 'saved'] as const
+
+export const API_ARTICLES_PER_PAGE = 30
+export const API_MAX_ARTICLES_PER_PAGE = 100
+
+export const API_MAX_URL_LENGTH = 4000
+export const API_MAX_BATCH_LENGTH = 100
+export const API_MAX_SECONDS = 1_000_000
+
 /** The codes are a promise to those who use the API: never change one. */
 export const API_ERRORS = {
+  invalid_request: { status: 400, message: 'The request is not valid' },
   unauthorized: { status: 401, message: 'The API key is missing or not valid' },
   read_only_key: { status: 403, message: 'This API key may only read' },
   not_found: { status: 404, message: 'Not found' },
