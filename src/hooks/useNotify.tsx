@@ -2,7 +2,7 @@ import { Close } from '@mui/icons-material'
 import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { type SnackbarAction, useSnackbar } from 'notistack'
-import { useMemo } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import {
   MESSAGE_MIN_VISIBLE_MS,
   MESSAGE_VISIBLE_MS_PER_CHARACTER,
@@ -24,8 +24,18 @@ export const useNotify = () => {
   const t = useTranslations('common')
   const { enqueueSnackbar, closeSnackbar } = useSnackbar()
 
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const closeAction: SnackbarAction = key => (
+      <IconButton
+        color='inherit'
+        size='small'
+        onClick={() => closeSnackbar(key)}
+        aria-label={t('close')}
+      >
+        <Close fontSize='small' />
+      </IconButton>
+    )
+    return {
       showInfo: (text: string) =>
         enqueueSnackbar(text, { autoHideDuration: getVisibleTime(text) }),
       showSuccess: (
@@ -44,19 +54,17 @@ export const useNotify = () => {
           persist: true,
           key: text,
           preventDuplicate: true,
-          action: key => (
-            <IconButton
-              color='inherit'
-              size='small'
-              onClick={() => closeSnackbar(key)}
-              aria-label={t('close')}
-            >
-              <Close fontSize='small' />
-            </IconButton>
-          ),
+          action: closeAction,
+        }),
+      showProgress: (key: string, message: ReactNode) =>
+        enqueueSnackbar(message, {
+          persist: true,
+          key,
+          style: { position: 'relative' },
+          preventDuplicate: true,
+          action: closeAction,
         }),
       closeMessage: closeSnackbar,
-    }),
-    [t, enqueueSnackbar, closeSnackbar]
-  )
+    }
+  }, [t, enqueueSnackbar, closeSnackbar])
 }

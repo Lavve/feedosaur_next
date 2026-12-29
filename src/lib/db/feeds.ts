@@ -62,6 +62,18 @@ export const countPendingFeeds = (userId: number) => {
   return Number(row?.count)
 }
 
+export const countFailedSince = (userId: number, since: number) =>
+  Number(
+    getDb()
+      .prepare(
+        `SELECT COUNT(*) AS count FROM subscriptions s
+         JOIN feeds f ON f.id = s.feed_id
+         WHERE s.user_id = ? AND s.paused_at IS NULL
+           AND f.last_fetched_at >= ? AND f.error_code IS NOT NULL`
+      )
+      .get(userId, since)?.count
+  )
+
 const getInterval = (feedId: number, now: number) => {
   const row = getDb()
     .prepare(

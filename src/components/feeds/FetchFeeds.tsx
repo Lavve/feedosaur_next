@@ -2,14 +2,17 @@
 
 import { CloudDownloadOutlined } from '@mui/icons-material'
 import { IconButton, Tooltip } from '@mui/material'
-import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useFetchNow } from '@/hooks/feeds/useFetchNow'
+import { useEffect } from 'react'
+import { useFetch } from '@/providers/FetchProvider'
 
 const FetchFeeds = () => {
   const t = useTranslations('feeds')
-  const router = useRouter()
-  const { fetchNow, isFetching } = useFetchNow(() => router.refresh())
+  const { fetchNow, resume, isFetching } = useFetch()
+
+  useEffect(() => {
+    resume()
+  }, [resume])
 
   return (
     <Tooltip title={t('fetchAll')}>

@@ -151,6 +151,10 @@ export type CopyFieldProps = {
   isCode?: boolean
 }
 
+export type FetchingTextProps = {
+  text: string
+}
+
 export type CodeTextProps = {
   text: string
 }

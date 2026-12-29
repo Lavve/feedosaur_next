@@ -111,7 +111,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - **Never write UI text in the code.** Put it in both `messages/en.json` and `messages/sv.json`, and use `useTranslations()`, or `getTranslations()` in async functions. This includes labels, `aria-label`, page titles (`createPageTitle()`) and errors from Server Actions
 - Write `{appName}` for the name of the app. It is filled in when the messages are loaded, so nobody has to pass it. In code, use `APP_NAME`
 - Write whole sentences with values and plurals in the message (`{count, plural, …}`); never build a sentence from pieces
-- Messages: `useNotify()`, never notistack directly. Errors stay until the user closes them
+- Messages: `useNotify()`, never notistack directly. Errors stay until the user closes them. What takes long has a `showProgress()`, and is not a Server Action, since no other page opens until one is done
 - How long ago something happened: `<RelativeTime>`, which counts up and follows the user's choice of relative or absolute time. Other dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
 - English is the source. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
 - A button that saves is disabled until something has changed, and a button that sends a form until the required field is filled in. Sign-in and setup are exceptions, since browsers fill them in without telling the page

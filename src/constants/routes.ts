@@ -43,6 +43,8 @@ export const API_ROUTES = {
   openApi: '/api/v1/openapi.json',
   counts: '/api/counts',
   fetchFeeds: '/api/feeds/fetch',
+  fetchFeed: (id: number) => `/api/feeds/${id}/fetch`,
+  fetchOutcome: '/api/feeds/fetch/outcome',
   exportFeeds: '/api/feeds/export',
   feedIcon: (feedId: number, version: number) =>
     `/api/feeds/${feedId}/icon?v=${version}`,

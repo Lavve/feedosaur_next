@@ -10,7 +10,12 @@ import type {
   ReadAllResult,
 } from '@/types/articles'
 import type { CleanupSettings } from '@/types/cleanup'
-import type { FetchStatus } from '@/types/feeds'
+import type {
+  FetchOutcome,
+  FetchRun,
+  FetchStatus,
+  RefetchResult,
+} from '@/types/feeds'
 import type { FilterDraft, FilterPreview } from '@/types/filters'
 import type { Track } from '@/types/player'
 import type { PluginState } from '@/types/plugins'
@@ -76,11 +81,18 @@ export const fetchNewArticles = async (
 export const fetchCounts = async (): Promise<Counts> =>
   (await request(API_ROUTES.counts)).json()
 
-export const sendFetchNow = async (): Promise<FetchStatus> =>
-  (await sendJson('POST', API_ROUTES.fetchFeeds, {})).json()
+export const sendFetchNow = async (): Promise<
+  FetchStatus & Pick<FetchRun, 'startedAt'>
+> => (await sendJson('POST', API_ROUTES.fetchFeeds, {})).json()
 
 export const fetchFetchStatus = async (): Promise<FetchStatus> =>
   (await request(API_ROUTES.fetchFeeds)).json()
+
+export const fetchFetchOutcome = async (since: number): Promise<FetchOutcome> =>
+  (await request(`${API_ROUTES.fetchOutcome}?since=${since}`)).json()
+
+export const sendRefetchFeed = async (id: number): Promise<RefetchResult> =>
+  (await sendJson('POST', API_ROUTES.fetchFeed(id), {})).json()
 
 export const sendArticleChange = (id: number, change: ArticleChange) =>
   sendJson('PATCH', API_ROUTES.article(id), change)

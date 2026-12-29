@@ -10,6 +10,7 @@ import { getUserSettings } from '@/lib/db/userSettings'
 import { getLibraryNav } from '@/lib/nav/getLibraryNav'
 import { getSettingsNav } from '@/lib/nav/getSettingsNav'
 import CountsProvider from '@/providers/CountsProvider'
+import FetchProvider from '@/providers/FetchProvider'
 import PlayerProvider from '@/providers/PlayerProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
 import TimeProvider from '@/providers/TimeProvider'
@@ -35,55 +36,59 @@ const AppShell = async ({ children }: ChildrenProps) => {
         initialCounts={user ? getCounts(user.id) : NO_COUNTS}
         showsUnreadOutside={user !== null && showsUnreadOutside}
       >
-        <PlayerProvider
-          initialSpeed={playbackSpeed}
-          keepsUnreadUntilHeard={keepsUnreadUntilHeard}
-          playsNextEpisode={playsNextEpisode}
-        >
-          <Box
-            sx={{
-              height: '100dvh',
-              display: 'flex',
-              flexDirection: { xs: 'column-reverse', md: 'row' },
-            }}
+        <FetchProvider>
+          <PlayerProvider
+            initialSpeed={playbackSpeed}
+            keepsUnreadUntilHeard={keepsUnreadUntilHeard}
+            playsNextEpisode={playsNextEpisode}
           >
-            <AppNav
-              menus={
-                user && {
-                  library: await getLibraryNav(user),
-                  settings: await getSettingsNav(user),
-                }
-              }
-              hasUpdate={
-                user?.role === 'admin' && getAvailableUpdate() !== null
-              }
-            />
             <Box
               sx={{
-                flex: 1,
-                minWidth: 0,
-                minHeight: 0,
+                height: '100dvh',
                 display: 'flex',
-                flexDirection: 'column',
+                flexDirection: { xs: 'column-reverse', md: 'row' },
               }}
             >
+              <AppNav
+                menus={
+                  user && {
+                    library: await getLibraryNav(user),
+                    settings: await getSettingsNav(user),
+                  }
+                }
+                hasUpdate={
+                  user?.role === 'admin' && getAvailableUpdate() !== null
+                }
+              />
               <Box
-                component='main'
                 sx={{
                   flex: 1,
+                  minWidth: 0,
                   minHeight: 0,
-                  overflowY: 'auto',
-                  overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
+                  display: 'flex',
+                  flexDirection: 'column',
                 }}
               >
-                <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
-                  <div data-page>{children}</div>
-                </TimeProvider>
+                <Box
+                  component='main'
+                  sx={{
+                    flex: 1,
+                    minHeight: 0,
+                    overflowY: 'auto',
+                    overscrollBehaviorY: hasPullToRefresh
+                      ? undefined
+                      : 'contain',
+                  }}
+                >
+                  <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
+                    <div data-page>{children}</div>
+                  </TimeProvider>
+                </Box>
+                <PlayerBar />
               </Box>
-              <PlayerBar />
             </Box>
-          </Box>
-        </PlayerProvider>
+          </PlayerProvider>
+        </FetchProvider>
       </CountsProvider>
     </PluginsProvider>
   )

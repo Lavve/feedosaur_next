@@ -9,8 +9,9 @@ const getStatus = (userId: number): FetchStatus => ({
 })
 
 export const POST = withUser((_request, user) => {
+  const startedAt = Date.now()
   requestFetch(user.id)
-  return Response.json(getStatus(user.id))
+  return Response.json({ ...getStatus(user.id), startedAt })
 })
 
 export const GET = withUser((_request, user) =>

@@ -5,25 +5,20 @@ import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { FETCH_INTERVALS_MINUTES, OPML_MAX_FEEDS } from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
-import { getFeedErrorText } from '@/i18n/feedErrorText'
+import { getFailureText } from '@/i18n/getFailureText'
 import { getCurrentUser } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import {
-  getSubscribedFeed,
   removeSubscription,
   setSubscriptionPaused,
 } from '@/lib/db/subscriptions'
-import { toFeedError } from '@/lib/feeds/errors'
 import * as manage from '@/lib/feeds/manageFeeds'
 import { readOpml } from '@/lib/feeds/readOpml'
-import { refreshFeed } from '@/lib/feeds/refreshFeed'
-import type { User } from '@/types/auth'
 import type {
   AddFeedState,
   EditFeedState,
   FindFeedState,
   ImportState,
-  RefreshResult,
 } from '@/types/feeds'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 import { parseSite } from '@/utils/feedSite'
@@ -32,13 +27,6 @@ import { resolveUrl } from '@/utils/urls'
 
 const getSignedOutText = async () =>
   (await getTranslations('common'))('signedOut')
-
-const getReason = async (error: unknown, { role }: User) =>
-  getFeedErrorText(
-    await getTranslations('feedErrors'),
-    toFeedError(error).code,
-    role === 'admin'
-  )
 
 const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
@@ -58,7 +46,7 @@ export const findFeeds = async (
   try {
     return { candidates: await manage.findFeeds(user.id, address) }
   } catch (error) {
-    return { error: await getReason(error, user) }
+    return { error: await getFailureText(error, user) }
   }
 }
 
@@ -110,26 +98,6 @@ export const importFeeds = async (
   return { result }
 }
 
-export const refetchFeed = async (
-  subscriptionId: number
-): Promise<{ error: string } | RefreshResult> => {
-  const user = await getCurrentUser()
-  if (!user) {
-    return { error: await getSignedOutText() }
-  }
-  const feed = getSubscribedFeed(user.id, Number(subscriptionId))
-  if (!feed) {
-    return { error: (await getTranslations('feeds.errors'))('notFound') }
-  }
-  try {
-    return await refreshFeed(feed)
-  } catch (error) {
-    return { error: await getReason(error, user) }
-  } finally {
-    revalidateAll()
-  }
-}
-
 const toInterval = (value: string) => {
   const minutes = Number(value)
   return FETCH_INTERVALS_MINUTES.includes(minutes) ? minutes : null
@@ -165,7 +133,7 @@ export const editFeed = async (
       hasFullArticles: formData.has('fullArticles'),
     }))
   } catch (error) {
-    return { error: await getReason(error, user) }
+    return { error: await getFailureText(error, user) }
   }
   if (result === 'alreadyAdded') {
     return { error: (await getTranslations('feeds'))('alreadyAdded') }

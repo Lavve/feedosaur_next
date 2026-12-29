@@ -15,6 +15,7 @@ export const WORKER_PAUSE_AFTER_ERROR_MS = 15_000
 export const FETCH_NOW_MIN_AGE_MS = MINUTE_MS
 export const FETCH_NOW_POLL_MS = 1000
 export const FETCH_NOW_MAX_WAIT_MS = 45_000
+export const FETCH_MESSAGE_DELAY_MS = 1000
 export const WORKER_CONCURRENCY = 5
 export const WORKER_HEARTBEAT_MS = 5 * MINUTE_MS
 

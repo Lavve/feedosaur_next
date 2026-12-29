@@ -65,6 +65,8 @@ export type RefreshResult = {
   unchanged: boolean
 }
 
+export type RefetchResult = RefreshResult | { error: string }
+
 export type FeedCandidate = {
   url: string
   title: string
@@ -127,6 +129,10 @@ export type FetchStatus = {
   pending: number
   isWorkerRunning: boolean
 }
+
+export type FetchRun = { startedAt: number; total: number }
+
+export type FetchOutcome = { newArticles: number; failed: number }
 
 export type SubscriptionDetails = {
   id: number
