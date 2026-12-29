@@ -1,6 +1,7 @@
 import { setImmediate as pause } from 'node:timers/promises'
 import { PLUGIN_MAX_FAILURES } from '@/constants/plugins'
 import { transaction } from '@/lib/db/client'
+import { isFeatureOn } from '@/lib/db/features'
 import {
   getInstalledCode,
   getInstalledPlugin,
@@ -69,6 +70,9 @@ export const createInstalledRunner = (plugin: PluginInfo, id: number) => {
 }
 
 export const checkForUpdates = async (signal: AbortSignal) => {
+  if (!isFeatureOn('updates')) {
+    return
+  }
   for (const { id, repository } of getPluginsToCheck()) {
     if (signal.aborted) {
       return

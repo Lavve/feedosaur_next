@@ -14,9 +14,15 @@ const setNotifications = (notifications: boolean) =>
   transaction(() => saveFeatures({ notifications }))
 
 it('has everything on until it is turned off', () => {
-  expect(getFeatures()).toEqual({ api: true, notifications: true })
+  const allOn = {
+    api: true,
+    notifications: true,
+    podcasts: true,
+    updates: true,
+  }
+  expect(getFeatures()).toEqual(allOn)
   setNotifications(false)
-  expect(getFeatures()).toEqual({ api: true, notifications: false })
+  expect(getFeatures()).toEqual({ ...allOn, notifications: false })
 })
 
 it('sends nothing while notifications are off, but tells about a problem that is left', () => {

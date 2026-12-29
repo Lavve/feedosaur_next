@@ -4,6 +4,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import ReadingSettings from '@/components/settings/ReadingSettings'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { isFeatureOn } from '@/lib/db/features'
 import { getUserSettings } from '@/lib/db/userSettings'
 
 export const generateMetadata = createPageTitle('settings.reading')
@@ -15,7 +16,10 @@ const ReadingSettingsPage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('reading')} />
-      <ReadingSettings settings={getUserSettings(user.id)} />
+      <ReadingSettings
+        settings={getUserSettings(user.id)}
+        hasPodcasts={isFeatureOn('podcasts')}
+      />
     </PageContent>
   )
 }

@@ -4,9 +4,6 @@
 
 - [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
 - [ ] Browser extension: "New category" with a name in the list, when the store has approved the first version
-- [ ] More to turn off under Settings → Features
-  - [ ] Podcasts: no player, only a link to the file
-  - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
 
 # Done
 
@@ -92,6 +89,8 @@
   - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed
   - [x] API: every key stops working, with an error of its own that the browser extension can explain
   - [x] Notifications: nothing is queued or sent, and what waits is dropped. Warn that administrators are not told about problems on the server either
+  - [x] Podcasts: no player, only a link to the file
+  - [x] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
   - [x] Ask before a part is turned off
 
 ## Plugins, API and browser extension

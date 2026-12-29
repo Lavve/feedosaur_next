@@ -1000,10 +1000,17 @@
     "title": "Funktioner",
     "summary": "{count, plural, =0 {Alla är på} other {# avstängda}}",
     "help": "Stäng av det som inte behövs, för alla på denna server. Inget tas bort, så allt finns kvar om du slår på det igen.",
-    "names": { "api": "API", "notifications": "Aviseringar" },
+    "names": {
+      "api": "API",
+      "notifications": "Aviseringar",
+      "podcasts": "Poddar",
+      "updates": "Sök efter nya versioner"
+    },
     "descriptions": {
       "api": "Låter andra program läsa och ändra med en nyckel. När det är av slutar alla nycklar fungera, även i webbläsartillägget.",
-      "notifications": "Skickar till mobilen eller en chatt. När det är av skickas inget och det som väntar försvinner. Du får inte heller veta om det blir problem på servern."
+      "notifications": "Skickar till mobilen eller en chatt. När det är av skickas inget och det som väntar försvinner. Du får inte heller veta om det blir problem på servern.",
+      "podcasts": "Spelar ljud i appen och minns var du var. När det är av visas ljudfiler som vanliga länkar.",
+      "updates": "Frågar GitHub efter nya versioner av appen och installerade tillägg. När det är av frågar servern bara när du trycker på knappen, och uppdaterar inte sig själv."
     },
     "turnOff": {
       "api": {
@@ -1013,6 +1020,14 @@
       "notifications": {
         "title": "Stänga av aviseringar?",
         "text": "Det gäller alla på denna server. Inget skickas, och det som väntar försvinner."
+      },
+      "podcasts": {
+        "title": "Stänga av poddar?",
+        "text": "Det gäller alla på denna server. Det som spelas stoppas, och ljudfiler visas som länkar. Alla kan fortsätta där de var om du slår på det igen."
+      },
+      "updates": {
+        "title": "Sluta söka efter nya versioner?",
+        "text": "Du får inte veta att det finns en ny version förrän du själv söker, inte ens om den rättar ett säkerhetsfel. Automatiska uppdateringar stannar också."
       },
       "confirm": "Stäng av"
     }
@@ -1028,6 +1043,7 @@
     "checked": "Kontrollerades <time></time>",
     "neverChecked": "Inte kontrollerat ännu",
     "interval": "Nya versioner söks automatiskt var {hours, number}:e timme.",
+    "onlyOnRequest": "Nya versioner söks bara när du trycker på knappen.",
     "checkFailure": {
       "noContact": "Ingen kontakt med GitHub. Kontrollera att servern når internet.",
       "tooMany": "GitHub har fått för många frågor från ditt nätverk. Försök igen om en timme.",

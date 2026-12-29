@@ -5,6 +5,7 @@ import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCounts } from '@/lib/db/counts'
+import { isFeatureOn } from '@/lib/db/features'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { getLibraryNav } from '@/lib/nav/getLibraryNav'
@@ -30,6 +31,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
     keepsUnreadUntilHeard,
     playsNextEpisode,
   } = user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
+  const hasPodcasts = isFeatureOn('podcasts')
 
   return (
     <PluginsProvider plugins={user ? getActivePlugins() : []}>
@@ -40,8 +42,9 @@ const AppShell = async ({ children }: ChildrenProps) => {
         <FetchProvider>
           <PlayerProvider
             initialSpeed={playbackSpeed}
-            keepsUnreadUntilHeard={keepsUnreadUntilHeard}
-            playsNextEpisode={playsNextEpisode}
+            isOn={hasPodcasts}
+            keepsUnreadUntilHeard={hasPodcasts && keepsUnreadUntilHeard}
+            playsNextEpisode={hasPodcasts && playsNextEpisode}
           >
             <Box
               sx={{

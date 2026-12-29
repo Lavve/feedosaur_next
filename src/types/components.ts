@@ -577,6 +577,7 @@ export type AudioAttachmentProps = AttachmentProps & {
 }
 
 export type PlayerProviderProps = ChildrenProps & {
+  isOn: boolean
   initialSpeed: number
   keepsUnreadUntilHeard: boolean
   playsNextEpisode: boolean
@@ -782,6 +783,7 @@ export type UnreadDaysSettingProps = {
 
 export type ReadingSettingsProps = {
   settings: UserSettings
+  hasPodcasts: boolean
 }
 
 export type LanguageSettingProps = {

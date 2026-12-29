@@ -26,8 +26,12 @@ is_turned_on() {
   as_app NODE_NO_WARNINGS=1 DATA_DIR="$data_dir" node -e '
     const { DatabaseSync } = require("node:sqlite")
     const db = new DatabaseSync(`${process.env.DATA_DIR}/feedosaur.db`, { readOnly: true })
-    const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get("app.updates")
-    process.exit(row && JSON.parse(row.value).isAutomatic === true ? 0 : 1)
+    const read = key => {
+      const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(key)
+      return row ? JSON.parse(row.value) : {}
+    }
+    const isOn = read("app.updates").isAutomatic === true && read("features").updates !== false
+    process.exit(isOn ? 0 : 1)
   '
 }
 

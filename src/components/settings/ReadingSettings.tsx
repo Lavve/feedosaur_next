@@ -55,20 +55,24 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         isOn={settings.marksReadOnScroll}
         onChange={marksReadOnScroll => changeSettings({ marksReadOnScroll })}
       />
-      <SwitchSetting
-        label={t('unreadUntilHeard')}
-        help={t('unreadUntilHeardHelp')}
-        isOn={settings.keepsUnreadUntilHeard}
-        onChange={keepsUnreadUntilHeard =>
-          changeSettings({ keepsUnreadUntilHeard })
-        }
-      />
-      <SwitchSetting
-        label={t('playsNextEpisode')}
-        help={t('playsNextEpisodeHelp')}
-        isOn={settings.playsNextEpisode}
-        onChange={playsNextEpisode => changeSettings({ playsNextEpisode })}
-      />
+      {props.hasPodcasts && (
+        <>
+          <SwitchSetting
+            label={t('unreadUntilHeard')}
+            help={t('unreadUntilHeardHelp')}
+            isOn={settings.keepsUnreadUntilHeard}
+            onChange={keepsUnreadUntilHeard =>
+              changeSettings({ keepsUnreadUntilHeard })
+            }
+          />
+          <SwitchSetting
+            label={t('playsNextEpisode')}
+            help={t('playsNextEpisodeHelp')}
+            isOn={settings.playsNextEpisode}
+            onChange={playsNextEpisode => changeSettings({ playsNextEpisode })}
+          />
+        </>
+      )}
       <SwitchSetting
         label={t('smoothScroll')}
         help={t('smoothScrollHelp')}

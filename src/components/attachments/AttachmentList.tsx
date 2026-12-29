@@ -4,6 +4,7 @@ import AudioAttachment from '@/components/attachments/AudioAttachment'
 import FileAttachment from '@/components/attachments/FileAttachment'
 import ImageAttachment from '@/components/attachments/ImageAttachment'
 import VideoAttachment from '@/components/attachments/VideoAttachment'
+import { useHasPlayer } from '@/providers/PlayerProvider'
 import type { AttachmentKind } from '@/types/attachments'
 import type { AttachmentListProps } from '@/types/components'
 
@@ -15,8 +16,11 @@ const AttachmentList = ({
   article,
 }: AttachmentListProps) => {
   const t = useTranslations('articles')
+  const hasPlayer = useHasPlayer()
   const pick = (wanted: AttachmentKind) =>
-    attachments.filter(({ kind }) => kind === wanted)
+    attachments.filter(
+      ({ kind }) => (kind === 'audio' && !hasPlayer ? 'file' : kind) === wanted
+    )
   const videos = pick('video')
   const audio = pick('audio')
   const images = pick('image')

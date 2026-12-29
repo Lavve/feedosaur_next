@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useMemo } from 'react'
+import { createContext, useContext, useEffect, useMemo } from 'react'
 import { useMarkHeard } from '@/hooks/player/useMarkHeard'
 import { useMediaSession } from '@/hooks/player/useMediaSession'
 import { usePlayerState } from '@/hooks/player/usePlayerState'
@@ -27,7 +27,12 @@ const HeardContext = createContext<{
 /** Apart from the player, so that lists are not rendered when it changes. */
 export const useHeard = () => useContext(HeardContext)
 
+const HasPlayerContext = createContext(true)
+
+export const useHasPlayer = () => useContext(HasPlayerContext)
+
 const PlayerProvider = ({
+  isOn,
   initialSpeed,
   keepsUnreadUntilHeard,
   playsNextEpisode,
@@ -46,10 +51,18 @@ const PlayerProvider = ({
     markHeard
   )
   useMediaSession(player)
+  const { close } = player
+  useEffect(() => {
+    if (!isOn) {
+      close()
+    }
+  }, [isOn, close])
 
   return (
     <PlayerContext value={player}>
-      <HeardContext value={heardState}>{children}</HeardContext>
+      <HeardContext value={heardState}>
+        <HasPlayerContext value={isOn}>{children}</HasPlayerContext>
+      </HeardContext>
       <audio {...audioProps} preload='none' hidden />
     </PlayerContext>
   )

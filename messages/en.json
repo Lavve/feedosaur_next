@@ -1000,10 +1000,17 @@
     "title": "Features",
     "summary": "{count, plural, =0 {All are on} other {# turned off}}",
     "help": "Turn off what is not needed, for everyone on this server. Nothing is removed, so it is all there if you turn it on again.",
-    "names": { "api": "API", "notifications": "Notifications" },
+    "names": {
+      "api": "API",
+      "notifications": "Notifications",
+      "podcasts": "Podcasts",
+      "updates": "Look for new versions"
+    },
     "descriptions": {
       "api": "Lets other programs read and change things with a key. When it is off all keys stop working, also in the browser extension.",
-      "notifications": "Are sent to a phone or a chat. When they are off nothing is sent, and what waits is lost. You are not told about problems on the server either."
+      "notifications": "Are sent to a phone or a chat. When they are off nothing is sent, and what waits is lost. You are not told about problems on the server either.",
+      "podcasts": "Plays sound in the app and remembers where you were. When it is off, sound files are shown as ordinary links.",
+      "updates": "Asks GitHub about new versions of the app and of installed plugins. When it is off, the server only asks when you press the button, and does not update itself."
     },
     "turnOff": {
       "api": {
@@ -1013,6 +1020,14 @@
       "notifications": {
         "title": "Turn off notifications?",
         "text": "This is for everyone on this server. Nothing is sent, and what waits is lost."
+      },
+      "podcasts": {
+        "title": "Turn off podcasts?",
+        "text": "This is for everyone on this server. What is playing stops, and sound files are shown as links. Everyone can go on from where they were if you turn it on again."
+      },
+      "updates": {
+        "title": "Stop looking for new versions?",
+        "text": "You are not told about a new version until you look for it yourself, not even if it fixes a security problem. Automatic updates stop too."
       },
       "confirm": "Turn off"
     }
@@ -1028,6 +1043,7 @@
     "checked": "Checked <time></time>",
     "neverChecked": "Not checked yet",
     "interval": "Looks for new versions every {hours, plural, one {hour} other {# hours}}.",
+    "onlyOnRequest": "New versions are only looked for when you press the button.",
     "checkFailure": {
       "noContact": "No contact with GitHub. Check that the server can reach the internet.",
       "tooMany": "GitHub has got too many questions from your network. Try again in an hour.",

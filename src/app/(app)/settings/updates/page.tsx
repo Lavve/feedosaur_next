@@ -23,6 +23,7 @@ import {
   getUpdateSupport,
   isKnownToBeLatest,
 } from '@/lib/db/appUpdates'
+import { isFeatureOn } from '@/lib/db/features'
 import { canUpdateNow, getUpdateStatus } from '@/lib/updates/updateNow'
 
 export const generateMetadata = createPageTitle('updates.title')
@@ -32,6 +33,7 @@ const UpdatesPage = async () => {
   const t = await getTranslations('updates')
   const newVersion = getAvailableUpdate()
   const support = getUpdateSupport()
+  const looksByItself = isFeatureOn('updates')
   const hasButton = canUpdateNow()
   const updateStatus = hasButton ? getUpdateStatus() : null
   // The server checks the new version for a few seconds after it has started
@@ -63,9 +65,13 @@ const UpdatesPage = async () => {
         updateStatus={newVersion || isInstalling ? updateStatus : null}
       />
       <Typography variant='body2' color='secondary'>
-        {t('interval', { hours: UPDATE_CHECK_INTERVAL_MS / HOUR_MS })}
+        {looksByItself
+          ? t('interval', { hours: UPDATE_CHECK_INTERVAL_MS / HOUR_MS })
+          : t('onlyOnRequest')}
       </Typography>
-      {support === 'ready' && <UpdateSettings settings={getUpdateSettings()} />}
+      {support === 'ready' && looksByItself && (
+        <UpdateSettings settings={getUpdateSettings()} />
+      )}
       {support !== 'none' && !hasButton && (
         <>
           <Typography color='secondary'>

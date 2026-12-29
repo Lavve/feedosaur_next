@@ -3,6 +3,7 @@ import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import { getDb } from '@/lib/db/client'
 import type { Feature, FeatureStates } from '@/types/features'
 
+/** Also read by deploy/auto-update.sh. */
 const SETTINGS_KEY = 'features'
 
 export const getFeatures = (): FeatureStates => ({
