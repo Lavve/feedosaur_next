@@ -33,6 +33,10 @@ export const API_MAX_SECONDS = 1_000_000
 export const API_ERRORS = {
   invalid_request: { status: 400, message: 'The request is not valid' },
   unauthorized: { status: 401, message: 'The API key is missing or not valid' },
+  api_disabled: {
+    status: 403,
+    message: 'An administrator has turned off the API of this server',
+  },
   read_only_key: { status: 403, message: 'This API key may only read' },
   not_found: { status: 404, message: 'Not found' },
   already_exists: { status: 409, message: 'It already exists' },

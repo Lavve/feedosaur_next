@@ -16,6 +16,7 @@ type TitleKey =
   | 'categories.title'
   | 'categories.newTitle'
   | 'categories.editTitle'
+  | 'features.title'
   | 'filters.title'
   | 'filters.newTitle'
   | 'filters.editTitle'
@@ -46,6 +47,7 @@ const SECTIONS: Partial<Record<string, 'nav.library' | 'nav.settings'>> = {
   filters: 'nav.library',
   settings: 'nav.settings',
   apiKeys: 'nav.settings',
+  features: 'nav.settings',
   notifications: 'nav.settings',
   plugins: 'nav.settings',
   profile: 'nav.settings',

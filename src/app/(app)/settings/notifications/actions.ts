@@ -14,6 +14,7 @@ import { getSendErrorText } from '@/i18n/sendErrorText'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
+import { isFeatureOn } from '@/lib/db/features'
 import {
   addTarget,
   changeTarget,
@@ -101,6 +102,9 @@ export const testTarget = async (
   if (!user) {
     return { error: await getSignedOutText() }
   }
+  if (!isFeatureOn('notifications')) {
+    return { error: (await getTranslations('notifications.errors'))('off') }
+  }
   // The name is not needed for a test
   const draft = parseTargetDraft({ ...input, name: 'test' })
   if (typeof draft === 'string') {
@@ -143,6 +147,9 @@ export const findChat = async (
     return { error: await getSignedOutText() }
   }
   const t = await getTranslations('notifications.errors')
+  if (!isFeatureOn('notifications')) {
+    return { error: t('off') }
+  }
   const token = String(input).trim()
   if (!TELEGRAM_TOKEN.test(token)) {
     return { error: t('token') }

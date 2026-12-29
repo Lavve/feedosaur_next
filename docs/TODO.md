@@ -2,6 +2,13 @@
 
 ## Planned
 
+- [ ] Browser extension: write the texts and make the screenshots for the Chrome Web Store
+- [ ] Escape closes the open article, unless the list is expanded
+- [ ] Search opens in a slim, centered dialog or a search bar, instead of on a page of its own
+- [ ] More to turn off under Settings → Features
+  - [ ] Podcasts: no player, only a link to the file
+  - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
+
 # Done
 
 ## Articles
@@ -75,6 +82,10 @@
 - [x] Sign-in
 - [x] Users: add, disable and delete, and links for a new password
 - [x] Settings and profile
+- [x] A page for administrators, Settings → Features, that turns parts of the app on and off for everyone
+  - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed
+  - [x] API: every key stops working, with an error of its own that the browser extension can explain
+  - [x] Notifications: nothing is queued or sent, and what waits is dropped. Warn that administrators are not told about problems on the server either
 
 ## Plugins, API and browser extension
 

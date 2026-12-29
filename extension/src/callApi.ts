@@ -5,6 +5,7 @@ const SEARCH_TIMEOUT_MS = 60_000
 
 const PROBLEMS = {
   unauthorized: 'unauthorized',
+  api_disabled: 'apiDisabled',
   read_only_key: 'readOnly',
   feed_failed: 'noFeed',
   invalid_request: 'noFeed',

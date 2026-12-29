@@ -3,6 +3,7 @@ import type { ApiErrorCode } from '@/types/apiKeys'
 
 const COMMON_ERRORS: ApiErrorCode[] = [
   'unauthorized',
+  'api_disabled',
   'too_many_requests',
   'internal_error',
 ]

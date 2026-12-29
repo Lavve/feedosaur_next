@@ -9,6 +9,7 @@ import { readBody, readQuery } from '@/lib/api/apiInput'
 import { withApiKey } from '@/lib/api/withApiKey'
 import { createApiKey, deleteApiKey, getApiKeys } from '@/lib/db/apiKeys'
 import { transaction } from '@/lib/db/client'
+import { saveFeatures } from '@/lib/db/features'
 import { changeUserAccess } from '@/lib/db/users'
 import { createTestUser } from '@/testing/createTestData'
 import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
@@ -54,6 +55,17 @@ it('stops the key of a disabled user', async () => {
   transaction(() => changeUserAccess(rex, { role: 'user', isDisabled: true }))
 
   expect((await send(withKey(key))).status).toBe(401)
+})
+
+it('stops every key while the API is turned off', async () => {
+  const key = createApiKey(createTestUser(), { name: 'Home', access: 'write' })
+  transaction(() => saveFeatures({ api: false }))
+  const response = await send(withKey(key))
+
+  expect(response.status).toBe(403)
+  expect((await response.json()).error.code).toBe('api_disabled')
+  transaction(() => saveFeatures({ api: true }))
+  expect((await send(withKey(key))).status).toBe(200)
 })
 
 it('only lets a key that may write change something', async () => {

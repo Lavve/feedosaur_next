@@ -1,5 +1,6 @@
 import { DELIVERY_BATCH_SIZE } from '@/constants/notifications'
 import { transaction } from '@/lib/db/client'
+import { isFeatureOn } from '@/lib/db/features'
 import {
   getDueDeliveries,
   saveNotSent,
@@ -30,7 +31,7 @@ export const createNotifications = () => {
 
 export const sendNotifications = async (signal: AbortSignal) => {
   for (const delivery of getDueDeliveries(DELIVERY_BATCH_SIZE)) {
-    if (signal.aborted) {
+    if (signal.aborted || !isFeatureOn('notifications')) {
       return
     }
     try {

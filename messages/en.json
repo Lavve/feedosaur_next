@@ -545,6 +545,7 @@
     "preview": "Preview",
     "reset": "Reset",
     "errors": {
+      "off": "An administrator has turned off notifications",
       "invalid": "Fill in all fields",
       "url": "The address must start with http:// or https://",
       "topic": "The topic is missing or has characters that are not allowed",
@@ -975,6 +976,16 @@
     "numberHelp": "Between {min, number} and {max, number}",
     "saved": "Setting saved",
     "saveFailed": "Could not save the setting"
+  },
+  "features": {
+    "title": "Features",
+    "summary": "{count, plural, =0 {All are on} other {# turned off}}",
+    "help": "Turn off what is not needed, for everyone on this server. Nothing is removed, so it is all there if you turn it on again.",
+    "names": { "api": "API", "notifications": "Notifications" },
+    "descriptions": {
+      "api": "Lets other programs read and change things with a key. When it is off all keys stop working, also in the browser extension.",
+      "notifications": "Are sent to a phone or a chat. When they are off nothing is sent, and what waits is lost. You are not told about problems on the server either."
+    }
   },
   "updates": {
     "title": "Updates",

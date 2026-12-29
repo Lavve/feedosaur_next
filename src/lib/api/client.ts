@@ -10,6 +10,7 @@ import type {
   ReadAllResult,
 } from '@/types/articles'
 import type { CleanupSettings } from '@/types/cleanup'
+import type { FeatureStates } from '@/types/features'
 import type {
   FetchOutcome,
   FetchRun,
@@ -141,6 +142,9 @@ export const sendSettings = (changes: Partial<UserSettings>) =>
 
 export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
   sendJson('PATCH', API_ROUTES.cleanupSettings, changes)
+
+export const sendFeatures = (changes: Partial<FeatureStates>) =>
+  sendJson('PATCH', API_ROUTES.features, changes)
 
 export const sendUpdateSettings = (changes: Partial<UpdateSettings>) =>
   sendJson('PATCH', API_ROUTES.updateSettings, changes)

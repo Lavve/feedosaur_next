@@ -36,6 +36,10 @@ const FilterForm = (props: FilterFormProps) => {
     addCondition,
     removeCondition,
   } = useFilterForm(props)
+  const { canNotify } = props
+  const actions = FILTER_ACTIONS.filter(
+    action => action !== 'none' || canNotify || props.draft.action === 'none'
+  )
 
   return (
     <Stack component='form' action={save} spacing={2.5}>
@@ -95,22 +99,24 @@ const FilterForm = (props: FilterFormProps) => {
           value={draft.action}
           onChange={(_event, action) => action && change({ action })}
         >
-          {FILTER_ACTIONS.map(action => (
+          {actions.map(action => (
             <ToggleButton key={action} value={action}>
               {t(`actions.${action}`)}
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
       </Box>
-      <NotifyFields
-        isOn={draft.notifies}
-        isPossible={draft.action !== 'hide'}
-        name={name}
-        templates={props.templates}
-        templateIds={templateIds}
-        hasTargets={props.hasTargets}
-        onChange={change}
-      />
+      {canNotify && (
+        <NotifyFields
+          isOn={draft.notifies}
+          isPossible={draft.action !== 'hide'}
+          name={name}
+          templates={props.templates}
+          templateIds={templateIds}
+          hasTargets={props.hasTargets}
+          onChange={change}
+        />
+      )}
       <Button
         type='submit'
         variant='contained'

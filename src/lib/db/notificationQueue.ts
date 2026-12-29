@@ -6,6 +6,7 @@ import {
 } from '@/constants/notifications'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
+import { isFeatureOn } from '@/lib/db/features'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
 import { dropArticles, getTemplate } from '@/lib/db/notificationTemplates'
 import type { FilterCondition, FilterMatch } from '@/types/filters'
@@ -30,6 +31,9 @@ const toArticle = (row: Record<string, SQLOutputValue>): NotifiedArticle => ({
 })
 
 export const queueMatches = (matches: FilterMatch[]) => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   const insert = getDb().prepare(
     `INSERT INTO notification_matches (filter_id, article_id) VALUES (?, ?)
      ON CONFLICT DO NOTHING`
@@ -102,6 +106,9 @@ export const notifyAboutMatches = () => {
 
 /** Only for the templates that want to know about all new articles. */
 export const queueArticles = (articleIds: Iterable<number>) => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   const insert = getDb().prepare(
     `INSERT INTO notification_template_articles
        (template_id, article_id, created_at)
@@ -181,6 +188,9 @@ export const notifyAboutArticles = () => {
 }
 
 export const queueFailure = (feedId: number) => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   getDb()
     .prepare(
       `INSERT INTO notification_failures (feed_id, created_at) VALUES (?, ?)

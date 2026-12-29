@@ -545,6 +545,7 @@
     "preview": "Förhandsvisning",
     "reset": "Återställ",
     "errors": {
+      "off": "En administratör har stängt av aviseringar",
       "invalid": "Fyll i alla fält",
       "url": "Adressen måste börja med http:// eller https://",
       "topic": "Ämnet saknas eller har fel tecken",
@@ -975,6 +976,16 @@
     "numberHelp": "Mellan {min, number} och {max, number}",
     "saved": "Inställning sparad",
     "saveFailed": "Kunde inte spara inställningen"
+  },
+  "features": {
+    "title": "Funktioner",
+    "summary": "{count, plural, =0 {Alla är på} other {# avstängda}}",
+    "help": "Stäng av det som inte behövs, för alla på denna server. Inget tas bort, så allt finns kvar om du slår på det igen.",
+    "names": { "api": "API", "notifications": "Aviseringar" },
+    "descriptions": {
+      "api": "Låter andra program läsa och ändra med en nyckel. När det är av slutar alla nycklar fungera, även i webbläsartillägget.",
+      "notifications": "Skickar till mobilen eller en chatt. När det är av skickas inget och det som väntar försvinner. Du får inte heller veta om det blir problem på servern."
+    }
   },
   "updates": {
     "title": "Uppdateringar",

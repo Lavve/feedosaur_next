@@ -9,6 +9,7 @@ import {
   PeopleOutlined,
   PersonOutlined,
   SystemUpdateAlt,
+  ToggleOnOutlined,
 } from '@mui/icons-material'
 import { getTranslations } from 'next-intl/server'
 import { cache } from 'react'
@@ -19,6 +20,7 @@ import { APP_VERSION } from '@/constants/version'
 import { countApiKeys } from '@/lib/db/apiKeys'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCleanupSettings } from '@/lib/db/cleanup'
+import { getFeatures } from '@/lib/db/features'
 import { countActiveTargets } from '@/lib/db/notificationTargets'
 import { countActiveTemplates } from '@/lib/db/notificationTemplates'
 import { getActivePlugins } from '@/lib/db/plugins'
@@ -33,12 +35,14 @@ export const getSettingsNav = cache(
   async (user: User): Promise<SideNavContent> => {
     const t = await getTranslations('settings')
     const tApiKeys = await getTranslations('apiKeys')
+    const tFeatures = await getTranslations('features')
     const tNotifications = await getTranslations('notifications')
     const tUsers = await getTranslations('users')
     const tPlugins = await getTranslations('plugins')
     const tStatistics = await getTranslations('statistics')
     const tUpdates = await getTranslations('updates')
     const isAdmin = user.role === 'admin'
+    const features = getFeatures()
     const newVersion = getAvailableUpdate()
     const { themeMode, primaryColor, font } = getUserSettings(user.id)
     const { readDays, unreadDays } = getCleanupSettings()
@@ -64,7 +68,7 @@ export const getSettingsNav = cache(
           text: t('readingSummary'),
           icon: <MenuBookOutlined />,
         },
-        {
+        features.notifications && {
           href: ROUTES.notifications,
           label: tNotifications('title'),
           text: tNotifications('summary', {
@@ -73,7 +77,7 @@ export const getSettingsNav = cache(
           }),
           icon: <NotificationsOutlined />,
         },
-        {
+        features.api && {
           href: ROUTES.apiKeys,
           label: tApiKeys('title'),
           text: tApiKeys('count', { count: countApiKeys(user.id) }),
@@ -85,7 +89,7 @@ export const getSettingsNav = cache(
           text: t('profileSummary'),
           icon: <PersonOutlined />,
         },
-      ],
+      ].filter(item => item !== false),
     }
     const server: SideNavGroup = {
       title: t('server'),
@@ -95,6 +99,14 @@ export const getSettingsNav = cache(
           label: tUsers('title'),
           text: tUsers('count', { count: countUsers() }),
           icon: <PeopleOutlined />,
+        },
+        {
+          href: ROUTES.features,
+          label: tFeatures('title'),
+          text: tFeatures('summary', {
+            count: Object.values(features).filter(isOn => !isOn).length,
+          }),
+          icon: <ToggleOnOutlined />,
         },
         {
           href: ROUTES.plugins,

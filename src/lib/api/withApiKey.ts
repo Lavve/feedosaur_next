@@ -3,6 +3,7 @@ import { ApiFailure } from '@/lib/api/ApiFailure'
 import { apiError } from '@/lib/api/apiError'
 import { limitRequests } from '@/lib/api/requestLimiter'
 import { getApiCaller } from '@/lib/db/apiKeys'
+import { isFeatureOn } from '@/lib/db/features'
 import type { ApiCaller } from '@/types/apiKeys'
 
 type Context<P> = { params: Promise<P> }
@@ -23,6 +24,9 @@ export const withApiKey =
   <P = Record<string, never>>(handler: Handler<P>) =>
   async (request: NextRequest, { params }: Context<P>) => {
     try {
+      if (!isFeatureOn('api')) {
+        return apiError('api_disabled')
+      }
       const key = getKey(request)
       const caller = key ? getApiCaller(key) : null
       if (!caller) {

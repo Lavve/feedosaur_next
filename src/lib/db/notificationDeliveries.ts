@@ -4,6 +4,7 @@ import {
 } from '@/constants/notifications'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
+import { isFeatureOn } from '@/lib/db/features'
 import {
   getTargets,
   saveTargetError,
@@ -51,6 +52,9 @@ const addDelivery = (
 
 /** Must run in a transaction. */
 export const notifyUser = (userId: number, notices: Notice[]) => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   const targets = getTargets(userId).filter(({ isEnabled }) => isEnabled)
   const templates = getTemplates(userId).filter(({ isEnabled }) => isEnabled)
   if (targets.length === 0 || templates.length === 0 || notices.length === 0) {

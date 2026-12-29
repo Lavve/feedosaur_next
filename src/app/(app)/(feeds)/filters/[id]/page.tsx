@@ -7,6 +7,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { isFeatureOn } from '@/lib/db/features'
 import { getFilter, getFilterPlaces } from '@/lib/db/filters'
 import { countActiveTargets } from '@/lib/db/notificationTargets'
 import { getTemplateOptions } from '@/lib/db/notificationTemplates'
@@ -50,6 +51,7 @@ const EditFilterPage = async ({ params }: IdPageProps) => {
         }}
         templates={getTemplateOptions(user.id, user.role, await getLocale())}
         hasTargets={countActiveTargets(user.id) > 0}
+        canNotify={isFeatureOn('notifications')}
         places={getFilterPlaces(user.id)}
         returnTo={ROUTES.filters}
       />

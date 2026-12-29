@@ -37,6 +37,7 @@ import type {
   CategoryLook,
 } from '@/types/categories'
 import type { CleanupSettings } from '@/types/cleanup'
+import type { FeatureStates } from '@/types/features'
 import type {
   FeedCandidate,
   Subscription,
@@ -779,6 +780,10 @@ export type UpdateSettingsProps = {
   settings: UpdateSettings
 }
 
+export type FeatureSettingsProps = {
+  settings: FeatureStates
+}
+
 export type CleanupSettingsProps = {
   settings: CleanupSettings
 }
@@ -824,6 +829,7 @@ export type FilterFormProps = {
   returnTo: string
   templates: TemplateOption[]
   hasTargets: boolean
+  canNotify: boolean
 }
 
 export type NotifyFieldsProps = {

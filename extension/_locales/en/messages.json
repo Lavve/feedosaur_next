@@ -52,6 +52,9 @@
   "unauthorized": {
     "message": "The API key does not work. Check that it is complete and has not been removed."
   },
+  "apiDisabled": {
+    "message": "The API is turned off on the server. An administrator can turn it on in Feedosaur, under Settings → Features."
+  },
   "unreachable": {
     "message": "Feedosaur does not answer. Check the address and that the server is running."
   },

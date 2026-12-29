@@ -62,6 +62,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - Everything from other sites is fetched with `requestUrl()` in `src/lib/feeds/request.ts`. It keeps the server away from private addresses.
 - Always remove articles with `removeOldArticles()` in `src/lib/db/cleanup.ts`. It remembers them, or they would come back as new while the feed still lists them. The exception is a feed without subscribers, see `src/lib/db/abandonedFeeds.ts`.
 - Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route or action too, not only in the page (`requireAdmin()`).
+- What an administrator can turn off is in `src/constants/features.ts`. Ask `isFeatureOn()` in the page, the route and the worker, not only where it is shown. Turning something off never removes what users have made.
 - A user without a password has an empty `password_hash`, and chooses one with a link from an administrator (`password_links`).
 - User settings are JSON with defaults in code. Text size belongs to the device and is kept in a cookie, so that the server renders the right size at once.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.

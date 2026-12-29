@@ -52,6 +52,9 @@
   "unauthorized": {
     "message": "API-nyckeln fungerar inte. Kontrollera att den är hel och inte har tagits bort."
   },
+  "apiDisabled": {
+    "message": "API:et är avstängt på servern. En administratör kan slå på det i Feedosaur, under Inställningar → Funktioner."
+  },
   "unreachable": {
     "message": "Feedosaur svarar inte. Kontrollera adressen och att servern är igång."
   },

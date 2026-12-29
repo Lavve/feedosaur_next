@@ -2,6 +2,7 @@ import { LOW_DISK_BYTES } from '@/constants/statistics'
 import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import { getAvailableUpdate, getLatestVersion } from '@/lib/db/appUpdates'
 import { getDb } from '@/lib/db/client'
+import { isFeatureOn } from '@/lib/db/features'
 import { getInstalledPlugins } from '@/lib/db/installedPlugins'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
 import type { EventDetails, ServerProblem } from '@/types/notifications'
@@ -27,6 +28,9 @@ const notifyAdmins = (details: EventDetails) => {
 
 /** Must run in a transaction. Once for each version. */
 export const notifyAboutUpdate = () => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   const version = getAvailableUpdate()
   if (!version || getAppSetting<string>(NOTIFIED_VERSION_KEY) === version) {
     return
@@ -38,6 +42,9 @@ export const notifyAboutUpdate = () => {
 
 /** Must run in a transaction. Once for each version of a plugin. */
 export const notifyAboutPluginUpdates = () => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   const waiting = getInstalledPlugins().filter(
     ({ manifest, latestVersion }) => latestVersion !== manifest.version
   )
@@ -76,8 +83,14 @@ export const notifyAboutSignIn = (userId: number, device: string | null) =>
 
 const getKnownProblems = () => getAppSetting<string[]>(KNOWN_PROBLEMS_KEY) ?? []
 
-/** Must run in a transaction. Told once, until it has been solved. */
+/**
+ * Must run in a transaction. Told once, until it has been solved. What happens
+ * while notifications are off is not remembered, so that it is told later.
+ */
 export const reportProblem = (problem: ServerProblem) => {
+  if (!isFeatureOn('notifications')) {
+    return
+  }
   const known = getKnownProblems()
   if (known.includes(problem.code)) {
     return
