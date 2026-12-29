@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server'
 import { beforeEach, expect, it } from 'vitest'
 import { GET as getArticle } from '@/app/api/v1/articles/[id]/route'
 import { GET as getIds } from '@/app/api/v1/articles/ids/route'
@@ -8,6 +7,7 @@ import { POST as undo } from '@/app/api/v1/articles/undo-read-all/route'
 import { createApiKey } from '@/lib/db/apiKeys'
 import { transaction } from '@/lib/db/client'
 import { removeSubscription } from '@/lib/db/subscriptions'
+import { callApi } from '@/testing/callApi'
 import {
   createTestFeed,
   createTestUser,
@@ -24,28 +24,10 @@ let key = ''
 let rex = 0
 let bones = 0
 
-type Route<P> = (
-  request: NextRequest,
-  context: { params: Promise<P> }
-) => Promise<Response>
+type Route<P> = Parameters<typeof callApi<P>>[0]
 
-const callWith = async <P>(
-  route: Route<P>,
-  params: P,
-  query = '',
-  body?: object
-) => {
-  const response = await route(
-    new NextRequest(`https://example.com/api/v1${query}`, {
-      method: body ? 'POST' : 'GET',
-      headers: { authorization: `Bearer ${key}` },
-      body: body && JSON.stringify(body),
-    }),
-    { params: Promise.resolve(params) }
-  )
-  const text = await response.text()
-  return { status: response.status, body: text ? JSON.parse(text) : null }
-}
+const callWith = <P>(route: Route<P>, params: P, query = '', body?: object) =>
+  callApi(route, { key, params, query, body })
 
 const call = (route: Route<Record<string, never>>, query = '', body?: object) =>
   callWith(route, {}, query, body)

@@ -35,10 +35,11 @@
 ## Later
 
 - [ ] Make subpages of /feeds and /settings easier to access on sm devices
+- [ ] Persistent toast when force-fetching feed(s) from /feeds view
 - [ ] A REST API for other programs
   - [x] Keys, errors, limits and who the key belongs to
   - [x] Articles, search, sync, counts and podcasts
-  - [ ] Feeds and categories, with OPML
+  - [x] Feeds and categories, with OPML
   - [ ] Filters and settings
   - [ ] Review the security, and a page that shows the documentation
 - [x] Podcasts

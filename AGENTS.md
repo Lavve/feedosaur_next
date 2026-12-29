@@ -34,6 +34,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - What is sent is read with `src/lib/api/apiInput.ts`, which refuses names it does not know. Otherwise a misspelled `feedId` would mean all feeds. A route throws an `ApiFailure`.
 - Errors are in English. Times are ISO 8601.
 - Everything is described in `src/lib/api/openApi.ts`. A test compares it with the routes.
+- A request that makes the server ask another site calls `limitFetches()` first.
 - Logic is shared with the pages, in `src/lib/`. Never copy it from a Server Action.
 - Passwords, users, keys, plugins and updates of the server are never in the API, so that a leaked key cannot take over an account or the server.
 

@@ -95,6 +95,13 @@ export const addSubscription = (
   return feedId
 }
 
+export const getSubscriptionId = (userId: number, feedId: number) => {
+  const row = getDb()
+    .prepare('SELECT id FROM subscriptions WHERE user_id = ? AND feed_id = ?')
+    .get(userId, feedId)
+  return row ? Number(row.id) : null
+}
+
 export const getSubscribedUrls = (userId: number) =>
   new Set(
     getDb()

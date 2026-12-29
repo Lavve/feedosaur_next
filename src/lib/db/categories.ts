@@ -40,6 +40,13 @@ export const getCategory = (userId: number, id: number) => {
   return row ? toCategory(row) : null
 }
 
+export const getCategoryId = (userId: number, name: string) => {
+  const row = getDb()
+    .prepare('SELECT id FROM categories WHERE user_id = ? AND name = ?')
+    .get(userId, name)
+  return row ? Number(row.id) : null
+}
+
 export const getCategoryNames = (userId: number) =>
   getCategories(userId).map(({ name }) => name)
 
@@ -122,16 +129,14 @@ const mergeInto = (userId: number, id: number, otherId: number) => {
   }
 }
 
-/** Must run in a transaction. */
+/** Must run in a transaction. Returns the id of the category. */
 export const saveCategory = (
   userId: number,
   id: number | null,
   { name, color, icon, subscriptionIds }: CategoryDraft
 ) => {
   const db = getDb()
-  const existing = db
-    .prepare('SELECT id FROM categories WHERE user_id = ? AND name = ?')
-    .get(userId, name)
+  const existing = getCategoryId(userId, name)
   const categoryId = id ?? getOrCreateCategory(userId, name)
   const chosen = new Set(subscriptionIds)
   for (const feed of getCategoryFeeds(userId)) {
@@ -139,8 +144,8 @@ export const saveCategory = (
       setSubscriptionCategory(userId, feed.id, null)
     }
   }
-  if (existing && Number(existing.id) !== categoryId) {
-    mergeInto(userId, categoryId, Number(existing.id))
+  if (existing !== null && existing !== categoryId) {
+    mergeInto(userId, categoryId, existing)
   }
   db.prepare(
     `UPDATE categories SET name = ?, color = ?, icon = ?
@@ -149,6 +154,7 @@ export const saveCategory = (
   for (const subscriptionId of chosen) {
     setSubscriptionCategory(userId, subscriptionId, categoryId)
   }
+  return categoryId
 }
 
 export const deleteCategory = (userId: number, id: number) => {

@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { ApiFailure } from '@/lib/api/ApiFailure'
 
-type Input = Record<string, unknown>
+export type Input = Record<string, unknown>
 
 const TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/
 
@@ -56,7 +56,7 @@ export const readId = (input: Input, name: string) => {
   return id
 }
 
-export const readIds = (value: unknown, max: number) => {
+export const readIds = (value: unknown, max: number, name = 'ids') => {
   const ids = (typeof value === 'string' ? value.split(',') : value) as unknown
   const numbers = Array.isArray(ids) ? ids.map(toNumber) : []
   if (
@@ -64,7 +64,7 @@ export const readIds = (value: unknown, max: number) => {
     numbers.length > max ||
     !numbers.every(number => isId(number))
   ) {
-    throw invalid(`ids must be 1 to ${max} ids`)
+    throw invalid(`${name} must be 1 to ${max} ids`)
   }
   return [...new Set(numbers)]
 }
@@ -106,7 +106,7 @@ export const readChoice = <T extends string>(
   input: Input,
   name: string,
   choices: readonly T[],
-  standard: T
+  standard?: T
 ): T => {
   const value = input[name] ?? standard
   const choice = choices.find(item => item === value)
@@ -115,6 +115,10 @@ export const readChoice = <T extends string>(
   }
   return choice
 }
+
+/** Undefined when it was left out, and null when it should be empty. */
+export const readOrNull = <T>(input: Input, name: string, read: () => T) =>
+  input[name] === undefined || input[name] === null ? input[name] : read()
 
 export const readTime = (input: Input, name: string) => {
   const value = input[name]

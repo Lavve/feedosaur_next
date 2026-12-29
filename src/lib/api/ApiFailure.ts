@@ -4,7 +4,8 @@ import type { ApiErrorCode } from '@/types/apiKeys'
 export class ApiFailure extends Error {
   constructor(
     readonly code: ApiErrorCode,
-    message?: string
+    message?: string,
+    readonly headers?: Record<string, string>
   ) {
     super(message)
   }

@@ -116,9 +116,11 @@ export type AddFeedState = {
   error?: string
 }
 
+export type ImportResult = { added: number; existing: number; invalid: number }
+
 export type ImportState = {
   error?: string
-  result?: { added: number; existing: number; invalid: number }
+  result?: ImportResult
 }
 
 export type FetchStatus = {

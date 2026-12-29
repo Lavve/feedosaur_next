@@ -19,7 +19,7 @@ const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
   }
 
   return (
-    <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
+    <Stack spacing={2.5}>
       {errors?.form && <Alert severity='error'>{errors.form}</Alert>}
       <LimitedTextField
         label={t('name')}
@@ -45,33 +45,41 @@ const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
           </MenuItem>
         ))}
       </TextField>
-      {/* Tells password managers which account it is */}
-      <input
-        type='text'
-        name='username'
-        autoComplete='username'
-        value={email}
-        readOnly
-        hidden
-      />
-      <PasswordField
-        name='currentPassword'
-        label={t('password')}
-        autoComplete='current-password'
-        value={values.currentPassword}
-        onChange={({ target }) => change({ currentPassword: target.value })}
-        error={errors?.currentPassword}
-        helperText={t('passwordHelp')}
-      />
-      <Button
-        type='submit'
-        variant='contained'
-        loading={isPending}
-        disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
+      {/* A form of its own, or password managers write the email in the name */}
+      <Stack
+        component='form'
+        onSubmit={handleSubmit}
+        noValidate
+        sx={{ gap: 2.5 }}
       >
-        {t('newTitle')}
-      </Button>
+        {/* Tells password managers which account it is */}
+        <input
+          type='text'
+          name='username'
+          autoComplete='username'
+          value={email}
+          readOnly
+          hidden
+        />
+        <PasswordField
+          name='currentPassword'
+          label={t('password')}
+          autoComplete='current-password'
+          value={values.currentPassword}
+          onChange={({ target }) => change({ currentPassword: target.value })}
+          error={errors?.currentPassword}
+          helperText={t('passwordHelp')}
+        />
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!canSave}
+          sx={{ alignSelf: { sm: 'flex-start' } }}
+        >
+          {t('newTitle')}
+        </Button>
+      </Stack>
     </Stack>
   )
 }

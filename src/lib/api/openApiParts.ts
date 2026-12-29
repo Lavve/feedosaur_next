@@ -11,19 +11,21 @@ export const ref = (schema: string) => ({
   $ref: `#/components/schemas/${schema}`,
 })
 
-export const describeErrors = (...codes: ApiErrorCode[]) =>
-  Object.fromEntries(
-    [...codes, ...COMMON_ERRORS].map(code => {
-      const { status, message } = API_ERRORS[code]
-      return [
-        status,
-        {
-          description: `\`${code}\`: ${message}`,
-          content: { 'application/json': { schema: ref('Error') } },
-        },
-      ]
-    })
-  )
+/** Several codes can have the same status. */
+export const describeErrors = (...codes: ApiErrorCode[]) => {
+  const answers: Record<number, object> = {}
+  const all = [...codes, ...COMMON_ERRORS]
+  for (const { status } of all.map(code => API_ERRORS[code])) {
+    answers[status] = {
+      description: all
+        .filter(code => API_ERRORS[code].status === status)
+        .map(code => `\`${code}\`: ${API_ERRORS[code].message}`)
+        .join('. '),
+      content: { 'application/json': { schema: ref('Error') } },
+    }
+  }
+  return answers
+}
 
 export const describeJson = (description: string, schema: object) => ({
   description,

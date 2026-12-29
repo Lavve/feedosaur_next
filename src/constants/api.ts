@@ -13,6 +13,8 @@ export const API_KEY_TOUCH_INTERVAL_MS = 5 * 60 * 1000
 
 export const API_WINDOW_MS = 60 * 1000
 export const API_MAX_PER_WINDOW = 120
+/** Lower for what makes the server ask another site. */
+export const API_MAX_FETCHES_PER_WINDOW = 20
 
 export const API_VIEWS = ['unread', 'all', 'saved'] as const
 
@@ -29,6 +31,13 @@ export const API_ERRORS = {
   unauthorized: { status: 401, message: 'The API key is missing or not valid' },
   read_only_key: { status: 403, message: 'This API key may only read' },
   not_found: { status: 404, message: 'Not found' },
+  already_exists: { status: 409, message: 'It already exists' },
+  several_feeds: {
+    status: 422,
+    message:
+      'The site has several feeds. Find them first, and send the address of one',
+  },
+  feed_failed: { status: 422, message: 'The feed could not be fetched' },
   too_many_requests: {
     status: 429,
     message: 'Too many requests. Wait as long as Retry-After says',

@@ -2,6 +2,7 @@ import { API_ERRORS, API_KEY_ACCESS, API_MAX_PER_WINDOW } from '@/constants/api'
 import { APP_NAME } from '@/constants/app'
 import { USER_ROLES } from '@/constants/auth'
 import { ARTICLE_PATHS, ARTICLE_SCHEMAS } from '@/lib/api/openApiArticles'
+import { FEED_PATHS, FEED_SCHEMAS } from '@/lib/api/openApiFeeds'
 import {
   describeErrors,
   describeJson,
@@ -18,7 +19,13 @@ export const OPEN_API = {
   },
   servers: [{ url: '/api/v1' }],
   security: [{ key: [] }],
-  tags: [{ name: 'Account' }, { name: 'Articles' }, { name: 'Podcasts' }],
+  tags: [
+    { name: 'Account' },
+    { name: 'Articles' },
+    { name: 'Podcasts' },
+    { name: 'Feeds' },
+    { name: 'Categories' },
+  ],
   paths: {
     '/me': {
       get: {
@@ -32,6 +39,7 @@ export const OPEN_API = {
       },
     },
     ...ARTICLE_PATHS,
+    ...FEED_PATHS,
   },
   components: {
     securitySchemes: { key: { type: 'http', scheme: 'bearer' } },
@@ -57,6 +65,7 @@ export const OPEN_API = {
         }),
       }),
       ...ARTICLE_SCHEMAS,
+      ...FEED_SCHEMAS,
     },
   },
 }
