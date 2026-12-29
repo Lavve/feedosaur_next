@@ -5,6 +5,7 @@
 - [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
 - [ ] Browser extension: "New category" with a name in the list, when the store has approved the first version
 - [ ] Nice screenshots of the app in the README
+- [ ] Empty article list with new articles waiting: replace "Feedosaur has nothing left to eat" with a heading about the new articles, and put the button below it
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
@@ -47,6 +48,7 @@
 - [x] Persistent toast when force-fetching feed(s) from /feeds view
 - [x] Create a category while adding or editing a feed
   - [x] A tidier way to choose its icon and color
+- [x] Ask before two categories are merged, and before the address of a feed is changed
 
 ## Filters and notifications
 
@@ -91,6 +93,7 @@
   - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed
   - [x] API: every key stops working, with an error of its own that the browser extension can explain
   - [x] Notifications: nothing is queued or sent, and what waits is dropped. Warn that administrators are not told about problems on the server either
+  - [x] Ask before a part is turned off
 
 ## Plugins, API and browser extension
 

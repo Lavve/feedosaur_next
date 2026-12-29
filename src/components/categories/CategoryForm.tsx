@@ -4,6 +4,7 @@ import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import FeedPicker from '@/components/categories/FeedPicker'
 import LookPicker from '@/components/categories/LookPicker'
+import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import { CATEGORY_NAME_MAX_LENGTH } from '@/constants/categories'
 import { useCategoryForm } from '@/hooks/categories/useCategoryForm'
@@ -17,13 +18,16 @@ const CategoryForm = (props: CategoryFormProps) => {
     isPending,
     canSave,
     willMerge,
+    isAsking,
+    cancel,
     save,
+    handleSubmit,
     change,
     getOtherCategory,
   } = useCategoryForm(props)
 
   return (
-    <Stack component='form' action={save} spacing={2.5}>
+    <Stack component='form' onSubmit={handleSubmit} spacing={2.5}>
       {error && <Alert severity='error'>{error}</Alert>}
       <Stack direction='row' spacing={1}>
         <LookPicker color={draft.color} icon={draft.icon} onChange={change} />
@@ -55,6 +59,14 @@ const CategoryForm = (props: CategoryFormProps) => {
       >
         {t('save')}
       </Button>
+      <ConfirmDialog
+        isOpen={isAsking}
+        title={t('mergeTitle')}
+        text={t('mergeText', { name: draft.name.trim() })}
+        confirmLabel={t('merge')}
+        onCancel={cancel}
+        onConfirm={save}
+      />
     </Stack>
   )
 }

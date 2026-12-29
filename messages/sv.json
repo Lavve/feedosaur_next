@@ -206,6 +206,9 @@
     "intervalHelp": "Automatiskt: oftare för flöden som publicerar mycket.",
     "automatic": "Automatiskt",
     "addressHelp": "Ändra det om flödet har flyttat.",
+    "moveTitle": "Byta adress?",
+    "moveText": "Artiklar från den gamla adressen kan försvinna och går då inte att få tillbaka. De som du har sparat finns kvar.",
+    "move": "Byt adress",
     "site": "Webbplats",
     "fullArticles": "Hämta hela artikeln",
     "fullArticlesHelp": "För flöden som endast har en introduktion. Nya och olästa artiklar hämtas från webbplatsen.",
@@ -275,6 +278,9 @@
     "editNamed": "Redigera {name}",
     "name": "Namn",
     "willMerge": "Du har redan en kategori med detta namn. De blir till en, och behåller denna ikon och färg.",
+    "mergeTitle": "Slå ihop kategorierna?",
+    "mergeText": "Du har redan en kategori som heter {name}. De blir till en, och det går inte att ångra.",
+    "merge": "Slå ihop",
     "newName": "Namn på kategorin",
     "alreadyExists": "Du har redan denna kategori. Flödet hamnar i den.",
     "look": "Ikon och färg",
@@ -996,6 +1002,17 @@
     "descriptions": {
       "api": "Låter andra program läsa och ändra med en nyckel. När det är av slutar alla nycklar fungera, även i webbläsartillägget.",
       "notifications": "Skickar till mobilen eller en chatt. När det är av skickas inget och det som väntar försvinner. Du får inte heller veta om det blir problem på servern."
+    },
+    "turnOff": {
+      "api": {
+        "title": "Stänga av API?",
+        "text": "Det gäller alla på denna server. Program och webbläsartillägg som använder en nyckel slutar fungera tills du slår på det igen."
+      },
+      "notifications": {
+        "title": "Stänga av aviseringar?",
+        "text": "Det gäller alla på denna server. Inget skickas, och det som väntar försvinner."
+      },
+      "confirm": "Stäng av"
     }
   },
   "updates": {

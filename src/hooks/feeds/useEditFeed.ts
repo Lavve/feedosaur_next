@@ -1,4 +1,10 @@
-import { type ChangeEvent, useActionState, useState } from 'react'
+import {
+  type ChangeEvent,
+  type SubmitEvent,
+  startTransition,
+  useActionState,
+  useState,
+} from 'react'
 import { editFeed } from '@/app/(app)/(feeds)/feeds/actions'
 import type { SubscriptionDetails } from '@/types/feeds'
 import { toCategoryChoice } from '@/utils/toCategoryChoice'
@@ -15,6 +21,7 @@ export const useEditFeed = (feed: SubscriptionDetails) => {
   const [state, formAction, isPending] = useActionState(editFeed, {})
   const [values, setValues] = useState(getInitialValues(feed))
   const [category, setCategory] = useState(toCategoryChoice(feed.category))
+  const [asked, setAsked] = useState<FormData | null>(null)
   const categoryName = category.name.trim()
   const hasChanges =
     categoryName !== (feed.category ?? '') ||
@@ -30,9 +37,28 @@ export const useEditFeed = (feed: SubscriptionDetails) => {
       [target.name]: target.checked ? 'on' : '',
     }))
 
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    const address = values.address.trim()
+    if (address && address !== feed.url) {
+      event.preventDefault()
+      setAsked(new FormData(event.currentTarget))
+    }
+  }
+
+  const confirm = () => {
+    setAsked(null)
+    if (asked) {
+      startTransition(() => formAction(asked))
+    }
+  }
+
   return {
     state,
     formAction,
+    handleSubmit,
+    isAsking: asked !== null,
+    cancel: () => setAsked(null),
+    confirm,
     isPending,
     values,
     category,

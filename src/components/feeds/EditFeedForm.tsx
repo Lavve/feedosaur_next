@@ -4,6 +4,7 @@ import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
 import FullArticlesField from '@/components/feeds/FullArticlesField'
+import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import {
   FEED_NAME_MAX_LENGTH,
@@ -26,6 +27,10 @@ const EditFeedForm = ({
   const {
     state,
     formAction,
+    handleSubmit,
+    isAsking,
+    cancel,
+    confirm,
     isPending,
     values,
     category,
@@ -36,7 +41,12 @@ const EditFeedForm = ({
   } = useEditFeed(feed)
 
   return (
-    <Stack component='form' action={formAction} spacing={2.5}>
+    <Stack
+      component='form'
+      action={formAction}
+      onSubmit={handleSubmit}
+      spacing={2.5}
+    >
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <input type='hidden' name='id' value={feed.id} />
       <input type='hidden' name='returnTo' value={returnTo} />
@@ -117,6 +127,14 @@ const EditFeedForm = ({
       >
         {t('saveFeed')}
       </Button>
+      <ConfirmDialog
+        isOpen={isAsking}
+        title={t('moveTitle')}
+        text={t('moveText')}
+        confirmLabel={t('move')}
+        onCancel={cancel}
+        onConfirm={confirm}
+      />
     </Stack>
   )
 }

@@ -206,6 +206,9 @@
     "intervalHelp": "Automatic: more often for feeds that publish a lot.",
     "automatic": "Automatically",
     "addressHelp": "Change it if the feed has moved.",
+    "moveTitle": "Change the address?",
+    "moveText": "Articles from the old address may be removed, and cannot be brought back. The ones that you have saved are kept.",
+    "move": "Change address",
     "site": "Site",
     "fullArticles": "Fetch the whole article",
     "fullArticlesHelp": "For feeds that only have an introduction. New and unread articles are fetched from the site.",
@@ -275,6 +278,9 @@
     "editNamed": "Edit {name}",
     "name": "Name",
     "willMerge": "You already have a category with this name. They become one, and it keeps this icon and color.",
+    "mergeTitle": "Merge the categories?",
+    "mergeText": "You already have a category called {name}. They become one, and this cannot be undone.",
+    "merge": "Merge",
     "newName": "Name of the category",
     "alreadyExists": "You already have this category. The feed goes there.",
     "look": "Icon and color",
@@ -996,6 +1002,17 @@
     "descriptions": {
       "api": "Lets other programs read and change things with a key. When it is off all keys stop working, also in the browser extension.",
       "notifications": "Are sent to a phone or a chat. When they are off nothing is sent, and what waits is lost. You are not told about problems on the server either."
+    },
+    "turnOff": {
+      "api": {
+        "title": "Turn off the API?",
+        "text": "This is for everyone on this server. Programs and browser extensions that use a key stop working until you turn it on again."
+      },
+      "notifications": {
+        "title": "Turn off notifications?",
+        "text": "This is for everyone on this server. Nothing is sent, and what waits is lost."
+      },
+      "confirm": "Turn off"
     }
   },
   "updates": {
