@@ -761,7 +761,7 @@
     "emailNeedsPassword": "Needed to change the email, since you sign in with it.",
     "newPassword": "New password",
     "changePassword": "Change password",
-    "changePasswordHelp": "This also signs you out on all other devices.",
+    "changePasswordHelp": "This also signs you out on all other devices. API keys still work.",
     "passwordChanged": "Password changed. Other devices are signed out.",
     "devices": "Signed in on",
     "thisDevice": "This device. Signed in {date}.",
@@ -777,6 +777,46 @@
     "signOutOthersText": "You stay signed in here, but have to enter your password to sign in on the other devices again.",
     "deviceSignedOut": "The device is signed out",
     "othersSignedOut": "All other devices are signed out"
+  },
+  "apiKeys": {
+    "title": "API",
+    "count": "{count, plural, =0 {No keys} one {# key} other {# keys}}",
+    "help": "With a key, other programs can use your {appName} account. What they can do is described in <link>this file</link>, which Postman and similar tools can read.",
+    "empty": "You have no keys yet.",
+    "add": "Create",
+    "newTitle": "Create key",
+    "name": "Name",
+    "nameHelp": "What the key is for, such as Home Assistant",
+    "access": "Access",
+    "accessChoices": {
+      "read": "Read",
+      "write": "Read and change"
+    },
+    "accessHelp": {
+      "read": "Can see everything in your account that the API offers, but not change anything.",
+      "write": "Can also change things in your account. Your password and other users are never within reach."
+    },
+    "password": "Your password",
+    "passwordHelp": "Needed since the key works until you remove it.",
+    "created": "Copy the key now. It is not shown again. Anyone who has it can use your account, so treat it as a password.",
+    "key": "Key",
+    "copyKey": "Copy the key",
+    "keyCopied": "Key copied",
+    "example": "Try it in a terminal",
+    "copyExample": "Copy the example",
+    "exampleCopied": "Example copied",
+    "done": "Done",
+    "details": "{access}. Starts with {start}",
+    "neverUsed": "Never used",
+    "lastUsed": "Last used <time></time>",
+    "remove": "Remove",
+    "removeNamed": "Remove {name}",
+    "removeTitle": "Remove {name}?",
+    "removeText": "What uses the key stops working at once. This cannot be undone.",
+    "removed": "Key removed",
+    "errors": {
+      "nameMissing": "Enter a name"
+    }
   },
   "users": {
     "title": "Users",

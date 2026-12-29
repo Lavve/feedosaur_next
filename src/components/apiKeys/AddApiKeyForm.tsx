@@ -1,0 +1,79 @@
+'use client'
+
+import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
+import { useTranslations } from 'next-intl'
+import NewApiKey from '@/components/apiKeys/NewApiKey'
+import PasswordField from '@/components/auth/PasswordField'
+import LimitedTextField from '@/components/ui/LimitedTextField'
+import { API_KEY_ACCESS, API_KEY_NAME_MAX_LENGTH } from '@/constants/api'
+import { useAddApiKey } from '@/hooks/apiKeys/useAddApiKey'
+import type { ApiKeyAccess } from '@/types/apiKeys'
+import type { AddApiKeyFormProps } from '@/types/components'
+
+const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
+  const t = useTranslations('apiKeys')
+  const { values, errors, apiKey, isPending, canSave, change, handleSubmit } =
+    useAddApiKey()
+  if (apiKey) {
+    return <NewApiKey apiKey={apiKey} />
+  }
+
+  return (
+    <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
+      {errors?.form && <Alert severity='error'>{errors.form}</Alert>}
+      <LimitedTextField
+        label={t('name')}
+        autoComplete='off'
+        value={values.name}
+        maxLength={API_KEY_NAME_MAX_LENGTH}
+        onChange={({ target }) => change({ name: target.value })}
+        error={Boolean(errors?.name)}
+        helperText={errors?.name ?? t('nameHelp')}
+      />
+      <TextField
+        select
+        label={t('access')}
+        value={values.access}
+        onChange={({ target }) =>
+          change({ access: target.value as ApiKeyAccess })
+        }
+        helperText={t(`accessHelp.${values.access}`)}
+      >
+        {API_KEY_ACCESS.map(access => (
+          <MenuItem key={access} value={access}>
+            {t(`accessChoices.${access}`)}
+          </MenuItem>
+        ))}
+      </TextField>
+      {/* Tells password managers which account it is */}
+      <input
+        type='text'
+        name='username'
+        autoComplete='username'
+        value={email}
+        readOnly
+        hidden
+      />
+      <PasswordField
+        name='currentPassword'
+        label={t('password')}
+        autoComplete='current-password'
+        value={values.currentPassword}
+        onChange={({ target }) => change({ currentPassword: target.value })}
+        error={errors?.currentPassword}
+        helperText={t('passwordHelp')}
+      />
+      <Button
+        type='submit'
+        variant='contained'
+        loading={isPending}
+        disabled={!canSave}
+        sx={{ alignSelf: { sm: 'flex-start' } }}
+      >
+        {t('newTitle')}
+      </Button>
+    </Stack>
+  )
+}
+
+export default AddApiKeyForm

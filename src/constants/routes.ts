@@ -15,6 +15,8 @@ export const ROUTES = {
   editTarget: (id: number) => `/settings/notifications/${id}`,
   newTemplate: '/settings/notifications/templates/new',
   editTemplate: (id: number) => `/settings/notifications/templates/${id}`,
+  apiKeys: '/settings/api',
+  newApiKey: '/settings/api/new',
   statistics: '/settings/statistics',
   plugins: '/settings/plugins',
   addPlugin: '/settings/plugins/add',
@@ -36,6 +38,8 @@ export const ROUTES = {
 } as const
 
 export const API_ROUTES = {
+  me: '/api/v1/me',
+  openApi: '/api/v1/openapi.json',
   counts: '/api/counts',
   fetchFeeds: '/api/feeds/fetch',
   exportFeeds: '/api/feeds/export',

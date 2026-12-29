@@ -34,13 +34,18 @@
 
 ## Later
 
+- [ ] A REST API for other programs
+  - [x] Keys, errors, limits and who the key belongs to
+  - [ ] Articles, search, sync, counts and podcasts
+  - [ ] Feeds and categories, with OPML
+  - [ ] Filters and settings
+  - [ ] Review the security, and a page that shows the documentation
 - [x] Podcasts
   - [x] Keep playing while browsing
   - [x] Remember the position
   - [x] Change the speed
   - [x] Add a setting that keeps the article unread until the episode has been heard
   - [x] Add a setting that plays the next episode by itself
-- [ ] Look into how an API service can be implemented in Feedosaur
 - [x] Navigation, make it more like an app
   - [x] Back leaves a page instead of adding a step
   - [x] Remember the place in a list when going back

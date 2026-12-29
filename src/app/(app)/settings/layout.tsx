@@ -1,5 +1,6 @@
 import {
   AutoDeleteOutlined,
+  CodeOutlined,
   ExtensionOutlined,
   InsightsOutlined,
   MenuBookOutlined,
@@ -16,6 +17,7 @@ import { ROUTES } from '@/constants/routes'
 import { FONTS } from '@/constants/theme'
 import { APP_VERSION } from '@/constants/version'
 import { requireUser } from '@/lib/auth/session'
+import { countApiKeys } from '@/lib/db/apiKeys'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCleanupSettings } from '@/lib/db/cleanup'
 import { countActiveTargets } from '@/lib/db/notificationTargets'
@@ -30,6 +32,7 @@ import type { SideNavGroup } from '@/types/sideNav'
 const SettingsLayout = async ({ children }: ChildrenProps) => {
   const user = await requireUser()
   const t = await getTranslations('settings')
+  const tApiKeys = await getTranslations('apiKeys')
   const tNotifications = await getTranslations('notifications')
   const tUsers = await getTranslations('users')
   const tPlugins = await getTranslations('plugins')
@@ -69,6 +72,12 @@ const SettingsLayout = async ({ children }: ChildrenProps) => {
           templates: countActiveTemplates(user.id, user.role),
         }),
         icon: <NotificationsOutlined />,
+      },
+      {
+        href: ROUTES.apiKeys,
+        label: tApiKeys('title'),
+        text: tApiKeys('count', { count: countApiKeys(user.id) }),
+        icon: <CodeOutlined />,
       },
       {
         href: ROUTES.profile,

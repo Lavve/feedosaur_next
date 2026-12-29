@@ -1,0 +1,27 @@
+export const API_KEY_ACCESS = ['read', 'write'] as const
+
+export const API_KEY_NAME_MAX_LENGTH = 50
+
+/** Makes a key easy to recognize, also for tools that look for leaked ones. */
+export const API_KEY_START = 'feedosaur_'
+
+/** How much of a key is kept, so that the user can tell them apart. */
+export const API_KEY_VISIBLE_LENGTH = API_KEY_START.length + 4
+
+/** Avoids a database write for every request. */
+export const API_KEY_TOUCH_INTERVAL_MS = 5 * 60 * 1000
+
+export const API_WINDOW_MS = 60 * 1000
+export const API_MAX_PER_WINDOW = 120
+
+/** The codes are a promise to those who use the API: never change one. */
+export const API_ERRORS = {
+  unauthorized: { status: 401, message: 'The API key is missing or not valid' },
+  read_only_key: { status: 403, message: 'This API key may only read' },
+  not_found: { status: 404, message: 'Not found' },
+  too_many_requests: {
+    status: 429,
+    message: 'Too many requests. Wait as long as Retry-After says',
+  },
+  internal_error: { status: 500, message: 'Something went wrong' },
+} as const

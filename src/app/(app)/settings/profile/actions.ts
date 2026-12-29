@@ -2,9 +2,8 @@
 
 import { revalidatePath } from 'next/cache'
 import { getTranslations } from 'next-intl/server'
-import { LOGIN_WAIT_MINUTES } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
-import { checkPassword } from '@/lib/auth/checkPassword'
+import { getPasswordError } from '@/lib/auth/getPasswordError'
 import { hashPassword } from '@/lib/auth/password'
 import { endOtherSessions, getCurrentUser } from '@/lib/auth/session'
 import { deleteUserSession } from '@/lib/db/sessions'
@@ -14,7 +13,6 @@ import type {
   PasswordErrors,
   ProfileDraft,
   ProfileErrors,
-  User,
 } from '@/types/auth'
 import {
   getEmailError,
@@ -24,18 +22,6 @@ import {
 
 const getSignedOutText = async () =>
   (await getTranslations('common'))('signedOut')
-
-const getPasswordError = async (user: User, password: string) => {
-  const t = await getTranslations('auth.errors')
-  if (!password) {
-    return t('passwordMissing')
-  }
-  const result = await checkPassword(user, password)
-  if (result === 'tooManyAttempts') {
-    return t('tooManyAttempts', { minutes: LOGIN_WAIT_MINUTES })
-  }
-  return result === 'ok' ? undefined : t('wrongPassword')
-}
 
 /** Everyone who knows the email can try to sign in, so it needs the password. */
 export const saveProfile = async (

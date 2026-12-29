@@ -12,7 +12,7 @@ Versions: see `package.json`.
 - SQLite through Node's built-in `node:sqlite`, no ORM
 - Biome and Vitest
 
-Data is read in Server Components, and forms use Server Actions. What happens often while reading (marking as read, saving, loading more) goes through the API routes in `src/app/api/`, since Server Actions run one at a time. API routes are wrapped in `withUser()`, and the browser calls them through `src/lib/api/client.ts`. External tools use the same routes.
+Data is read in Server Components, and forms use Server Actions. What happens often while reading (marking as read, saving, loading more) goes through the API routes in `src/app/api/`, since Server Actions run one at a time. API routes are wrapped in `withUser()`, and the browser calls them through `src/lib/api/client.ts`. External tools use `/api/v1/` instead.
 
 ## Architecture
 
@@ -24,6 +24,17 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - **Full articles**: fetched by the worker, in `src/plugins/full-articles/`, for feeds that a subscriber has turned it on for (`subscriptions.full_text`), and kept in `articles.full_html`. One page at a time from each site, with a pause between, and a site that says no is left alone for an hour. Never work around a site that turns us away, nor a paywall.
 - Work that a plugin does in the background is in `src/plugins/tasks.ts`, which only the worker may import.
 - An error in a plugin must never stop the app, the worker or another plugin.
+
+## Public API
+
+`src/app/api/v1/` is for other programs, with keys that users create under Settings → API. The rest of `src/app/api/` is only for our own pages and may change at any time.
+
+- Routes are wrapped in `withApiKey()`, which never reads the cookie. A key does not work on any other route.
+- What is published is a promise: add fields, but never remove or rename them, and never change a code in `API_ERRORS`. Choose the fields of an answer by hand, so that a change inside the app does not reach it.
+- Errors are made with `apiError()`, in English. Times are ISO 8601.
+- Everything is described in `src/lib/api/openApi.ts`. A test compares it with the routes.
+- Logic is shared with the pages, in `src/lib/`. Never copy it from a Server Action.
+- Passwords, users, keys, plugins and updates of the server are never in the API, so that a leaked key cannot take over an account or the server.
 
 ## Data model
 

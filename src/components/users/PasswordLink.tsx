@@ -1,48 +1,23 @@
-import { ContentCopy } from '@mui/icons-material'
-import {
-  IconButton,
-  InputAdornment,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import CopyField from '@/components/ui/CopyField'
 import { PASSWORD_LINK_DAYS } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
-import { useCopy } from '@/hooks/useCopy'
 import type { PasswordLinkProps } from '@/types/components'
 
 const PasswordLink = ({ token, name }: PasswordLinkProps) => {
   const t = useTranslations('users')
-  const { inputRef, copy } = useCopy(t('linkCopied'))
 
   return (
     <Stack spacing={2}>
       <Typography>
         {t('linkHelp', { name, days: PASSWORD_LINK_DAYS })}
       </Typography>
-      <TextField
-        fullWidth
+      <CopyField
         label={t('link')}
         value={window.location.origin + ROUTES.invite(token)}
-        inputRef={inputRef}
-        onFocus={({ target }) => target.select()}
-        slotProps={{
-          input: {
-            readOnly: true,
-            endAdornment: (
-              <InputAdornment position='end'>
-                <IconButton
-                  onClick={copy}
-                  edge='end'
-                  aria-label={t('copyLink')}
-                >
-                  <ContentCopy />
-                </IconButton>
-              </InputAdornment>
-            ),
-          },
-        }}
+        copyLabel={t('copyLink')}
+        copiedText={t('linkCopied')}
       />
     </Stack>
   )

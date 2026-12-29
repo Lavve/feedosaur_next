@@ -3,6 +3,8 @@ import { getTranslations } from 'next-intl/server'
 import { APP_NAME } from '@/constants/app'
 
 type TitleKey =
+  | 'apiKeys.title'
+  | 'apiKeys.newTitle'
   | 'auth.signInTitle'
   | 'auth.setupPageTitle'
   | 'auth.inviteTitle'
@@ -42,6 +44,7 @@ const SECTIONS: Partial<Record<string, 'nav.library' | 'nav.settings'>> = {
   categories: 'nav.library',
   filters: 'nav.library',
   settings: 'nav.settings',
+  apiKeys: 'nav.settings',
   notifications: 'nav.settings',
   plugins: 'nav.settings',
   profile: 'nav.settings',

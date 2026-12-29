@@ -10,6 +10,7 @@ import type {
   SyntheticEvent,
 } from 'react'
 import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
+import type { ApiKey } from '@/types/apiKeys'
 import type {
   Article,
   ArticleContent,
@@ -131,6 +132,31 @@ export type UserRowProps = ManagedUserProps & {
 export type RoleFieldProps = {
   value: UserRole
   onChange: (role: UserRole) => void
+}
+
+export type CopyFieldProps = {
+  label: string
+  value: string
+  copyLabel: string
+  copiedText: string
+}
+
+export type AddApiKeyFormProps = {
+  email: string
+}
+
+export type NewApiKeyProps = {
+  apiKey: string
+}
+
+export type ApiKeyListProps = {
+  apiKeys: ApiKey[]
+}
+
+export type ApiKeyRowProps = {
+  apiKey: ApiKey
+  isPending: boolean
+  onRemove: (apiKey: ApiKey) => void
 }
 
 export type PasswordLinkProps = {
