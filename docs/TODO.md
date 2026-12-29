@@ -4,7 +4,6 @@
 
 - [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
 - [ ] Browser extension: "New category" with a name in the list, when the store has approved the first version
-- [ ] Nice screenshots of the app in the README
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
@@ -126,3 +125,4 @@
 - [x] Statistics for administrators: articles per day, feeds to look at and the size of the database
 - [x] Tests that run with every change
 - [x] Check the history for private data
+- [x] Screenshots of the app in the README, in light and dark

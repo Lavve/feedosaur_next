@@ -7,6 +7,28 @@ A self-hosted RSS reader with powerful features.
 
 > Early development. Expect changes.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.png">
+    <img src="docs/screenshots/desktop-light.png" width="100%" alt="An open article in the list, on a computer">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-list-dark.png">
+    <img src="docs/screenshots/phone-list-light.png" width="32%" alt="The list of articles on a phone, with categories at the top">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-article-dark.png">
+    <img src="docs/screenshots/phone-article-light.png" width="32%" alt="An open article on a phone">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-feeds-dark.png">
+    <img src="docs/screenshots/phone-feeds-light.png" width="32%" alt="Feeds in their categories on a phone">
+  </picture>
+</p>
+
 ## Installation
 
 Open the address when Feedosaur has started and create your account before you make it reachable from the internet: the first visitor becomes the administrator.
