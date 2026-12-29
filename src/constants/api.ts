@@ -15,6 +15,7 @@ export const API_WINDOW_MS = 60 * 1000
 export const API_MAX_PER_WINDOW = 120
 /** Lower for what makes the server ask another site. */
 export const API_MAX_FETCHES_PER_WINDOW = 20
+export const API_MAX_SCANS_PER_WINDOW = 20
 
 export const API_VIEWS = ['unread', 'all', 'saved'] as const
 

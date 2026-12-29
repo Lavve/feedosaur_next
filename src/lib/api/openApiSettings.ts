@@ -1,0 +1,95 @@
+import { PLAYBACK_SPEEDS } from '@/constants/player'
+import { SWIPE_ACTIONS } from '@/constants/swipe'
+import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
+import {
+  LIST_DENSITIES,
+  NEW_FEED_UNREAD_DAYS,
+  STEP_BUTTONS,
+  TIME_STYLES,
+} from '@/constants/userSettings'
+import { LOCALES } from '@/i18n/locales'
+import {
+  describeBody,
+  describeErrors,
+  describeJson,
+  describeObject,
+  ref,
+} from '@/lib/api/openApiParts'
+import type { PUBLIC_SETTINGS } from '@/lib/api/publicSettings'
+
+const BOOLEAN = { type: 'boolean' }
+
+const describeChoice = (choices: readonly string[], description?: string) => ({
+  type: 'string',
+  enum: choices,
+  ...(description && { description }),
+})
+
+const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
+  language: {
+    type: ['string', 'null'],
+    enum: [...LOCALES, null],
+    description: 'Null is the language of the browser',
+  },
+  themeMode: describeChoice(THEME_MODES),
+  primaryColor: describeChoice(Object.keys(PRIMARY_COLORS)),
+  font: describeChoice(Object.keys(FONTS)),
+  articleOrder: describeChoice(['newest', 'oldest'], 'Only in the app'),
+  listDensity: describeChoice(LIST_DENSITIES),
+  timeStyle: describeChoice(TIME_STYLES),
+  newFeedUnreadDays: {
+    type: 'integer',
+    enum: NEW_FEED_UNREAD_DAYS,
+    description: 'How many days back count as unread when a feed is added',
+  },
+  swipeLeft: describeChoice(SWIPE_ACTIONS),
+  swipeRight: describeChoice(SWIPE_ACTIONS),
+  stepButtons: describeChoice(STEP_BUTTONS),
+  hasSmoothScroll: BOOLEAN,
+  hasPullToRefresh: BOOLEAN,
+  marksReadOnScroll: BOOLEAN,
+  showsUnreadOutside: BOOLEAN,
+  playbackSpeed: { type: 'number', enum: PLAYBACK_SPEEDS },
+  keepsUnreadUntilHeard: BOOLEAN,
+  playsNextEpisode: BOOLEAN,
+}
+
+export const SETTINGS_PATHS = {
+  '/settings': {
+    get: {
+      operationId: 'getSettings',
+      tags: ['Settings'],
+      summary: 'The settings of the user',
+      responses: {
+        200: describeJson('The settings', ref('Settings')),
+        ...describeErrors(),
+      },
+    },
+    patch: {
+      operationId: 'changeSettings',
+      tags: ['Settings'],
+      summary: 'Change settings. What is left out stays as it is',
+      description:
+        'A page that is already open shows them when it is reloaded.',
+      requestBody: describeBody({
+        type: 'object',
+        additionalProperties: false,
+        properties: SETTINGS,
+      }),
+      responses: {
+        200: describeJson('The settings as they are now', ref('Settings')),
+        ...describeErrors('invalid_request', 'read_only_key'),
+      },
+    },
+  },
+}
+
+export const SETTINGS_SCHEMAS = {
+  Settings: describeObject({
+    ...SETTINGS,
+    themeMode: describeChoice(
+      ['system', ...THEME_MODES],
+      '`system` until the user has chosen one'
+    ),
+  }),
+}

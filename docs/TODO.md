@@ -40,7 +40,7 @@
   - [x] Keys, errors, limits and who the key belongs to
   - [x] Articles, search, sync, counts and podcasts
   - [x] Feeds and categories, with OPML
-  - [ ] Filters and settings
+  - [x] Filters and settings
   - [ ] Review the security, and a page that shows the documentation
 - [x] Podcasts
   - [x] Keep playing while browsing

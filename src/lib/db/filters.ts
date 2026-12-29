@@ -1,5 +1,9 @@
 import type { SQLOutputValue } from 'node:sqlite'
-import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
+import {
+  getCategories,
+  getCategory,
+  getCategoryFeeds,
+} from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
 import { applyFilter } from '@/lib/db/filterMatches'
 import type {
@@ -58,6 +62,15 @@ export const getFilterPlaces = (userId: number): FilterPlaces => ({
   feeds: getCategoryFeeds(userId).map(({ id, title }) => ({ id, title })),
   categories: getCategories(userId).map(({ id, name }) => ({ id, name })),
 })
+
+/** True for a filter that is for all feeds. */
+export const hasFilterPlace = (
+  userId: number,
+  { subscriptionId, categoryId }: FilterDraft
+) =>
+  (subscriptionId === null ||
+    getCategoryFeeds(userId).some(({ id }) => id === subscriptionId)) &&
+  (categoryId === null || getCategory(userId, categoryId) !== null)
 
 export const getArticleForFilter = (userId: number, articleId: number) => {
   const row = getDb()
@@ -121,19 +134,20 @@ export const createFilter = (userId: number, draft: FilterDraft) => {
     )
   const id = Number(lastInsertRowid)
   saveTemplateIds(id, draft.templateIds)
-  return applyFilter({ ...draft, id, userId })
+  return { id, count: applyFilter({ ...draft, id, userId }) }
 }
 
 /** Must run in a transaction. */
 export const changeFilter = (
   userId: number,
   { id, action }: Filter,
-  draft: FilterDraft
+  draft: FilterDraft,
+  isEnabled = true
 ) => {
   getDb()
     .prepare(
       `UPDATE filters SET subscription_id = ?, category_id = ?, match = ?, conditions = ?,
-         action = ?, notifies = ?, name = ?, enabled = 1, updated_at = ?
+         action = ?, notifies = ?, name = ?, enabled = ?, updated_at = ?
        WHERE user_id = ? AND id = ?`
     )
     .run(
@@ -144,6 +158,7 @@ export const changeFilter = (
       draft.action,
       draft.notifies ? 1 : 0,
       draft.name || null,
+      isEnabled ? 1 : 0,
       Date.now(),
       userId,
       id
@@ -153,7 +168,7 @@ export const changeFilter = (
     // The new action has not been done for the articles that matched before
     clearMatches(id)
   }
-  return applyFilter({ ...draft, id, userId })
+  return isEnabled ? applyFilter({ ...draft, id, userId }) : 0
 }
 
 /** Must run in a transaction. */

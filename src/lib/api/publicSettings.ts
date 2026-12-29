@@ -1,0 +1,29 @@
+import { getUserSettings } from '@/lib/db/userSettings'
+import type { UserSettings } from '@/types/userSettings'
+
+/** Chosen by hand: a setting is not a part of the API until it is here. */
+export const PUBLIC_SETTINGS = [
+  'language',
+  'themeMode',
+  'primaryColor',
+  'font',
+  'articleOrder',
+  'listDensity',
+  'timeStyle',
+  'newFeedUnreadDays',
+  'swipeLeft',
+  'swipeRight',
+  'stepButtons',
+  'hasSmoothScroll',
+  'hasPullToRefresh',
+  'marksReadOnScroll',
+  'showsUnreadOutside',
+  'playbackSpeed',
+  'keepsUnreadUntilHeard',
+  'playsNextEpisode',
+] as const satisfies (keyof UserSettings)[]
+
+export const getPublicSettings = (userId: number) => {
+  const settings = getUserSettings(userId)
+  return Object.fromEntries(PUBLIC_SETTINGS.map(name => [name, settings[name]]))
+}

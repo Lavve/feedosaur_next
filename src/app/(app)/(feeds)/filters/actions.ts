@@ -5,16 +5,15 @@ import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
-import { getCategory } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import {
   changeFilter,
   createFilter,
   deleteFilter,
   getFilter,
+  hasFilterPlace,
 } from '@/lib/db/filters'
 import { getTemplates } from '@/lib/db/notificationTemplates'
-import { getSubscriptionDetails } from '@/lib/db/subscriptions'
 import type { FilterDraft, SaveFilterResult } from '@/types/filters'
 import { parseFilterDraft } from '@/utils/filterDraft'
 
@@ -36,12 +35,7 @@ export const saveFilter = async (
   if (!draft) {
     return { error: t('invalid') }
   }
-  const { subscriptionId, categoryId } = draft
-  if (
-    (subscriptionId !== null &&
-      !getSubscriptionDetails(user.id, subscriptionId)) ||
-    (categoryId !== null && !getCategory(user.id, categoryId))
-  ) {
+  if (!hasFilterPlace(user.id, draft)) {
     return { error: t('placeNotFound') }
   }
   const filter = id === null ? null : getFilter(user.id, Number(id))
@@ -59,7 +53,7 @@ export const saveFilter = async (
   const count = transaction(() =>
     filter
       ? changeFilter(user.id, filter, checked)
-      : createFilter(user.id, checked)
+      : createFilter(user.id, checked).count
   )
   revalidateAll()
   return { count }

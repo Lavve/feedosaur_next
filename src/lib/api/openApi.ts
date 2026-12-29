@@ -3,12 +3,14 @@ import { APP_NAME } from '@/constants/app'
 import { USER_ROLES } from '@/constants/auth'
 import { ARTICLE_PATHS, ARTICLE_SCHEMAS } from '@/lib/api/openApiArticles'
 import { FEED_PATHS, FEED_SCHEMAS } from '@/lib/api/openApiFeeds'
+import { FILTER_PATHS, FILTER_SCHEMAS } from '@/lib/api/openApiFilters'
 import {
   describeErrors,
   describeJson,
   describeObject,
   ref,
 } from '@/lib/api/openApiParts'
+import { SETTINGS_PATHS, SETTINGS_SCHEMAS } from '@/lib/api/openApiSettings'
 
 export const OPEN_API = {
   openapi: '3.1.0',
@@ -25,6 +27,8 @@ export const OPEN_API = {
     { name: 'Podcasts' },
     { name: 'Feeds' },
     { name: 'Categories' },
+    { name: 'Filters' },
+    { name: 'Settings' },
   ],
   paths: {
     '/me': {
@@ -40,6 +44,8 @@ export const OPEN_API = {
     },
     ...ARTICLE_PATHS,
     ...FEED_PATHS,
+    ...FILTER_PATHS,
+    ...SETTINGS_PATHS,
   },
   components: {
     securitySchemes: { key: { type: 'http', scheme: 'bearer' } },
@@ -66,6 +72,8 @@ export const OPEN_API = {
       }),
       ...ARTICLE_SCHEMAS,
       ...FEED_SCHEMAS,
+      ...FILTER_SCHEMAS,
+      ...SETTINGS_SCHEMAS,
     },
   },
 }
