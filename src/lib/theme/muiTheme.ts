@@ -40,6 +40,12 @@ const createPalette = (
   },
 })
 
+const createFloatingStyle = ({ theme }: { theme: Theme }) => ({
+  // Without the lighter grey that MUI adds in dark mode
+  backgroundImage: 'none',
+  border: `1px solid ${theme.vars?.palette.divider}`,
+})
+
 export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
   const primary = PRIMARY_COLORS[primaryColor]
   return createTheme({
@@ -79,11 +85,12 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
       },
       MuiMenu: {
         styleOverrides: {
-          paper: ({ theme }) => ({
-            // Without the lighter grey that MUI adds in dark mode
-            backgroundImage: 'none',
-            border: `1px solid ${theme.vars?.palette.divider}`,
-          }),
+          paper: createFloatingStyle,
+        },
+      },
+      MuiDialog: {
+        styleOverrides: {
+          paper: createFloatingStyle,
         },
       },
       MuiMenuItem: {

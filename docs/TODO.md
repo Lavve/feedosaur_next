@@ -35,13 +35,14 @@
 ## Later
 
 - [ ] Bug: notifications does not work
-- [ ] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
+- [ ] Show the current step and a progress bar while a new version is installed, one step at a time: getting it, installing packages, building, restarting
 - [ ] A browser extension for Chrome and Edge, in `extension/`
   - [ ] A zip file, so that nobody has to build it
   - [x] Add several feeds at once, a summary of the site, and a choice of language
   - [x] Installation in the README
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
+- [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
 - [x] Persistent toast when force-fetching feed(s) from /feeds view
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Make subpages of /feeds and /settings easier to access on sm devices
