@@ -1,14 +1,15 @@
 'use client'
 
-import { Alert, Button, Stack, Typography } from '@mui/material'
+import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import UpdateProgress from '@/components/settings/UpdateProgress'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import { useUpdateNow } from '@/hooks/settings/useUpdateNow'
 import type { UpdateNowProps } from '@/types/components'
 
 const UpdateNow = ({ status }: UpdateNowProps) => {
   const t = useTranslations('updates')
-  const { isAsking, ask, cancel, update, isRunning, failure } =
+  const { isAsking, ask, cancel, update, isRunning, step, elapsedMs, failure } =
     useUpdateNow(status)
 
   return (
@@ -18,9 +19,13 @@ const UpdateNow = ({ status }: UpdateNowProps) => {
           {t(`failure.${failure}`)}
         </Alert>
       )}
-      <Button variant='contained' onClick={ask} loading={isRunning}>
-        {t('updateNow')}
-      </Button>
+      {isRunning ? (
+        <UpdateProgress step={step} elapsedMs={elapsedMs} />
+      ) : (
+        <Button variant='contained' onClick={ask}>
+          {t('updateNow')}
+        </Button>
+      )}
       <ConfirmDialog
         isOpen={isAsking}
         title={t('confirmTitle')}
@@ -30,9 +35,6 @@ const UpdateNow = ({ status }: UpdateNowProps) => {
         onCancel={cancel}
         onConfirm={update}
       />
-      <Typography variant='body2' color='secondary' role='status'>
-        {isRunning && t('updating')}
-      </Typography>
     </Stack>
   )
 }

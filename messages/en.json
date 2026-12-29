@@ -973,13 +973,27 @@
     "checked": "Checked <time></time>",
     "neverChecked": "Not checked yet",
     "interval": "Looks for new versions every {hours, plural, one {hour} other {# hours}}.",
-    "checkFailed": "GitHub did not answer. Try again in a while.",
+    "checkFailure": {
+      "noContact": "No contact with GitHub. Check that the server can reach the internet.",
+      "tooMany": "GitHub has got too many questions from your network. Try again in an hour.",
+      "failed": "GitHub answered with an error. Try again in a while.",
+      "noServer": "{appName} did not answer. Try again in a while."
+    },
     "upToDate": "Latest version",
     "nothingNew": "No update available. {version} is the latest version.",
     "updateNow": "Update now",
     "confirmTitle": "Update {appName}?",
     "confirmText": "The new version is fetched and installed on the server. This takes a few minutes, and at the end {appName} restarts and is away for a moment for all users. Articles and settings are kept. If the new version does not start, the previous one comes back.",
-    "updating": "Installing the new version. This takes a few minutes. {appName} restarts at the end, and the page reloads by itself.",
+    "updating": "Installing the new version…",
+    "updatingHelp": "This takes a few minutes, and {appName} works as usual meanwhile. The page reloads by itself at the end.",
+    "steps": {
+      "getting": "Getting the new version…",
+      "installing": "Installing packages…",
+      "building": "Building the new version…",
+      "restarting": "Restarting {appName}…"
+    },
+    "restartingHelp": "{appName} is away for a moment while it starts and updates the database. The page reloads by itself.",
+    "elapsed": "{minutes, plural, =0 {} other {# min }}{seconds} s",
     "requestFailed": "Could not start the update",
     "noButton": "To update with a button on this page, run this on the server as root, and open the page again:",
     "failure": {

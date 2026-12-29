@@ -6,6 +6,7 @@ import {
   saveUpdateSettings,
 } from '@/lib/db/appUpdates'
 import { checkForAppUpdate } from '@/lib/updates/checkForAppUpdate'
+import type { UpdateCheckResult } from '@/types/updates'
 
 export const PATCH = withUser(async (request, user) => {
   if (user.role !== 'admin') {
@@ -23,11 +24,10 @@ export const POST = withUser(async (_request, user) => {
   if (user.role !== 'admin') {
     return forbidden()
   }
-  if (getUpdateCheckWait() === 0 && !(await checkForAppUpdate())) {
-    return Response.json({ error: 'No answer from GitHub' }, { status: 502 })
-  }
+  const failure = getUpdateCheckWait() === 0 ? await checkForAppUpdate() : null
   return Response.json({
     hasUpdate: getAvailableUpdate() !== null,
     version: APP_VERSION,
-  })
+    failure,
+  } satisfies UpdateCheckResult)
 })

@@ -19,7 +19,11 @@ import type {
 import type { FilterDraft, FilterPreview } from '@/types/filters'
 import type { Track } from '@/types/player'
 import type { PluginState } from '@/types/plugins'
-import type { UpdateSettings, UpdateStatus } from '@/types/updates'
+import type {
+  UpdateCheckResult,
+  UpdateSettings,
+  UpdateStatus,
+} from '@/types/updates'
 import type { UserSettings } from '@/types/userSettings'
 import { toQueryString } from '@/utils/articleQuery'
 
@@ -141,10 +145,8 @@ export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
 export const sendUpdateSettings = (changes: Partial<UpdateSettings>) =>
   sendJson('PATCH', API_ROUTES.updateSettings, changes)
 
-export const sendUpdateCheck = async (): Promise<{
-  hasUpdate: boolean
-  version: string
-}> => (await sendJson('POST', API_ROUTES.updateSettings, {})).json()
+export const sendUpdateCheck = async (): Promise<UpdateCheckResult> =>
+  (await sendJson('POST', API_ROUTES.updateSettings, {})).json()
 
 export const sendInstallUpdate = async (): Promise<UpdateStatus> =>
   (await sendJson('POST', API_ROUTES.installUpdate, {})).json()

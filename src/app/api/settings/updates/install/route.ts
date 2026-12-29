@@ -1,18 +1,13 @@
-import { APP_VERSION } from '@/constants/version'
 import { badRequest, forbidden, withUser } from '@/lib/api/withUser'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import {
   canUpdateNow,
   getUpdateProgress,
+  getUpdateStatus,
   requestUpdate,
 } from '@/lib/updates/updateNow'
-import type { UpdateStatus } from '@/types/updates'
 
-const answer = () =>
-  Response.json({
-    version: APP_VERSION,
-    progress: getUpdateProgress(),
-  } satisfies UpdateStatus)
+const answer = () => Response.json(getUpdateStatus())
 
 export const GET = withUser((_request, user) =>
   user.role === 'admin' ? answer() : forbidden()

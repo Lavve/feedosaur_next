@@ -11,6 +11,7 @@ import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import type {
   LatestRelease,
   ReleaseNotes,
+  UpdateCheckFailure,
   UpdateSettings,
 } from '@/types/updates'
 import { isNewerVersion } from '@/utils/isNewerVersion'
@@ -18,8 +19,9 @@ import { isNewerVersion } from '@/utils/isNewerVersion'
 type LatestVersion = {
   version: string | null
   notes?: ReleaseNotes
+  /** The last answer, or 0. A failure does not change it. */
   checkedAt: number
-  hasFailed?: boolean
+  failure?: UpdateCheckFailure | null
 }
 
 const KEY = 'app.latestVersion'
@@ -33,19 +35,32 @@ export const isUpdateCheckDue = () =>
 
 export const getUpdateCheckWait = () => {
   const latest = getLatestVersion()
-  return latest && !latest.hasFailed
+  return latest && !latest.failure
     ? Math.max(0, latest.checkedAt + UPDATE_CHECK_PAUSE_MS - Date.now())
     : 0
 }
 
-export const saveUpdateCheck = (release: LatestRelease | null) => {
-  const before = getLatestVersion()
+export const saveUpdateCheck = ({ version, notes }: LatestRelease) =>
   setAppSetting(KEY, {
-    version: release?.version ?? before?.version ?? null,
-    notes: release?.notes ?? before?.notes,
+    version,
+    notes,
     checkedAt: Date.now(),
-    hasFailed: release === null,
+    failure: null,
   } satisfies LatestVersion)
+
+export const saveUpdateCheckFailure = (failure: UpdateCheckFailure) =>
+  setAppSetting(KEY, {
+    version: null,
+    checkedAt: 0,
+    ...getLatestVersion(),
+    failure,
+  } satisfies LatestVersion)
+
+export const getLastingCheckFailure = () => {
+  const latest = getLatestVersion()
+  return latest?.failure && Date.now() - latest.checkedAt >= DAY_MS
+    ? latest.failure
+    : null
 }
 
 export const getAvailableUpdate = () => {
@@ -57,7 +72,6 @@ export const isKnownToBeLatest = () => {
   const latest = getLatestVersion()
   return (
     latest !== undefined &&
-    !latest.hasFailed &&
     Date.now() - latest.checkedAt < DAY_MS &&
     getAvailableUpdate() === null
   )

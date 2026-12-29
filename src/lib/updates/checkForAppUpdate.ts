@@ -2,9 +2,10 @@ import {
   LATEST_RELEASE_API_URL,
   LATEST_RELEASE_MAX_BYTES,
 } from '@/constants/updates'
-import { saveUpdateCheck } from '@/lib/db/appUpdates'
+import { saveUpdateCheck, saveUpdateCheckFailure } from '@/lib/db/appUpdates'
+import { toFeedError } from '@/lib/feeds/errors'
 import { requestUrl } from '@/lib/feeds/request'
-import type { LatestRelease } from '@/types/updates'
+import type { LatestRelease, UpdateCheckFailure } from '@/types/updates'
 import { parseReleaseNotes } from '@/utils/releaseNotes'
 
 const fetchLatestRelease = async (): Promise<LatestRelease> => {
@@ -21,14 +22,29 @@ const fetchLatestRelease = async (): Promise<LatestRelease> => {
   }
 }
 
-export const checkForAppUpdate = async () => {
-  try {
-    saveUpdateCheck(await fetchLatestRelease())
-    return true
-  } catch (error) {
-    saveUpdateCheck(null)
-    const reason = error instanceof Error ? error.message : String(error)
-    console.warn(`No answer about a new version of the app: ${reason}`)
-    return false
+const NO_CONTACT = ['dns', 'connection', 'timeout', 'tls']
+const TOO_MANY = ['http_403', 'http_429']
+
+const getFailure = (error: unknown): UpdateCheckFailure => {
+  const { code } = toFeedError(error)
+  if (NO_CONTACT.includes(code)) {
+    return 'noContact'
   }
+  return TOO_MANY.includes(code) ? 'tooMany' : 'failed'
 }
+
+export const checkForAppUpdate =
+  async (): Promise<UpdateCheckFailure | null> => {
+    try {
+      saveUpdateCheck(await fetchLatestRelease())
+      return null
+    } catch (error) {
+      const failure = getFailure(error)
+      saveUpdateCheckFailure(failure)
+      console.warn(
+        `No answer about a new version of the app: ${toFeedError(error).code}`,
+        error
+      )
+      return failure
+    }
+  }

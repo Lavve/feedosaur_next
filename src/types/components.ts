@@ -767,6 +767,8 @@ export type UpdateNowProps = {
   status: UpdateStatus
 }
 
+export type UpdateProgressProps = Pick<UpdateStatus, 'step' | 'elapsedMs'>
+
 export type UpdateCheckProps = ChildrenProps & {
   text: ReactNode
   waitMs: number

@@ -9,11 +9,20 @@ export const UPDATE_TIMER_FILE =
   '/etc/systemd/system/timers.target.wants/feedosaur-update.timer'
 export const UPDATE_REQUEST_UNIT_FILE =
   '/etc/systemd/system/multi-user.target.wants/feedosaur-update.path'
-/** The same paths are in deploy/auto-update.sh and deploy/feedosaur-update.path. */
+/** The same paths are in the files in deploy/. */
 export const UPDATE_REQUEST_FILE = '/var/lib/feedosaur/update-now'
 export const UPDATE_STATUS_FILE = '/opt/feedosaur/update-status'
+export const UPDATE_STEP_FILE = '/opt/feedosaur/update-step'
+/** The same names are in deploy/deploy.sh. */
+export const UPDATE_STEPS = [
+  'getting',
+  'installing',
+  'building',
+  'restarting',
+] as const
 export const UPDATE_REQUEST_MAX_WAIT_MS = MINUTE_MS
 export const UPDATE_MAX_DURATION_MS = HOUR_MS
 export const UPDATE_PROGRESS_POLL_MS = 3000
 export const UPDATE_CHECK_INTERVAL_MS = 6 * HOUR_MS
+export const UPDATE_RETRY_MS = 10 * MINUTE_MS
 export const UPDATE_CHECK_PAUSE_MS = 10 * MINUTE_MS

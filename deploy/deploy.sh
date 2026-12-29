@@ -15,10 +15,17 @@ APP_DIR="$BASE_DIR/app"
 RELEASE_DIR="$BASE_DIR/current"
 APP_USER=feedosaur
 SERVICES=(feedosaur feedosaur-worker)
+# Read by the app while auto-update.sh runs this
+STEP_FILE="$BASE_DIR/update-step"
 
 as_app() {
   runuser -u "$APP_USER" -- env HOME="$BASE_DIR" CI=true \
     bash -c "cd '$APP_DIR' && $1"
+}
+
+# Only for show, so it may never stop an update
+set_step() {
+  echo "$1" 2> /dev/null > "$STEP_FILE" || true
 }
 
 is_healthy() {
@@ -67,15 +74,19 @@ rollback() {
 update() {
   local release="${1:-}"
   echo "==> Getting ${release:-the latest version}"
+  set_step getting
   if [ -n "$release" ]; then
     as_app "git fetch --quiet --tags origin && git merge --ff-only 'refs/tags/$release'"
   else
     as_app "git pull --ff-only"
   fi
   echo "==> Installing packages"
+  set_step installing
   as_app "pnpm install --frozen-lockfile"
   echo "==> Building"
+  set_step building
   as_app "pnpm build"
+  set_step restarting
 
   as_app "rm -rf '$RELEASE_DIR.new' \
     && cp -a .next/standalone '$RELEASE_DIR.new' \

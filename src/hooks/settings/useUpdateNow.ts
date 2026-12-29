@@ -6,32 +6,39 @@ import { useNotify } from '@/hooks/useNotify'
 import { fetchUpdateStatus, sendInstallUpdate } from '@/lib/api/client'
 import type { UpdateStatus } from '@/types/updates'
 
-export const useUpdateNow = ({ version, progress }: UpdateStatus) => {
+export const useUpdateNow = (status: UpdateStatus) => {
   const t = useTranslations('updates')
   const router = useRouter()
   const { showError } = useNotify()
-  const [current, setCurrent] = useState(progress)
+  const [current, setCurrent] = useState(status)
   const [isAsking, setIsAsking] = useState(false)
-  const isRunning = current === 'running'
+  const isRunning = current.progress === 'running'
+  const { version } = status
 
-  useEffect(() => setCurrent(progress), [progress])
+  useEffect(() => setCurrent(status), [status])
 
   useEffect(() => {
     if (!isRunning) {
       return
     }
     const check = async () => {
-      const status = await fetchUpdateStatus()
-      if (status.version !== version) {
+      const next = await fetchUpdateStatus()
+      if (next.version !== version) {
         window.location.reload()
-      } else if (status.progress !== 'running') {
-        setCurrent(status.progress)
+        return
+      }
+      setCurrent(next)
+      if (next.progress !== 'running') {
         router.refresh()
       }
     }
-    // No answer is expected while the server restarts
+    // The server restarts right after the build, and may not have time to say so
+    const showRestart = () =>
+      setCurrent(last =>
+        last.step === 'building' ? { ...last, step: 'restarting' } : last
+      )
     const timer = setInterval(
-      () => check().catch(() => undefined),
+      () => check().catch(showRestart),
       UPDATE_PROGRESS_POLL_MS
     )
     return () => clearInterval(timer)
@@ -39,11 +46,11 @@ export const useUpdateNow = ({ version, progress }: UpdateStatus) => {
 
   const update = async () => {
     setIsAsking(false)
-    setCurrent('running')
+    setCurrent({ version, progress: 'running', step: null, elapsedMs: 0 })
     try {
-      setCurrent((await sendInstallUpdate()).progress)
+      setCurrent(await sendInstallUpdate())
     } catch {
-      setCurrent(progress)
+      setCurrent(status)
       showError(t('requestFailed'))
     }
   }
@@ -54,6 +61,8 @@ export const useUpdateNow = ({ version, progress }: UpdateStatus) => {
     cancel: () => setIsAsking(false),
     update,
     isRunning,
-    failure: isRunning ? null : current,
+    step: current.step,
+    elapsedMs: current.elapsedMs,
+    failure: current.progress === 'running' ? null : current.progress,
   }
 }

@@ -16,13 +16,14 @@ import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
 import {
   getAvailableUpdate,
+  getLastingCheckFailure,
   getLatestVersion,
   getUpdateCheckWait,
   getUpdateSettings,
   getUpdateSupport,
   isKnownToBeLatest,
 } from '@/lib/db/appUpdates'
-import { canUpdateNow, getUpdateProgress } from '@/lib/updates/updateNow'
+import { canUpdateNow, getUpdateStatus } from '@/lib/updates/updateNow'
 
 export const generateMetadata = createPageTitle('updates.title')
 
@@ -32,18 +33,22 @@ const UpdatesPage = async () => {
   const newVersion = getAvailableUpdate()
   const support = getUpdateSupport()
   const hasButton = canUpdateNow()
-  const progress = hasButton ? getUpdateProgress() : null
+  const updateStatus = hasButton ? getUpdateStatus() : null
+  // The server checks the new version for a few seconds after it has started
+  const isInstalling =
+    updateStatus?.progress === 'running' && updateStatus.step !== 'restarting'
   const latest = getLatestVersion()
+  const failure = getLastingCheckFailure()
   const hasNotes = newVersion !== null || latest?.version === APP_VERSION
   const getCheckText = () => {
-    if (!latest) {
-      return t('neverChecked')
+    if (failure) {
+      return t(`checkFailure.${failure}`)
     }
-    return latest.hasFailed
-      ? t('checkFailed')
-      : t.rich('checked', {
+    return latest?.checkedAt
+      ? t.rich('checked', {
           time: () => <RelativeTime time={latest.checkedAt} isLong />,
         })
+      : t('neverChecked')
   }
 
   return (
@@ -55,11 +60,7 @@ const UpdatesPage = async () => {
         notes={hasNotes ? latest?.notes : undefined}
         checkText={getCheckText()}
         waitMs={getUpdateCheckWait()}
-        updateStatus={
-          hasButton && (newVersion || progress === 'running')
-            ? { version: APP_VERSION, progress }
-            : null
-        }
+        updateStatus={newVersion || isInstalling ? updateStatus : null}
       />
       <Typography variant='body2' color='secondary'>
         {t('interval', { hours: UPDATE_CHECK_INTERVAL_MS / HOUR_MS })}

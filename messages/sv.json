@@ -973,13 +973,27 @@
     "checked": "Kontrollerades <time></time>",
     "neverChecked": "Inte kontrollerat ännu",
     "interval": "Nya versioner söks automatiskt var {hours, number}:e timme.",
-    "checkFailed": "GitHub svarade inte. Försök igen om en stund.",
+    "checkFailure": {
+      "noContact": "Ingen kontakt med GitHub. Kontrollera att servern når internet.",
+      "tooMany": "GitHub har fått för många frågor från ditt nätverk. Försök igen om en timme.",
+      "failed": "GitHub svarade med ett fel. Försök igen om en stund.",
+      "noServer": "{appName} svarade inte. Försök igen om en stund."
+    },
     "upToDate": "Senaste versionen",
     "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
     "updateNow": "Uppdatera nu",
     "confirmTitle": "Uppdatera {appName}?",
     "confirmText": "Den nya versionen hämtas och installeras på servern. Det tar några minuter, och på slutet startar {appName} om och är borta en kort stund för alla användare. Artiklar och inställningar finns kvar. Om den nya versionen inte startar kommer den förra tillbaka.",
-    "updating": "Den nya versionen installeras. Det tar några minuter. {appName} startar om på slutet, och sidan laddas om av sig själv.",
+    "updating": "Installerar den nya versionen…",
+    "updatingHelp": "Det tar några minuter, och {appName} fungerar som vanligt så länge. På slutet laddas sidan om av sig själv.",
+    "steps": {
+      "getting": "Hämtar den nya versionen…",
+      "installing": "Installerar paket…",
+      "building": "Bygger den nya versionen…",
+      "restarting": "Startar om {appName}…"
+    },
+    "restartingHelp": "{appName} är borta en kort stund medan den startar och uppdaterar databasen. Sidan laddas om av sig själv.",
+    "elapsed": "{minutes, plural, =0 {} other {# min }}{seconds} s",
     "requestFailed": "Det gick inte att starta uppdateringen",
     "noButton": "För att kunna uppdatera med en knapp på den här sidan, kör detta på servern som root och öppna sidan igen:",
     "failure": {

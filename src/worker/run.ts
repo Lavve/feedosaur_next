@@ -6,6 +6,7 @@ import {
   WORKER_PAUSE_AFTER_ERROR_MS,
   WORKER_POLL_MS,
 } from '@/constants/feeds'
+import { UPDATE_RETRY_MS } from '@/constants/updates'
 import { setAppSetting, WORKER_HEARTBEAT_KEY } from '@/lib/db/appSettings'
 import { getDueFeeds } from '@/lib/db/feeds'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
@@ -56,6 +57,7 @@ export const runForever = async (signal: AbortSignal) => {
   console.log('The worker is running')
   let lastHeartbeat = 0
   let nextCleanupCheck = 0
+  let nextUpdateCheck = 0
   let icons: Promise<void> | null = null
   let plugins: Promise<void> | null = null
   let tasks: Promise<void> | null = null
@@ -90,12 +92,15 @@ export const runForever = async (signal: AbortSignal) => {
         .finally(() => {
           icons = null
         })
+      if (Date.now() >= nextUpdateCheck) {
+        nextUpdateCheck = Date.now() + UPDATE_RETRY_MS
+        await checkForAppUpdateIfDue()
+      }
       if (Date.now() >= nextCleanupCheck) {
         // Set first, so that an error does not repeat every few seconds
         nextCleanupCheck = Date.now() + CLEANUP_CHECK_MS
         await cleanUpIfDue(signal)
         await checkForUpdates(signal)
-        await checkForAppUpdateIfDue()
         measureStorageIfDue()
         checkFreeDiskSpace()
       }

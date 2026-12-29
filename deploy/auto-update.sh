@@ -10,6 +10,8 @@ RELEASE_DIR="$BASE_DIR/current"
 FAILED_FILE="$BASE_DIR/failed-update"
 # Read by the app: running, notBuilt or notStarted
 STATUS_FILE="$BASE_DIR/update-status"
+# Written by deploy.sh, and only read by the app while the status is running
+STEP_FILE="$BASE_DIR/update-step"
 REQUEST_FILE=/var/lib/feedosaur/update-now
 ENV_FILE=/etc/feedosaur.env
 APP_USER=feedosaur
@@ -56,6 +58,7 @@ main() {
     exit
   fi
   trap finish EXIT
+  rm -f "$STEP_FILE" || true
   echo running > "$STATUS_FILE"
   # After the status, so that the app always finds one of them. If it is left,
   # systemd starts this again
