@@ -133,6 +133,7 @@
     "title": "Keyboard shortcuts",
     "previous": "Previous article",
     "next": "Next article",
+    "close": "Close the article",
     "save": "Save",
     "open": "Open the original",
     "toggleRead": "Toggle read/unread",

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 const SHORTCUTS = [
   ['J  ←', 'previous'],
   ['K  →', 'next'],
+  ['Esc', 'close'],
   ['S', 'save'],
   ['O', 'open'],
   ['M', 'toggleRead'],

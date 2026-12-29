@@ -68,15 +68,23 @@ const ArticleList = ({
     contents,
     actions.markManyRead
   )
-  const { listRef, openId, jump, openArticle, toggle, move, switchDensity } =
-    useOpenArticle({
-      articles,
-      initialOpenId: kept?.openId ?? null,
-      markRead,
-      isSmooth,
-      density,
-      changeDensity,
-    })
+  const {
+    listRef,
+    openId,
+    jump,
+    openArticle,
+    toggle,
+    close,
+    move,
+    switchDensity,
+  } = useOpenArticle({
+    articles,
+    initialOpenId: kept?.openId ?? null,
+    markRead,
+    isSmooth,
+    density,
+    changeDensity,
+  })
   useKeepList(listRef, {
     query,
     articles,
@@ -116,6 +124,7 @@ const ArticleList = ({
   const openSearch = useCallback(() => router.push(ROUTES.search), [router])
   const { isHelpOpen, closeHelp } = useArticleShortcuts({
     openArticle,
+    close,
     move,
     toggleRead,
     toggleSaved,

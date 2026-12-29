@@ -5,6 +5,7 @@ import { isShortcutBlocked } from '@/utils/isShortcutBlocked'
 
 type Actions = {
   openArticle: Article | undefined
+  close: (() => void) | undefined
   move: (step: 1 | -1) => void
   toggleRead: (article: Article) => void
   toggleSaved: (article: Article) => void
@@ -14,6 +15,7 @@ type Actions = {
 
 export const useArticleShortcuts = ({
   openArticle,
+  close,
   move,
   toggleRead,
   toggleSaved,
@@ -38,6 +40,7 @@ export const useArticleShortcuts = ({
         }
       },
       r: () => reload?.(),
+      ...(close && { escape: close }),
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (search && isCtrlShortcut(event, 'k')) {
@@ -59,7 +62,7 @@ export const useArticleShortcuts = ({
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [openArticle, move, toggleRead, toggleSaved, reload, search])
+  }, [openArticle, close, move, toggleRead, toggleSaved, reload, search])
 
   return { isHelpOpen, closeHelp: () => setIsHelpOpen(false) }
 }

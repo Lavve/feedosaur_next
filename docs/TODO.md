@@ -3,7 +3,6 @@
 ## Planned
 
 - [ ] Browser extension: write the texts and make the screenshots for the Chrome Web Store
-- [ ] Escape closes the open article, unless the list is expanded
 - [ ] Search opens in a slim, centered dialog or a search bar, instead of on a page of its own
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
@@ -15,6 +14,7 @@
 
 - [x] Article list: read, save, undo, keyboard shortcuts
 - [x] An expanded list, where every article is open
+- [x] Escape closes the open article, unless the list is expanded
 - [x] Choose how much the list of articles shows: compact, cozy or detailed
 - [x] Order of articles: newest or oldest first
 - [x] Full text as a plugin: fetch the whole article from the site

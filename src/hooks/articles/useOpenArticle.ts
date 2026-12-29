@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useCurrentOnScroll } from '@/hooks/articles/useCurrentOnScroll'
 import { useIsJumping } from '@/hooks/articles/useIsJumping'
 import { useKeepPlace } from '@/hooks/articles/useKeepPlace'
@@ -25,9 +25,10 @@ export const useOpenArticle = ({
 }: Options) => {
   const isExpanded = density === 'expanded'
   const [openId, setOpenId] = useState(initialOpenId)
+  const lastId = useRef(initialOpenId)
   const [jump, setJump] = useState<ArticleJump | null>(null)
   const { listRef, rememberPlace } = useScrollToOpen(jump, isSmooth)
-  const rememberTop = useKeepPlace(listRef, density)
+  const rememberTop = useKeepPlace(listRef, density, openId)
   const isJumping = useIsJumping(jump, isSmooth, density)
   useCurrentOnScroll({
     isOn: isExpanded,
@@ -40,6 +41,7 @@ export const useOpenArticle = ({
     (article: Article) => {
       rememberPlace(article.id)
       setOpenId(article.id)
+      lastId.current = article.id
       setJump({ id: article.id })
       markRead(article)
     },
@@ -47,9 +49,10 @@ export const useOpenArticle = ({
   )
 
   const close = useCallback(() => {
+    rememberTop()
     setOpenId(null)
     setJump(null)
-  }, [])
+  }, [rememberTop])
 
   const toggle = useCallback(
     (article: Article) => {
@@ -64,7 +67,8 @@ export const useOpenArticle = ({
 
   const move = useCallback(
     (step: 1 | -1) => {
-      const index = articles.findIndex(({ id }) => id === openId)
+      const from = openId ?? lastId.current
+      const index = articles.findIndex(({ id }) => id === from)
       const article = index === -1 ? articles[0] : articles[index + step]
       if (article) {
         open(article)
@@ -87,6 +91,7 @@ export const useOpenArticle = ({
     jump,
     openArticle: articles.find(({ id }) => id === openId),
     toggle,
+    close: openId === null || isExpanded ? undefined : close,
     move,
     switchDensity,
   }
