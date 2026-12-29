@@ -7,6 +7,7 @@ import type {
   ArticlePosition,
   ArticleQuery,
   Counts,
+  FoundArticles,
   ReadAllResult,
 } from '@/types/articles'
 import type { CleanupSettings } from '@/types/cleanup'
@@ -65,14 +66,9 @@ export const fetchArticlePage = async (
 export const searchArticles = async (
   search: string,
   signal: AbortSignal
-): Promise<ArticlePage> => {
-  const query = toQueryString({
-    view: 'search',
-    category: null,
-    subscriptionId: null,
-    search,
-  })
-  return (await request(API_ROUTES.articles + query, { signal })).json()
+): Promise<FoundArticles> => {
+  const url = `${API_ROUTES.searchArticles}?${new URLSearchParams({ q: search })}`
+  return (await request(url, { signal })).json()
 }
 
 export const fetchArticleContents = async (

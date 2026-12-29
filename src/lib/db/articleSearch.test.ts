@@ -1,5 +1,6 @@
 import { beforeEach, expect, it } from 'vitest'
-import { getArticlePage } from '@/lib/db/articleLists'
+import { SEARCH_HITS } from '@/constants/articles'
+import { findArticles, getArticlePage } from '@/lib/db/articleLists'
 import { indexWaitingArticles } from '@/lib/db/articleSearch'
 import { setRead, setSaved } from '@/lib/db/articleStates'
 import { getDb, transaction } from '@/lib/db/client'
@@ -96,4 +97,16 @@ it('can remove an article that is still waiting', () => {
   getDb().exec("DELETE FROM articles WHERE title = 'A'")
   expect(indexWaitingArticles(100)).toBe(1)
   expect(indexWaitingArticles(100)).toBe(0)
+})
+
+it('counts all matches that the user may see, but only gives the first', () => {
+  saveTestArticles(
+    feed.feedId,
+    Array.from({ length: SEARCH_HITS + 2 }, (_, index) => `Egg ${index}`)
+  )
+  indexWaitingArticles(100)
+  const { articles, count } = findArticles(userId, 'egg')
+  expect(articles).toHaveLength(SEARCH_HITS)
+  expect(count).toBe(SEARCH_HITS + 2)
+  expect(findArticles(createTestUser('Tess'), 'egg').count).toBe(0)
 })

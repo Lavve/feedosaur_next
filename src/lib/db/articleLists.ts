@@ -1,5 +1,9 @@
 import type { SQLInputValue, SQLOutputValue } from 'node:sqlite'
-import { ARTICLES_PER_PAGE, EXCERPT_SOURCE_LENGTH } from '@/constants/articles'
+import {
+  ARTICLES_PER_PAGE,
+  EXCERPT_SOURCE_LENGTH,
+  SEARCH_HITS,
+} from '@/constants/articles'
 import {
   FROM_SUBSCRIBED,
   IS_UNREAD,
@@ -20,6 +24,7 @@ import type {
   ArticlePosition,
   ArticleQuery,
   CategoryFilter,
+  FoundArticles,
 } from '@/types/articles'
 import { createCursor, parseCursor } from '@/utils/articleCursor'
 import { createExcerpt } from '@/utils/createExcerpt'
@@ -149,6 +154,13 @@ const getSavedPage = (
   return createPage(rows, 'saved_at', limit)
 }
 
+const WHERE_FOUND = `LEFT JOIN subscriptions s
+         ON s.feed_id = a.feed_id AND s.user_id = :userId
+       ${JOIN_STATE}
+       WHERE a.id IN (
+           SELECT rowid FROM article_search WHERE article_search MATCH :match)
+         AND (st.saved_at IS NOT NULL OR (s.id IS NOT NULL AND ${IS_VISIBLE}))`
+
 const getFoundPage = (
   userId: number,
   { search = '', order }: ArticleQuery,
@@ -167,12 +179,7 @@ const getFoundPage = (
        FROM articles a
        JOIN feeds f ON f.id = a.feed_id
        ${JOIN_ICON}
-       LEFT JOIN subscriptions s
-         ON s.feed_id = a.feed_id AND s.user_id = :userId
-       ${JOIN_STATE}
-       WHERE a.id IN (
-           SELECT rowid FROM article_search WHERE article_search MATCH :match)
-         AND (st.saved_at IS NOT NULL OR (s.id IS NOT NULL AND ${IS_VISIBLE}))
+       ${WHERE_FOUND}
          AND ${after.sql}
        ORDER BY a.sort_at ${direction}, a.id ${direction}
        LIMIT :limit`
@@ -213,6 +220,27 @@ export const getArticlePage = (
       ...after.parameters,
     })
   return createPage(rows, 'sort_at', limit)
+}
+
+export const findArticles = (userId: number, search: string): FoundArticles => {
+  const match = toSearchMatch(search)
+  if (!match) {
+    return { articles: [], count: 0 }
+  }
+  const query: ArticleQuery = {
+    view: 'search',
+    category: null,
+    subscriptionId: null,
+    order: 'newest',
+    search,
+  }
+  const row = getDb()
+    .prepare(`SELECT COUNT(*) AS count FROM articles a ${WHERE_FOUND}`)
+    .get({ userId, match })
+  return {
+    articles: getFoundPage(userId, query, null, SEARCH_HITS).articles,
+    count: Number(row?.count),
+  }
 }
 
 /** Those that still belong in a list, also when they have been read since. */

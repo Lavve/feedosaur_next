@@ -130,7 +130,7 @@
     "field": "Sök artiklar",
     "searching": "Söker",
     "hits": "Träffar",
-    "showAll": "Visa alla träffar",
+    "showAll": "{count, plural, one {Visa # träff} other {Visa alla # träffar}}",
     "failed": "Det gick inte att söka"
   },
   "shortcuts": {

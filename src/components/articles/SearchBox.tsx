@@ -15,6 +15,7 @@ const SearchBox = ({ onShowHits }: SearchBoxProps) => {
   const {
     field,
     hits,
+    count,
     isSearching,
     activeIndex,
     setActiveIndex,
@@ -80,7 +81,7 @@ const SearchBox = ({ onShowHits }: SearchBoxProps) => {
             fullWidth
             sx={{ flexShrink: 0, borderRadius: 0 }}
           >
-            {t('showAll')}
+            {t('showAll', { count })}
           </Button>
         </>
       )}

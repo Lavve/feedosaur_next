@@ -41,6 +41,12 @@ export type ArticlePage = {
   hasMore: boolean
 }
 
+export type FoundArticles = {
+  articles: Article[]
+  /** All that match, also those that are left out. */
+  count: number
+}
+
 export type ArticlePosition = Pick<Article, 'id' | 'sortAt'>
 
 export type ArticleContent = {

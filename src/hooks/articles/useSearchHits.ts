@@ -6,12 +6,12 @@ import {
   useRef,
   useState,
 } from 'react'
-import { SEARCH_DELAY_MS, SEARCH_HITS } from '@/constants/articles'
+import { SEARCH_DELAY_MS } from '@/constants/articles'
 import { useNotify } from '@/hooks/useNotify'
 import { searchArticles } from '@/lib/api/client'
-import type { Article } from '@/types/articles'
+import type { Article, FoundArticles } from '@/types/articles'
 
-type Found = { search: string; hits: Article[] }
+type Found = FoundArticles & { search: string }
 
 export const useSearchHits = (
   onShowHits: (search: string, article?: Article) => void
@@ -35,8 +35,8 @@ export const useSearchHits = (
     const controller = new AbortController()
     const timer = setTimeout(async () => {
       try {
-        const { articles } = await searchArticles(search, controller.signal)
-        setFound({ search, hits: articles.slice(0, SEARCH_HITS) })
+        const result = await searchArticles(search, controller.signal)
+        setFound({ ...result, search })
         setIsSearching(false)
       } catch {
         if (!controller.signal.aborted) {
@@ -71,24 +71,29 @@ export const useSearchHits = (
     if (event.nativeEvent.isComposing) {
       return
     }
-    const places = (found?.hits.length ?? 0) + 1
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      setActiveIndex(index => ((index + 1 + step + places) % places) - 1)
+      const last = (found?.articles.length ?? 0) - 1
+      setActiveIndex(index => {
+        if (event.key === 'ArrowUp') {
+          return index > 0 ? index - 1 : last
+        }
+        return index < last ? index + 1 : Math.min(0, last)
+      })
     }
     if (event.key === 'Enter') {
       event.preventDefault()
-      const article = found?.hits[activeIndex]
+      const article = found?.articles[activeIndex]
       article ? showHit(article) : showAll()
     }
   }
 
   const onHitKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    const { previousElementSibling, nextElementSibling } = event.currentTarget
+    const { previousElementSibling, nextElementSibling, parentElement } =
+      event.currentTarget
     const next = {
-      ArrowUp: previousElementSibling ?? inputRef.current,
-      ArrowDown: nextElementSibling ?? inputRef.current,
+      ArrowUp: previousElementSibling ?? parentElement?.lastElementChild,
+      ArrowDown: nextElementSibling ?? parentElement?.firstElementChild,
     }[event.key]
     if (next instanceof HTMLElement) {
       event.preventDefault()
@@ -98,7 +103,8 @@ export const useSearchHits = (
 
   return {
     field: { value, inputRef, onChange, onClear, onKeyDown },
-    hits: found?.hits ?? null,
+    hits: found?.articles ?? null,
+    count: found?.count ?? 0,
     isSearching,
     activeIndex,
     setActiveIndex,

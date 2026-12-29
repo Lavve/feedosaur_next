@@ -130,7 +130,7 @@
     "field": "Search articles",
     "searching": "Searching",
     "hits": "Matches",
-    "showAll": "Show all matches",
+    "showAll": "{count, plural, one {Show # match} other {Show all # matches}}",
     "failed": "The search failed"
   },
   "shortcuts": {

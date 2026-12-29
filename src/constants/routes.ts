@@ -64,6 +64,7 @@ export const API_ROUTES = {
   articleContents: '/api/articles/content',
   listedArticles: '/api/articles/listed',
   newArticles: '/api/articles/new',
+  searchArticles: '/api/articles/search',
   readArticles: '/api/articles/read',
   readAll: '/api/articles/read-all',
   undoReadAll: '/api/articles/undo-read-all',
