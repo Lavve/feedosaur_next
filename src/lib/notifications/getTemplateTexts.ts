@@ -27,11 +27,7 @@ export const getTemplateTexts = (
   startTexts: Record<NotificationEvent, Template>
   sampleValues: Record<NotificationEvent, TemplateValues>
 } => ({
-  startNames: {
-    ...forEachEvent(event => getPresetName(event, locale)),
-    // Everyone has one from the start, and those for filters are often many
-    filter: '',
-  },
+  startNames: forEachEvent(event => getPresetName(event, locale)),
   startTexts: forEachEvent(event => getPresetText(event, locale)),
   sampleValues: forEachEvent(event =>
     createValues(

@@ -27,7 +27,7 @@ const NewTemplatePage = async () => {
         filterCount={0}
         draft={{
           event: 'filter',
-          name: '',
+          name: texts.startNames.filter,
           targetIds: null,
           ...ALL_FEEDS,
           ...texts.startTexts.filter,
