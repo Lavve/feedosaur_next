@@ -13,6 +13,7 @@ import {
 } from '@/lib/db/subscriptions'
 import { discoverFeeds } from '@/lib/feeds/discoverFeeds'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
+import type { CategoryLook } from '@/types/categories'
 import type {
   FeedCandidate,
   FeedToFetch,
@@ -50,13 +51,14 @@ type NewFeed = {
   url: string
   customTitle: string | null
   category: string | null
+  categoryLook?: CategoryLook
   hasFullArticles: boolean
 }
 
 /** Returns the id of the subscription, or null when the user already has it. */
 export const addFeed = async (
   userId: number,
-  { url, customTitle, category, hasFullArticles }: NewFeed
+  { url, customTitle, category, categoryLook, hasFullArticles }: NewFeed
 ) => {
   const feedId = transaction(() =>
     addSubscription(userId, {
@@ -64,6 +66,7 @@ export const addFeed = async (
       title: new URL(url).hostname,
       customTitle: shorten(customTitle, FEED_NAME_MAX_LENGTH),
       category: cleanCategory(userId, category),
+      categoryLook,
       hasFullArticles: isPluginEnabled('full-articles') && hasFullArticles,
     })
   )

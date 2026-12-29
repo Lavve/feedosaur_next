@@ -69,12 +69,17 @@ export const getCategoryFeeds = (userId: number): CategoryFeed[] =>
       categoryId: row.category_id === null ? null : Number(row.category_id),
     }))
 
-export const getOrCreateCategory = (userId: number, name: string) => {
+/** One that exists keeps its look. */
+export const getOrCreateCategory = (
+  userId: number,
+  name: string,
+  { color, icon }: CategoryLook = { color: null, icon: null }
+) => {
   const db = getDb()
   db.prepare(
-    `INSERT INTO categories (user_id, name) VALUES (?, ?)
+    `INSERT INTO categories (user_id, name, color, icon) VALUES (?, ?, ?, ?)
      ON CONFLICT (user_id, name) DO NOTHING`
-  ).run(userId, name)
+  ).run(userId, name, color, icon)
   const row = db
     .prepare('SELECT id FROM categories WHERE user_id = ? AND name = ?')
     .get(userId, name)

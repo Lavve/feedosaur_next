@@ -14,6 +14,7 @@ import { filterFeedForUser } from '@/lib/db/filterMatches'
 import { forgetFullArticles, getFullArticleError } from '@/lib/db/fullArticles'
 import { isPluginEnabled } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
+import type { CategoryLook } from '@/types/categories'
 import type {
   ExportedFeed,
   FeedStatus,
@@ -35,6 +36,7 @@ type NewSubscription = {
   title: string
   customTitle: string | null
   category: string | null
+  categoryLook?: CategoryLook
   hasFullArticles?: boolean
 }
 
@@ -68,7 +70,14 @@ const fetchSoon = (feedId: number) => {
 /** Must run in a transaction. */
 export const addSubscription = (
   userId: number,
-  { url, title, customTitle, category, hasFullArticles }: NewSubscription
+  {
+    url,
+    title,
+    customTitle,
+    category,
+    categoryLook,
+    hasFullArticles,
+  }: NewSubscription
 ): number | null => {
   const db = getDb()
   const now = Date.now()
@@ -84,7 +93,7 @@ export const addSubscription = (
   ).run(
     userId,
     feedId,
-    category ? getOrCreateCategory(userId, category) : null,
+    category ? getOrCreateCategory(userId, category, categoryLook) : null,
     customTitle,
     hasFullArticles ? 1 : 0,
     getUnreadFrom(userId),
@@ -340,6 +349,7 @@ export const changeSubscription = (
     customTitle,
     customSiteUrl,
     category,
+    categoryLook,
     intervalMinutes,
     hasFullArticles,
   }: SubscriptionChanges
@@ -370,7 +380,7 @@ export const changeSubscription = (
   setSubscriptionCategory(
     userId,
     subscriptionId,
-    category ? getOrCreateCategory(userId, category) : null
+    category ? getOrCreateCategory(userId, category, categoryLook) : null
   )
   if (intervalMinutes !== null) {
     // Otherwise a shorter interval would not start until the next fetch

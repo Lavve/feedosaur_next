@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { getArticlePage } from '@/lib/db/articleLists'
+import { getCategories } from '@/lib/db/categories'
 import { getDb, transaction } from '@/lib/db/client'
 import { getDueFeeds, saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
 import {
@@ -57,6 +58,24 @@ describe('adding', () => {
       })
     )
     expect(again).toBeNull()
+  })
+
+  it('gives a new category its look, and leaves one that exists', () => {
+    const add = (url: string, color: 'blue' | 'pink') =>
+      transaction(() =>
+        addSubscription(userId, {
+          url,
+          title: url,
+          customTitle: null,
+          category: 'Fossils',
+          categoryLook: { color, icon: 'science' },
+        })
+      )
+    add('https://example.com/1', 'blue')
+    add('https://example.com/2', 'pink')
+    expect(getCategories(userId)).toMatchObject([
+      { name: 'Fossils', color: 'blue', icon: 'science', feedCount: 2 },
+    ])
   })
 })
 

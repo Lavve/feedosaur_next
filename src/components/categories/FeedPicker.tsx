@@ -42,7 +42,7 @@ const FeedPicker = ({
         <TextField
           {...params}
           label={t('feeds')}
-          placeholder={t('findFeeds')}
+          placeholder={t('chooseFeeds')}
           helperText={help}
         />
       )}

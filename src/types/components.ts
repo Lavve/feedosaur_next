@@ -12,7 +12,6 @@ import type {
   KeyboardEvent,
   ReactNode,
   Ref,
-  SyntheticEvent,
 } from 'react'
 import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
 import type {
@@ -33,6 +32,7 @@ import type { Attachment } from '@/types/attachments'
 import type { Device, User, UserRole } from '@/types/auth'
 import type {
   Category,
+  CategoryChoice,
   CategoryDraft,
   CategoryFeed,
   CategoryLook,
@@ -400,14 +400,14 @@ export type RefreshWhileWaitingProps = {
 }
 
 export type AddFeedPanelProps = {
-  categories: string[]
+  categories: Category[]
   canFetchArticles: boolean
   sharedAddress: string
 }
 
 export type AddFeedFormProps = {
   candidates: FeedCandidate[]
-  categories: string[]
+  categories: Category[]
   canFetchArticles: boolean
 }
 
@@ -611,9 +611,18 @@ export type ShortcutsDialogProps = {
 }
 
 export type CategoryFieldProps = {
-  categories: string[]
-  value: string
-  onChange: (event: SyntheticEvent | null, value: string) => void
+  categories: Category[]
+  value: CategoryChoice
+  onChange: (value: CategoryChoice) => void
+}
+
+export type NewCategoryFieldsProps = CategoryFieldProps & {
+  nameRef: Ref<HTMLInputElement>
+}
+
+export type CategoryOptionProps = {
+  icon: ReactNode
+  name: string
 }
 
 export type PauseFeedProps = {
@@ -640,7 +649,7 @@ export type FullArticlesFieldProps = {
 
 export type EditFeedFormProps = {
   feed: SubscriptionDetails
-  categories: string[]
+  categories: Category[]
   returnTo: 'articles' | 'feeds'
   isAdmin: boolean
 }

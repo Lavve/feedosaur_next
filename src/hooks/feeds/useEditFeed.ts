@@ -1,15 +1,10 @@
-import {
-  type ChangeEvent,
-  type SyntheticEvent,
-  useActionState,
-  useState,
-} from 'react'
+import { type ChangeEvent, useActionState, useState } from 'react'
 import { editFeed } from '@/app/(app)/(feeds)/feeds/actions'
 import type { SubscriptionDetails } from '@/types/feeds'
+import { toCategoryChoice } from '@/utils/toCategoryChoice'
 
 const getInitialValues = (feed: SubscriptionDetails) => ({
   title: feed.customTitle ?? '',
-  category: feed.category ?? '',
   address: feed.url,
   site: feed.customSiteUrl ?? '',
   interval: String(feed.intervalMinutes ?? ''),
@@ -19,9 +14,13 @@ const getInitialValues = (feed: SubscriptionDetails) => ({
 export const useEditFeed = (feed: SubscriptionDetails) => {
   const [state, formAction, isPending] = useActionState(editFeed, {})
   const [values, setValues] = useState(getInitialValues(feed))
-  const hasChanges = Object.entries(getInitialValues(feed)).some(
-    ([name, value]) => values[name as keyof typeof values].trim() !== value
-  )
+  const [category, setCategory] = useState(toCategoryChoice(feed.category))
+  const categoryName = category.name.trim()
+  const hasChanges =
+    categoryName !== (feed.category ?? '') ||
+    Object.entries(getInitialValues(feed)).some(
+      ([name, value]) => values[name as keyof typeof values].trim() !== value
+    )
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setValues(current => ({ ...current, [target.name]: target.value }))
@@ -30,17 +29,16 @@ export const useEditFeed = (feed: SubscriptionDetails) => {
       ...current,
       [target.name]: target.checked ? 'on' : '',
     }))
-  const handleCategoryChange = (_event: SyntheticEvent | null, value: string) =>
-    setValues(current => ({ ...current, category: value }))
 
   return {
     state,
     formAction,
     isPending,
     values,
-    hasChanges,
+    category,
+    setCategory,
+    canSave: hasChanges && (!category.isNew || categoryName !== ''),
     handleChange,
     handleSwitch,
-    handleCategoryChange,
   }
 }

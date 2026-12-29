@@ -5,7 +5,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
-import { getCategoryNames } from '@/lib/db/categories'
+import { getCategories } from '@/lib/db/categories'
 import { isPluginEnabled } from '@/lib/db/plugins'
 import type { SearchParamsProps } from '@/types/components'
 import { getSharedAddress } from '@/utils/sharedAddress'
@@ -22,7 +22,7 @@ const AddFeedPage = async ({ searchParams }: SearchParamsProps) => {
       <PageHeader title={t('addFeed')} backHref={ROUTES.feeds} />
       <AddFeedPanel
         key={sharedAddress}
-        categories={getCategoryNames(user.id)}
+        categories={getCategories(user.id)}
         canFetchArticles={isPluginEnabled('full-articles')}
         sharedAddress={sharedAddress}
       />

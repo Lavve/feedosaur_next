@@ -21,6 +21,7 @@ import type {
   ImportState,
 } from '@/types/feeds'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
+import { parseCategoryLook } from '@/utils/categoryDraft'
 import { parseSite } from '@/utils/feedSite'
 import { getText } from '@/utils/formData'
 import { resolveUrl } from '@/utils/urls'
@@ -50,6 +51,14 @@ export const findFeeds = async (
   }
 }
 
+const readCategory = (formData: FormData) => ({
+  category: getText(formData, 'category'),
+  categoryLook: parseCategoryLook({
+    color: formData.get('categoryColor'),
+    icon: formData.get('categoryIcon'),
+  }),
+})
+
 export const addFeed = async (
   _previous: AddFeedState,
   formData: FormData
@@ -66,7 +75,7 @@ export const addFeed = async (
   const id = await manage.addFeed(user.id, {
     url,
     customTitle: null,
-    category: getText(formData, 'category'),
+    ...readCategory(formData),
     hasFullArticles: formData.has('fullArticles'),
   })
   if (id === null) {
@@ -128,7 +137,7 @@ export const editFeed = async (
     result = await manage.changeFeed(user.id, id, address, () => ({
       customTitle: getText(formData, 'title'),
       customSiteUrl,
-      category: getText(formData, 'category'),
+      ...readCategory(formData),
       intervalMinutes: toInterval(getText(formData, 'interval')),
       hasFullArticles: formData.has('fullArticles'),
     }))

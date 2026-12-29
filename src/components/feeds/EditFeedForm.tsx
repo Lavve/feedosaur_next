@@ -28,10 +28,11 @@ const EditFeedForm = ({
     formAction,
     isPending,
     values,
-    hasChanges,
+    category,
+    setCategory,
+    canSave,
     handleChange,
     handleSwitch,
-    handleCategoryChange,
   } = useEditFeed(feed)
 
   return (
@@ -74,8 +75,8 @@ const EditFeedForm = ({
       />
       <CategoryField
         categories={categories}
-        value={values.category}
-        onChange={handleCategoryChange}
+        value={category}
+        onChange={setCategory}
       />
       <TextField
         select
@@ -111,7 +112,7 @@ const EditFeedForm = ({
         type='submit'
         variant='contained'
         loading={isPending}
-        disabled={!hasChanges}
+        disabled={!canSave}
         sx={{ alignSelf: { sm: 'flex-start' } }}
       >
         {t('saveFeed')}

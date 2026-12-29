@@ -15,6 +15,12 @@ export type Category = CategoryLook & {
   feedCount: number
 }
 
+/** What a feed is given: a category that exists, a new one, or none. */
+export type CategoryChoice = CategoryLook & {
+  isNew: boolean
+  name: string
+}
+
 export type CategoryDraft = CategoryLook & {
   name: string
   subscriptionIds: number[]

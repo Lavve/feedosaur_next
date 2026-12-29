@@ -3,12 +3,20 @@ import {
   CATEGORY_NAME_MAX_LENGTH,
 } from '@/constants/categories'
 import { CATEGORY_ICONS } from '@/lib/theme/categoryIcons'
-import type { CategoryDraft } from '@/types/categories'
+import type { CategoryDraft, CategoryLook } from '@/types/categories'
 
 const toKey = <T extends object>(options: T, value: unknown) =>
   typeof value === 'string' && Object.hasOwn(options, value)
     ? (value as keyof T)
     : null
+
+export const parseCategoryLook = ({
+  color,
+  icon,
+}: Record<keyof CategoryLook, unknown>): CategoryLook => ({
+  color: toKey(CATEGORY_COLORS, color),
+  icon: toKey(CATEGORY_ICONS, icon),
+})
 
 /** A name from before there was a limit is kept until it is changed. */
 export const parseCategoryDraft = (
@@ -21,8 +29,7 @@ export const parseCategoryDraft = (
   return cleanName
     ? {
         name: cleanName,
-        color: toKey(CATEGORY_COLORS, color),
-        icon: toKey(CATEGORY_ICONS, icon),
+        ...parseCategoryLook({ color, icon }),
         subscriptionIds: Array.isArray(subscriptionIds)
           ? subscriptionIds.filter(Number.isSafeInteger)
           : [],

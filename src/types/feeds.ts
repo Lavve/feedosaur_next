@@ -155,6 +155,8 @@ export type SubscriptionChanges = Pick<
   SubscriptionDetails,
   'customTitle' | 'customSiteUrl' | 'category' | 'intervalMinutes'
 > & {
+  /** Only for a category that does not exist yet. */
+  categoryLook?: CategoryLook
   /** Null = keeps what was chosen before. */
   hasFullArticles: boolean | null
 }

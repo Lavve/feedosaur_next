@@ -21,7 +21,8 @@ const AddFeedForm = ({
     url,
     handleUrlChange,
     category,
-    handleCategoryChange,
+    setCategory,
+    canAdd,
     hasFullArticles,
     handleFullArticlesChange,
   } = useAddFeed(candidates)
@@ -48,7 +49,7 @@ const AddFeedForm = ({
           <CategoryField
             categories={categories}
             value={category}
-            onChange={handleCategoryChange}
+            onChange={setCategory}
           />
           {canFetchArticles && (
             <FullArticlesField
@@ -57,7 +58,12 @@ const AddFeedForm = ({
               onChange={handleFullArticlesChange}
             />
           )}
-          <Button type='submit' variant='contained' loading={isPending}>
+          <Button
+            type='submit'
+            variant='contained'
+            loading={isPending}
+            disabled={!canAdd}
+          >
             {t('addFeed')}
           </Button>
         </>
