@@ -8,6 +8,7 @@ import ArticleStepButtons from '@/components/articles/ArticleStepButtons'
 import ArticleToolbar from '@/components/articles/ArticleToolbar'
 import EmptyArticles from '@/components/articles/EmptyArticles'
 import NewArticlesButton from '@/components/articles/NewArticlesButton'
+import ReadAllDialog from '@/components/articles/ReadAllDialog'
 import ShortcutsDialog from '@/components/articles/ShortcutsDialog'
 import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
@@ -145,7 +146,7 @@ const ArticleList = ({
           density={density}
           onChangeDensity={switchDensity}
           canReadAll={canReadAll}
-          onReadAll={readAll}
+          onReadAll={readAll.ask}
           isReloading={isReloading}
           onReload={reload}
         />
@@ -207,6 +208,11 @@ const ArticleList = ({
           onMove={move}
         />
       )}
+      <ReadAllDialog
+        isOpen={readAll.isAsking}
+        onCancel={readAll.cancel}
+        onConfirm={readAll.confirm}
+      />
       <ShortcutsDialog open={isHelpOpen} onClose={closeHelp} />
     </>
   )

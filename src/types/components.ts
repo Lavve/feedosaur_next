@@ -224,6 +224,11 @@ export type SignOutDialogProps = Pick<
   'isOpen' | 'isPending' | 'onCancel' | 'onConfirm'
 >
 
+export type ReadAllDialogProps = Pick<
+  ConfirmDialogProps,
+  'isOpen' | 'onCancel' | 'onConfirm'
+>
+
 export type SignOutItemProps = {
   isNarrow: boolean
 }

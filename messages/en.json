@@ -72,6 +72,9 @@
     "showRead": "Show read articles",
     "hideRead": "Hide read articles",
     "readAll": "Mark all as read",
+    "readAllTitle": "Mark all as read?",
+    "readAllText": "This is for the whole list, also articles that have not loaded yet. You can undo it for ten seconds.",
+    "readAllConfirm": "Mark all",
     "search": "Search",
     "order": {
       "newest": "Newest first",

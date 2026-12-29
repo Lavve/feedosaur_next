@@ -1,6 +1,6 @@
 import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import type { Dispatch, SetStateAction } from 'react'
+import { type Dispatch, type SetStateAction, useState } from 'react'
 import { UNDO_VISIBLE_MS } from '@/constants/articles'
 import { useNotify } from '@/hooks/useNotify'
 import { sendReadAll, sendUndoReadAll } from '@/lib/api/client'
@@ -17,6 +17,8 @@ export const useReadAll = (
   const tCommon = useTranslations('common')
   const { showError, showSuccess, closeMessage } = useNotify()
   const { refresh: refreshCounts } = useCounts()
+
+  const [isAsking, setIsAsking] = useState(false)
 
   const restore = (unreadIds: Set<number>) =>
     setArticles(current =>
@@ -38,7 +40,8 @@ export const useReadAll = (
     }
   }
 
-  return async () => {
+  const confirm = async () => {
+    setIsAsking(false)
     const unreadIds = new Set(
       articles.filter(({ isRead }) => !isRead).map(({ id }) => id)
     )
@@ -68,5 +71,12 @@ export const useReadAll = (
       restore(unreadIds)
       showError(t('errors.readAll'))
     }
+  }
+
+  return {
+    isAsking,
+    ask: () => setIsAsking(true),
+    cancel: () => setIsAsking(false),
+    confirm,
   }
 }
