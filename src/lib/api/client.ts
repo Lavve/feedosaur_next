@@ -12,6 +12,7 @@ import type {
 import type { CleanupSettings } from '@/types/cleanup'
 import type { FetchStatus } from '@/types/feeds'
 import type { FilterDraft, FilterPreview } from '@/types/filters'
+import type { Track } from '@/types/player'
 import type { PluginState } from '@/types/plugins'
 import type { UpdateSettings, UpdateStatus } from '@/types/updates'
 import type { UserSettings } from '@/types/userSettings'
@@ -98,6 +99,11 @@ export const sendAudioPosition = (
   url: string,
   seconds: number
 ) => sendJson('PATCH', API_ROUTES.audioPosition(articleId), { url, seconds })
+
+export const fetchNextEpisode = async (
+  articleId: number
+): Promise<Track | null> =>
+  (await (await request(API_ROUTES.nextEpisode(articleId))).json()).track
 
 export const sendArticlesRead = (ids: number[]) =>
   sendJson('POST', API_ROUTES.readArticles, { ids })

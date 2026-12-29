@@ -4,8 +4,8 @@ import AttachmentCaption from '@/components/attachments/AttachmentCaption'
 import PlayButton from '@/components/player/PlayButton'
 import { usePlayer } from '@/providers/PlayerProvider'
 import type { AudioAttachmentProps } from '@/types/components'
-import type { Track } from '@/types/player'
 import { isSameTrack } from '@/utils/audioPosition'
+import { createTrack } from '@/utils/createTrack'
 import { formatClock } from '@/utils/formatClock'
 
 const AudioAttachment = ({
@@ -16,15 +16,7 @@ const AudioAttachment = ({
 }: AudioAttachmentProps) => {
   const t = useTranslations('player')
   const player = usePlayer()
-  const track: Track = {
-    articleId: article.id,
-    url: attachment.url,
-    title: isOnlyOne ? article.title : attachment.name,
-    feedTitle: article.feedTitle,
-    imageUrl: article.imageUrl,
-    seconds: attachment.seconds,
-    position,
-  }
+  const track = createTrack(article, attachment, position, isOnlyOne)
   const startsAt = isSameTrack(player.track, track)
     ? 0
     : player.getPosition(track)

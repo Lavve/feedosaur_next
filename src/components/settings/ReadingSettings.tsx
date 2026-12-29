@@ -64,6 +64,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         }
       />
       <SwitchSetting
+        label={t('playsNextEpisode')}
+        help={t('playsNextEpisodeHelp')}
+        isOn={settings.playsNextEpisode}
+        onChange={playsNextEpisode => changeSettings({ playsNextEpisode })}
+      />
+      <SwitchSetting
         label={t('smoothScroll')}
         help={t('smoothScrollHelp')}
         isOn={settings.hasSmoothScroll}

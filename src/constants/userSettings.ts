@@ -18,6 +18,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   showsUnreadOutside: true,
   playbackSpeed: 1,
   keepsUnreadUntilHeard: false,
+  playsNextEpisode: false,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

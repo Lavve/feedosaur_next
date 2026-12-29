@@ -33,4 +33,5 @@ export type UserSettings = Appearance & {
   showsUnreadOutside: boolean
   playbackSpeed: number
   keepsUnreadUntilHeard: boolean
+  playsNextEpisode: boolean
 }

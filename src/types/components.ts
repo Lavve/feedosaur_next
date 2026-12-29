@@ -472,6 +472,7 @@ export type AudioAttachmentProps = AttachmentProps & {
 export type PlayerProviderProps = ChildrenProps & {
   initialSpeed: number
   keepsUnreadUntilHeard: boolean
+  playsNextEpisode: boolean
 }
 
 export type PlayButtonProps = {

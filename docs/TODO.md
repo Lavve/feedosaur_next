@@ -34,12 +34,12 @@
 
 ## Later
 
-- [ ] Podcasts
+- [x] Podcasts
   - [x] Keep playing while browsing
   - [x] Remember the position
   - [x] Change the speed
   - [x] Add a setting that keeps the article unread until the episode has been heard
-  - [ ] Add a setting that plays the next episode by itself
+  - [x] Add a setting that plays the next episode by itself
 - [ ] Look into how an API service can be implemented in Feedosaur
 - [x] Navigation, make it more like an app
   - [x] Back leaves a page instead of adding a step

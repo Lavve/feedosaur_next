@@ -40,6 +40,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   showsUnreadOutside: isBoolean,
   playbackSpeed: value => PLAYBACK_SPEEDS.some(speed => speed === value),
   keepsUnreadUntilHeard: isBoolean,
+  playsNextEpisode: isBoolean,
 }
 
 export const parseUserSettings = (

@@ -863,6 +863,8 @@
     "readOnScrollHelp": "En artikel blir läst när hela har passerat skärmens överkant. Den ligger kvar i listan. Gäller inte sparade artiklar eller sökningen.",
     "unreadUntilHeard": "Behåll poddavsnitt som olästa tills du har lyssnat klart",
     "unreadUntilHeardHelp": "Artikeln blir läst när avsnittet är slut, i stället för när du öppnar den eller skrollar förbi. Du kan också markera den som läst själv.",
+    "playsNextEpisode": "Spela nästa poddavsnitt automatiskt",
+    "playsNextEpisodeHelp": "När ett avsnitt är slut spelas nästa olästa i samma flöde, från äldre till nyare. Avsnitt som du har hört klart blir lästa.",
     "smoothScroll": "Mjuk scroll mellan artiklar",
     "smoothScrollHelp": "Sidan glider till artikeln du öppnar i stället för att hoppa dit. Den hoppar ändå om din enhet är inställd på minskad rörelse.",
     "pullToRefresh": "Dra neråt för att ladda om",

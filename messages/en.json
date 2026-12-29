@@ -863,6 +863,8 @@
     "readOnScrollHelp": "An article is marked as read when all of it has passed the top of the screen. It stays in the list. Not in saved articles or in search.",
     "unreadUntilHeard": "Keep podcast episodes unread until you have heard them",
     "unreadUntilHeardHelp": "The article is marked as read when the episode ends, instead of when you open it or scroll past it. You can also mark it as read yourself.",
+    "playsNextEpisode": "Play the next podcast episode automatically",
+    "playsNextEpisodeHelp": "When an episode ends, the next unread one in the same feed is played, from older to newer. Episodes you have heard are marked as read.",
     "smoothScroll": "Glide between articles",
     "smoothScrollHelp": "The page glides to the article you open, instead of jumping there. It still jumps if your device is set to reduce motion.",
     "pullToRefresh": "Pull down to reload",

@@ -30,14 +30,21 @@ export const useHeard = () => useContext(HeardContext)
 const PlayerProvider = ({
   initialSpeed,
   keepsUnreadUntilHeard,
+  playsNextEpisode,
   children,
 }: PlayerProviderProps) => {
-  const { heard, markHeard } = useMarkHeard(keepsUnreadUntilHeard)
+  const { heard, markHeard } = useMarkHeard(
+    keepsUnreadUntilHeard || playsNextEpisode
+  )
   const heardState = useMemo(
     () => ({ heard, keepsUnread: keepsUnreadUntilHeard }),
     [heard, keepsUnreadUntilHeard]
   )
-  const { player, audioProps } = usePlayerState(initialSpeed, markHeard)
+  const { player, audioProps } = usePlayerState(
+    initialSpeed,
+    playsNextEpisode,
+    markHeard
+  )
   useMediaSession(player)
 
   return (

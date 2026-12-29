@@ -24,6 +24,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
     timeStyle,
     playbackSpeed,
     keepsUnreadUntilHeard,
+    playsNextEpisode,
   } = user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
 
   return (
@@ -35,6 +36,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
         <PlayerProvider
           initialSpeed={playbackSpeed}
           keepsUnreadUntilHeard={keepsUnreadUntilHeard}
+          playsNextEpisode={playsNextEpisode}
         >
           <Box
             sx={{

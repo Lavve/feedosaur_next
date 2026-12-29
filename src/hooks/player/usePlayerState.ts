@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SAVE_EVERY_SECONDS } from '@/constants/player'
 import { useAudioPositions } from '@/hooks/player/useAudioPositions'
+import { useNextEpisode } from '@/hooks/player/useNextEpisode'
 import { usePlaybackSpeed } from '@/hooks/player/usePlaybackSpeed'
 import { useNotify } from '@/hooks/useNotify'
 import type { Track } from '@/types/player'
@@ -9,11 +10,13 @@ import { getPlaceToKeep, isHeard } from '@/utils/audioPosition'
 
 export const usePlayerState = (
   initialSpeed: number,
+  playsNext: boolean,
   onHeard: (articleId: number) => void
 ) => {
   const t = useTranslations('player')
   const { showError } = useNotify()
   const { getPosition, getLatest, save, fetchMoved } = useAudioPositions()
+  const { prepareNext, getNext } = useNextEpisode(playsNext)
   const audioRef = useRef<HTMLAudioElement>(null)
   const { speed, changeSpeed } = usePlaybackSpeed(audioRef, initialSpeed)
   const trackRef = useRef<Track | null>(null)
@@ -162,6 +165,7 @@ export const usePlayerState = (
       const isNowHeard = startAt.current === null && isHeard(seconds, total)
       if (current && isNowHeard && !wasHeard.current) {
         onHeard(current.articleId)
+        prepareNext(current.articleId)
       }
       wasHeard.current = isNowHeard
     },
@@ -170,6 +174,16 @@ export const usePlayerState = (
       setIsPlaying(false)
       setIsWaiting(false)
       keepPlace()
+    },
+    onEnded: async () => {
+      if (!trackRef.current) {
+        return
+      }
+      const move = moves.current
+      const next = await getNext(trackRef.current.articleId)
+      if (next && moves.current === move) {
+        start(next)
+      }
     },
     onWaiting: () => setIsWaiting(true),
     onPlaying: () => setIsWaiting(false),
