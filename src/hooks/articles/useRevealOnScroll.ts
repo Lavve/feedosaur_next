@@ -15,8 +15,13 @@ export const useRevealOnScroll = (
   const [isHidden, setIsHidden] = useState(false)
 
   useLayoutEffect(() => {
+    const bar = ref.current
+    const page = bar?.closest('main')
     if (jump) {
       setIsHidden(true)
+    } else if (bar && page && page.scrollTop <= bar.offsetHeight) {
+      // The list can be too short to scroll when the article has closed
+      setIsHidden(false)
     }
   }, [jump])
 

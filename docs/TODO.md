@@ -34,8 +34,8 @@
 
 ## Later
 
-- [ ] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [ ] Persistent toast when force-fetching feed(s) from /feeds view
+- [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Make subpages of /feeds and /settings easier to access on sm devices
 - [x] A REST API for other programs
   - [x] Keys, errors, limits and who the key belongs to
