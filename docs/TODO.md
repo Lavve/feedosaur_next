@@ -3,7 +3,11 @@
 ## Planned
 
 - [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
-- [ ] Make it possible to create new categories from Add feed view
+- [ ] Make it easier to create new categories from Add feed view
+  - [x] A tidier way to choose an icon and a color, on the page of a category
+  - [ ] "New category" in the list, with a name, an icon and a color, when adding or editing a feed
+  - [ ] "New category" with a name in the browser extension, when the store has approved the first version
+- [ ] Mark all as read should require a confirm dialog
 - [ ] More to turn off under Settings → Features
   - [ ] Podcasts: no player, only a link to the file
   - [ ] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button

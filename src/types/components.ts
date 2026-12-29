@@ -1028,6 +1028,10 @@ export type IconPickerProps = {
   onChange: (icon: CategoryLook['icon']) => void
 }
 
+export type LookPickerProps = CategoryLook & {
+  onChange: (change: Partial<CategoryLook>) => void
+}
+
 export type FeedPickerProps = {
   feeds: CategoryFeed[]
   /** The category that the feed would be moved from. */

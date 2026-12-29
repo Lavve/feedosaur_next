@@ -83,6 +83,11 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
           },
         })),
       },
+      MuiPopover: {
+        styleOverrides: {
+          paper: createFloatingStyle,
+        },
+      },
       MuiMenu: {
         styleOverrides: {
           paper: createFloatingStyle,

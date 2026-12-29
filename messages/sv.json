@@ -272,6 +272,7 @@
     "editNamed": "Redigera {name}",
     "name": "Namn",
     "willMerge": "Du har redan en kategori med detta namn. De blir till en, och behåller denna ikon och färg.",
+    "look": "Ikon och färg",
     "color": "Färg",
     "noColor": "Ingen färg",
     "colors": {

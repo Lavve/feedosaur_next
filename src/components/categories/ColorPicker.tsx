@@ -1,45 +1,62 @@
-import { ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { Box, ToggleButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import CategoryIcon from '@/components/categories/CategoryIcon'
 import { CATEGORY_COLORS } from '@/constants/categories'
 import type { CategoryColor } from '@/types/categories'
 import type { ColorPickerProps } from '@/types/components'
 
-const NONE = 'none'
-const COLORS = Object.keys(CATEGORY_COLORS) as CategoryColor[]
+const COLORS = [null, ...(Object.keys(CATEGORY_COLORS) as CategoryColor[])]
 
 const ColorPicker = ({ value, onChange }: ColorPickerProps) => {
   const t = useTranslations('categories')
 
   return (
-    <div>
-      <Typography id='category-color' sx={{ mb: 1 }}>
-        {t('color')}
-      </Typography>
-      <ToggleButtonGroup
-        exclusive
-        aria-labelledby='category-color'
-        value={value ?? NONE}
-        onChange={(_event, color) =>
-          color && onChange(color === NONE ? null : color)
-        }
-      >
-        <ToggleButton value={NONE} aria-label={t('noColor')} sx={{ px: 1.25 }}>
-          <CategoryIcon color={null} icon={null} />
-        </ToggleButton>
-        {COLORS.map(color => (
+    <Box
+      role='group'
+      aria-label={t('color')}
+      sx={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)' }}
+    >
+      {COLORS.map(color => {
+        const label = color ? t(`colors.${color}`) : t('noColor')
+        const tones = color && CATEGORY_COLORS[color]
+        const isSelected = color === value
+        return (
           <ToggleButton
             key={color}
-            value={color}
-            aria-label={t(`colors.${color}`)}
-            title={t(`colors.${color}`)}
-            sx={{ px: 1.25 }}
+            value={color ?? ''}
+            selected={isSelected}
+            onChange={() => onChange(color)}
+            aria-label={label}
+            title={label}
+            sx={{
+              minWidth: 0,
+              height: 44,
+              p: 0,
+              border: 0,
+              '&.Mui-selected, &.Mui-selected:hover': {
+                backgroundColor: 'transparent',
+              },
+            }}
           >
-            <CategoryIcon color={color} icon={null} />
+            <Box
+              component='span'
+              sx={{
+                width: 24,
+                height: 24,
+                borderRadius: '50%',
+                border: tones ? 0 : 2,
+                borderColor: 'text.secondary',
+                backgroundColor: tones
+                  ? `light-dark(${tones.light}, ${tones.dark})`
+                  : undefined,
+                outline: isSelected ? '2px solid' : undefined,
+                outlineColor: 'text.primary',
+                outlineOffset: 3,
+              }}
+            />
           </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
-    </div>
+        )
+      })}
+    </Box>
   )
 }
 

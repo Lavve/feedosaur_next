@@ -272,6 +272,7 @@
     "editNamed": "Edit {name}",
     "name": "Name",
     "willMerge": "You already have a category with this name. They become one, and it keeps this icon and color.",
+    "look": "Icon and color",
     "color": "Color",
     "noColor": "No color",
     "colors": {
