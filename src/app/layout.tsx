@@ -47,7 +47,7 @@ export const generateViewport = async (): Promise<Viewport> => ({
 
 const RootLayout = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
-  const { themeMode, primaryColor, font, hasPullToRefresh } =
+  const { themeMode, primaryColor, font, corners, hasPullToRefresh } =
     await getSettings()
 
   return (
@@ -71,7 +71,7 @@ const RootLayout = async ({ children }: ChildrenProps) => {
           <NextIntlClientProvider>
             <AppProviders
               key={user?.id ?? 'visitor'}
-              initialAppearance={{ themeMode, primaryColor, font }}
+              initialAppearance={{ themeMode, primaryColor, font, corners }}
             >
               {children}
             </AppProviders>

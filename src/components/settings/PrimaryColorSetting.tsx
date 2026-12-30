@@ -26,7 +26,7 @@ const PrimaryColorSetting = ({ value, onChange }: PrimaryColorSettingProps) => {
               value={color}
               aria-label={t(`colors.${color}`)}
               title={t(`colors.${color}`)}
-              sx={{ px: 1.25 }}
+              sx={{ px: 1 }}
             >
               <Box
                 component='span'

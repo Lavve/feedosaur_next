@@ -2,21 +2,27 @@
 
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import ResetButton from '@/components/settings/ResetButton'
 import StepButtonsPositionSetting from '@/components/settings/StepButtonsPositionSetting'
 import StepButtonsSetting from '@/components/settings/StepButtonsSetting'
 import SwipeSetting from '@/components/settings/SwipeSetting'
 import SwitchSetting from '@/components/settings/SwitchSetting'
 import TimeStyleSetting from '@/components/settings/TimeStyleSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
+import { DEFAULT_READING_SETTINGS } from '@/constants/userSettings'
 import { useIsAndroid } from '@/hooks/settings/useIsAndroid'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
 import type { ReadingSettingsProps } from '@/types/components'
+import { hasValues } from '@/utils/hasValues'
 
 const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   const isAndroid = useIsAndroid()
+  const { keepsUnreadUntilHeard, playsNextEpisode, ...others } =
+    DEFAULT_READING_SETTINGS
+  const defaults = props.hasPodcasts ? DEFAULT_READING_SETTINGS : others
 
   return (
     <Stack sx={{ gap: 2 }}>
@@ -107,6 +113,12 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         help={t('unreadOutsideHelp')}
         isOn={settings.showsUnreadOutside}
         onChange={showsUnreadOutside => changeSettings({ showsUnreadOutside })}
+      />
+      <ResetButton
+        label={t('resetReading')}
+        text={t('resetReadingText')}
+        isDisabled={hasValues(settings, defaults)}
+        onReset={() => changeSettings(defaults)}
       />
     </Stack>
   )

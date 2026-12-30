@@ -25,10 +25,10 @@ const AppearanceProvider = ({
   children,
 }: AppearanceProviderProps) => {
   const [appearance, setAppearance] = useState(initialAppearance)
-  const { primaryColor, font, themeMode } = appearance
+  const { primaryColor, font, corners, themeMode } = appearance
   const theme = useMemo(
-    () => createAppTheme(primaryColor, font),
-    [primaryColor, font]
+    () => createAppTheme(primaryColor, font, corners),
+    [primaryColor, font, corners]
   )
   const value = useMemo(() => ({ appearance, setAppearance }), [appearance])
 

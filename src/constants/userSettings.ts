@@ -1,13 +1,15 @@
-import type { UserSettings } from '@/types/userSettings'
+import type { Appearance } from '@/types/theme'
+import type { ReadingSettings, UserSettings } from '@/types/userSettings'
 
-export const DEFAULT_USER_SETTINGS: UserSettings = {
-  newFeedUnreadDays: 3,
-  articleOrder: 'newest',
-  listDensity: 'cozy',
-  language: null,
+export const DEFAULT_APPEARANCE: Appearance = {
   themeMode: 'system',
   primaryColor: 'moss',
   font: 'plex',
+  corners: 2,
+}
+
+export const DEFAULT_READING_SETTINGS: ReadingSettings = {
+  newFeedUnreadDays: 3,
   swipeLeft: 'save',
   swipeRight: 'read',
   stepButtons: 'off',
@@ -17,9 +19,17 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   hasPullToRefresh: true,
   timeStyle: 'relative',
   showsUnreadOutside: true,
-  playbackSpeed: 1,
   keepsUnreadUntilHeard: false,
   playsNextEpisode: false,
+}
+
+export const DEFAULT_USER_SETTINGS: UserSettings = {
+  ...DEFAULT_APPEARANCE,
+  ...DEFAULT_READING_SETTINGS,
+  articleOrder: 'newest',
+  listDensity: 'cozy',
+  language: null,
+  playbackSpeed: 1,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

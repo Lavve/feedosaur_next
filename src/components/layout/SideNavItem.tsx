@@ -45,7 +45,10 @@ const SideNavItem = ({ item, isCurrent, isNarrow }: SideNavItemProps) => (
           primary={item.label}
           secondary={item.text}
           sx={{ display: isNarrow ? 'none' : 'block' }}
-          slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
+          slotProps={{
+            primary: { noWrap: true, color: isCurrent ? 'primary' : undefined },
+            secondary: { noWrap: true },
+          }}
         />
       </ListItemButton>
     </Tooltip>

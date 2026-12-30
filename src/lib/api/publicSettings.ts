@@ -7,6 +7,7 @@ export const PUBLIC_SETTINGS = [
   'themeMode',
   'primaryColor',
   'font',
+  'corners',
   'articleOrder',
   'listDensity',
   'timeStyle',

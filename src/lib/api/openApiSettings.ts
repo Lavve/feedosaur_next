@@ -1,6 +1,6 @@
 import { PLAYBACK_SPEEDS } from '@/constants/player'
 import { SWIPE_ACTIONS } from '@/constants/swipe'
-import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
+import { CORNERS, FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
   LIST_DENSITIES,
   NEW_FEED_UNREAD_DAYS,
@@ -32,9 +32,18 @@ const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
     enum: [...LOCALES, null],
     description: 'Null is the language of the browser',
   },
-  themeMode: describeChoice(THEME_MODES),
+  themeMode: describeChoice(
+    ['system', ...THEME_MODES],
+    '`system` follows the device'
+  ),
   primaryColor: describeChoice(Object.keys(PRIMARY_COLORS)),
   font: describeChoice(Object.keys(FONTS)),
+  corners: {
+    type: 'integer',
+    enum: CORNERS,
+    description:
+      '0 is straight boxes and round buttons, 4 is rounded boxes and straight buttons',
+  },
   articleOrder: describeChoice(['newest', 'oldest'], 'Only in the app'),
   listDensity: describeChoice(LIST_DENSITIES),
   timeStyle: describeChoice(TIME_STYLES),
@@ -90,11 +99,5 @@ export const SETTINGS_PATHS = {
 }
 
 export const SETTINGS_SCHEMAS = {
-  Settings: describeObject({
-    ...SETTINGS,
-    themeMode: describeChoice(
-      ['system', ...THEME_MODES],
-      '`system` until the user has chosen one'
-    ),
-  }),
+  Settings: describeObject(SETTINGS),
 }

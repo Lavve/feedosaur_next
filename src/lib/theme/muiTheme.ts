@@ -7,7 +7,8 @@ import {
   PRIMARY_COLORS,
   SELECTED_BACKGROUND,
 } from '@/constants/theme'
-import type { Font, PrimaryColor } from '@/types/theme'
+import type { Corners, Font, PrimaryColor } from '@/types/theme'
+import { getCornerRadius } from '@/utils/getCornerRadius'
 
 type PrimaryTones = (typeof PRIMARY_COLORS)[PrimaryColor]['dark' | 'light']
 
@@ -57,15 +58,20 @@ const createFilledStyle = (theme: Theme, color: 'primary' | 'error') => {
   }
 }
 
-export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
+export const createAppTheme = (
+  primaryColor: PrimaryColor,
+  font: Font,
+  corners: Corners
+) => {
   const primary = PRIMARY_COLORS[primaryColor]
+  const radius = getCornerRadius(corners)
   return createTheme({
     cssVariables: { colorSchemeSelector: 'data' },
     colorSchemes: {
       dark: { palette: createPalette(DARK_COLORS, primary.dark) },
       light: { palette: createPalette(LIGHT_COLORS, primary.light) },
     },
-    shape: { borderRadius: 10 },
+    shape: { borderRadius: radius.box },
     typography: {
       fontFamily: FONTS[font].family,
       h5: { fontWeight: 600 },
@@ -78,7 +84,12 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: {
-          root: { textTransform: 'none', fontWeight: 600, minHeight: 44 },
+          root: {
+            textTransform: 'none',
+            fontWeight: 600,
+            minHeight: 44,
+            borderRadius: radius.button,
+          },
         },
         variants: (['primary', 'error'] as const).map(color => ({
           props: { variant: 'contained' as const, color },
@@ -122,11 +133,15 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
               backgroundColor: SELECTED_BACKGROUND,
             },
             '&.Mui-selected.Mui-focusVisible': {
-              backgroundColor:
-                'color-mix(in srgb, var(--mui-palette-primary-main) 26%, transparent)',
+              backgroundColor: SELECTED_BACKGROUND,
+              outline: '2px solid var(--mui-palette-primary-main)',
+              outlineOffset: -2,
             },
           },
         },
+      },
+      MuiToggleButtonGroup: {
+        styleOverrides: { root: { borderRadius: radius.button } },
       },
       MuiToggleButton: {
         styleOverrides: {
@@ -135,6 +150,7 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
             fontWeight: 600,
             minHeight: 44,
             paddingInline: 16,
+            borderRadius: radius.button,
             '&.Mui-selected': createFilledStyle(theme, 'primary'),
           }),
         },
@@ -144,7 +160,11 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
           root: { textTransform: 'none', fontWeight: 600, minWidth: 0 },
         },
       },
+      MuiBadge: {
+        styleOverrides: { standard: { borderRadius: radius.box } },
+      },
       MuiChip: {
+        styleOverrides: { root: { borderRadius: radius.box } },
         variants: [
           {
             props: { variant: 'filled', color: 'primary' },

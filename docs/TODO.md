@@ -3,7 +3,7 @@
 ## Planned
 
 - [ ] Browser extension: "New category" with a name in the list
-- [ ] Setting for box radius in UI, 0 - 5
+- [ ] Clean-up notifications; choise to always send or only when anything has changed
 
 # Done
 
@@ -74,6 +74,7 @@
 - [x] Collapse the menu in settings on wide screens
 - [x] Make subpages of /feeds and /settings easier to access on sm devices
 - [x] A floating button for adding something, on the pages with feeds, categories, filters, API keys, users and plugins
+- [x] A setting for the corners of boxes and buttons, 0 - 4, with a preview
 - [x] Choose if the page glides or jumps when going to another article
 - [x] A setting that turns the browser's own pull to refresh on or off
 - [x] Relative times count up while the page is open, and a setting shows date and time instead
@@ -90,6 +91,7 @@
 - [x] Sign-in
 - [x] Users: add, disable and delete, and links for a new password
 - [x] Settings and profile
+  - [x] Reset the settings for appearance or reading
 - [x] A page for administrators, Settings → Features, that turns parts of the app on and off for everyone
   - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed
   - [x] API: every key stops working, with an error of its own that the browser extension can explain

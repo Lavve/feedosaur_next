@@ -558,7 +558,7 @@
       "removedarticles": "Raderade artiklar",
       "removedbackups": "Raderade säkerhetskopior",
       "databasesize": "Databasens storlek",
-      "freespace": "Ledigt på disken",
+      "freespace": "Ledigt diskutrymme",
       "problem": "Vad som är fel"
     },
     "preview": "Förhandsvisning",
@@ -637,7 +637,7 @@
         "cleanup": {
           "name": "Städningen är klar",
           "title": "Städningen är klar",
-          "body": "Raderade artiklar: %removedarticles%\nRaderade säkerhetskopior: %removedbackups%\nLedigt på disken: %freespace%"
+          "body": "Raderade artiklar: %removedarticles%\nRaderade säkerhetskopior: %removedbackups%\nLedigt diskutrymme: %freespace%"
         },
         "problem": {
           "name": "Problem på servern",
@@ -913,14 +913,19 @@
     },
     "color": "Färg",
     "colors": {
+      "meteorite": "Meteorit",
       "moss": "Mossa",
-      "sage": "Salvia",
-      "lichen": "Lav",
-      "bark": "Bark",
-      "slate": "Skiffer",
-      "plum": "Plommon"
+      "sage": "Ormbunke",
+      "lichen": "Träsk",
+      "bark": "Fossil",
+      "slate": "Istid",
+      "plum": "Skymning"
     },
     "font": "Typsnitt",
+    "corners": "Hörn",
+    "cornersValue": "Rutor {box} px, knappar {button} px",
+    "cornersStraight": "Raka",
+    "cornersRounded": "Rundade",
     "appTextSize": "Appens textstorlek",
     "articleTextSize": "Textstorlek i artiklar",
     "preview": "Förhandsgranskning",
@@ -928,6 +933,11 @@
     "textSizeValue": "{size, number} px",
     "textSizeExample": "Dinosaurier fick aldrig välja en textstorlek, och se hur det gick. De regerade på jorden i 165 miljoner år, utan att ens be om större bokstäver. Sen föll en stor sten från himlen.\nDu har bättre chans: dra handtaget tills detta är lätt att läsa, även vid frukost och utan dina glasögon.",
     "textSizeHelp": "Textstorlekar är endast för denna enhet. Allt annat följer ditt konto.",
+    "reset": "Återställ",
+    "resetAppearance": "Återställ utseende",
+    "resetAppearanceText": "Bekräfta att tema, färg, typsnitt, hörn och textstorlekar ska bli som från början. Temat följer då enheten. Språket ändras inte, och textstorlekarna ändras bara på denna enhet.",
+    "resetReading": "Återställ läsning",
+    "resetReadingText": "Bekräfta att alla inställningar på den här sidan ska bli som från början. Flöden och artiklar ändras inte.",
     "reading": "Läsning",
     "readingSummary": "Swipe och nya flöden",
     "unreadInNewFeeds": "Olästa när ett flöde läggs till",
@@ -1097,7 +1107,7 @@
     "working": "{count, plural, =0 {Inget fungerar} one {# fungerar} other {# fungerar}}",
     "paused": "{count, plural, one {# pausad} other {# pausade}}",
     "database": "Databas",
-    "freeSpace": "{size} ledigt på disken",
+    "freeSpace": "{size} ledigt diskutrymme",
     "newArticles": "Nya artiklar per dag",
     "newArticlesTotal": "{count, plural, one {# artikel} other {# artiklar}} de senaste {days, number} dagarna. Ett flödes första hämtning räknas inte.",
     "noArticles": "Inget att visa ännu. Artiklar räknas från och med ett flödes andra hämtning.",

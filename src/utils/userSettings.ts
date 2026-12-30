@@ -1,6 +1,6 @@
 import { PLAYBACK_SPEEDS } from '@/constants/player'
 import { SWIPE_ACTIONS } from '@/constants/swipe'
-import { FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
+import { CORNERS, FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
   LIST_DENSITIES,
   NEW_FEED_UNREAD_DAYS,
@@ -28,9 +28,11 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   articleOrder: value => value === 'newest' || value === 'oldest',
   listDensity: value => LIST_DENSITIES.some(density => density === value),
   newFeedUnreadDays: value => NEW_FEED_UNREAD_DAYS.some(days => days === value),
-  themeMode: value => THEME_MODES.some(mode => mode === value),
+  themeMode: value =>
+    value === 'system' || THEME_MODES.some(mode => mode === value),
   primaryColor: isKeyOf(PRIMARY_COLORS),
   font: isKeyOf(FONTS),
+  corners: value => CORNERS.some(corners => corners === value),
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),

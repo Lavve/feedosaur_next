@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { TEXT_SIZE_VARIABLE } from '@/constants/theme'
 import { useSaveMessages } from '@/hooks/settings/useSaveMessages'
 import type { TextSize } from '@/types/theme'
+import { hasValues } from '@/utils/hasValues'
 import { createTextSizeCookie, getTextSizeStyle } from '@/utils/textSize'
 
 const showTextSize = (size: TextSize) => {
@@ -16,6 +17,9 @@ export const useTextSize = (initialSize: TextSize) => {
   const { showSaved } = useSaveMessages()
 
   const saveTextSize = (changes: Partial<TextSize>) => {
+    if (hasValues(textSize, changes)) {
+      return
+    }
     const size = { ...textSize, ...changes }
     setTextSize(size)
     showTextSize(size)

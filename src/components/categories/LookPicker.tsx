@@ -29,6 +29,7 @@ const LookPicker = ({ color, icon, onChange }: LookPickerProps) => {
           pl: 1.5,
           pr: 0.5,
           // The same as around a text field
+          borderRadius: 1,
           borderColor: `rgba(${theme.vars?.palette.common.onBackgroundChannel} / 0.23)`,
         })}
       >

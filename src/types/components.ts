@@ -85,6 +85,7 @@ import type {
 } from '@/types/statistics'
 import type {
   Appearance,
+  Corners,
   Font,
   PrimaryColor,
   TextSize,
@@ -782,8 +783,22 @@ export type FontSettingProps = {
   onChange: (font: Font) => void
 }
 
+export type CornersSettingProps = {
+  value: Corners
+  onDrag: (corners: Corners) => void
+  onSave: (corners: Corners) => void
+}
+
 export type TextSizeSettingsProps = {
   textSize: TextSize
+  onSave: (changes: Partial<TextSize>) => void
+}
+
+export type ResetButtonProps = {
+  label: string
+  text: string
+  isDisabled: boolean
+  onReset: () => void
 }
 
 export type TextSizeSliderProps = {

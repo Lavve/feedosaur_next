@@ -4,13 +4,11 @@ import { useState } from 'react'
 import TextSizeSlider from '@/components/settings/TextSizeSlider'
 import { TEXT_SIZE_LIMITS } from '@/constants/textSize'
 import { TEXT_SIZE_VARIABLE } from '@/constants/theme'
-import { useTextSize } from '@/hooks/settings/useTextSize'
 import type { TextSizeSettingsProps } from '@/types/components'
 import { getTextSizeStyle } from '@/utils/textSize'
 
-const TextSizeSettings = (props: TextSizeSettingsProps) => {
+const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
   const t = useTranslations('settings')
-  const { textSize, saveTextSize } = useTextSize(props.textSize)
   const [exampleSize, setExampleSize] = useState(textSize.article)
   const example = getTextSizeStyle({ ...textSize, article: exampleSize })
 
@@ -20,14 +18,14 @@ const TextSizeSettings = (props: TextSizeSettingsProps) => {
         label={t('appTextSize')}
         limits={TEXT_SIZE_LIMITS.app}
         value={textSize.app}
-        onSave={app => saveTextSize({ app })}
+        onSave={app => onSave({ app })}
       />
       <TextSizeSlider
         label={t('articleTextSize')}
         limits={TEXT_SIZE_LIMITS.article}
         value={textSize.article}
         onDrag={setExampleSize}
-        onSave={article => saveTextSize({ article })}
+        onSave={article => onSave({ article })}
       />
       <Stack
         spacing={1.5}

@@ -16,6 +16,10 @@ a {
   text-wrap: pretty;
 }
 
+.notistack-MuiContent.notistack-MuiContent {
+  border-radius: var(--mui-shape-borderRadius);
+}
+
 /* The messages have strong colors of their own that do not fit the theme */
 .notistack-MuiContent.notistack-MuiContent-success {
   color: var(--mui-palette-primary-onContainer);

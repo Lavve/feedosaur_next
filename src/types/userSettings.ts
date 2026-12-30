@@ -21,11 +21,9 @@ export type TimeStyle = (typeof TIME_STYLES)[number]
 
 export type TimeSettings = { timeStyle: TimeStyle; loadedAt: number }
 
-export type UserSettings = Appearance & {
+/** What is on the page Settings → Reading. */
+export type ReadingSettings = {
   newFeedUnreadDays: number
-  articleOrder: ArticleOrder
-  listDensity: ListDensity
-  language: Locale | null
   swipeLeft: SwipeAction
   swipeRight: SwipeAction
   stepButtons: StepButtons
@@ -35,7 +33,14 @@ export type UserSettings = Appearance & {
   hasPullToRefresh: boolean
   timeStyle: TimeStyle
   showsUnreadOutside: boolean
-  playbackSpeed: number
   keepsUnreadUntilHeard: boolean
   playsNextEpisode: boolean
 }
+
+export type UserSettings = Appearance &
+  ReadingSettings & {
+    articleOrder: ArticleOrder
+    listDensity: ListDensity
+    language: Locale | null
+    playbackSpeed: number
+  }

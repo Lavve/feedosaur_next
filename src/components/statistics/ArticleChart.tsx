@@ -2,6 +2,7 @@
 
 import { Box, Tooltip, Typography } from '@mui/material'
 import { useLocale, useTranslations } from 'next-intl'
+import { SMALL_RADIUS } from '@/constants/theme'
 import type { ArticleChartProps } from '@/types/components'
 import { formatDay } from '@/utils/dateFormat'
 
@@ -58,7 +59,7 @@ const ArticleChart = ({ days }: ArticleChartProps) => {
                 sx={{
                   width: '100%',
                   minHeight: count > 0 ? 2 : 0,
-                  borderRadius: '4px 4px 0 0',
+                  borderRadius: `${SMALL_RADIUS} ${SMALL_RADIUS} 0 0`,
                   backgroundColor: 'primary.main',
                   opacity: day === today ? 0.55 : 1,
                 }}

@@ -1,4 +1,9 @@
+/** The names are saved in the database, so a key must never change. */
 export const PRIMARY_COLORS = {
+  meteorite: {
+    dark: { main: '#C3B47E', container: '#423C28', onContainer: '#E4DBB9' },
+    light: { main: '#6B5B2E', container: '#E9E1C4', onContainer: '#473C1C' },
+  },
   moss: {
     dark: { main: '#A5AE7F', container: '#3B4229', onContainer: '#D5DBBC' },
     light: { main: '#58613A', container: '#DDE2C8', onContainer: '#3A4222' },
@@ -51,6 +56,12 @@ export const FONTS = {
     family: '"Literata Variable", Georgia, serif',
   },
 } as const
+
+/** From straight to rounded. Buttons go the other way, see getCornerRadius(). */
+export const CORNERS = [0, 1, 2, 3, 4] as const
+
+/** For what is too small for the corners of a box. */
+export const SMALL_RADIUS = 'calc(var(--mui-shape-borderRadius) * 0.4)'
 
 export const TEXT_SIZE_VARIABLE = '--article-text-size'
 

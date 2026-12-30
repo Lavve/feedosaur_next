@@ -2,6 +2,7 @@
 
 import { Box } from '@mui/material'
 import { CATEGORY_COLORS } from '@/constants/categories'
+import { SMALL_RADIUS } from '@/constants/theme'
 import { useImageFailure } from '@/hooks/articles/useImageFailure'
 import type { FeedIconProps } from '@/types/components'
 
@@ -17,7 +18,12 @@ const getTones = (title: string) => {
 
 const FeedIcon = ({ src, title, size = 16 }: FeedIconProps) => {
   const { hasFailed, imageProps } = useImageFailure()
-  const box = { width: size, height: size, flexShrink: 0, borderRadius: 3 }
+  const box = {
+    width: size,
+    height: size,
+    flexShrink: 0,
+    borderRadius: SMALL_RADIUS,
+  }
   if (src && !hasFailed) {
     return (
       <Box

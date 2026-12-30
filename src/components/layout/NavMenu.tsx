@@ -102,7 +102,10 @@ const NavMenu = ({
                 secondary={item.text}
                 sx={{ my: 0 }}
                 slotProps={{
-                  primary: { noWrap: true },
+                  primary: {
+                    noWrap: true,
+                    color: item.href === currentHref ? 'primary' : undefined,
+                  },
                   secondary: { noWrap: true },
                 }}
               />
