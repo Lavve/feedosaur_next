@@ -1,5 +1,7 @@
+import { FileDownloadOutlined } from '@mui/icons-material'
 import { Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import SectionHeading from '@/components/ui/SectionHeading'
 import { API_ROUTES } from '@/constants/routes'
 import type { ExportFeedsProps } from '@/types/components'
 
@@ -8,9 +10,10 @@ const ExportFeeds = ({ hasFeeds }: ExportFeedsProps) => {
 
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-      <Typography component='h2' variant='h6'>
-        {t('exportTitle')}
-      </Typography>
+      <SectionHeading
+        icon={<FileDownloadOutlined />}
+        title={t('exportTitle')}
+      />
       <Typography color='secondary'>{t('exportHelp')}</Typography>
       <Button
         // A file and not a page, so next/link cannot open it

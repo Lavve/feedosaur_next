@@ -1,5 +1,6 @@
 'use client'
 
+import { DnsOutlined, PeopleOutlined } from '@mui/icons-material'
 import { Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
@@ -9,7 +10,10 @@ import { FEATURE_GROUPS } from '@/constants/features'
 import { useFeatureSettings } from '@/hooks/settings/useFeatureSettings'
 import type { FeatureSettingsProps } from '@/types/components'
 
-const GROUPS = ['users', 'server'] as const
+const GROUPS = [
+  { name: 'users', icon: <PeopleOutlined /> },
+  { name: 'server', icon: <DnsOutlined /> },
+] as const
 
 const FeatureSettings = (props: FeatureSettingsProps) => {
   const t = useTranslations('features')
@@ -18,9 +22,9 @@ const FeatureSettings = (props: FeatureSettingsProps) => {
 
   return (
     <Stack sx={{ gap: 4 }}>
-      {GROUPS.map(group => (
-        <SettingGroup key={group} title={t(`groups.${group}`)}>
-          {FEATURE_GROUPS[group].map(feature => (
+      {GROUPS.map(({ name, icon }) => (
+        <SettingGroup key={name} icon={icon} title={t(`groups.${name}`)}>
+          {FEATURE_GROUPS[name].map(feature => (
             <SwitchSetting
               key={feature}
               label={t(`names.${feature}`)}

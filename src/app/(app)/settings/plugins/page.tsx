@@ -1,3 +1,4 @@
+import { GitHub, Inventory2Outlined } from '@mui/icons-material'
 import { List, Stack, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
@@ -18,10 +19,12 @@ const PluginsPage = async () => {
   const plugins = await getManagedPlugins()
   const groups = [
     {
+      icon: <Inventory2Outlined />,
       title: t('included'),
       plugins: plugins.filter(plugin => !plugin.installed),
     },
     {
+      icon: <GitHub />,
       title: t('installed'),
       plugins: plugins.filter(plugin => plugin.installed),
     },
@@ -37,7 +40,7 @@ const PluginsPage = async () => {
       </Typography>
       <Stack sx={{ gap: 4 }}>
         {groups.map(group => (
-          <SettingGroup key={group.title} title={group.title}>
+          <SettingGroup key={group.title} icon={group.icon} title={group.title}>
             <List disablePadding>
               {group.plugins.map(plugin => (
                 <PluginRow key={plugin.id} plugin={plugin} />

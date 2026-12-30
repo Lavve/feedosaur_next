@@ -1,5 +1,6 @@
 'use client'
 
+import { Newspaper, SettingsBackupRestore } from '@mui/icons-material'
 import { Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CleanupSelect from '@/components/settings/CleanupSelect'
@@ -18,7 +19,7 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
 
   return (
     <Stack sx={{ gap: 4 }}>
-      <SettingGroup title={t('cleanupArticles')}>
+      <SettingGroup icon={<Newspaper />} title={t('cleanupArticles')}>
         <Typography variant='body2' color='secondary'>
           {t('cleanupHelp')}
         </Typography>
@@ -46,7 +47,10 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
           </Typography>
         )}
       </SettingGroup>
-      <SettingGroup title={t('cleanupBackups')}>
+      <SettingGroup
+        icon={<SettingsBackupRestore />}
+        title={t('cleanupBackups')}
+      >
         <Typography variant='body2' color='secondary'>
           {t('keptBackupsHelp')}
         </Typography>

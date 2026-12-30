@@ -1,5 +1,6 @@
 'use client'
 
+import { LockOutlined } from '@mui/icons-material'
 import { Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
@@ -18,7 +19,7 @@ const PasswordLinkSection = ({ user }: ManagedUserProps) => {
   }
 
   return (
-    <SettingGroup title={t('password')}>
+    <SettingGroup icon={<LockOutlined />} title={t('password')}>
       {token ? (
         <PasswordLink token={token} name={user.name} />
       ) : (

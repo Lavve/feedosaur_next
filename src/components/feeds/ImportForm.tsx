@@ -1,7 +1,9 @@
 'use client'
 
+import { UploadFile } from '@mui/icons-material'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import SectionHeading from '@/components/ui/SectionHeading'
 import { ROUTES } from '@/constants/routes'
 import { useImportFeeds } from '@/hooks/feeds/useImportFeeds'
 
@@ -13,9 +15,7 @@ const ImportForm = () => {
 
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-      <Typography component='h2' variant='h6'>
-        {t('importTitle')}
-      </Typography>
+      <SectionHeading icon={<UploadFile />} title={t('importTitle')} />
       <Typography color='secondary'>{t('importHelp')}</Typography>
       <input
         ref={inputRef}

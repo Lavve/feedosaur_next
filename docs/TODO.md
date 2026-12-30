@@ -5,7 +5,6 @@
 - [ ] Browser extension: "New category" with a name in the list
 - [ ] Add support for 2FA? SOME login?
 - [ ] AI with BYOK (bring your own key) - how and where?
-- [ ] Icons for the headings on the settings pages and on import and export, as in the statistics
 
 # Done
 
@@ -94,6 +93,7 @@
 - [x] Sign-in
 - [x] Users: add, disable and delete, and links for a new password
 - [x] Settings and profile
+  - [x] Icons for the headings on the settings pages and on import and export, as in the statistics
   - [x] Reset the settings for appearance or reading
 - [x] A page for administrators, Settings → Features, that turns parts of the app on and off for everyone
   - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed

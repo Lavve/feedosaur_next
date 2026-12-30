@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  ArticleOutlined,
+  MarkEmailUnreadOutlined,
+  Podcasts,
+  ViewListOutlined,
+} from '@mui/icons-material'
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ResetButton from '@/components/settings/ResetButton'
@@ -27,7 +33,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
 
   return (
     <Stack sx={{ gap: 4 }}>
-      <SettingGroup title={t('readingGroups.list')}>
+      <SettingGroup icon={<ViewListOutlined />} title={t('readingGroups.list')}>
         <TimeStyleSetting
           value={settings.timeStyle}
           onChange={timeStyle => changeSettings({ timeStyle })}
@@ -59,7 +65,10 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           />
         )}
       </SettingGroup>
-      <SettingGroup title={t('readingGroups.unread')}>
+      <SettingGroup
+        icon={<MarkEmailUnreadOutlined />}
+        title={t('readingGroups.unread')}
+      >
         <UnreadDaysSetting
           value={settings.newFeedUnreadDays}
           onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
@@ -79,7 +88,10 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           }
         />
       </SettingGroup>
-      <SettingGroup title={t('readingGroups.article')}>
+      <SettingGroup
+        icon={<ArticleOutlined />}
+        title={t('readingGroups.article')}
+      >
         <Box
           sx={{
             display: 'flex',
@@ -108,7 +120,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
         />
       </SettingGroup>
       {props.hasPodcasts && (
-        <SettingGroup title={t('readingGroups.podcasts')}>
+        <SettingGroup icon={<Podcasts />} title={t('readingGroups.podcasts')}>
           <SwitchSetting
             label={t('unreadUntilHeard')}
             help={t('unreadUntilHeardHelp')}

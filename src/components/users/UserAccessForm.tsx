@@ -1,5 +1,6 @@
 'use client'
 
+import { KeyOutlined } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
@@ -27,7 +28,7 @@ const UserAccessForm = ({ user, children }: UserAccessFormProps) => {
 
   return (
     <Stack spacing={4}>
-      <SettingGroup title={t('access')}>
+      <SettingGroup icon={<KeyOutlined />} title={t('access')}>
         <RoleField value={values.role} onChange={role => change({ role })} />
         <SwitchSetting
           label={t('canSignIn')}

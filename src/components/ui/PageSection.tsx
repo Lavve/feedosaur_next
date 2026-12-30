@@ -1,4 +1,5 @@
 import { Box, Divider, Paper, Typography } from '@mui/material'
+import SectionHeading from '@/components/ui/SectionHeading'
 import type { PageSectionProps } from '@/types/components'
 
 const PageSection = ({
@@ -17,20 +18,7 @@ const PageSection = ({
         gap: 1,
       }}
     >
-      <Typography
-        component='h2'
-        variant='subtitle1'
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1,
-          fontWeight: 600,
-          '& svg': { fontSize: 20, color: 'primary.main' },
-        }}
-      >
-        {icon}
-        {title}
-      </Typography>
+      <SectionHeading icon={icon} title={title} variant='subtitle1' />
       {action}
     </Box>
     {text && (

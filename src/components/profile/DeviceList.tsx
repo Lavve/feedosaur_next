@@ -1,5 +1,6 @@
 'use client'
 
+import { DevicesOutlined } from '@mui/icons-material'
 import { Button, List } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import DeviceRow from '@/components/profile/DeviceRow'
@@ -15,7 +16,7 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
   const name = device?.name ?? t('unknownDevice')
 
   return (
-    <SettingGroup title={t('devices')}>
+    <SettingGroup icon={<DevicesOutlined />} title={t('devices')}>
       <List disablePadding>
         {devices.map(item => (
           <DeviceRow
