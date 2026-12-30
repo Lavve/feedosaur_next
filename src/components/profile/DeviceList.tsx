@@ -1,8 +1,9 @@
 'use client'
 
-import { Box, Button, List, Typography } from '@mui/material'
+import { Button, List } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import DeviceRow from '@/components/profile/DeviceRow'
+import SettingGroup from '@/components/settings/SettingGroup'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import { useSignOutDevice } from '@/hooks/profile/useSignOutDevice'
 import type { DeviceListProps } from '@/types/components'
@@ -14,10 +15,7 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
   const name = device?.name ?? t('unknownDevice')
 
   return (
-    <Box component='section'>
-      <Typography component='h2' variant='h6'>
-        {t('devices')}
-      </Typography>
+    <SettingGroup title={t('devices')}>
       <List disablePadding>
         {devices.map(item => (
           <DeviceRow
@@ -35,7 +33,7 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
           color='error'
           onClick={() => ask(null)}
           disabled={isPending}
-          sx={{ mt: 2 }}
+          sx={{ alignSelf: { sm: 'flex-start' } }}
         >
           {t('signOutOthers')}
         </Button>
@@ -49,7 +47,7 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
         onCancel={cancel}
         onConfirm={confirm}
       />
-    </Box>
+    </SettingGroup>
   )
 }
 

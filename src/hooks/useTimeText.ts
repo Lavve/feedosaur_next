@@ -60,8 +60,8 @@ export const useTimeText = () => {
   const formatDateAndTime = (time: number) =>
     getDateFormat(locale, 'dateAndTime').format(time)
 
-  const formatDate = (time: number) =>
-    getDateFormat(locale, 'date', 'UTC').format(time)
+  const formatDate = (time: number, timeZone?: string) =>
+    getDateFormat(locale, 'date', timeZone).format(time)
 
   return {
     formatAge,

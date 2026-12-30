@@ -1,6 +1,5 @@
 'use client'
 
-import { UploadFile } from '@mui/icons-material'
 import { Alert, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'
@@ -26,13 +25,7 @@ const ImportForm = () => {
         hidden
         onChange={handleFileChange}
       />
-      <Button
-        onClick={chooseFile}
-        loading={isPending}
-        loadingPosition='start'
-        variant='contained'
-        startIcon={<UploadFile />}
-      >
+      <Button onClick={chooseFile} loading={isPending} variant='contained'>
         {t('chooseFile')}
       </Button>
       {error && <Alert severity='error'>{error}</Alert>}

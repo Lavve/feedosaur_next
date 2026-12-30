@@ -1,11 +1,11 @@
-import { Divider } from '@mui/material'
+import { Stack } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
-import SignOutButton from '@/components/auth/SignOutButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import DeviceList from '@/components/profile/DeviceList'
 import PasswordForm from '@/components/profile/PasswordForm'
 import ProfileForm from '@/components/profile/ProfileForm'
+import SettingGroup from '@/components/settings/SettingGroup'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { getDevices, requireUser } from '@/lib/auth/session'
 
@@ -17,14 +17,16 @@ const ProfilePage = async () => {
 
   return (
     <PageContent>
-      <PageHeader title={t('title')}>
-        <SignOutButton />
-      </PageHeader>
-      <ProfileForm user={user} />
-      <Divider />
-      <PasswordForm email={user.email} />
-      <Divider />
-      <DeviceList devices={await getDevices(user.id)} now={Date.now()} />
+      <PageHeader title={t('title')} />
+      <Stack sx={{ gap: 4 }}>
+        <SettingGroup title={t('account')}>
+          <ProfileForm user={user} />
+        </SettingGroup>
+        <SettingGroup title={t('password')}>
+          <PasswordForm email={user.email} />
+        </SettingGroup>
+        <DeviceList devices={await getDevices(user.id)} now={Date.now()} />
+      </Stack>
     </PageContent>
   )
 }

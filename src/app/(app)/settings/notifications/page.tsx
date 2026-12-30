@@ -1,4 +1,4 @@
-import { Add, NotificationsOutlined, SendOutlined } from '@mui/icons-material'
+import { NotificationsOutlined, SendOutlined } from '@mui/icons-material'
 import { Button, List } from '@mui/material'
 import { getLocale, getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
@@ -29,11 +29,7 @@ const NotificationsPage = async () => {
         title={t('targets')}
         text={t(targets.length > 0 ? 'help' : 'empty')}
         action={
-          <Button
-            href={ROUTES.newTarget}
-            variant='contained'
-            startIcon={<Add />}
-          >
+          <Button href={ROUTES.newTarget} variant='contained'>
             {t('add')}
           </Button>
         }
@@ -58,7 +54,6 @@ const NotificationsPage = async () => {
           <Button
             href={ROUTES.newTemplate}
             variant={targets.length > 0 ? 'contained' : 'outlined'}
-            startIcon={<Add />}
           >
             {t('newTemplate')}
           </Button>

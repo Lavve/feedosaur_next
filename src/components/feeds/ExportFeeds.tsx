@@ -1,4 +1,3 @@
-import { FileDownloadOutlined } from '@mui/icons-material'
 import { Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { API_ROUTES } from '@/constants/routes'
@@ -20,7 +19,6 @@ const ExportFeeds = ({ hasFeeds }: ExportFeedsProps) => {
         download
         disabled={!hasFeeds}
         variant='contained'
-        startIcon={<FileDownloadOutlined />}
       >
         {t('export')}
       </Button>

@@ -1,6 +1,5 @@
 'use client'
 
-import { Pause, PlayArrow } from '@mui/icons-material'
 import { Box, Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { usePauseFeed } from '@/hooks/feeds/usePauseFeed'
@@ -20,8 +19,6 @@ const PauseFeed = ({ feed }: PauseFeedProps) => {
         variant={isPaused ? 'contained' : 'text'}
         onClick={() => setPaused(!isPaused)}
         loading={isPending}
-        loadingPosition='start'
-        startIcon={isPaused ? <PlayArrow /> : <Pause />}
       >
         {t(isPaused ? 'resume' : 'pause')}
       </Button>

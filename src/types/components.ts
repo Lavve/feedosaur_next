@@ -122,6 +122,7 @@ export type PasswordFieldProps = {
   value?: string
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void
   autoComplete: 'current-password' | 'new-password'
+  autoFocus?: boolean
   error?: string
   helperText?: string
 }

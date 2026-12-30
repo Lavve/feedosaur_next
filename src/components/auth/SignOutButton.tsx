@@ -1,6 +1,5 @@
 'use client'
 
-import { Logout } from '@mui/icons-material'
 import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SignOutDialog from '@/components/auth/SignOutDialog'
@@ -12,7 +11,7 @@ const SignOutButton = () => {
 
   return (
     <>
-      <Button onClick={ask} startIcon={<Logout />}>
+      <Button onClick={ask} sx={{ flexShrink: 0 }}>
         {t('signOut')}
       </Button>
       <SignOutDialog {...dialog} />

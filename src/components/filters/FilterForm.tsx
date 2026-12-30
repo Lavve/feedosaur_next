@@ -1,6 +1,5 @@
 'use client'
 
-import { Add } from '@mui/icons-material'
 import {
   Box,
   Button,
@@ -65,7 +64,6 @@ const FilterForm = (props: FilterFormProps) => {
       >
         <Button
           onClick={addCondition}
-          startIcon={<Add />}
           disabled={rows.length >= FILTER_MAX_CONDITIONS}
         >
           {t('addCondition')}

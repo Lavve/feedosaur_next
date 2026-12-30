@@ -108,6 +108,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - Grey text on Typography: `color='secondary'` (not `'text.secondary'`)
 - Colors come from the theme, and must work in both light and dark mode. Text has a contrast of at least 4.5:1, also on a colored chip
 - Muted colors: buttons and chips use the `container` tone, never a large area of `main`. Every filled button and chosen toggle gets it from `createFilledStyle()` in the theme, so do not color them in a component. Where the user is, in a menu or a list, is the weaker `SELECTED_BACKGROUND`. Errors must stand out clearly
+- Buttons with a text have no icon. Only one that shows more or fewer has an arrow
 - Corners follow a setting of the user: `borderRadius: 1` for boxes, never pixels. Buttons, chips and badges get theirs from the theme
 - Pages with a menu of their own, such as settings, use `SideNavLayout`. It shows the menu at the side on wide screens, and `AppNav` shows the same menu above the main menu on phones. A new page is added in `src/lib/nav/`. The summaries are hidden on screens that are too low for them, which `getNavMenuHeight()` works out from the number of rows
 - Text fields with a limit: `LimitedTextField`, with the limit in `src/constants/`. Check it on the server too

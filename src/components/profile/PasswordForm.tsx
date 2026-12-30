@@ -1,6 +1,6 @@
 'use client'
 
-import { Alert, Button, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PasswordField from '@/components/auth/PasswordField'
 import { PASSWORD_MIN_LENGTH } from '@/constants/auth'
@@ -10,14 +10,38 @@ import type { PasswordFormProps } from '@/types/components'
 const PasswordForm = ({ email }: PasswordFormProps) => {
   const t = useTranslations('profile')
   const tAuth = useTranslations('auth')
-  const { values, errors, isPending, canSave, handleChange, handleSubmit } =
-    usePasswordForm()
+  const tCommon = useTranslations('common')
+  const {
+    isOpen,
+    open,
+    close,
+    values,
+    errors,
+    isPending,
+    canSave,
+    handleChange,
+    handleSubmit,
+  } = usePasswordForm()
+
+  if (!isOpen) {
+    return (
+      <Button
+        variant='outlined'
+        onClick={open}
+        sx={{ alignSelf: { sm: 'flex-start' } }}
+      >
+        {t('changePassword')}
+      </Button>
+    )
+  }
 
   return (
-    <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
-      <Typography component='h2' variant='h6'>
-        {t('changePassword')}
-      </Typography>
+    <Stack
+      component='form'
+      onSubmit={handleSubmit}
+      noValidate
+      sx={{ gap: 2.5 }}
+    >
       {errors.form && <Alert severity='error'>{errors.form}</Alert>}
       {/* Tells password managers which account it is */}
       <input
@@ -32,6 +56,7 @@ const PasswordForm = ({ email }: PasswordFormProps) => {
         name='currentPassword'
         label={t('currentPassword')}
         autoComplete='current-password'
+        autoFocus
         value={values.currentPassword}
         onChange={handleChange}
         error={errors.currentPassword}
@@ -48,15 +73,19 @@ const PasswordForm = ({ email }: PasswordFormProps) => {
       <Typography variant='body2' color='secondary'>
         {t('changePasswordHelp')}
       </Typography>
-      <Button
-        type='submit'
-        variant='contained'
-        loading={isPending}
-        disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
-      >
-        {t('changePassword')}
-      </Button>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
+        <Button onClick={close} disabled={isPending}>
+          {tCommon('cancel')}
+        </Button>
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!canSave}
+        >
+          {t('changePassword')}
+        </Button>
+      </Box>
     </Stack>
   )
 }

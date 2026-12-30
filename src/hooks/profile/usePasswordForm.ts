@@ -17,7 +17,14 @@ export const usePasswordForm = () => {
   const [isPending, startTransition] = useTransition()
   const [errors, setErrors] = useState<PasswordErrors>({})
   const [values, setValues] = useState(EMPTY)
+  const [isOpen, setIsOpen] = useState(false)
   const canSave = values.currentPassword !== '' && values.newPassword !== ''
+
+  const close = () => {
+    setIsOpen(false)
+    setErrors({})
+    setValues(EMPTY)
+  }
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setValues(current => ({ ...current, [target.name]: target.value }))
@@ -34,10 +41,20 @@ export const usePasswordForm = () => {
       if (Object.values(result).some(Boolean)) {
         return
       }
-      setValues(EMPTY)
+      close()
       showSuccess(t('passwordChanged'))
     })
   }
 
-  return { values, errors, isPending, canSave, handleChange, handleSubmit }
+  return {
+    isOpen,
+    open: () => setIsOpen(true),
+    close,
+    values,
+    errors,
+    isPending,
+    canSave,
+    handleChange,
+    handleSubmit,
+  }
 }

@@ -1,4 +1,3 @@
-import { FilterAltOutlined } from '@mui/icons-material'
 import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'
@@ -8,10 +7,7 @@ const CreateFilterButton = ({ from, id }: CreateFilterButtonProps) => {
   const t = useTranslations('filters')
 
   return (
-    <Button
-      href={`${ROUTES.newFilter}?${from}=${id}`}
-      startIcon={<FilterAltOutlined />}
-    >
+    <Button href={`${ROUTES.newFilter}?${from}=${id}`}>
       {t('createFrom')}
     </Button>
   )

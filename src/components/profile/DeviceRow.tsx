@@ -2,8 +2,10 @@ import { ComputerOutlined, SmartphoneOutlined } from '@mui/icons-material'
 import { Button, ListItem, ListItemIcon, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
+import SignOutButton from '@/components/auth/SignOutButton'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { SESSION_TOUCH_INTERVAL_MS } from '@/constants/auth'
+import { useClockText } from '@/hooks/useClockText'
 import { useTimeText } from '@/hooks/useTimeText'
 import type { DeviceRowProps } from '@/types/components'
 
@@ -13,7 +15,8 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
   const t = useTranslations('profile')
   const { formatDate } = useTimeText()
   const name = device.name ?? t('unknownDevice')
-  const date = formatDate(device.createdAt)
+  const localDate = useClockText(() => formatDate(device.createdAt))
+  const date = localDate ?? formatDate(device.createdAt, 'UTC')
 
   const getActivity = () => {
     if (device.isCurrent) {
@@ -33,7 +36,9 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
         {PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
       </ListItemIcon>
       <ListItemText primary={name} secondary={getActivity()} />
-      {!device.isCurrent && (
+      {device.isCurrent ? (
+        <SignOutButton />
+      ) : (
         <Button
           color='error'
           onClick={() => onSignOut(device)}

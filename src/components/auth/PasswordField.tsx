@@ -12,6 +12,7 @@ const PasswordField = ({
   value,
   onChange,
   autoComplete,
+  autoFocus,
   error,
   helperText,
 }: PasswordFieldProps) => {
@@ -26,6 +27,7 @@ const PasswordField = ({
       onChange={onChange}
       type={isVisible ? 'text' : 'password'}
       autoComplete={autoComplete}
+      autoFocus={autoFocus}
       required
       fullWidth
       error={Boolean(error)}
