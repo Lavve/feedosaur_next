@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material'
+import { Box, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import TextSizeSlider from '@/components/settings/TextSizeSlider'
@@ -29,19 +29,28 @@ const TextSizeSettings = (props: TextSizeSettingsProps) => {
         onDrag={setExampleSize}
         onSave={article => saveTextSize({ article })}
       />
-      <Box
-        className='article-text'
-        style={{ fontSize: example[TEXT_SIZE_VARIABLE] }}
+      <Stack
+        spacing={1.5}
         sx={{ p: 2, borderRadius: 1, backgroundColor: 'background.paper' }}
       >
-        <Box sx={{ textWrap: 'pretty' }}>
+        <Typography variant='caption' color='secondary'>
+          {t('preview')}
+        </Typography>
+        <Box
+          className='article-text'
+          style={{ fontSize: example[TEXT_SIZE_VARIABLE] }}
+          sx={{ textWrap: 'pretty' }}
+        >
           {t('textSizeExample')
             .split('\n')
             .map(paragraph => (
               <p key={paragraph}>{paragraph}</p>
             ))}
         </Box>
-      </Box>
+        <Box inert sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Button variant='contained'>{t('previewButton')}</Button>
+        </Box>
+      </Stack>
       <Typography variant='body2' color='secondary'>
         {t('textSizeHelp')}
       </Typography>

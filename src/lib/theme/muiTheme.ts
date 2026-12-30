@@ -46,6 +46,17 @@ const createFloatingStyle = ({ theme }: { theme: Theme }) => ({
   border: `1px solid ${theme.vars?.palette.divider}`,
 })
 
+const createFilledStyle = (theme: Theme, color: 'primary' | 'error') => {
+  const { container, onContainer } = theme.vars?.palette[color] ?? {}
+  return {
+    backgroundColor: container,
+    color: onContainer,
+    '&:hover': {
+      backgroundColor: `color-mix(in srgb, ${container}, ${onContainer} 12%)`,
+    },
+  }
+}
+
 export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
   const primary = PRIMARY_COLORS[primaryColor]
   return createTheme({
@@ -71,27 +82,16 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
         },
         variants: (['primary', 'error'] as const).map(color => ({
           props: { variant: 'contained' as const, color },
-          style: ({ theme }: { theme: Theme }) => {
-            const { container, onContainer } = theme.vars?.palette[color] ?? {}
-            return {
-              backgroundColor: container,
-              color: onContainer,
-              '&:hover': {
-                backgroundColor: `color-mix(in srgb, ${container}, ${onContainer} 12%)`,
-              },
-            }
-          },
+          style: ({ theme }: { theme: Theme }) =>
+            createFilledStyle(theme, color),
         })),
       },
       MuiFab: {
         styleOverrides: {
           root: ({ theme }) => {
-            const { primary, action } = theme.vars?.palette ?? {}
+            const { action } = theme.vars?.palette ?? {}
             return {
-              '&, &:hover': {
-                color: primary?.onContainer,
-                backgroundColor: primary?.container,
-              },
+              ...createFilledStyle(theme, 'primary'),
               '&.Mui-disabled': {
                 color: action?.disabled,
                 backgroundColor: action?.disabledBackground,
@@ -130,7 +130,13 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
       },
       MuiToggleButton: {
         styleOverrides: {
-          root: { textTransform: 'none', minHeight: 44, paddingInline: 16 },
+          root: ({ theme }) => ({
+            textTransform: 'none',
+            fontWeight: 600,
+            minHeight: 44,
+            paddingInline: 16,
+            '&.Mui-selected': createFilledStyle(theme, 'primary'),
+          }),
         },
       },
       MuiTab: {

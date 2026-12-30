@@ -923,6 +923,8 @@
     "font": "Typsnitt",
     "appTextSize": "Appens textstorlek",
     "articleTextSize": "Textstorlek i artiklar",
+    "preview": "Förhandsgranskning",
+    "previewButton": "Knapp",
     "textSizeValue": "{size, number} px",
     "textSizeExample": "Dinosaurier fick aldrig välja en textstorlek, och se hur det gick. De regerade på jorden i 165 miljoner år, utan att ens be om större bokstäver. Sen föll en stor sten från himlen.\nDu har bättre chans: dra handtaget tills detta är lätt att läsa, även vid frukost och utan dina glasögon.",
     "textSizeHelp": "Textstorlekar är endast för denna enhet. Allt annat följer ditt konto.",
