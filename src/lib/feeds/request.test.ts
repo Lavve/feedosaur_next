@@ -3,15 +3,27 @@ import type { AddressInfo } from 'node:net'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { requestUrl } from '@/lib/feeds/request'
 
+/** fetch() refuses some ports, and this is the last of them. */
+const LAST_REFUSED_PORT = 10_080
+
 let server: Server
 let address = ''
 let answer: RequestListener
 
-beforeEach(async () => {
-  vi.stubEnv('ALLOWED_PRIVATE_HOSTS', '127.0.0.1')
+const startServer = async (): Promise<number> => {
   server = createServer((request, response) => answer(request, response))
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
-  address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+  const { port } = server.address() as AddressInfo
+  if (port > LAST_REFUSED_PORT) {
+    return port
+  }
+  server.close()
+  return startServer()
+}
+
+beforeEach(async () => {
+  vi.stubEnv('ALLOWED_PRIVATE_HOSTS', '127.0.0.1')
+  address = `http://127.0.0.1:${await startServer()}`
 })
 
 afterEach(() => {

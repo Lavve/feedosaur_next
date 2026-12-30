@@ -953,8 +953,6 @@
     "font": "Font",
     "corners": "Corners",
     "cornersValue": "Boxes {box} px, buttons {button} px",
-    "cornersStraight": "Straight",
-    "cornersRounded": "Rounded",
     "appearanceApp": "The app",
     "appearanceAppHelp": "Follows your account.",
     "textSize": "Text size",

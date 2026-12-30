@@ -33,18 +33,7 @@ const CornersSetting = ({ value, onSave }: CornersSettingProps) => {
           }}
         />
       </Box>
-      <Box
-        aria-hidden
-        sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}
-      >
-        <Typography variant='body2' color='secondary'>
-          {t('cornersStraight')}
-        </Typography>
-        <Typography variant='body2' color='secondary'>
-          {t('cornersRounded')}
-        </Typography>
-      </Box>
-      <Box inert sx={{ display: 'flex', gap: 2, mt: 1.5 }}>
+      <Box inert sx={{ display: 'flex', gap: 2, mt: 1 }}>
         <Paper
           variant='outlined'
           sx={{

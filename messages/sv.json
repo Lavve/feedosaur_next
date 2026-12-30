@@ -953,8 +953,6 @@
     "font": "Typsnitt",
     "corners": "Hörn",
     "cornersValue": "Rutor {box} px, knappar {button} px",
-    "cornersStraight": "Raka",
-    "cornersRounded": "Rundade",
     "appearanceApp": "Appen",
     "appearanceAppHelp": "Följer ditt konto.",
     "textSize": "Textstorlek",
