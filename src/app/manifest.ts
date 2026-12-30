@@ -34,7 +34,7 @@ const manifest = async (): Promise<MetadataRoute.Manifest> => {
       },
     ],
     share_target: {
-      action: ROUTES.addFeed,
+      action: ROUTES.share,
       method: 'get',
       enctype: 'application/x-www-form-urlencoded',
       params: { title: 'title', text: 'text', url: 'url' },

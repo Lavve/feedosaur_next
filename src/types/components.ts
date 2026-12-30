@@ -230,6 +230,10 @@ export type ReadAllDialogProps = Pick<
   'isOpen' | 'onCancel' | 'onConfirm'
 >
 
+export type LoginFormProps = {
+  sharedAddress: string
+}
+
 export type SignOutItemProps = {
   isNarrow: boolean
 }

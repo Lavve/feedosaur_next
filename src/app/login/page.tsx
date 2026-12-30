@@ -7,12 +7,16 @@ import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { getCurrentUser } from '@/lib/auth/session'
 import { hasUsers } from '@/lib/db/users'
+import type { SearchParamsProps } from '@/types/components'
+import { getAddFeedPath } from '@/utils/addFeedPath'
+import { getSharedAddress } from '@/utils/sharedAddress'
 
 export const generateMetadata = createPageTitle('auth.signInTitle')
 
-const LoginPage = async () => {
+const LoginPage = async ({ searchParams }: SearchParamsProps) => {
+  const sharedAddress = getSharedAddress(await searchParams)
   if (await getCurrentUser()) {
-    redirect(ROUTES.home)
+    redirect(sharedAddress ? getAddFeedPath(sharedAddress) : ROUTES.home)
   }
   if (!hasUsers()) {
     redirect(ROUTES.setup)
@@ -21,7 +25,7 @@ const LoginPage = async () => {
 
   return (
     <AuthCard title={APP_NAME} description={t('tagline')}>
-      <LoginForm />
+      <LoginForm sharedAddress={sharedAddress} />
     </AuthCard>
   )
 }

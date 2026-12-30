@@ -5,14 +5,16 @@ import { useTranslations } from 'next-intl'
 import { signIn } from '@/app/login/actions'
 import PasswordField from '@/components/auth/PasswordField'
 import { useAuthForm } from '@/hooks/auth/useAuthForm'
+import type { LoginFormProps } from '@/types/components'
 
-const LoginForm = () => {
+const LoginForm = ({ sharedAddress }: LoginFormProps) => {
   const t = useTranslations('auth')
   const { state, formAction, isPending, values, handleChange } =
     useAuthForm(signIn)
 
   return (
     <Stack component='form' action={formAction} noValidate spacing={2}>
+      <input type='hidden' name='url' value={sharedAddress} />
       {state.error && <Alert severity='error'>{state.error}</Alert>}
       <TextField
         name='email'

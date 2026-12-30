@@ -3,9 +3,9 @@
 ## Planned
 
 - [ ] Browser extension: "New category" with a name in the list
-- [ ] Setting for box radius in UI
+- [ ] Setting for box radius in UI, 0 - 5
 - [ ] If installed PWA, share an url to Feedosaur and trigger a search for feeds
-- [ ] feeds/, categories/, filters/, settings/api, settings/users, settings/plugins; use FAB for New
+- [ ] feeds/, categories/, filters/, settings/api, settings/users, settings/plugins; use FAB for "New ..."
 
 # Done
 
@@ -79,6 +79,7 @@
 - [x] Relative times count up while the page is open, and a setting shows date and time instead
 - [x] Show unread outside the app: title, icon of the tab, and icon of the app
 - [x] PWA: installable, share a site to find its feed
+  - [x] Keep the shared address while signing in
 - [x] Support for more languages. English only for now
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme

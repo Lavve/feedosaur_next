@@ -15,8 +15,10 @@ import { transaction } from '@/lib/db/client'
 import { notifyAboutSignIn } from '@/lib/db/serverNotifications'
 import { getCredentials } from '@/lib/db/users'
 import type { AuthFormState } from '@/types/auth'
+import { getAddFeedPath } from '@/utils/addFeedPath'
 import { getEmailError } from '@/utils/authValidation'
 import { getText } from '@/utils/formData'
+import { getSharedAddress } from '@/utils/sharedAddress'
 
 let unknownUserHash: Promise<string> | undefined
 
@@ -59,7 +61,11 @@ export const signIn = async (
   clearLoginAttempts(email, address)
   const device = await startSession(credentials.id)
   transaction(() => notifyAboutSignIn(credentials.id, device))
-  redirect(ROUTES.home, RedirectType.replace)
+  const sharedAddress = getSharedAddress({ url: getText(formData, 'url') })
+  redirect(
+    sharedAddress ? getAddFeedPath(sharedAddress) : ROUTES.home,
+    RedirectType.replace
+  )
 }
 
 export const signOut = async () => {

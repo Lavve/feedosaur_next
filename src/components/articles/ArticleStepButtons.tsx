@@ -6,11 +6,9 @@ import type { StepButtonsPosition } from '@/types/userSettings'
 
 const getPlace = (position: StepButtonsPosition) =>
   position === 'center'
-    ? // Above the actions of the article
-      { left: '50%', transform: 'translateX(-50%)', bottom: 56 }
+    ? { left: '50%', transform: 'translateX(-50%)' }
     : {
         [position]: 16,
-        bottom: 16,
         '@container (min-width: 960px)': {
           [position]: 'auto',
           [position === 'right' ? 'left' : 'right']: 'calc(100% + 16px)',
@@ -43,6 +41,7 @@ const ArticleStepButtons = ({
         <Box
           sx={{
             position: 'absolute',
+            bottom: 16,
             display: 'flex',
             gap: 1,
             ...getPlace(position),
