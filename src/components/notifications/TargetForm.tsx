@@ -46,7 +46,7 @@ const TargetForm = (props: TargetFormProps) => {
   return (
     <Stack component='form' action={save} spacing={2.5}>
       {props.id === null && <KindPicker value={kind} onChange={changeKind} />}
-      <TargetSteps kind={kind} />
+      {!props.isWorking && <TargetSteps kind={kind} />}
       <Fields fields={fields} isSaved={isSaved} onChange={changeFields} />
       <LimitedTextField
         label={t('name')}

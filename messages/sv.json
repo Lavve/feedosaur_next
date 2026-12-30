@@ -530,6 +530,8 @@
     "templateTitle": "Rubrik",
     "templateBody": "Text",
     "variables": "Lägg in där markören står",
+    "moreVariables": "Visa fler",
+    "fewerVariables": "Visa färre",
     "variableNames": {
       "filter": "Filtrets namn",
       "count": "Antal",
@@ -562,7 +564,7 @@
       "problem": "Vad som är fel"
     },
     "preview": "Förhandsgranskning",
-    "reset": "Återställ",
+    "reset": "Återställ texten",
     "errors": {
       "off": "En administratör har stängt av aviseringar",
       "invalid": "Fyll i alla fält",

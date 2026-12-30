@@ -18,12 +18,16 @@ const EditTargetPage = async ({ params }: IdPageProps) => {
   if (!target) {
     redirect(ROUTES.notifications)
   }
-  const { id, name, kind, url } = target
+  const { id, name, kind, url, hasWorked, errorCode } = target
 
   return (
     <PageContent>
       <PageHeader title={t('editTitle')} backHref={ROUTES.notifications} />
-      <TargetForm id={id} draft={{ name, kind, url }} />
+      <TargetForm
+        id={id}
+        draft={{ name, kind, url }}
+        isWorking={hasWorked && errorCode === null}
+      />
     </PageContent>
   )
 }

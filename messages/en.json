@@ -530,6 +530,8 @@
     "templateTitle": "Title",
     "templateBody": "Text",
     "variables": "Insert at the cursor",
+    "moreVariables": "Show more",
+    "fewerVariables": "Show fewer",
     "variableNames": {
       "filter": "Name of the filter",
       "count": "Number of items",
@@ -562,7 +564,7 @@
       "problem": "What is wrong"
     },
     "preview": "Preview",
-    "reset": "Reset",
+    "reset": "Reset the text",
     "errors": {
       "off": "An administrator has turned off notifications",
       "invalid": "Fill in all fields",

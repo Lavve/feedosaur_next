@@ -49,13 +49,6 @@ const TemplateForm = (props: TemplateFormProps) => {
 
   return (
     <Stack component='form' action={save} spacing={2.5}>
-      <LimitedTextField
-        label={t('name')}
-        autoComplete='off'
-        value={values.name}
-        maxLength={TEMPLATE_NAME_MAX_LENGTH}
-        onChange={({ target }) => change({ name: target.value })}
-      />
       <EventField
         events={props.events}
         value={values.event}
@@ -131,6 +124,13 @@ const TemplateForm = (props: TemplateFormProps) => {
       />
       <VariableButtons event={values.event} onInsert={insert} />
       <TemplatePreview template={preview} />
+      <LimitedTextField
+        label={t('name')}
+        autoComplete='off'
+        value={values.name}
+        maxLength={TEMPLATE_NAME_MAX_LENGTH}
+        onChange={({ target }) => change({ name: target.value })}
+      />
       <FormActions
         error={error}
         start={

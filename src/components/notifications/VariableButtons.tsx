@@ -1,12 +1,21 @@
-import { Box, ButtonBase, Typography } from '@mui/material'
+import { ExpandLess, ExpandMore } from '@mui/icons-material'
+import { Box, Button, ButtonBase, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import { useId } from 'react'
-import { TEMPLATE_VARIABLES } from '@/constants/notifications'
+import { useId, useState } from 'react'
+import { SHARED_VARIABLES, TEMPLATE_VARIABLES } from '@/constants/notifications'
 import type { VariableButtonsProps } from '@/types/components'
+import type { TemplateVariable } from '@/types/notifications'
+
+const SHARED: readonly TemplateVariable[] = SHARED_VARIABLES
 
 const VariableButtons = ({ event, onInsert }: VariableButtonsProps) => {
   const t = useTranslations('notifications')
   const titleId = useId()
+  const [showsAll, setShowsAll] = useState(false)
+  const variables: readonly TemplateVariable[] = TEMPLATE_VARIABLES[event]
+  const shown = showsAll
+    ? variables
+    : variables.filter(variable => !SHARED.includes(variable))
 
   return (
     <Box role='group' aria-labelledby={titleId}>
@@ -21,7 +30,7 @@ const VariableButtons = ({ event, onInsert }: VariableButtonsProps) => {
           mt: 1,
         }}
       >
-        {TEMPLATE_VARIABLES[event].map(variable => (
+        {shown.map(variable => (
           <ButtonBase
             key={variable}
             // Keeps the cursor in the field, and the keyboard open on a phone
@@ -57,6 +66,15 @@ const VariableButtons = ({ event, onInsert }: VariableButtonsProps) => {
           </ButtonBase>
         ))}
       </Box>
+      <Button
+        aria-expanded={showsAll}
+        startIcon={showsAll ? <ExpandLess /> : <ExpandMore />}
+        onMouseDown={mouseEvent => mouseEvent.preventDefault()}
+        onClick={() => setShowsAll(!showsAll)}
+        sx={{ mt: 0.5 }}
+      >
+        {t(showsAll ? 'fewerVariables' : 'moreVariables')}
+      </Button>
     </Box>
   )
 }

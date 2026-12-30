@@ -934,6 +934,7 @@ export type TargetRowProps = {
 export type TargetFormProps = {
   id: number | null
   draft: TargetDraft
+  isWorking: boolean
 }
 
 export type KindPickerProps = {

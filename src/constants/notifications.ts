@@ -49,7 +49,8 @@ export const TEMPLATE_PRESETS = {
   { event: (typeof NOTIFICATION_EVENTS)[number]; isEnabled: boolean }
 >
 
-const SHARED_VARIABLES = [
+/** Fit in every template, and are less often needed. */
+export const SHARED_VARIABLES = [
   'unread',
   'date',
   'time',

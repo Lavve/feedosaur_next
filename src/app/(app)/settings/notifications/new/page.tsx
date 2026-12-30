@@ -25,6 +25,7 @@ const NewTargetPage = async () => {
       <PageHeader title={t('newTitle')} backHref={ROUTES.notifications} />
       <TargetForm
         id={null}
+        isWorking={false}
         draft={{ name: t('kinds.ntfy'), kind: 'ntfy', url: createNtfyUrl() }}
       />
     </PageContent>
