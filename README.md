@@ -99,7 +99,7 @@ The extension for Chrome and Edge adds the feeds of the site you are on, and sho
 2. Create a key in Feedosaur under **Settings → API**, with the access **Read and change**.
 3. Click the icon, and fill in the address of your Feedosaur and the key.
 
-The browser updates it by itself. The key is kept in the browser without encryption, so use one of its own that you can remove.
+The browser updates it by itself. The key is kept in the browser without encryption, so use one of its own that you can delete.
 
 If you installed it from a zip file before, remove that one first. It does not update itself.
 

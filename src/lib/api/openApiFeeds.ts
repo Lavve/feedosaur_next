@@ -339,7 +339,7 @@ export const FEED_PATHS = {
     delete: {
       operationId: 'removeCategory',
       tags: ['Categories'],
-      summary: 'Remove a category. Its feeds are kept, without a category',
+      summary: 'Delete a category. Its feeds are kept, without a category',
       parameters: [PATH_ID],
       responses: { ...DONE, ...describeErrors('read_only_key', 'not_found') },
     },

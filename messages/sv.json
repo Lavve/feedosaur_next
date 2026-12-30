@@ -40,8 +40,8 @@
     "hidePassword": "Dölj lösenord",
     "signIn": "Logga in",
     "signOut": "Logga ut",
-    "signOutTitle": "Logga ut?",
-    "signOutText": "Du måste skriva ditt lösenord för att logga in igen på den här enheten.",
+    "signOutTitle": "Logga ut",
+    "signOutText": "Bekräfta att du ska loggas ut på den här enheten. Du måste skriva ditt lösenord för att logga in igen.",
     "createAccount": "Skapa konto",
     "inviteTitle": "Välj ett lösenord",
     "welcome": "Välkommen, {name}",
@@ -72,8 +72,8 @@
     "showRead": "Visa lästa artiklar",
     "hideRead": "Dölj lästa artiklar",
     "readAll": "Markera alla som lästa",
-    "readAllTitle": "Markera alla som lästa?",
-    "readAllText": "Det gäller hela listan, även artiklar som inte har laddats ännu. Du kan ångra i tio sekunder efteråt.",
+    "readAllTitle": "Markera alla som lästa",
+    "readAllText": "Bekräfta att hela listan ska markeras som läst, även artiklar som inte har laddats ännu. Du kan ångra i tio sekunder efteråt.",
     "readAllConfirm": "Markera alla",
     "search": "Sök",
     "order": {
@@ -161,6 +161,9 @@
     "search": "Hitta ett flöde eller kategori",
     "searchNothing": "Inget flöde matchar \"{query}\".",
     "fetchAll": "Hämta alla flöden",
+    "fetchAllTitle": "Hämta alla flöden",
+    "fetchAllText": "Bekräfta att alla dina flöden ska hämtas nu, även de som inte står på tur. Det kan ta en stund om du har många. Pausade flöden och flöden som nyss har hämtats hoppas över.",
+    "fetchAllConfirm": "Hämta alla",
     "fetchingAll": "Hämtar flöden",
     "fetchingProgress": "Hämtar flöden, {done, number} av {total, number} klara",
     "fetchingOne": "Hämtar {title}…",
@@ -207,8 +210,8 @@
     "intervalHelp": "Automatiskt: oftare för flöden som publicerar mycket.",
     "automatic": "Automatiskt",
     "addressHelp": "Ändra det om flödet har flyttat.",
-    "moveTitle": "Byta adress?",
-    "moveText": "Artiklar från den gamla adressen kan försvinna och går då inte att få tillbaka. De som du har sparat finns kvar.",
+    "moveTitle": "Byt adress",
+    "moveText": "Bekräfta att flödet ska få en ny adress. Artiklar från den gamla adressen kan raderas och går då inte att få tillbaka. De som du har sparat finns kvar.",
     "move": "Byt adress",
     "site": "Webbplats",
     "fullArticles": "Hämta hela artikeln",
@@ -217,8 +220,8 @@
     "siteHelp": "Dit länken under namnet leder. Lämna det tomt för att använda den från flödet.",
     "saveFeed": "Spara",
     "unsubscribe": "Avprenumerera",
-    "unsubscribeTitle": "Avprenumerera från {title}?",
-    "unsubscribeText": "Dess artiklar tas bort, utom de som du har sparat.",
+    "unsubscribeTitle": "Avprenumerera från {title}",
+    "unsubscribeText": "Bekräfta att flödet och dess artiklar ska tas bort från dina listor. Filter för bara detta flöde raderas. Artiklar som du har sparat finns kvar.",
     "importTitle": "Importera flöden",
     "importHelp": "Exportera dina flöden som en OPML-fil från den andra läsaren och välj filen här. Kategorier kommer med, och flöden som du redan har lämnas som de är.",
     "exportTitle": "Exportera flöden",
@@ -278,8 +281,8 @@
     "editNamed": "Redigera {name}",
     "name": "Namn",
     "willMerge": "Du har redan en kategori med detta namn. De blir till en, och behåller denna ikon och färg.",
-    "mergeTitle": "Slå ihop kategorierna?",
-    "mergeText": "Du har redan en kategori som heter {name}. De blir till en, och det går inte att ångra.",
+    "mergeTitle": "Slå ihop kategorierna",
+    "mergeText": "Bekräfta att kategorin ska slås ihop med {name}, som du redan har. Det går inte att ångra.",
     "merge": "Slå ihop",
     "newName": "Namn på kategorin",
     "alreadyExists": "Du har redan denna kategori. Flödet hamnar i den.",
@@ -335,9 +338,9 @@
     "noFeedsFound": "Inget flöde matchar",
     "movesFrom": "Nu i {name}",
     "save": "Spara kategori",
-    "delete": "Ta bort kategori",
-    "deleteTitle": "Ta bort {name}?",
-    "deleteText": "Dess flöden behålls, utan en kategori. Filter för denna kategori raderas.",
+    "delete": "Radera kategori",
+    "deleteTitle": "Radera {name}",
+    "deleteText": "Bekräfta att kategorin ska raderas. Dess flöden behålls, utan en kategori. Filter för denna kategori raderas också. Det går inte att ångra.",
     "errors": {
       "nameMissing": "Ange ett namn",
       "notFound": "Kategorin hittades inte"
@@ -394,9 +397,9 @@
     "andMore": "och {count, number} till",
     "save": "Spara filter",
     "savedDone": "Filtret är aktiverat och matchar {count, plural, one {# artikel} other {# artiklar}}",
-    "delete": "Ta bort filter",
-    "deleteTitle": "Ta bort detta filter?",
-    "deleteText": "Artiklar som det har dolt kommer tillbaka. Artiklar som det har sparat förblir sparade.",
+    "delete": "Radera filter",
+    "deleteTitle": "Radera filtret",
+    "deleteText": "Bekräfta att filtret ska raderas. Artiklar som det har dolt kommer tillbaka. Artiklar som det har sparat förblir sparade. Det går inte att ångra.",
     "errors": {
       "invalid": "Fyll i alla villkor",
       "notFound": "Filter hittades inte",
@@ -492,9 +495,9 @@
     "test": "Skicka test",
     "testSent": "Testet är skickat",
     "lastFailed": "Senaste försöket misslyckades: {reason}",
-    "delete": "Ta bort tjänst",
-    "deleteTitle": "Ta bort denna tjänst?",
-    "deleteText": "Aviseringar som väntar på att skickas till den försvinner. Dina mallar och filter finns kvar.",
+    "delete": "Radera tjänst",
+    "deleteTitle": "Radera tjänsten",
+    "deleteText": "Bekräfta att tjänsten ska raderas. Aviseringar som väntar på att skickas till den försvinner. Dina mallar och filter finns kvar. Det går inte att ångra.",
     "templates": "Mallar",
     "eventGroups": {
       "articles": "Artiklar",
@@ -552,8 +555,8 @@
       "plugin": "Tilläggets namn",
       "pluginversion": "Tilläggets nya version",
       "member": "Personens namn",
-      "removedarticles": "Borttagna artiklar",
-      "removedbackups": "Borttagna säkerhetskopior",
+      "removedarticles": "Raderade artiklar",
+      "removedbackups": "Raderade säkerhetskopior",
       "databasesize": "Databasens storlek",
       "freespace": "Ledigt på disken",
       "problem": "Vad som är fel"
@@ -634,7 +637,7 @@
         "cleanup": {
           "name": "Städningen är klar",
           "title": "Städningen är klar",
-          "body": "Borttagna artiklar: %removedarticles%\nBorttagna säkerhetskopior: %removedbackups%\nLedigt på disken: %freespace%"
+          "body": "Raderade artiklar: %removedarticles%\nRaderade säkerhetskopior: %removedbackups%\nLedigt på disken: %freespace%"
         },
         "problem": {
           "name": "Problem på servern",
@@ -718,9 +721,9 @@
       "noFeed": "Inget flöde är valt, så inget skickas",
       "noCategory": "Ingen kategori är vald, så inget skickas"
     },
-    "deleteTemplate": "Ta bort mall",
-    "deleteTemplateTitle": "Ta bort denna mall?",
-    "deleteTemplateText": "{count, plural, =0 {Den går inte att få tillbaka.} one {# filter använder den. Filtret finns kvar, men slutar avisera om det inte har en annan mall.} other {# filter använder den. Filtren finns kvar, men slutar avisera om de inte har en annan mall.}}",
+    "deleteTemplate": "Radera mall",
+    "deleteTemplateTitle": "Radera mallen",
+    "deleteTemplateText": "Bekräfta att mallen ska raderas. Det går inte att ångra. {count, plural, =0 {Inget filter använder den.} one {# filter använder den. Filtret finns kvar, men slutar avisera om det inte har en annan mall.} other {# filter använder den. Filtren finns kvar, men slutar avisera om de inte har en annan mall.}}",
     "leavesFilters": "{count, number} filter använder mallen och slutar avisera med den när du sparar.",
     "from": "Från",
     "articleSources": {
@@ -770,8 +773,8 @@
     "updated": "{name} har uppdaterats till {version}",
     "turnedOff": "Avstängt efter flera fel i rad: {error}",
     "remove": "Ta bort tillägg",
-    "removeTitle": "Ta bort {name}?",
-    "removeText": "Dess inställningar och det som det har lagt till i artiklar tas också bort. Du kan installera det igen.",
+    "removeTitle": "Ta bort {name}",
+    "removeText": "Bekräfta att tillägget ska tas bort. Dess inställningar och det som det har lagt till i artiklar raderas. Du kan installera det igen.",
     "errors": {
       "notAdmin": "Endast administratörer kan göra detta",
       "notGitHub": "Ange adressen till ett repo på GitHub",
@@ -807,10 +810,10 @@
     "signOut": "Logga ut",
     "signOutNamed": "Logga ut {name}",
     "signOutOthers": "Logga ut alla andra enheter",
-    "signOutTitle": "Logga ut {name}?",
-    "signOutText": "Du måste skriva ditt lösenord för att logga in på enheten igen.",
-    "signOutOthersTitle": "Logga ut alla andra enheter?",
-    "signOutOthersText": "Du är kvar här, men måste skriva ditt lösenord för att logga in på de andra enheterna igen.",
+    "signOutTitle": "Logga ut {name}",
+    "signOutText": "Bekräfta att enheten ska loggas ut. Du måste skriva ditt lösenord för att logga in på den igen.",
+    "signOutOthersTitle": "Logga ut alla andra enheter",
+    "signOutOthersText": "Bekräfta att alla enheter utom den här ska loggas ut. Du måste skriva ditt lösenord för att logga in på dem igen.",
     "deviceSignedOut": "Enheten är utloggad",
     "othersSignedOut": "Alla andra enheter är utloggade"
   },
@@ -844,11 +847,11 @@
     "details": "{access}. {start}…",
     "neverUsed": "Aldrig använd",
     "lastUsed": "Senast använd <time></time>",
-    "remove": "Ta bort",
-    "removeNamed": "Ta bort {name}",
-    "removeTitle": "Ta bort {name}?",
-    "removeText": "Det som använder nyckeln slutar fungera direkt. Det går inte att ångra.",
-    "removed": "Nyckel borttagen",
+    "remove": "Radera",
+    "removeNamed": "Radera {name}",
+    "removeTitle": "Radera {name}",
+    "removeText": "Bekräfta att nyckeln ska raderas. Det som använder den slutar fungera direkt. Det går inte att ångra.",
+    "removed": "Nyckel raderad",
     "docs": {
       "title": "Dokumentation",
       "help": "Beskrivningarna är på engelska. Postman och liknande verktyg kan läsa <link>samma innehåll som en fil</link>."
@@ -874,8 +877,8 @@
     "invited": "Inbjuden",
     "canSignIn": "Kan logga in",
     "disable": "Inaktivera",
-    "disableTitle": "Inaktivera {name}?",
-    "disableText": "Användaren loggas ut och kan inte logga in förrän du slår på det igen. Flöden och sparade artiklar finns kvar.",
+    "disableTitle": "Inaktivera {name}",
+    "disableText": "Bekräfta att användaren ska inaktiveras. Användaren loggas ut och kan inte logga in förrän du slår på det igen. Flöden och sparade artiklar finns kvar.",
     "save": "Spara",
     "done": "Färdig",
     "password": "Lösenord",
@@ -886,9 +889,9 @@
     "linkHelp": "Skicka denna länk till {name}, som väljer ett lösenord där. Den fungerar en gång, inom {days, plural, one {# dag} other {# dagar}}, och visas inte igen.",
     "copyLink": "Kopiera länken",
     "linkCopied": "Länk kopierad",
-    "delete": "Ta bort användare",
-    "deleteTitle": "Ta bort {name}?",
-    "deleteText": "Flöden, kategorier, filter och sparade artiklar för användaren raderas också. Detta kan inte ångras.",
+    "delete": "Radera användare",
+    "deleteTitle": "Radera {name}",
+    "deleteText": "Bekräfta att användaren ska raderas. Flöden, kategorier, filter och sparade artiklar för användaren raderas också. Detta kan inte ångras.",
     "errors": {
       "notAdmin": "Endast administratörer kan göra detta",
       "self": "Du kan inte ändra dig själv här",
@@ -968,26 +971,26 @@
     },
     "language": "Språk",
     "cleanup": "Städning",
-    "cleanupHelp": "Gamla artiklar tas bort en gång per dag, för alla på denna server. Sparade artiklar tas aldrig bort.",
-    "removeRead": "Ta bort lästa artiklar efter",
-    "removeUnread": "Ta bort olästa artiklar efter",
+    "cleanupHelp": "Gamla artiklar raderas en gång per dag, för alla på denna server. Sparade artiklar raderas aldrig.",
+    "removeRead": "Radera lästa artiklar efter",
+    "removeUnread": "Radera olästa artiklar efter",
     "removeMore": {
       "readDays": {
-        "title": "Ta bort lästa artiklar tidigare?",
-        "text": "Vid nästa städning tas lästa artiklar bort efter {count, plural, one {# dag} other {# dagar}}, för alla på denna server. De går inte att få tillbaka. Sparade artiklar finns kvar."
+        "title": "Radera lästa artiklar tidigare",
+        "text": "Bekräfta att lästa artiklar ska raderas efter {count, plural, one {# dag} other {# dagar}}, för alla på denna server. Det börjar vid nästa städning, och de går inte att få tillbaka. Sparade artiklar finns kvar."
       },
       "unreadDays": {
-        "title": "Ta bort olästa artiklar tidigare?",
-        "text": "Vid nästa städning tas olästa artiklar bort efter {count, plural, one {# dag} other {# dagar}}, för alla på denna server. De går inte att få tillbaka. Sparade artiklar finns kvar."
+        "title": "Radera olästa artiklar tidigare",
+        "text": "Bekräfta att olästa artiklar ska raderas efter {count, plural, one {# dag} other {# dagar}}, för alla på denna server. Det börjar vid nästa städning, och de går inte att få tillbaka. Sparade artiklar finns kvar."
       },
       "keptBackups": {
-        "title": "Behålla färre säkerhetskopior?",
-        "text": "Vid nästa städning tas alla kopior bort utom {count, plural, one {den senaste} other {de # senaste}}. De går inte att få tillbaka."
+        "title": "Behåll färre säkerhetskopior",
+        "text": "Bekräfta att nästa städning ska radera alla kopior utom {count, plural, one {den senaste} other {de # senaste}}. De går inte att få tillbaka."
       },
       "confirm": "Ändra"
     },
     "keptBackups": "Säkerhetskopior att behålla",
-    "keptBackupsHelp": "En kopia av databasen sparas varje gång en uppdatering ändrar den. Äldre kopior än de du behåller tas bort en gång per dag.",
+    "keptBackupsHelp": "En kopia av databasen sparas varje gång en uppdatering ändrar den. Äldre kopior än de du behåller raderas en gång per dag.",
     "newestBackups": "{count, plural, one {Den senaste} other {De # senaste}}",
     "allBackups": "Alla",
     "days": "{count, plural, one {# dag} other {# dagar}}",
@@ -999,7 +1002,7 @@
   "features": {
     "title": "Funktioner",
     "summary": "{count, plural, =0 {Alla är på} other {# avstängda}}",
-    "help": "Stäng av det som inte behövs, för alla på denna server. Inget tas bort, så allt finns kvar om du slår på det igen.",
+    "help": "Stäng av det som inte behövs, för alla på denna server. Inget raderas, så allt finns kvar om du slår på det igen.",
     "names": {
       "api": "API",
       "notifications": "Aviseringar",
@@ -1014,20 +1017,20 @@
     },
     "turnOff": {
       "api": {
-        "title": "Stänga av API?",
-        "text": "Det gäller alla på denna server. Program och webbläsartillägg som använder en nyckel slutar fungera tills du slår på det igen."
+        "title": "Stäng av API",
+        "text": "Bekräfta att API ska stängas av för alla på denna server. Program och webbläsartillägg som använder en nyckel slutar fungera tills du slår på det igen."
       },
       "notifications": {
-        "title": "Stänga av aviseringar?",
-        "text": "Det gäller alla på denna server. Inget skickas, och det som väntar försvinner."
+        "title": "Stäng av aviseringar",
+        "text": "Bekräfta att aviseringar ska stängas av för alla på denna server. Inget skickas, och det som väntar försvinner."
       },
       "podcasts": {
-        "title": "Stänga av poddar?",
-        "text": "Det gäller alla på denna server. Det som spelas stoppas, och ljudfiler visas som länkar. Alla kan fortsätta där de var om du slår på det igen."
+        "title": "Stäng av poddar",
+        "text": "Bekräfta att poddar ska stängas av för alla på denna server. Det som spelas stoppas, och ljudfiler visas som länkar. Alla kan fortsätta där de var om du slår på det igen."
       },
       "updates": {
-        "title": "Sluta söka efter nya versioner?",
-        "text": "Du får inte veta att det finns en ny version förrän du själv söker, inte ens om den rättar ett säkerhetsfel. Automatiska uppdateringar stannar också."
+        "title": "Sluta söka efter nya versioner",
+        "text": "Bekräfta att sökningen efter nya versioner ska stängas av. Du får inte veta att det finns en ny version förrän du själv söker, inte ens om den rättar ett säkerhetsfel. Automatiska uppdateringar stannar också."
       },
       "confirm": "Stäng av"
     }
@@ -1053,8 +1056,8 @@
     "upToDate": "Senaste versionen",
     "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
     "updateNow": "Uppdatera nu",
-    "confirmTitle": "Uppdatera {appName}?",
-    "confirmText": "Den nya versionen hämtas och installeras på servern. Det tar några minuter, och på slutet startar {appName} om och är borta en kort stund för alla användare. Artiklar och inställningar finns kvar. Om den nya versionen inte startar kommer den förra tillbaka.",
+    "confirmTitle": "Uppdatera {appName}",
+    "confirmText": "Bekräfta att den nya versionen ska hämtas och installeras på servern. Det tar några minuter, och på slutet startar {appName} om och är borta en kort stund för alla användare. Artiklar och inställningar finns kvar. Om den nya versionen inte startar kommer den förra tillbaka.",
     "updating": "Installerar den nya versionen…",
     "updatingHelp": "Det tar några minuter, och {appName} fungerar som vanligt så länge. På slutet laddas sidan om av sig själv.",
     "steps": {
@@ -1120,10 +1123,10 @@
     "backups": "Säkerhetskopior av databasen",
     "backupsHelp": "En kopia sparas varje gång en uppdatering av {appName} ändrar databasen, om något skulle gå fel. Kopiorna ligger i mappen backups bredvid databasen.",
     "backupsCount": "{count, plural, one {# kopia} other {# kopior}}, {size}",
-    "backupsKept": "Du behöver inte göra något. {count, plural, one {Den senaste} other {De # senaste}} behålls, och äldre tas bort en gång per dag.",
+    "backupsKept": "Du behöver inte göra något. {count, plural, one {Den senaste} other {De # senaste}} behålls, och äldre raderas en gång per dag.",
     "backupsAllKept": "Du behöver inte göra något. Alla kopior behålls.",
     "backupsChoose": "Välj hur många som behålls",
-    "cleanup": "Välj när artiklar tas bort"
+    "cleanup": "Välj när artiklar raderas"
   },
   "time": {
     "justNow": "nyss",

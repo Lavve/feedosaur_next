@@ -148,7 +148,7 @@ it('tells about the clean-up and sign-ins only those who want it', () => {
   transaction(() => notifyAboutSignIn(userId, null))
   const sent = getSent()
   expect(sent.map(item => item.userId)).toEqual([adminId, userId])
-  expect(sent[0].body).toContain('Removed articles: 12')
+  expect(sent[0].body).toContain('Deleted articles: 12')
   expect(sent[0].body).toContain('2 GB')
   expect(sent[1].body).toContain('Unknown device')
 })

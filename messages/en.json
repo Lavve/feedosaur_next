@@ -40,8 +40,8 @@
     "hidePassword": "Hide password",
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "signOutTitle": "Sign out?",
-    "signOutText": "You have to enter your password to sign in again on this device.",
+    "signOutTitle": "Sign out",
+    "signOutText": "Please confirm that you should be signed out on this device. You have to enter your password to sign in again.",
     "createAccount": "Create account",
     "inviteTitle": "Choose a password",
     "welcome": "Welcome, {name}",
@@ -72,8 +72,8 @@
     "showRead": "Show read articles",
     "hideRead": "Hide read articles",
     "readAll": "Mark all as read",
-    "readAllTitle": "Mark all as read?",
-    "readAllText": "This is for the whole list, also articles that have not loaded yet. You can undo it for ten seconds.",
+    "readAllTitle": "Mark all as read",
+    "readAllText": "Please confirm that the whole list should be marked as read, also articles that have not loaded yet. You can undo it for ten seconds.",
     "readAllConfirm": "Mark all",
     "search": "Search",
     "order": {
@@ -161,6 +161,9 @@
     "search": "Find a feed or category",
     "searchNothing": "No feed matches \"{query}\".",
     "fetchAll": "Fetch all feeds",
+    "fetchAllTitle": "Fetch all feeds",
+    "fetchAllText": "Please confirm that all your feeds should be fetched now, also those that are not due yet. It can take a while if you have many. Paused feeds and feeds that were just fetched are skipped.",
+    "fetchAllConfirm": "Fetch all",
     "fetchingAll": "Fetching feeds",
     "fetchingProgress": "Fetching feeds, {done, number} of {total, number} done",
     "fetchingOne": "Fetching {title}…",
@@ -207,8 +210,8 @@
     "intervalHelp": "Automatic: more often for feeds that publish a lot.",
     "automatic": "Automatically",
     "addressHelp": "Change it if the feed has moved.",
-    "moveTitle": "Change the address?",
-    "moveText": "Articles from the old address may be removed, and cannot be brought back. The ones that you have saved are kept.",
+    "moveTitle": "Change the address",
+    "moveText": "Please confirm that the feed should get a new address. Articles from the old address may be deleted, and cannot be brought back. The ones that you have saved are kept.",
     "move": "Change address",
     "site": "Site",
     "fullArticles": "Fetch the whole article",
@@ -217,8 +220,8 @@
     "siteHelp": "Where the link below the name goes. Leave it empty to use the one from the feed.",
     "saveFeed": "Save",
     "unsubscribe": "Unsubscribe",
-    "unsubscribeTitle": "Unsubscribe from {title}?",
-    "unsubscribeText": "Its articles are removed, except the ones that you have saved.",
+    "unsubscribeTitle": "Unsubscribe from {title}",
+    "unsubscribeText": "Please confirm that the feed and its articles should be removed from your lists. Filters for only this feed are deleted. The articles that you have saved are kept.",
     "importTitle": "Import feeds",
     "importHelp": "Export your feeds as an OPML file from the other reader and choose the file here. Categories come along, and feeds that you already have are left as they are.",
     "exportTitle": "Export feeds",
@@ -278,8 +281,8 @@
     "editNamed": "Edit {name}",
     "name": "Name",
     "willMerge": "You already have a category with this name. They become one, and it keeps this icon and color.",
-    "mergeTitle": "Merge the categories?",
-    "mergeText": "You already have a category called {name}. They become one, and this cannot be undone.",
+    "mergeTitle": "Merge the categories",
+    "mergeText": "Please confirm that the category should be merged with {name}, which you already have. This cannot be undone.",
     "merge": "Merge",
     "newName": "Name of the category",
     "alreadyExists": "You already have this category. The feed goes there.",
@@ -336,8 +339,8 @@
     "movesFrom": "Now in {name}",
     "save": "Save category",
     "delete": "Delete category",
-    "deleteTitle": "Delete {name}?",
-    "deleteText": "Its feeds are kept, without a category. Filters for this category are deleted.",
+    "deleteTitle": "Delete {name}",
+    "deleteText": "Please confirm that the category should be deleted. Its feeds are kept, without a category. Filters for this category are deleted too. This cannot be undone.",
     "errors": {
       "nameMissing": "Enter a name",
       "notFound": "The category was not found"
@@ -395,8 +398,8 @@
     "save": "Save filter",
     "savedDone": "The filter is on and matches {count, plural, one {# article} other {# articles}}",
     "delete": "Delete filter",
-    "deleteTitle": "Delete this filter?",
-    "deleteText": "Articles that it has hidden come back. Articles that it has saved stay saved.",
+    "deleteTitle": "Delete the filter",
+    "deleteText": "Please confirm that the filter should be deleted. Articles that it has hidden come back. Articles that it has saved stay saved. This cannot be undone.",
     "errors": {
       "invalid": "Fill in every condition",
       "notFound": "The filter was not found",
@@ -492,9 +495,9 @@
     "test": "Send a test",
     "testSent": "The test has been sent",
     "lastFailed": "The last attempt failed: {reason}",
-    "delete": "Remove service",
-    "deleteTitle": "Remove this service?",
-    "deleteText": "Notifications that wait to be sent to it are lost. Your templates and filters stay.",
+    "delete": "Delete service",
+    "deleteTitle": "Delete the service",
+    "deleteText": "Please confirm that the service should be deleted. Notifications that wait to be sent to it are lost. Your templates and filters stay. This cannot be undone.",
     "templates": "Templates",
     "eventGroups": {
       "articles": "Articles",
@@ -552,8 +555,8 @@
       "plugin": "Name of the plugin",
       "pluginversion": "New version of the plugin",
       "member": "Name of the person",
-      "removedarticles": "Removed articles",
-      "removedbackups": "Removed backups",
+      "removedarticles": "Deleted articles",
+      "removedbackups": "Deleted backups",
       "databasesize": "Size of the database",
       "freespace": "Free on the disk",
       "problem": "What is wrong"
@@ -634,7 +637,7 @@
         "cleanup": {
           "name": "The clean-up is done",
           "title": "The clean-up is done",
-          "body": "Removed articles: %removedarticles%\nRemoved backups: %removedbackups%\nFree on the disk: %freespace%"
+          "body": "Deleted articles: %removedarticles%\nDeleted backups: %removedbackups%\nFree on the disk: %freespace%"
         },
         "problem": {
           "name": "Problems on the server",
@@ -718,9 +721,9 @@
       "noFeed": "No feed is chosen, so nothing is sent",
       "noCategory": "No category is chosen, so nothing is sent"
     },
-    "deleteTemplate": "Remove template",
-    "deleteTemplateTitle": "Remove this template?",
-    "deleteTemplateText": "{count, plural, =0 {You cannot get it back.} one {# filter uses it. The filter stays, but stops notifying you if it has no other template.} other {# filters use it. The filters stay, but stop notifying you if they have no other template.}}",
+    "deleteTemplate": "Delete template",
+    "deleteTemplateTitle": "Delete the template",
+    "deleteTemplateText": "Please confirm that the template should be deleted. This cannot be undone. {count, plural, =0 {No filter uses it.} one {# filter uses it. The filter stays, but stops notifying you if it has no other template.} other {# filters use it. The filters stay, but stop notifying you if they have no other template.}}",
     "leavesFilters": "{count, plural, one {# filter uses this template and stops} other {# filters use this template and stop}} notifying you with it when you save.",
     "from": "From",
     "articleSources": {
@@ -770,8 +773,8 @@
     "updated": "{name} is updated to {version}",
     "turnedOff": "Turned off after failing several times: {error}",
     "remove": "Remove plugin",
-    "removeTitle": "Remove {name}?",
-    "removeText": "Its settings and what it has added to articles are removed too. You can install it again.",
+    "removeTitle": "Remove {name}",
+    "removeText": "Please confirm that the plugin should be removed. Its settings and what it has added to articles are deleted. You can install it again.",
     "errors": {
       "notAdmin": "Only administrators can do this",
       "notGitHub": "Enter the address of a repository on GitHub",
@@ -807,10 +810,10 @@
     "signOut": "Sign out",
     "signOutNamed": "Sign out {name}",
     "signOutOthers": "Sign out all other devices",
-    "signOutTitle": "Sign out {name}?",
-    "signOutText": "You have to enter your password to sign in on that device again.",
-    "signOutOthersTitle": "Sign out all other devices?",
-    "signOutOthersText": "You stay signed in here, but have to enter your password to sign in on the other devices again.",
+    "signOutTitle": "Sign out {name}",
+    "signOutText": "Please confirm that the device should be signed out. You have to enter your password to sign in on it again.",
+    "signOutOthersTitle": "Sign out all other devices",
+    "signOutOthersText": "Please confirm that all devices except this one should be signed out. You have to enter your password to sign in on them again.",
     "deviceSignedOut": "The device is signed out",
     "othersSignedOut": "All other devices are signed out"
   },
@@ -844,11 +847,11 @@
     "details": "{access}. {start}…",
     "neverUsed": "Never used",
     "lastUsed": "Last used <time></time>",
-    "remove": "Remove",
-    "removeNamed": "Remove {name}",
-    "removeTitle": "Remove {name}?",
-    "removeText": "What uses the key stops working at once. This cannot be undone.",
-    "removed": "Key removed",
+    "remove": "Delete",
+    "removeNamed": "Delete {name}",
+    "removeTitle": "Delete {name}",
+    "removeText": "Please confirm that the key should be deleted. What uses it stops working at once. This cannot be undone.",
+    "removed": "Key deleted",
     "docs": {
       "title": "Documentation",
       "help": "Postman and similar tools can read <link>the same content as a file</link>."
@@ -874,8 +877,8 @@
     "invited": "Invited",
     "canSignIn": "Can sign in",
     "disable": "Disable",
-    "disableTitle": "Disable {name}?",
-    "disableText": "The user is signed out and cannot sign in until you turn it on again. Feeds and saved articles are kept.",
+    "disableTitle": "Disable {name}",
+    "disableText": "Please confirm that the user should be disabled. The user is signed out and cannot sign in until you turn it on again. Feeds and saved articles are kept.",
     "save": "Save",
     "done": "Done",
     "password": "Password",
@@ -887,8 +890,8 @@
     "copyLink": "Copy the link",
     "linkCopied": "Link copied",
     "delete": "Delete user",
-    "deleteTitle": "Delete {name}?",
-    "deleteText": "The feeds, categories, filters and saved articles of the user are deleted too. This cannot be undone.",
+    "deleteTitle": "Delete {name}",
+    "deleteText": "Please confirm that the user should be deleted. The feeds, categories, filters and saved articles of the user are deleted too. This cannot be undone.",
     "errors": {
       "notAdmin": "Only administrators can do this",
       "self": "You cannot change yourself here",
@@ -968,26 +971,26 @@
     },
     "language": "Language",
     "cleanup": "Clean-up",
-    "cleanupHelp": "Old articles are removed once a day, for everyone on this server. Saved articles are never removed.",
-    "removeRead": "Remove read articles after",
-    "removeUnread": "Remove unread articles after",
+    "cleanupHelp": "Old articles are deleted once a day, for everyone on this server. Saved articles are never deleted.",
+    "removeRead": "Delete read articles after",
+    "removeUnread": "Delete unread articles after",
     "removeMore": {
       "readDays": {
-        "title": "Remove read articles sooner?",
-        "text": "From the next clean-up, read articles are removed after {count, plural, one {# day} other {# days}}, for everyone on this server. They cannot be brought back. Saved articles are kept."
+        "title": "Delete read articles sooner",
+        "text": "Please confirm that read articles should be deleted after {count, plural, one {# day} other {# days}}, for everyone on this server. It starts with the next clean-up, and they cannot be brought back. Saved articles are kept."
       },
       "unreadDays": {
-        "title": "Remove unread articles sooner?",
-        "text": "From the next clean-up, unread articles are removed after {count, plural, one {# day} other {# days}}, for everyone on this server. They cannot be brought back. Saved articles are kept."
+        "title": "Delete unread articles sooner",
+        "text": "Please confirm that unread articles should be deleted after {count, plural, one {# day} other {# days}}, for everyone on this server. It starts with the next clean-up, and they cannot be brought back. Saved articles are kept."
       },
       "keptBackups": {
-        "title": "Keep fewer backups?",
-        "text": "The next clean-up removes all copies except {count, plural, one {the latest} other {the latest #}}. They cannot be brought back."
+        "title": "Keep fewer backups",
+        "text": "Please confirm that the next clean-up should delete all copies except {count, plural, one {the latest} other {the latest #}}. They cannot be brought back."
       },
       "confirm": "Change"
     },
     "keptBackups": "Backups to keep",
-    "keptBackupsHelp": "A copy of the database is saved every time an update changes it. Copies older than the ones you keep are removed once a day.",
+    "keptBackupsHelp": "A copy of the database is saved every time an update changes it. Copies older than the ones you keep are deleted once a day.",
     "newestBackups": "{count, plural, one {The latest} other {The latest #}}",
     "allBackups": "All",
     "days": "{count, plural, one {# day} other {# days}}",
@@ -999,7 +1002,7 @@
   "features": {
     "title": "Features",
     "summary": "{count, plural, =0 {All are on} other {# turned off}}",
-    "help": "Turn off what is not needed, for everyone on this server. Nothing is removed, so it is all there if you turn it on again.",
+    "help": "Turn off what is not needed, for everyone on this server. Nothing is deleted, so it is all there if you turn it on again.",
     "names": {
       "api": "API",
       "notifications": "Notifications",
@@ -1014,20 +1017,20 @@
     },
     "turnOff": {
       "api": {
-        "title": "Turn off the API?",
-        "text": "This is for everyone on this server. Programs and browser extensions that use a key stop working until you turn it on again."
+        "title": "Turn off the API",
+        "text": "Please confirm that the API should be turned off for everyone on this server. Programs and browser extensions that use a key stop working until you turn it on again."
       },
       "notifications": {
-        "title": "Turn off notifications?",
-        "text": "This is for everyone on this server. Nothing is sent, and what waits is lost."
+        "title": "Turn off notifications",
+        "text": "Please confirm that notifications should be turned off for everyone on this server. Nothing is sent, and what waits is lost."
       },
       "podcasts": {
-        "title": "Turn off podcasts?",
-        "text": "This is for everyone on this server. What is playing stops, and sound files are shown as links. Everyone can go on from where they were if you turn it on again."
+        "title": "Turn off podcasts",
+        "text": "Please confirm that podcasts should be turned off for everyone on this server. What is playing stops, and sound files are shown as links. Everyone can go on from where they were if you turn it on again."
       },
       "updates": {
-        "title": "Stop looking for new versions?",
-        "text": "You are not told about a new version until you look for it yourself, not even if it fixes a security problem. Automatic updates stop too."
+        "title": "Stop looking for new versions",
+        "text": "Please confirm that the search for new versions should be turned off. You are not told about a new version until you look for it yourself, not even if it fixes a security problem. Automatic updates stop too."
       },
       "confirm": "Turn off"
     }
@@ -1053,8 +1056,8 @@
     "upToDate": "Latest version",
     "nothingNew": "No update available. {version} is the latest version.",
     "updateNow": "Update now",
-    "confirmTitle": "Update {appName}?",
-    "confirmText": "The new version is fetched and installed on the server. This takes a few minutes, and at the end {appName} restarts and is away for a moment for all users. Articles and settings are kept. If the new version does not start, the previous one comes back.",
+    "confirmTitle": "Update {appName}",
+    "confirmText": "Please confirm that the new version should be fetched and installed on the server. This takes a few minutes, and at the end {appName} restarts and is away for a moment for all users. Articles and settings are kept. If the new version does not start, the previous one comes back.",
     "updating": "Installing the new version…",
     "updatingHelp": "This takes a few minutes, and {appName} works as usual meanwhile. The page reloads by itself at the end.",
     "steps": {
@@ -1120,10 +1123,10 @@
     "backups": "Backups of the database",
     "backupsHelp": "A copy is saved every time an update of {appName} changes the database, in case something goes wrong. The copies are in the folder backups beside the database.",
     "backupsCount": "{count, plural, one {# copy} other {# copies}}, {size}",
-    "backupsKept": "You do not have to do anything. {count, plural, one {The latest is} other {The latest # are}} kept, and older ones are removed once a day.",
+    "backupsKept": "You do not have to do anything. {count, plural, one {The latest is} other {The latest # are}} kept, and older ones are deleted once a day.",
     "backupsAllKept": "You do not have to do anything. All copies are kept.",
     "backupsChoose": "Choose how many to keep",
-    "cleanup": "Choose when articles are removed"
+    "cleanup": "Choose when articles are deleted"
   },
   "time": {
     "justNow": "just now",

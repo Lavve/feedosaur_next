@@ -152,7 +152,7 @@ export const FILTER_PATHS = {
     delete: {
       operationId: 'removeFilter',
       tags: ['Filters'],
-      summary: 'Remove a filter',
+      summary: 'Delete a filter',
       description: 'What it has hidden or marked as read comes back.',
       parameters: [PATH_ID],
       responses: { ...DONE, ...describeErrors('read_only_key', 'not_found') },
