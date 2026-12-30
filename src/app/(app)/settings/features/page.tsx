@@ -5,7 +5,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import FeatureSettings from '@/components/settings/FeatureSettings'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
-import { getFeatures } from '@/lib/db/features'
+import { getFeatures, getFeatureUse } from '@/lib/db/features'
 
 export const generateMetadata = createPageTitle('features.title')
 
@@ -19,7 +19,7 @@ const FeaturesPage = async () => {
       <Typography variant='body2' color='secondary'>
         {t('help')}
       </Typography>
-      <FeatureSettings settings={getFeatures()} />
+      <FeatureSettings settings={getFeatures()} use={getFeatureUse()} />
     </PageContent>
   )
 }

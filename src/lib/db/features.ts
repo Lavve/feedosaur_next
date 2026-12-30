@@ -1,7 +1,7 @@
 import { FEATURES } from '@/constants/features'
 import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import { getDb } from '@/lib/db/client'
-import type { Feature, FeatureStates } from '@/types/features'
+import type { Feature, FeatureStates, FeatureUse } from '@/types/features'
 
 /** Also read by deploy/auto-update.sh. */
 const SETTINGS_KEY = 'features'
@@ -14,6 +14,24 @@ export const getFeatures = (): FeatureStates => ({
 })
 
 export const isFeatureOn = (feature: Feature) => getFeatures()[feature]
+
+export const getFeatureUse = (): FeatureUse => {
+  const row = getDb()
+    .prepare(
+      `SELECT COUNT(k.id) AS keys, COUNT(DISTINCT k.user_id) AS key_users,
+         (SELECT COUNT(DISTINCT t.user_id) FROM notification_targets t
+          JOIN users u ON u.id = t.user_id
+          WHERE t.enabled = 1 AND u.disabled_at IS NULL) AS notified_users
+       FROM api_keys k JOIN users u ON u.id = k.user_id
+       WHERE u.disabled_at IS NULL`
+    )
+    .get()
+  return {
+    keys: Number(row?.keys),
+    keyUsers: Number(row?.key_users),
+    notifiedUsers: Number(row?.notified_users),
+  }
+}
 
 const dropNotifications = () =>
   getDb().exec(`

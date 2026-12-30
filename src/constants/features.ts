@@ -3,3 +3,8 @@
  * What an administrator can turn off for everyone.
  */
 export const FEATURES = ['api', 'notifications', 'podcasts', 'updates'] as const
+
+export const FEATURE_GROUPS = {
+  users: ['api', 'notifications', 'podcasts'],
+  server: ['updates'],
+} as const satisfies Record<string, (typeof FEATURES)[number][]>

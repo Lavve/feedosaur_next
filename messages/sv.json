@@ -924,7 +924,7 @@
   "settings": {
     "title": "Inställningar",
     "version": "v.{version}",
-    "server": "Server",
+    "administration": "Administration",
     "profileSummary": "Profil, lösenord och enheter",
     "appearanceSummary": "{mode, select, light {Ljust, } dark {Mörkt, } other {}}{color}, {font}",
     "cleanupSummary": "Lästa: {read}. Olästa: {unread}.",
@@ -1053,7 +1053,11 @@
   "features": {
     "title": "Funktioner",
     "summary": "{count, plural, =0 {Alla är på} other {# avstängda}}",
-    "help": "Stäng av det som inte behövs, för alla på denna server. Inget raderas, så allt finns kvar om du slår på det igen.",
+    "help": "Gäller alla på denna server. Det ni har skapat finns kvar om du slår på det igen.",
+    "groups": {
+      "users": "För alla användare",
+      "server": "Servern"
+    },
     "names": {
       "api": "API",
       "notifications": "Aviseringar",
@@ -1061,27 +1065,39 @@
       "updates": "Sök efter nya versioner"
     },
     "descriptions": {
-      "api": "Låter andra program läsa och ändra med en nyckel. När det är av slutar alla nycklar fungera, även i webbläsartillägget.",
-      "notifications": "Skickar till mobilen eller en chatt. När det är av skickas inget och det som väntar försvinner. Du får inte heller veta om det blir problem på servern.",
-      "podcasts": "Spelar ljud i appen och minns var du var. När det är av visas ljudfiler som vanliga länkar.",
-      "updates": "Frågar GitHub efter nya versioner av appen och installerade tillägg. När det är av frågar servern bara när du trycker på knappen, och uppdaterar inte sig själv."
+      "api": {
+        "on": "Låter andra program och webbläsartillägget använda servern med en nyckel.",
+        "off": "Inga nycklar fungerar, och sidan API är dold."
+      },
+      "notifications": {
+        "on": "Skickas till mobilen eller en chatt.",
+        "off": "Inget skickas, inte ens om problem på servern, och sidan Aviseringar är dold."
+      },
+      "podcasts": {
+        "on": "Spelar ljud i appen och minns var du var.",
+        "off": "Ljudfiler visas som vanliga länkar."
+      },
+      "updates": {
+        "on": "Frågar GitHub efter nya versioner av appen och installerade tillägg.",
+        "off": "Servern frågar bara när du trycker på knappen, och uppdaterar inte sig själv."
+      }
     },
     "turnOff": {
       "api": {
         "title": "Stäng av API",
-        "text": "Bekräfta att API ska stängas av för alla på denna server. Program och webbläsartillägg som använder en nyckel slutar fungera tills du slår på det igen."
+        "text": "Bekräfta att API ska stängas av för alla på denna server. {keys, plural, =0 {Ingen har en nyckel just nu.} one {En nyckel slutar fungera tills du slår på det igen.} other {# nycklar för {keyUsers, plural, one {# användare} other {# användare}} slutar fungera tills du slår på det igen.}} Sidan API döljs i allas inställningar."
       },
       "notifications": {
         "title": "Stäng av aviseringar",
-        "text": "Bekräfta att aviseringar ska stängas av för alla på denna server. Inget skickas, och det som väntar försvinner."
+        "text": "Bekräfta att aviseringar ska stängas av för alla på denna server. {notifiedUsers, plural, =0 {Ingen får aviseringar just nu.} one {En användare får inga fler aviseringar, och de som väntar försvinner.} other {# användare får inga fler aviseringar, och de som väntar försvinner.}} Du får inte heller veta om problem på servern. Sidan Aviseringar döljs i allas inställningar."
       },
       "podcasts": {
         "title": "Stäng av poddar",
-        "text": "Bekräfta att poddar ska stängas av för alla på denna server. Det som spelas stoppas, och ljudfiler visas som länkar. Alla kan fortsätta där de var om du slår på det igen."
+        "text": "Bekräfta att poddar ska stängas av för alla på denna server. Det som spelas stoppas. Alla kan fortsätta där de var om du slår på det igen."
       },
       "updates": {
         "title": "Sluta söka efter nya versioner",
-        "text": "Bekräfta att sökningen efter nya versioner ska stängas av. Du får inte veta att det finns en ny version förrän du själv söker, inte ens om den rättar ett säkerhetsfel. Automatiska uppdateringar stannar också."
+        "text": "Bekräfta att sökningen efter nya versioner ska stängas av. Du får inte veta att det finns en ny version, inte ens om den rättar ett säkerhetsfel. Automatiska uppdateringar stannar också."
       },
       "confirm": "Stäng av"
     }

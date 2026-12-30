@@ -38,7 +38,7 @@ import type {
   CategoryLook,
 } from '@/types/categories'
 import type { CleanupSettings } from '@/types/cleanup'
-import type { FeatureStates } from '@/types/features'
+import type { FeatureStates, FeatureUse } from '@/types/features'
 import type {
   FeedCandidate,
   Subscription,
@@ -861,6 +861,7 @@ export type UpdateSettingsProps = {
 
 export type FeatureSettingsProps = {
   settings: FeatureStates
+  use: FeatureUse
 }
 
 export type CleanupSettingsProps = {

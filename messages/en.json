@@ -924,7 +924,7 @@
   "settings": {
     "title": "Settings",
     "version": "v.{version}",
-    "server": "Server",
+    "administration": "Administration",
     "profileSummary": "Profile, password and devices",
     "appearanceSummary": "{mode, select, light {Light, } dark {Dark, } other {}}{color}, {font}",
     "cleanupSummary": "Read: {read}. Unread: {unread}.",
@@ -1053,7 +1053,11 @@
   "features": {
     "title": "Features",
     "summary": "{count, plural, =0 {All are on} other {# turned off}}",
-    "help": "Turn off what is not needed, for everyone on this server. Nothing is deleted, so it is all there if you turn it on again.",
+    "help": "Applies to everyone on this server. What you have made is still there if you turn it on again.",
+    "groups": {
+      "users": "For all users",
+      "server": "The server"
+    },
     "names": {
       "api": "API",
       "notifications": "Notifications",
@@ -1061,27 +1065,39 @@
       "updates": "Look for new versions"
     },
     "descriptions": {
-      "api": "Lets other programs read and change things with a key. When it is off all keys stop working, also in the browser extension.",
-      "notifications": "Are sent to a phone or a chat. When they are off nothing is sent, and what waits is lost. You are not told about problems on the server either.",
-      "podcasts": "Plays sound in the app and remembers where you were. When it is off, sound files are shown as ordinary links.",
-      "updates": "Asks GitHub about new versions of the app and of installed plugins. When it is off, the server only asks when you press the button, and does not update itself."
+      "api": {
+        "on": "Lets other programs and the browser extension use the server with a key.",
+        "off": "No keys work, and the page API is hidden."
+      },
+      "notifications": {
+        "on": "Are sent to a phone or a chat.",
+        "off": "Nothing is sent, not even about problems on the server, and the page Notifications is hidden."
+      },
+      "podcasts": {
+        "on": "Plays sound in the app and remembers where you were.",
+        "off": "Sound files are shown as ordinary links."
+      },
+      "updates": {
+        "on": "Asks GitHub about new versions of the app and of installed plugins.",
+        "off": "The server only asks when you press the button, and does not update itself."
+      }
     },
     "turnOff": {
       "api": {
         "title": "Turn off the API",
-        "text": "Please confirm that the API should be turned off for everyone on this server. Programs and browser extensions that use a key stop working until you turn it on again."
+        "text": "Please confirm that the API should be turned off for everyone on this server. {keys, plural, =0 {Nobody has a key right now.} one {One key stops working until you turn it on again.} other {# keys of {keyUsers, plural, one {# user} other {# users}} stop working until you turn it on again.}} The page API is hidden in everyone’s settings."
       },
       "notifications": {
         "title": "Turn off notifications",
-        "text": "Please confirm that notifications should be turned off for everyone on this server. Nothing is sent, and what waits is lost."
+        "text": "Please confirm that notifications should be turned off for everyone on this server. {notifiedUsers, plural, =0 {Nobody gets notifications right now.} one {One user gets no more notifications, and those that wait are lost.} other {# users get no more notifications, and those that wait are lost.}} You are not told about problems on the server either. The page Notifications is hidden in everyone’s settings."
       },
       "podcasts": {
         "title": "Turn off podcasts",
-        "text": "Please confirm that podcasts should be turned off for everyone on this server. What is playing stops, and sound files are shown as links. Everyone can go on from where they were if you turn it on again."
+        "text": "Please confirm that podcasts should be turned off for everyone on this server. What is playing stops. Everyone can go on from where they were if you turn it on again."
       },
       "updates": {
         "title": "Stop looking for new versions",
-        "text": "Please confirm that the search for new versions should be turned off. You are not told about a new version until you look for it yourself, not even if it fixes a security problem. Automatic updates stop too."
+        "text": "Please confirm that the search for new versions should be turned off. You are not told about a new version, not even if it fixes a security problem. Automatic updates stop too."
       },
       "confirm": "Turn off"
     }

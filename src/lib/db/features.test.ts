@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
 import { LOW_DISK_BYTES } from '@/constants/statistics'
+import { createApiKey } from '@/lib/db/apiKeys'
 import { getDb, transaction } from '@/lib/db/client'
-import { getFeatures, saveFeatures } from '@/lib/db/features'
+import { getFeatures, getFeatureUse, saveFeatures } from '@/lib/db/features'
 import { getDueDeliveries } from '@/lib/db/notificationDeliveries'
 import { addTarget } from '@/lib/db/notificationTargets'
 import { checkDiskSpace } from '@/lib/db/serverNotifications'
@@ -23,6 +24,25 @@ it('has everything on until it is turned off', () => {
   expect(getFeatures()).toEqual(allOn)
   setNotifications(false)
   expect(getFeatures()).toEqual({ ...allOn, notifications: false })
+})
+
+it('counts who uses a feature, but not those who are disabled', () => {
+  const [rex, trixie, disabled] = ['Rex', 'Trixie', 'Egon'].map(createTestUser)
+  for (const id of [rex, rex, trixie, disabled]) {
+    createApiKey(id, { name: 'Key', access: 'read' })
+  }
+  for (const id of [rex, disabled]) {
+    transaction(() =>
+      addTarget(
+        id,
+        { name: 'Phone', kind: 'webhook', url: 'https://example.com/hook' },
+        { appUrl: 'https://rss.example.com', locale: 'en' },
+        true
+      )
+    )
+  }
+  getDb().prepare('UPDATE users SET disabled_at = 1 WHERE id = ?').run(disabled)
+  expect(getFeatureUse()).toEqual({ keys: 3, keyUsers: 2, notifiedUsers: 1 })
 })
 
 it('sends nothing while notifications are off, but tells about a problem that is left', () => {
