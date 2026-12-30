@@ -1,7 +1,7 @@
 {
   "name": "feedosaur",
   "description": "Dinosaurs died out. RSS didn't. A self-hosted RSS reader with powerful features.",
-  "version": "2026.12.28",
+  "version": "2026.12.29",
   "private": true,
   "license": "AGPL-3.0-only",
   "packageManager": "pnpm@10.33.2",
