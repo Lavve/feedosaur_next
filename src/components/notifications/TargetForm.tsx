@@ -1,13 +1,15 @@
 'use client'
 
-import { Alert, Button, Stack } from '@mui/material'
+import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import AddressField from '@/components/notifications/AddressField'
 import KindPicker from '@/components/notifications/KindPicker'
 import NtfyFields from '@/components/notifications/NtfyFields'
+import RemoveTarget from '@/components/notifications/RemoveTarget'
 import TargetSteps from '@/components/notifications/TargetSteps'
 import TelegramFields from '@/components/notifications/TelegramFields'
 import WebhookFields from '@/components/notifications/WebhookFields'
+import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import { TARGET_NAME_MAX_LENGTH } from '@/constants/notifications'
 import { useTargetForm } from '@/hooks/notifications/useTargetForm'
@@ -53,8 +55,13 @@ const TargetForm = (props: TargetFormProps) => {
         maxLength={TARGET_NAME_MAX_LENGTH}
         onChange={({ target }) => changeName(target.value)}
       />
-      {error && <Alert severity='error'>{error}</Alert>}
-      <Stack direction='row' sx={{ gap: 1 }}>
+      <FormActions
+        error={error}
+        start={props.id !== null && <RemoveTarget id={props.id} />}
+      >
+        <Button onClick={test} loading={isTesting} disabled={!canTest}>
+          {t('test')}
+        </Button>
         <Button
           type='submit'
           variant='contained'
@@ -63,10 +70,7 @@ const TargetForm = (props: TargetFormProps) => {
         >
           {t('save')}
         </Button>
-        <Button onClick={test} loading={isTesting} disabled={!canTest}>
-          {t('test')}
-        </Button>
-      </Stack>
+      </FormActions>
     </Stack>
   )
 }

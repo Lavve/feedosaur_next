@@ -10,6 +10,7 @@ const RemoveTemplate = ({ id, filterCount }: RemoveTemplateProps) => {
 
   return (
     <ConfirmButton
+      isInline
       label={t('deleteTemplate')}
       title={t('deleteTemplateTitle')}
       text={t('deleteTemplateText', { count: filterCount })}

@@ -517,7 +517,7 @@
       "problem": "Problems on the server"
     },
     "eventHelp": {
-      "article": "Current unread articles",
+      "article": "When your feeds have got new articles",
       "filter": "Turn on Notify me in a filter and choose the template there.",
       "feed": "After several failed attempts in a row, once each time",
       "update": "Once for each version",
@@ -678,7 +678,6 @@
     "works": "Works",
     "notTried": "Not tried yet",
     "lastSent": "Sent <time></time>",
-    "neverSent": "Has not sent anything yet",
     "showFilters": "Show filters",
     "frequency": "How often",
     "frequencies": {

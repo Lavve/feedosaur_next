@@ -147,10 +147,7 @@ export const getTemplateSummaries = (
         skipsEmpty: template.skipsEmpty,
         places: getPlaces(userId, template),
         targets: targets
-          .filter(
-            target =>
-              target.isEnabled && (targetIds?.includes(target.id) ?? true)
-          )
+          .filter(target => target.isEnabled && targetIds?.includes(target.id))
           .map(target => ({ name: target.name, kind: target.kind })),
         problem: getProblem(template, targets),
       }

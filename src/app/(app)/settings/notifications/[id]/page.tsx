@@ -2,7 +2,6 @@ import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
-import RemoveTarget from '@/components/notifications/RemoveTarget'
 import TargetForm from '@/components/notifications/TargetForm'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
@@ -25,7 +24,6 @@ const EditTargetPage = async ({ params }: IdPageProps) => {
     <PageContent>
       <PageHeader title={t('editTitle')} backHref={ROUTES.notifications} />
       <TargetForm id={id} draft={{ name, kind, url }} />
-      <RemoveTarget id={id} />
     </PageContent>
   )
 }

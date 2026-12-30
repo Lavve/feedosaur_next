@@ -10,6 +10,7 @@ const PageContent = ({ children }: ChildrenProps) => (
       p: 2,
       pb: 4,
       '&:has([data-add-button])': { pb: 11 },
+      '&:has([data-form-actions])': { pb: 0 },
     }}
   >
     {children}

@@ -11,14 +11,7 @@ import {
   SystemUpdateAlt,
   WarningAmber,
 } from '@mui/icons-material'
-import {
-  Alert,
-  Button,
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  Switch,
-} from '@mui/material'
+import { ListItem, ListItemButton, ListItemText, Switch } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import { switchTemplate } from '@/app/(app)/settings/notifications/actions'
@@ -58,8 +51,7 @@ const TemplateRow = ({ template }: TemplateRowProps) => {
     switchTemplate(id, isEnabled)
   )
   const Icon = ICONS[event]
-  const hasNoFilter = isOn && problem === 'noFilter'
-  const shownProblem = isOn && !hasNoFilter ? problem : null
+  const shownProblem = isOn ? problem : null
 
   const getSourceText = () => {
     if (event === 'cleanup' && skipsEmpty) {
@@ -75,79 +67,54 @@ const TemplateRow = ({ template }: TemplateRowProps) => {
         })
   }
 
-  const getSentText = () => {
-    if (sentAt !== null) {
-      return t.rich('lastSent', {
-        time: () => <RelativeTime time={sentAt} isLong />,
-      })
-    }
-    return isOn ? t('neverSent') : null
-  }
-  const sentText = getSentText()
-
   return (
-    <>
-      <ListItem disablePadding sx={{ gap: 0.5 }}>
-        <ListItemButton
-          href={ROUTES.editTemplate(id)}
-          sx={{
-            gap: 1.5,
-            px: 1,
-            ml: -1,
-            borderRadius: 1,
-            opacity: isOn ? 1 : 0.6,
+    <ListItem disablePadding sx={{ gap: 0.5 }}>
+      <ListItemButton
+        href={ROUTES.editTemplate(id)}
+        sx={{
+          gap: 1.5,
+          px: 1,
+          ml: -1,
+          borderRadius: 1,
+          opacity: isOn ? 1 : 0.6,
+        }}
+      >
+        <Icon color='primary' />
+        <ListItemText
+          primary={name}
+          secondary={
+            shownProblem ? (
+              t(`problems.${shownProblem}`)
+            ) : (
+              <>
+                {getSourceText()}
+                {sentAt !== null && (
+                  <>
+                    {' · '}
+                    {t.rich('lastSent', {
+                      time: () => <RelativeTime time={sentAt} isLong />,
+                    })}
+                  </>
+                )}
+              </>
+            )
+          }
+          slotProps={{
+            secondary: {
+              color: shownProblem ? 'warning' : 'textSecondary',
+            },
           }}
-        >
-          <Icon color='primary' />
-          <ListItemText
-            primary={name}
-            secondary={
-              shownProblem ? (
-                t(`problems.${shownProblem}`)
-              ) : (
-                <>
-                  {getSourceText()}
-                  {sentText && <> · {sentText}</>}
-                </>
-              )
-            }
-            slotProps={{
-              secondary: {
-                color: shownProblem ? 'warning' : 'textSecondary',
-              },
-            }}
-            sx={{ overflowWrap: 'anywhere' }}
-          />
-          {targets.length > 0 && <TargetsChip targets={targets} />}
-        </ListItemButton>
-        <Switch
-          edge='end'
-          checked={isOn}
-          onChange={toggle}
-          slotProps={{ input: { 'aria-label': t('templateOn', { name }) } }}
+          sx={{ overflowWrap: 'anywhere' }}
         />
-      </ListItem>
-      {hasNoFilter && (
-        <ListItem disablePadding sx={{ pb: 1 }}>
-          <Alert
-            severity='warning'
-            action={
-              <Button
-                href={ROUTES.filters}
-                color='inherit'
-                size='small'
-                sx={{ whiteSpace: 'nowrap' }}
-              >
-                {t('showFilters')}
-              </Button>
-            }
-            sx={{ width: 1 }}
-          >
-            {t('problems.noFilter')}
-          </Alert>
-        </ListItem>
-      )}
-    </>
+        {targets.length > 0 && <TargetsChip targets={targets} />}
+      </ListItemButton>
+      <Switch
+        edge='end'
+        checked={isOn}
+        onChange={toggle}
+        slotProps={{ input: { 'aria-label': t('templateOn', { name }) } }}
+      />
+    </ListItem>
   )
 }
 

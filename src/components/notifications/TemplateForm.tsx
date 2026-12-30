@@ -5,17 +5,20 @@ import { useTranslations } from 'next-intl'
 import CleanupField from '@/components/notifications/CleanupField'
 import EventField from '@/components/notifications/EventField'
 import FrequencyField from '@/components/notifications/FrequencyField'
+import RemoveTemplate from '@/components/notifications/RemoveTemplate'
 import SourceFields from '@/components/notifications/SourceFields'
 import TemplateField from '@/components/notifications/TemplateField'
 import TemplatePreview from '@/components/notifications/TemplatePreview'
 import TemplateTargets from '@/components/notifications/TemplateTargets'
 import VariableButtons from '@/components/notifications/VariableButtons'
+import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import {
   TEMPLATE_BODY_MAX_LENGTH,
   TEMPLATE_NAME_MAX_LENGTH,
   TEMPLATE_TITLE_MAX_LENGTH,
 } from '@/constants/notifications'
+import { ROUTES } from '@/constants/routes'
 import { useTemplateForm } from '@/hooks/notifications/useTemplateForm'
 import type { TemplateFormProps } from '@/types/components'
 
@@ -38,10 +41,14 @@ const TemplateForm = (props: TemplateFormProps) => {
     reset,
     save,
   } = useTemplateForm(props)
+  const isUnused =
+    props.id !== null &&
+    props.draft.event === 'filter' &&
+    values.event === 'filter' &&
+    props.filterCount === 0
 
   return (
     <Stack component='form' action={save} spacing={2.5}>
-      {error && <Alert severity='error'>{error}</Alert>}
       <LimitedTextField
         label={t('name')}
         autoComplete='off'
@@ -54,6 +61,23 @@ const TemplateForm = (props: TemplateFormProps) => {
         value={values.event}
         onChange={changeEvent}
       />
+      {isUnused && (
+        <Alert
+          severity='warning'
+          action={
+            <Button
+              href={ROUTES.filters}
+              color='inherit'
+              size='small'
+              sx={{ whiteSpace: 'nowrap' }}
+            >
+              {t('showFilters')}
+            </Button>
+          }
+        >
+          {t('problems.noFilter')}
+        </Alert>
+      )}
       {values.event !== 'filter' && props.filterCount > 0 && (
         <Alert severity='warning'>
           {t('leavesFilters', { count: props.filterCount })}
@@ -107,7 +131,17 @@ const TemplateForm = (props: TemplateFormProps) => {
       />
       <VariableButtons event={values.event} onInsert={insert} />
       <TemplatePreview template={preview} />
-      <Stack direction='row' sx={{ gap: 1 }}>
+      <FormActions
+        error={error}
+        start={
+          props.id !== null && (
+            <RemoveTemplate id={props.id} filterCount={props.filterCount} />
+          )
+        }
+      >
+        <Button onClick={reset} disabled={isDefault}>
+          {t('reset')}
+        </Button>
         <Button
           type='submit'
           variant='contained'
@@ -116,10 +150,7 @@ const TemplateForm = (props: TemplateFormProps) => {
         >
           {t('save')}
         </Button>
-        <Button onClick={reset} disabled={isDefault}>
-          {t('reset')}
-        </Button>
-      </Stack>
+      </FormActions>
     </Stack>
   )
 }

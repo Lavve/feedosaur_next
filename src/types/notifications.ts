@@ -98,7 +98,7 @@ export type TemplateSummary = {
   skipsEmpty: boolean
   /** The names of the chosen feeds or categories. */
   places: string[]
-  /** Those that are on. */
+  /** Those that are on, or none when it is sent to all. */
   targets: Pick<NotificationTarget, 'name' | 'kind'>[]
   problem: TemplateProblem | null
 }

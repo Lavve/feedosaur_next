@@ -57,7 +57,7 @@ const NotificationsPage = async () => {
         action={
           <Button
             href={ROUTES.newTemplate}
-            variant='contained'
+            variant={targets.length > 0 ? 'contained' : 'outlined'}
             startIcon={<Add />}
           >
             {t('newTemplate')}

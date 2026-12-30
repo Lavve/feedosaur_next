@@ -882,10 +882,17 @@ export type ConfirmDialogProps = {
   onConfirm: () => void
 }
 
+export type FormActionsProps = ChildrenProps & {
+  error: string | null
+  start?: ReactNode
+}
+
 export type ConfirmButtonProps = {
   label: string
   title: string
   text: string
+  /** Among other buttons, instead of last on a page. */
+  isInline?: boolean
   action: () => Promise<{ error: string }>
 }
 

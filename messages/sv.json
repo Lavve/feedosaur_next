@@ -432,7 +432,7 @@
       "webhook": "Egen webhook"
     },
     "kindHelp": {
-      "ntfy": "Notiser i mobilen. Enklast, och kräver inget konto.",
+      "ntfy": "Aviseringar i mobilen. Enklast, och kräver inget konto.",
       "telegram": "För dig som redan använder Telegram.",
       "discord": "I en kanal, gärna för flera personer.",
       "slack": "I en kanal, till exempel på jobbet.",
@@ -443,7 +443,7 @@
       "ntfy": {
         "1": "Installera appen ntfy på din <android>Android</android> eller <iphone>iPhone</iphone>.",
         "2": "Prenumerera i appen på ämnet här nedanför.",
-        "3": "Tryck på Skicka test. Notisen ska komma i mobilen."
+        "3": "Tryck på Skicka test. Aviseringen ska komma i mobilen."
       },
       "telegram": {
         "1": "Skriv /newbot till <botfather>@BotFather</botfather> i Telegram. Du får en token, som du klistrar in här nedanför.",
@@ -517,7 +517,7 @@
       "problem": "Problem på servern"
     },
     "eventHelp": {
-      "article": "Aktuellt antal olästa artiklar",
+      "article": "När dina flöden har fått nya artiklar",
       "filter": "Slå på Avisera mig i ett filter och välj mallen där.",
       "feed": "Efter flera misslyckade försök i rad, en gång per avbrott",
       "update": "En gång för varje version",
@@ -561,7 +561,7 @@
       "freespace": "Ledigt diskutrymme",
       "problem": "Vad som är fel"
     },
-    "preview": "Förhandsvisning",
+    "preview": "Förhandsgranskning",
     "reset": "Återställ",
     "errors": {
       "off": "En administratör har stängt av aviseringar",
@@ -678,7 +678,6 @@
     "works": "Fungerar",
     "notTried": "Inte provad ännu",
     "lastSent": "Skickades <time></time>",
-    "neverSent": "Har inte skickat något ännu",
     "showFilters": "Visa filter",
     "frequency": "Hur ofta",
     "frequencies": {

@@ -2,7 +2,6 @@ import { redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
-import RemoveTemplate from '@/components/notifications/RemoveTemplate'
 import TemplateForm from '@/components/notifications/TemplateForm'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
@@ -61,7 +60,6 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
         startNames={{ ...texts.startNames, [event]: presetName }}
         startTexts={{ ...texts.startTexts, [event]: presetText }}
       />
-      <RemoveTemplate id={id} filterCount={filterCount} />
     </PageContent>
   )
 }
