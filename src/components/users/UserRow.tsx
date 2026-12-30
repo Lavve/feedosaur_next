@@ -24,11 +24,13 @@ const UserRow = ({ user, isSelf }: UserRowProps) => {
           slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
         />
         <Stack direction='row' sx={{ gap: 0.5, flexShrink: 0 }}>
-          {user.isDisabled && (
-            <Chip label={t('disabled')} color='error' size='small' />
-          )}
+          {isSelf && <Chip label={t('you')} size='small' />}
+          {user.isDisabled && <Chip label={t('disabled')} size='small' />}
           {!user.isDisabled && !user.hasPassword && (
-            <Chip label={t('invited')} size='small' />
+            <Chip
+              label={t(user.needsNewLink ? 'linkExpired' : 'invited')}
+              size='small'
+            />
           )}
           {user.role === 'admin' && (
             <Chip label={t('roles.admin')} color='primary' size='small' />

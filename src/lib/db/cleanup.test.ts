@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { DAY_MS } from '@/constants/time'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { setRead, setSaved } from '@/lib/db/articleStates'
-import { removeOldArticles } from '@/lib/db/cleanup'
+import { countOldArticles, removeOldArticles } from '@/lib/db/cleanup'
 import {
   ALL_ARTICLES,
   createTestFeed,
@@ -53,6 +53,15 @@ it('keeps what someone else has not read yet', () => {
   setRead(other, getArticleId('Read'), false)
   expect(cleanUpAfter(31)).toContain('Read')
 })
+
+it.each([29, 31, 91])(
+  'counts what the clean-up would remove after %i days',
+  days => {
+    vi.setSystemTime(NOW + days * DAY_MS)
+    const count = countOldArticles(SETTINGS)
+    expect(removeOldArticles(SETTINGS, 0)?.count ?? 0).toBe(count)
+  }
+)
 
 it('does not bring a removed article back while the feed still has it', () => {
   cleanUpAfter(31)

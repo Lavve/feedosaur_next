@@ -28,11 +28,14 @@ export const getBackups = () => {
   }
 }
 
+const getOldBackups = (keptCount: number | null) =>
+  keptCount === null ? [] : getNewestFirst().slice(keptCount)
+
+export const countOldBackups = (keptCount: number | null) =>
+  getOldBackups(keptCount).length
+
 export const removeOldBackups = (keptCount: number | null) => {
-  if (keptCount === null) {
-    return 0
-  }
-  const old = getNewestFirst().slice(keptCount)
+  const old = getOldBackups(keptCount)
   for (const file of old) {
     rmSync(file, { force: true })
   }

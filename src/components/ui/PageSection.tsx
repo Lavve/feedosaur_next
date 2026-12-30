@@ -38,8 +38,12 @@ const PageSection = ({
         {text}
       </Typography>
     )}
-    <Divider sx={{ my: 1, pb: 1 }} />
-    {children}
+    {children && (
+      <>
+        <Divider sx={{ my: 1, pb: 1 }} />
+        {children}
+      </>
+    )}
   </Paper>
 )
 

@@ -79,7 +79,6 @@ import type {
   DayCount,
   FailingFeedInStatistics,
   FeedInStatistics,
-  FeedList,
   QuietFeedInStatistics,
   StorageUse,
 } from '@/types/statistics'
@@ -139,6 +138,13 @@ export type InvitePageProps = {
 export type ManagedUserProps = {
   user: ManagedUser
 }
+
+export type UserAccessFormProps = ManagedUserProps & ChildrenProps
+
+export type MakeAdminDialogProps = Pick<
+  ConfirmDialogProps,
+  'isOpen' | 'isPending' | 'onCancel' | 'onConfirm'
+> & { name: string }
 
 export type UserRowProps = ManagedUserProps & {
   isSelf: boolean
@@ -557,8 +563,11 @@ export type StepButtonsSettingProps = {
 
 export type StepButtonsPositionSettingProps = {
   value: StepButtonsPosition
-  isDisabled: boolean
   onChange: (value: StepButtonsPosition) => void
+}
+
+export type SettingGroupProps = ChildrenProps & {
+  title: string
 }
 
 export type SwipeSettingProps = {
@@ -675,7 +684,7 @@ export type FullArticlesFieldProps = {
   onChange: (event: ChangeEvent<HTMLInputElement>) => void
 }
 
-export type EditFeedFormProps = {
+export type EditFeedFormProps = ChildrenProps & {
   feed: SubscriptionDetails
   categories: Category[]
   returnTo: 'articles' | 'feeds'
@@ -743,8 +752,8 @@ export type StatFeedRowProps = {
 }
 
 export type FeedsToCheckProps = {
-  failing: FeedList<FailingFeedInStatistics>
-  quiet: FeedList<QuietFeedInStatistics>
+  failing: FailingFeedInStatistics[]
+  quiet: QuietFeedInStatistics[]
   now: number
 }
 
@@ -756,12 +765,7 @@ export type StorageRowProps = {
 
 export type StorageSectionProps = {
   use: StorageUse | null
-}
-
-export type BackupsSectionProps = {
-  keptCount: number | null
-  count: number
-  bytes: number
+  backups: { count: number; bytes: number }
 }
 
 export type SettingRowProps = ChildrenProps & {
@@ -861,10 +865,12 @@ export type FeatureSettingsProps = {
 
 export type CleanupSettingsProps = {
   settings: CleanupSettings
+  hasSeveralUsers: boolean
 }
 
 export type CleanupSelectProps = {
   label: string
+  help?: string
   choices: readonly (number | null)[]
   value: number | null
   getText: (choice: number | null) => string
@@ -883,7 +889,7 @@ export type ConfirmDialogProps = {
 }
 
 export type FormActionsProps = ChildrenProps & {
-  error: string | null
+  error?: string | null
   start?: ReactNode
 }
 
@@ -891,8 +897,6 @@ export type ConfirmButtonProps = {
   label: string
   title: string
   text: string
-  /** Among other buttons, instead of last on a page. */
-  isInline?: boolean
   action: () => Promise<{ error: string }>
 }
 
@@ -1076,7 +1080,8 @@ export type RemoveCategoryProps = {
   category: Category
 }
 
-export type CategoryFormProps = {
+export type CategoryFormProps = Partial<ChildrenProps> & {
+  category?: Category
   id: number | null
   draft: CategoryDraft
   feeds: CategoryFeed[]

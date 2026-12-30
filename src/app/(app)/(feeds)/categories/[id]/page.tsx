@@ -2,7 +2,6 @@ import { Box } from '@mui/material'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import CategoryForm from '@/components/categories/CategoryForm'
-import RemoveCategory from '@/components/categories/RemoveCategory'
 import CreateFilterButton from '@/components/filters/CreateFilterButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -33,6 +32,7 @@ const EditCategoryPage = async ({ params }: IdPageProps) => {
       <PageHeader title={t('editTitle')} backHref={ROUTES.categories} />
       <CategoryForm
         id={id}
+        category={category}
         draft={{
           name,
           color,
@@ -43,11 +43,11 @@ const EditCategoryPage = async ({ params }: IdPageProps) => {
         }}
         feeds={feeds}
         categories={getCategories(user.id)}
-      />
-      <Box>
-        <CreateFilterButton from='category' id={id} />
-      </Box>
-      <RemoveCategory category={category} />
+      >
+        <Box>
+          <CreateFilterButton from='category' id={id} />
+        </Box>
+      </CategoryForm>
     </PageContent>
   )
 }

@@ -5,6 +5,7 @@ const NO_LIMIT = 'none'
 
 const CleanupSelect = ({
   label,
+  help,
   choices,
   value,
   getText,
@@ -14,6 +15,7 @@ const CleanupSelect = ({
     select
     fullWidth
     label={label}
+    helperText={help}
     value={value ?? NO_LIMIT}
     onChange={({ target }) =>
       onChange(target.value === NO_LIMIT ? null : Number(target.value))

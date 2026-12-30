@@ -69,11 +69,16 @@ const toManagedUser = (row: Record<string, SQLOutputValue>): ManagedUser => ({
   role: row.role as UserRole,
   isDisabled: row.disabled_at !== null,
   hasPassword: row.password_hash !== '',
+  needsNewLink:
+    row.password_hash === '' && Number(row.link_expires_at) <= Date.now(),
 })
+
+const SELECT_MANAGED = `SELECT u.*, l.expires_at AS link_expires_at
+  FROM users u LEFT JOIN password_links l ON l.user_id = u.id`
 
 export const getManagedUsers = () =>
   getDb()
-    .prepare('SELECT * FROM users ORDER BY name COLLATE NOCASE, id')
+    .prepare(`${SELECT_MANAGED} ORDER BY u.name COLLATE NOCASE, u.id`)
     .all()
     .map(toManagedUser)
 
@@ -81,7 +86,7 @@ export const countUsers = () =>
   Number(getDb().prepare('SELECT COUNT(*) AS count FROM users').get()?.count)
 
 export const getManagedUser = (id: number) => {
-  const row = getDb().prepare('SELECT * FROM users WHERE id = ?').get(id)
+  const row = getDb().prepare(`${SELECT_MANAGED} WHERE u.id = ?`).get(id)
   return row ? toManagedUser(row) : null
 }
 

@@ -3,6 +3,13 @@ const OPTIONS = {
   dayAndMonth: { day: 'numeric', month: 'short' },
   year: { year: 'numeric' },
   time: { hour: '2-digit', minute: '2-digit' },
+  dateAndTime: {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  },
 } as const satisfies Record<string, Intl.DateTimeFormatOptions>
 
 const formats = new Map<string, Intl.DateTimeFormat>()

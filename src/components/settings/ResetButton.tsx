@@ -1,7 +1,8 @@
-import { Box, Button } from '@mui/material'
+import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
+import FormActions from '@/components/ui/FormActions'
 import type { ResetButtonProps } from '@/types/components'
 
 const ResetButton = ({
@@ -19,7 +20,7 @@ const ResetButton = ({
   }
 
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+    <FormActions>
       <Button
         variant='outlined'
         color='inherit'
@@ -37,7 +38,7 @@ const ResetButton = ({
         onCancel={() => setIsAsking(false)}
         onConfirm={confirm}
       />
-    </Box>
+    </FormActions>
   )
 }
 

@@ -57,6 +57,9 @@ export const useTimeText = () => {
       : `${formatDay(locale, time, now)} ${clock}`
   }
 
+  const formatDateAndTime = (time: number) =>
+    getDateFormat(locale, 'dateAndTime').format(time)
+
   const formatDate = (time: number) =>
     getDateFormat(locale, 'date', 'UTC').format(time)
 
@@ -64,6 +67,7 @@ export const useTimeText = () => {
     formatAge,
     formatClockTime,
     formatDate,
+    formatDateAndTime,
     formatDuration,
     formatInterval,
     formatTimeSince,

@@ -43,7 +43,7 @@ it('shows no address or link of a feed that only others follow', () => {
     saveFeedError(feedId, 2, new FeedError('timeout', 'No answer'))
   )
 
-  expect(getFailingFeeds(admin).feeds).toMatchObject([
+  expect(getFailingFeeds(admin)).toMatchObject([
     { title: 'example.com', subscriptionId: null, icon: null },
   ])
 })

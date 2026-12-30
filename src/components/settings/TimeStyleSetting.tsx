@@ -12,8 +12,11 @@ const TimeStyleSetting = ({ value, onChange }: TimeStyleSettingProps) => {
       select
       fullWidth
       label={t('timeStyle')}
-      helperText={t('timeStyleHelp')}
+      helperText={t(`timeStyleHelp.${value}`)}
       value={value}
+      slotProps={{
+        formHelperText: { sx: { '@media (hover: none)': { display: 'none' } } },
+      }}
       onChange={({ target }) => onChange(target.value as TimeStyle)}
     >
       {TIME_STYLES.map(style => (

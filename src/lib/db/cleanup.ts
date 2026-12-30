@@ -12,6 +12,8 @@ import type { CleanupSettings } from '@/types/cleanup'
 const SETTINGS_KEY = 'cleanup'
 const LAST_CLEANUP_KEY = 'cleanup.lastRunAt'
 
+type ArticleLimits = Omit<CleanupSettings, 'keptBackups'>
+
 export const getCleanupSettings = (): CleanupSettings => ({
   ...DEFAULT_CLEANUP_SETTINGS,
   ...getAppSetting<Partial<CleanupSettings>>(SETTINGS_KEY),
@@ -20,9 +22,10 @@ export const getCleanupSettings = (): CleanupSettings => ({
 export const saveCleanupSettings = (changes: Partial<CleanupSettings>) =>
   setAppSetting(SETTINGS_KEY, { ...getCleanupSettings(), ...changes })
 
+export const getCleanupTime = () => getAppSetting<number>(LAST_CLEANUP_KEY)
+
 export const isCleanupDue = () =>
-  Date.now() - (getAppSetting<number>(LAST_CLEANUP_KEY) ?? 0) >=
-  CLEANUP_INTERVAL_MS
+  Date.now() - (getCleanupTime() ?? 0) >= CLEANUP_INTERVAL_MS
 
 export const saveCleanupTime = () => setAppSetting(LAST_CLEANUP_KEY, Date.now())
 
@@ -40,9 +43,8 @@ const SOMEONE_HAS_IT_UNREAD = `EXISTS (
  * with null is never true. The age counts from when the article came in, not
  * from its date, or a new feed would lose its older articles the same day.
  */
-const FIND_OLD = `SELECT a.id FROM articles a
-WHERE a.id > :afterId
-  AND a.first_seen_at < max(ifnull(:readBefore, 0), ifnull(:unreadBefore, 0))
+const FROM_OLD = `FROM articles a
+WHERE a.first_seen_at < max(ifnull(:readBefore, 0), ifnull(:unreadBefore, 0))
   AND NOT EXISTS (
     SELECT 1 FROM article_states kept
     WHERE kept.article_id = a.id AND (
@@ -54,26 +56,34 @@ WHERE a.id > :afterId
   AND a.first_seen_at < CASE
     WHEN ${SOMEONE_HAS_IT_UNREAD} THEN :unreadBefore
     ELSE :readBefore
-  END
-ORDER BY a.id
-LIMIT :limit`
+  END`
 
 const toLimit = (days: number | null, now: number) =>
   days === null ? null : now - days * DAY_MS
 
-export const removeOldArticles = (
-  settings: Omit<CleanupSettings, 'keptBackups'>,
-  afterId: number
-) =>
+const toLimits = ({ readDays, unreadDays }: ArticleLimits, now: number) => ({
+  readBefore: toLimit(readDays, now),
+  unreadBefore: toLimit(unreadDays, now),
+})
+
+export const countOldArticles = (settings: ArticleLimits) =>
+  Number(
+    getDb()
+      .prepare(`SELECT count(*) AS count ${FROM_OLD}`)
+      .get(toLimits(settings, Date.now()))?.count
+  )
+
+export const removeOldArticles = (settings: ArticleLimits, afterId: number) =>
   transaction(() => {
     const db = getDb()
     const now = Date.now()
     const ids = db
-      .prepare(FIND_OLD)
+      .prepare(
+        `SELECT a.id ${FROM_OLD} AND a.id > :afterId ORDER BY a.id LIMIT :limit`
+      )
       .all({
         afterId,
-        readBefore: toLimit(settings.readDays, now),
-        unreadBefore: toLimit(settings.unreadDays, now),
+        ...toLimits(settings, now),
         limit: CLEANUP_BATCH_SIZE,
       })
       .map(row => Number(row.id))

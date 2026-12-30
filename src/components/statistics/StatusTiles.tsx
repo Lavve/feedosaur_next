@@ -16,6 +16,7 @@ const StatusTiles = ({
 }: StatusTilesProps) => {
   const t = useTranslations('statistics')
   const formatSize = useSizeText()
+  const isDiskLow = freeSpace !== null && freeSpace < LOW_DISK_BYTES
   const getFeedsText = () => {
     if (feeds.failing > 0) {
       return t('failing', { count: feeds.failing })
@@ -34,11 +35,15 @@ const StatusTiles = ({
         value={t(isRunning ? 'running' : 'stopped')}
         hasProblem={!isRunning}
       >
-        {workerSeenAt === null
-          ? t('neverSeen')
-          : t.rich('seen', {
-              time: () => <RelativeTime time={workerSeenAt} isLong />,
-            })}
+        {workerSeenAt !== null &&
+          t.rich('seen', {
+            time: () => <RelativeTime time={workerSeenAt} isLong />,
+          })}
+        {!isRunning && (
+          <Box component='span' sx={{ display: 'block' }}>
+            {t('stoppedHelp')}
+          </Box>
+        )}
       </StatTile>
       <StatTile
         icon={<Newspaper />}
@@ -57,11 +62,14 @@ const StatusTiles = ({
       <StatTile
         icon={<StorageOutlined />}
         color='plum'
-        label={t('database')}
-        value={formatSize(databaseSize)}
-        hasProblem={freeSpace !== null && freeSpace < LOW_DISK_BYTES}
+        label={t(isDiskLow ? 'lowDisk' : 'database')}
+        value={formatSize(isDiskLow ? freeSpace : databaseSize)}
+        hasProblem={isDiskLow}
       >
-        {freeSpace !== null && t('freeSpace', { size: formatSize(freeSpace) })}
+        {isDiskLow
+          ? t('databaseSize', { size: formatSize(databaseSize) })
+          : freeSpace !== null &&
+            t('freeSpace', { size: formatSize(freeSpace) })}
       </StatTile>
     </Stack>
   )

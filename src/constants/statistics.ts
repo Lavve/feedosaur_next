@@ -1,7 +1,7 @@
 import { DAY_MS } from '@/constants/time'
 
 export const STATISTICS_DAYS = 30
-export const MAX_FEEDS_IN_STATISTICS = 5
+export const FEEDS_TO_CHECK_SHOWN = 5
 export const BUSIEST_FEEDS = 5
 
 /** It reads the whole database, so the worker does it and saves the result. */

@@ -1,10 +1,12 @@
 'use client'
 
-import { Alert, Button, Stack } from '@mui/material'
+import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import FeedPicker from '@/components/categories/FeedPicker'
 import LookPicker from '@/components/categories/LookPicker'
+import RemoveCategory from '@/components/categories/RemoveCategory'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
+import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import { CATEGORY_NAME_MAX_LENGTH } from '@/constants/categories'
 import { useCategoryForm } from '@/hooks/categories/useCategoryForm'
@@ -28,7 +30,6 @@ const CategoryForm = (props: CategoryFormProps) => {
 
   return (
     <Stack component='form' onSubmit={handleSubmit} spacing={2.5}>
-      {error && <Alert severity='error'>{error}</Alert>}
       <Stack direction='row' spacing={1}>
         <LookPicker color={draft.color} icon={draft.icon} onChange={change} />
         <LimitedTextField
@@ -50,15 +51,20 @@ const CategoryForm = (props: CategoryFormProps) => {
           onChange={subscriptionIds => change({ subscriptionIds })}
         />
       )}
-      <Button
-        type='submit'
-        variant='contained'
-        loading={isPending}
-        disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
+      {props.children}
+      <FormActions
+        error={error}
+        start={props.category && <RemoveCategory category={props.category} />}
       >
-        {t('save')}
-      </Button>
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!canSave}
+        >
+          {t('save')}
+        </Button>
+      </FormActions>
       <ConfirmDialog
         isOpen={isAsking}
         title={t('mergeTitle')}

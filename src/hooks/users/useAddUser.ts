@@ -10,13 +10,26 @@ export const useAddUser = () => {
     email: '',
     role: 'user',
   })
+  const [isAsking, setIsAsking] = useState(false)
   const canSave = values.name.trim() !== '' && values.email.trim() !== ''
+
+  const confirm = () =>
+    startTransition(async () => {
+      const answer = await submitUser(values)
+      setIsAsking(false)
+      setResult(answer)
+    })
 
   const handleSubmit = (event: SyntheticEvent) => {
     event.preventDefault()
     // Enter also works when the button is disabled
-    if (canSave) {
-      startTransition(async () => setResult(await submitUser(values)))
+    if (!canSave) {
+      return
+    }
+    if (values.role === 'admin') {
+      setIsAsking(true)
+    } else {
+      confirm()
     }
   }
 
@@ -29,5 +42,8 @@ export const useAddUser = () => {
     change: (changes: Partial<UserDraft>) =>
       setValues(current => ({ ...current, ...changes })),
     handleSubmit,
+    isAsking,
+    cancel: () => setIsAsking(false),
+    confirm,
   }
 }

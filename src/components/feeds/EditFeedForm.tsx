@@ -1,10 +1,12 @@
 'use client'
 
-import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
+import { Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
 import FullArticlesField from '@/components/feeds/FullArticlesField'
+import RemoveFeed from '@/components/feeds/RemoveFeed'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
+import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import {
   FEED_NAME_MAX_LENGTH,
@@ -20,6 +22,7 @@ const EditFeedForm = ({
   categories,
   returnTo,
   isAdmin,
+  children,
 }: EditFeedFormProps) => {
   const t = useTranslations('feeds')
   const tErrors = useTranslations('feedErrors')
@@ -47,7 +50,6 @@ const EditFeedForm = ({
       onSubmit={handleSubmit}
       spacing={2.5}
     >
-      {state.error && <Alert severity='error'>{state.error}</Alert>}
       <input type='hidden' name='id' value={feed.id} />
       <input type='hidden' name='returnTo' value={returnTo} />
       <LimitedTextField
@@ -118,15 +120,17 @@ const EditFeedForm = ({
           onChange={handleSwitch}
         />
       )}
-      <Button
-        type='submit'
-        variant='contained'
-        loading={isPending}
-        disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
-      >
-        {t('saveFeed')}
-      </Button>
+      {children}
+      <FormActions error={state.error} start={<RemoveFeed feed={feed} />}>
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!canSave}
+        >
+          {t('saveFeed')}
+        </Button>
+      </FormActions>
       <ConfirmDialog
         isOpen={isAsking}
         title={t('moveTitle')}

@@ -94,7 +94,12 @@ export const submitPasswordLink = async (
   id: number
 ): Promise<PasswordLinkResult> => {
   const error = await getChangeError(id)
-  return error ? { error } : { token: createPasswordLink(id) }
+  if (error) {
+    return { error }
+  }
+  const token = createPasswordLink(id)
+  revalidatePath(ROUTES.settings, 'layout')
+  return { token }
 }
 
 export const removeUser = async (id: number): Promise<{ error: string }> => {

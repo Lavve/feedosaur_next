@@ -3,6 +3,7 @@ import type { User, UserRole } from '@/types/auth'
 export type ManagedUser = User & {
   isDisabled: boolean
   hasPassword: boolean
+  needsNewLink: boolean
 }
 
 export type UserDraft = Pick<User, 'name' | 'email' | 'role'>

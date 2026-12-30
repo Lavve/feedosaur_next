@@ -13,7 +13,7 @@ const RoleField = ({ value, onChange }: RoleFieldProps) => {
       label={t('role')}
       value={value}
       onChange={({ target }) => onChange(target.value as UserRole)}
-      helperText={t('roleHelp')}
+      helperText={t(`roleHelp.${value}`)}
     >
       {USER_ROLES.map(role => (
         <MenuItem key={role} value={role}>

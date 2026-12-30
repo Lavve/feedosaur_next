@@ -1,12 +1,17 @@
 import { useState } from 'react'
+import { useSaveMessages } from '@/hooks/settings/useSaveMessages'
 import { useSettings } from '@/hooks/settings/useSettings'
-import { sendCleanupSettings } from '@/lib/api/client'
+import { fetchCleanupPreview, sendCleanupSettings } from '@/lib/api/client'
 import type { CleanupSettings } from '@/types/cleanup'
 
-type Change = { key: keyof CleanupSettings; value: number | null }
+type Key = keyof CleanupSettings
 
-const isLess = (value: number | null, current: number | null) =>
-  (value ?? Number.POSITIVE_INFINITY) < (current ?? Number.POSITIVE_INFINITY)
+type Question = { key: Key; value: number; removed: number }
+
+const isLess = (
+  value: number | null,
+  current: number | null
+): value is number => value !== null && (current === null || value < current)
 
 /** Asks first when more is going to be removed than before. */
 export const useCleanupSettings = (initialSettings: CleanupSettings) => {
@@ -14,24 +19,40 @@ export const useCleanupSettings = (initialSettings: CleanupSettings) => {
     initialSettings,
     sendCleanupSettings
   )
+  const { showSaveFailed } = useSaveMessages()
+  const [isCounting, setIsCounting] = useState(false)
   const [isAsking, setIsAsking] = useState(false)
-  const [asked, setAsked] = useState<Change | null>(null)
+  const [asked, setAsked] = useState<Question | null>(null)
 
-  const save = ({ key, value }: Change) => changeSettings({ [key]: value })
-
-  const change = (key: Change['key'], value: Change['value']) => {
-    if (isLess(value, settings[key])) {
-      setAsked({ key, value })
+  const ask = async (key: Key, value: number) => {
+    setIsCounting(true)
+    try {
+      const { articles, backups } = await fetchCleanupPreview(key, value)
+      const removed = key === 'keptBackups' ? backups : articles
+      setAsked({ key, value, removed })
       setIsAsking(true)
+    } catch {
+      showSaveFailed()
+    } finally {
+      setIsCounting(false)
+    }
+  }
+
+  const change = (key: Key, value: number | null) => {
+    if (isCounting) {
+      return
+    }
+    if (isLess(value, settings[key])) {
+      ask(key, value)
     } else {
-      save({ key, value })
+      changeSettings({ [key]: value })
     }
   }
 
   const confirm = () => {
     setIsAsking(false)
     if (asked) {
-      save(asked)
+      changeSettings({ [asked.key]: asked.value })
     }
   }
 

@@ -1,10 +1,6 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { QUIET_AFTER_MS } from '@/constants/feeds'
-import {
-  BUSIEST_FEEDS,
-  MAX_FEEDS_IN_STATISTICS,
-  STATISTICS_DAYS,
-} from '@/constants/statistics'
+import { BUSIEST_FEEDS, STATISTICS_DAYS } from '@/constants/statistics'
 import { DAY_MS } from '@/constants/time'
 import { getDb } from '@/lib/db/client'
 import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
@@ -14,7 +10,6 @@ import type {
   DayCount,
   FailingFeedInStatistics,
   FeedInStatistics,
-  FeedList,
   QuietFeedInStatistics,
 } from '@/types/statistics'
 import { getServerDay } from '@/utils/getServerDay'
@@ -79,52 +74,35 @@ export const countFeeds = () => {
   }
 }
 
-export const getFailingFeeds = (
-  userId: number
-): FeedList<FailingFeedInStatistics> => {
-  const rows = getDb()
+export const getFailingFeeds = (userId: number): FailingFeedInStatistics[] =>
+  getDb()
     .prepare(
-      `SELECT ${COLUMNS}, f.error_code, f.failing_since,
-         COUNT(*) OVER () AS total
+      `SELECT ${COLUMNS}, f.error_code, f.failing_since
        FROM feeds f ${JOINS}
        WHERE ${IS_RUNNING} AND ${IS_FAILING}
-       ORDER BY f.failing_since LIMIT :limit`
+       ORDER BY f.failing_since`
     )
-    .all({ userId, limit: MAX_FEEDS_IN_STATISTICS })
-  return {
-    count: Number(rows[0]?.total ?? 0),
-    feeds: rows.map(row => ({
+    .all({ userId })
+    .map(row => ({
       ...toFeed(row),
       errorCode: row.error_code === null ? null : String(row.error_code),
       failingSince:
         row.failing_since === null ? null : Number(row.failing_since),
-    })),
-  }
-}
+    }))
 
-export const getQuietFeeds = (
-  userId: number
-): FeedList<QuietFeedInStatistics> => {
-  const rows = getDb()
+export const getQuietFeeds = (userId: number): QuietFeedInStatistics[] =>
+  getDb()
     .prepare(
-      `SELECT ${COLUMNS}, f.last_article_at, COUNT(*) OVER () AS total
+      `SELECT ${COLUMNS}, f.last_article_at
        FROM feeds f ${JOINS}
        WHERE ${IS_RUNNING} AND ${IS_QUIET}
-       ORDER BY f.last_article_at LIMIT :limit`
+       ORDER BY f.last_article_at`
     )
-    .all({
-      userId,
-      limit: MAX_FEEDS_IN_STATISTICS,
-      quietBefore: Date.now() - QUIET_AFTER_MS,
-    })
-  return {
-    count: Number(rows[0]?.total ?? 0),
-    feeds: rows.map(row => ({
+    .all({ userId, quietBefore: Date.now() - QUIET_AFTER_MS })
+    .map(row => ({
       ...toFeed(row),
       lastArticleAt: Number(row.last_article_at),
-    })),
-  }
-}
+    }))
 
 export const getBusiestFeeds = (userId: number): BusyFeedInStatistics[] =>
   getDb()

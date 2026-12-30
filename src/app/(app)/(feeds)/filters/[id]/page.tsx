@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import FilterForm from '@/components/filters/FilterForm'
-import RemoveFilter from '@/components/filters/RemoveFilter'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import { ROUTES } from '@/constants/routes'
@@ -55,7 +54,6 @@ const EditFilterPage = async ({ params }: IdPageProps) => {
         places={getFilterPlaces(user.id)}
         returnTo={ROUTES.filters}
       />
-      <RemoveFilter id={id} />
     </PageContent>
   )
 }

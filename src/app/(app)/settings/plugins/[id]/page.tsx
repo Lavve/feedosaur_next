@@ -6,6 +6,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import PluginDetails from '@/components/plugins/PluginDetails'
 import RemovePlugin from '@/components/plugins/RemovePlugin'
 import UpdatePlugin from '@/components/plugins/UpdatePlugin'
+import FormActions from '@/components/ui/FormActions'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
@@ -36,8 +37,9 @@ const PluginPage = async ({ params }: IdPageProps) => {
       {hasUpdate && (
         <Typography>{t('newVersion', { version: latestVersion })}</Typography>
       )}
-      <UpdatePlugin name={name} installed={installed} />
-      <RemovePlugin name={name} installed={installed} />
+      <FormActions start={<RemovePlugin name={name} installed={installed} />}>
+        <UpdatePlugin name={name} installed={installed} />
+      </FormActions>
     </PageContent>
   )
 }

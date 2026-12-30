@@ -1,5 +1,5 @@
 import { StorageOutlined } from '@mui/icons-material'
-import { Button, Stack } from '@mui/material'
+import { Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import StorageRow from '@/components/statistics/StorageRow'
 import PageSection from '@/components/ui/PageSection'
@@ -9,7 +9,7 @@ import { STORAGE_PARTS } from '@/constants/statistics'
 import { useSizeText } from '@/hooks/useSizeText'
 import type { StorageSectionProps } from '@/types/components'
 
-const StorageSection = ({ use }: StorageSectionProps) => {
+const StorageSection = ({ use, backups }: StorageSectionProps) => {
   const t = useTranslations('statistics')
   const formatSize = useSizeText()
   const total = use
@@ -43,6 +43,14 @@ const StorageSection = ({ use }: StorageSectionProps) => {
             />
           ))}
         </Stack>
+      )}
+      {backups.count > 0 && (
+        <Typography variant='body2'>
+          {t('backups', {
+            count: backups.count,
+            size: formatSize(backups.bytes),
+          })}
+        </Typography>
       )}
       <Button href={ROUTES.cleanup} sx={{ mt: 1, ml: -1 }}>
         {t('cleanup')}

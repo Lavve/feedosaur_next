@@ -1,7 +1,8 @@
 'use client'
 
-import { Box, Button, Typography } from '@mui/material'
+import { Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import SettingGroup from '@/components/settings/SettingGroup'
 import PasswordLink from '@/components/users/PasswordLink'
 import { usePasswordLink } from '@/hooks/users/usePasswordLink'
 import type { ManagedUserProps } from '@/types/components'
@@ -9,25 +10,33 @@ import type { ManagedUserProps } from '@/types/components'
 const PasswordLinkSection = ({ user }: ManagedUserProps) => {
   const t = useTranslations('users')
   const { token, isPending, createLink } = usePasswordLink(user.id)
+  const getHelp = () => {
+    if (user.hasPassword) {
+      return t('forgottenHelp')
+    }
+    return t(user.needsNewLink ? 'expiredHelp' : 'invitedHelp')
+  }
 
   return (
-    <Box component='section'>
-      <Typography component='h2' variant='h6' sx={{ mb: 0.5 }}>
-        {t('password')}
-      </Typography>
+    <SettingGroup title={t('password')}>
       {token ? (
         <PasswordLink token={token} name={user.name} />
       ) : (
         <>
-          <Typography color='secondary' variant='body2' sx={{ mb: 2 }}>
-            {t(user.hasPassword ? 'forgottenHelp' : 'invitedHelp')}
+          <Typography color='secondary' variant='body2'>
+            {getHelp()}
           </Typography>
-          <Button variant='outlined' onClick={createLink} loading={isPending}>
+          <Button
+            variant='outlined'
+            onClick={createLink}
+            loading={isPending}
+            sx={{ alignSelf: 'flex-start' }}
+          >
             {t('createLink')}
           </Button>
         </>
       )}
-    </Box>
+    </SettingGroup>
   )
 }
 

@@ -1,9 +1,11 @@
 'use client'
 
-import { Alert, Button, MenuItem, Stack, TextField } from '@mui/material'
+import { Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import { useId } from 'react'
 import NewApiKey from '@/components/apiKeys/NewApiKey'
 import PasswordField from '@/components/auth/PasswordField'
+import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import { API_KEY_ACCESS, API_KEY_NAME_MAX_LENGTH } from '@/constants/api'
 import { useAddApiKey } from '@/hooks/apiKeys/useAddApiKey'
@@ -12,6 +14,7 @@ import type { AddApiKeyFormProps } from '@/types/components'
 
 const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
   const t = useTranslations('apiKeys')
+  const formId = useId()
   const { values, errors, apiKey, isPending, canSave, change, handleSubmit } =
     useAddApiKey()
   if (apiKey) {
@@ -20,7 +23,6 @@ const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
 
   return (
     <Stack spacing={2.5}>
-      {errors?.form && <Alert severity='error'>{errors.form}</Alert>}
       <LimitedTextField
         label={t('name')}
         autoComplete='off'
@@ -48,6 +50,7 @@ const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
       {/* A form of its own, or password managers write the email in the name */}
       <Stack
         component='form'
+        id={formId}
         onSubmit={handleSubmit}
         noValidate
         sx={{ gap: 2.5 }}
@@ -70,16 +73,18 @@ const AddApiKeyForm = ({ email }: AddApiKeyFormProps) => {
           error={errors?.currentPassword}
           helperText={t('passwordHelp')}
         />
+      </Stack>
+      <FormActions error={errors?.form}>
         <Button
           type='submit'
+          form={formId}
           variant='contained'
           loading={isPending}
           disabled={!canSave}
-          sx={{ alignSelf: { sm: 'flex-start' } }}
         >
           {t('newTitle')}
         </Button>
-      </Stack>
+      </FormActions>
     </Stack>
   )
 }

@@ -28,5 +28,3 @@ export type BusyFeedInStatistics = FeedInStatistics & {
   count: number
   share: number
 }
-
-export type FeedList<T> = { feeds: T[]; count: number }

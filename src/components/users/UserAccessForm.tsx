@@ -1,13 +1,18 @@
 'use client'
 
-import { Button, FormControlLabel, Stack, Switch } from '@mui/material'
+import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import SettingGroup from '@/components/settings/SettingGroup'
+import SwitchSetting from '@/components/settings/SwitchSetting'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
+import FormActions from '@/components/ui/FormActions'
+import MakeAdminDialog from '@/components/users/MakeAdminDialog'
+import RemoveUser from '@/components/users/RemoveUser'
 import RoleField from '@/components/users/RoleField'
 import { useUserAccess } from '@/hooks/users/useUserAccess'
-import type { ManagedUserProps } from '@/types/components'
+import type { UserAccessFormProps } from '@/types/components'
 
-const UserAccessForm = ({ user }: ManagedUserProps) => {
+const UserAccessForm = ({ user, children }: UserAccessFormProps) => {
   const t = useTranslations('users')
   const {
     values,
@@ -15,34 +20,42 @@ const UserAccessForm = ({ user }: ManagedUserProps) => {
     hasChanges,
     change,
     save,
-    isAsking,
+    question,
     cancel,
     confirm,
   } = useUserAccess(user)
 
   return (
-    <Stack spacing={2}>
-      <RoleField value={values.role} onChange={role => change({ role })} />
-      <FormControlLabel
-        control={
-          <Switch
-            checked={!values.isDisabled}
-            onChange={(_event, isChecked) => change({ isDisabled: !isChecked })}
-          />
-        }
-        label={t('canSignIn')}
+    <Stack spacing={4}>
+      <SettingGroup title={t('access')}>
+        <RoleField value={values.role} onChange={role => change({ role })} />
+        <SwitchSetting
+          label={t('canSignIn')}
+          help={t('canSignInHelp')}
+          isOn={!values.isDisabled}
+          onChange={isOn => change({ isDisabled: !isOn })}
+        />
+      </SettingGroup>
+      {children}
+      <FormActions start={<RemoveUser user={user} />}>
+        <Button
+          variant='contained'
+          onClick={save}
+          loading={isPending}
+          disabled={!hasChanges}
+        >
+          {t('save')}
+        </Button>
+      </FormActions>
+      <MakeAdminDialog
+        isOpen={question === 'admin'}
+        name={user.name}
+        isPending={isPending}
+        onCancel={cancel}
+        onConfirm={confirm}
       />
-      <Button
-        variant='contained'
-        onClick={save}
-        loading={isPending}
-        disabled={!hasChanges}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
-      >
-        {t('save')}
-      </Button>
       <ConfirmDialog
-        isOpen={isAsking}
+        isOpen={question === 'disable'}
         title={t('disableTitle', { name: user.name })}
         text={t('disableText')}
         confirmLabel={t('disable')}

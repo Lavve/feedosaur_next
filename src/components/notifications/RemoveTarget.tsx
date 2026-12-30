@@ -10,7 +10,6 @@ const RemoveTarget = ({ id }: RemoveTargetProps) => {
 
   return (
     <ConfirmButton
-      isInline
       label={t('delete')}
       title={t('deleteTitle')}
       text={t('deleteText')}

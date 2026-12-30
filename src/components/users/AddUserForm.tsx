@@ -1,9 +1,11 @@
 'use client'
 
-import { Alert, Button, Stack, TextField } from '@mui/material'
+import { Button, Stack, TextField, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import BackLink from '@/components/ui/BackLink'
+import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
+import MakeAdminDialog from '@/components/users/MakeAdminDialog'
 import PasswordLink from '@/components/users/PasswordLink'
 import RoleField from '@/components/users/RoleField'
 import { USER_NAME_MAX_LENGTH } from '@/constants/auth'
@@ -13,27 +15,36 @@ import { useAddUser } from '@/hooks/users/useAddUser'
 const AddUserForm = () => {
   const t = useTranslations('users')
   const tAuth = useTranslations('auth')
-  const { values, errors, token, isPending, canSave, change, handleSubmit } =
-    useAddUser()
+  const {
+    values,
+    errors,
+    token,
+    isPending,
+    canSave,
+    change,
+    handleSubmit,
+    isAsking,
+    cancel,
+    confirm,
+  } = useAddUser()
   if (token) {
     return (
       <Stack spacing={2}>
         <PasswordLink token={token} name={values.name.trim()} />
-        <Button
-          component={BackLink}
-          href={ROUTES.users}
-          variant='contained'
-          sx={{ alignSelf: { sm: 'flex-start' } }}
-        >
-          {t('done')}
-        </Button>
+        <FormActions>
+          <Button component={BackLink} href={ROUTES.users} variant='contained'>
+            {t('done')}
+          </Button>
+        </FormActions>
       </Stack>
     )
   }
 
   return (
     <Stack component='form' onSubmit={handleSubmit} noValidate spacing={2.5}>
-      {errors?.form && <Alert severity='error'>{errors.form}</Alert>}
+      <Typography variant='body2' color='secondary'>
+        {t('newHelp')}
+      </Typography>
       <LimitedTextField
         label={tAuth('name')}
         autoComplete='off'
@@ -53,15 +64,23 @@ const AddUserForm = () => {
         helperText={errors?.email ?? t('emailHelp')}
       />
       <RoleField value={values.role} onChange={role => change({ role })} />
-      <Button
-        type='submit'
-        variant='contained'
-        loading={isPending}
-        disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
-      >
-        {t('newTitle')}
-      </Button>
+      <FormActions error={errors?.form}>
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!canSave}
+        >
+          {t('newTitle')}
+        </Button>
+      </FormActions>
+      <MakeAdminDialog
+        isOpen={isAsking}
+        name={values.name.trim()}
+        isPending={isPending}
+        onCancel={cancel}
+        onConfirm={confirm}
+      />
     </Stack>
   )
 }

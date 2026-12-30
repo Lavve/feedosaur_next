@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import EditFeedForm from '@/components/feeds/EditFeedForm'
 import PauseFeed from '@/components/feeds/PauseFeed'
-import RemoveFeed from '@/components/feeds/RemoveFeed'
 import CreateFilterButton from '@/components/filters/CreateFilterButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -41,12 +40,12 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
         categories={getCategories(user.id)}
         returnTo={returnTo}
         isAdmin={user.role === 'admin'}
-      />
-      <Box>
-        <CreateFilterButton from='feed' id={feed.id} />
-      </Box>
-      <PauseFeed feed={feed} />
-      <RemoveFeed feed={feed} />
+      >
+        <Box>
+          <CreateFilterButton from='feed' id={feed.id} />
+        </Box>
+        <PauseFeed feed={feed} />
+      </EditFeedForm>
     </PageContent>
   )
 }

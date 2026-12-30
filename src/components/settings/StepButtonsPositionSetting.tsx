@@ -6,7 +6,6 @@ import type { StepButtonsPosition } from '@/types/userSettings'
 
 const StepButtonsPositionSetting = ({
   value,
-  isDisabled,
   onChange,
 }: StepButtonsPositionSettingProps) => {
   const t = useTranslations('settings')
@@ -17,7 +16,6 @@ const StepButtonsPositionSetting = ({
       fullWidth
       label={t('stepButtonsPosition')}
       value={value}
-      disabled={isDisabled}
       onChange={({ target }) => onChange(target.value as StepButtonsPosition)}
     >
       {STEP_BUTTONS_POSITIONS.map(position => (

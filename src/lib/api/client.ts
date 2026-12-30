@@ -10,7 +10,7 @@ import type {
   FoundArticles,
   ReadAllResult,
 } from '@/types/articles'
-import type { CleanupSettings } from '@/types/cleanup'
+import type { CleanupPreview, CleanupSettings } from '@/types/cleanup'
 import type { FeatureStates } from '@/types/features'
 import type {
   FetchOutcome,
@@ -148,6 +148,14 @@ export const sendUndoReadAll = (batch: string) =>
 
 export const sendSettings = (changes: Partial<UserSettings>) =>
   sendJson('PATCH', API_ROUTES.settings, changes)
+
+export const fetchCleanupPreview = async (
+  key: keyof CleanupSettings,
+  value: number
+): Promise<CleanupPreview> => {
+  const search = new URLSearchParams({ [key]: String(value) })
+  return (await request(`${API_ROUTES.cleanupSettings}?${search}`)).json()
+}
 
 export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
   sendJson('PATCH', API_ROUTES.cleanupSettings, changes)

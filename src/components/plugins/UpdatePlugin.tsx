@@ -15,7 +15,6 @@ const UpdatePlugin = (props: InstalledPluginProps) => {
       variant={hasUpdate ? 'contained' : 'outlined'}
       onClick={hasUpdate ? update : check}
       loading={isPending}
-      sx={{ alignSelf: { sm: 'flex-start' } }}
     >
       {t(hasUpdate ? 'update' : 'check')}
     </Button>

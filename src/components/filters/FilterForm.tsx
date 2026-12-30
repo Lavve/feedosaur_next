@@ -2,7 +2,6 @@
 
 import { Add } from '@mui/icons-material'
 import {
-  Alert,
   Box,
   Button,
   Stack,
@@ -15,6 +14,8 @@ import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
 import NotifyFields from '@/components/filters/NotifyFields'
 import PlaceField from '@/components/filters/PlaceField'
+import RemoveFilter from '@/components/filters/RemoveFilter'
+import FormActions from '@/components/ui/FormActions'
 import { FILTER_ACTIONS, FILTER_MAX_CONDITIONS } from '@/constants/filters'
 import { useFilterForm } from '@/hooks/filters/useFilterForm'
 import type { FilterFormProps } from '@/types/components'
@@ -43,7 +44,6 @@ const FilterForm = (props: FilterFormProps) => {
 
   return (
     <Stack component='form' action={save} spacing={2.5}>
-      {error && <Alert severity='error'>{error}</Alert>}
       <PlaceField
         places={props.places}
         subscriptionId={draft.subscriptionId}
@@ -117,15 +117,19 @@ const FilterForm = (props: FilterFormProps) => {
           onChange={change}
         />
       )}
-      <Button
-        type='submit'
-        variant='contained'
-        loading={isPending}
-        disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
+      <FormActions
+        error={error}
+        start={props.id !== null && <RemoveFilter id={props.id} />}
       >
-        {t('save')}
-      </Button>
+        <Button
+          type='submit'
+          variant='contained'
+          loading={isPending}
+          disabled={!canSave}
+        >
+          {t('save')}
+        </Button>
+      </FormActions>
     </Stack>
   )
 }

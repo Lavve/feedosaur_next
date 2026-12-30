@@ -1,10 +1,17 @@
-import { TroubleshootOutlined } from '@mui/icons-material'
+'use client'
+
+import {
+  ExpandLess,
+  ExpandMore,
+  TroubleshootOutlined,
+} from '@mui/icons-material'
 import { Button, List } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 import StatFeedRow from '@/components/statistics/StatFeedRow'
 import PageSection from '@/components/ui/PageSection'
 import { QUIET_AFTER_MS } from '@/constants/feeds'
-import { ROUTES } from '@/constants/routes'
+import { FEEDS_TO_CHECK_SHOWN } from '@/constants/statistics'
 import { DAY_MS } from '@/constants/time'
 import { useTimeText } from '@/hooks/useTimeText'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
@@ -15,46 +22,43 @@ const FeedsToCheck = ({ failing, quiet, now }: FeedsToCheckProps) => {
   const tFeeds = useTranslations('feeds')
   const tErrors = useTranslations('feedErrors')
   const { formatDuration } = useTimeText()
-  const moreCount =
-    failing.count - failing.feeds.length + (quiet.count - quiet.feeds.length)
-  const isEmpty = failing.count + quiet.count === 0
+  const [showsAll, setShowsAll] = useState(false)
+  const rows = [
+    ...failing.map(feed => ({
+      feed,
+      text: tFeeds('failingFor', {
+        reason: getFeedErrorText(tErrors, feed.errorCode, true),
+        duration: formatDuration(now - (feed.failingSince ?? now)),
+      }),
+    })),
+    ...quiet.map(feed => ({
+      feed,
+      text: tFeeds('quietFor', {
+        duration: formatDuration(now - feed.lastArticleAt),
+      }),
+    })),
+  ]
+  const shown = showsAll ? rows : rows.slice(0, FEEDS_TO_CHECK_SHOWN)
 
   return (
     <PageSection
       icon={<TroubleshootOutlined />}
       title={t('toCheck')}
-      text={
-        isEmpty
-          ? t('nothingToCheck')
-          : t('toCheckHelp', { days: QUIET_AFTER_MS / DAY_MS })
-      }
+      text={t('toCheckHelp', { days: QUIET_AFTER_MS / DAY_MS })}
     >
-      {!isEmpty && (
-        <List dense disablePadding sx={{ mx: -1, mt: 0.5 }}>
-          {failing.feeds.map(feed => (
-            <StatFeedRow
-              key={feed.id}
-              feed={feed}
-              text={tFeeds('failingFor', {
-                reason: getFeedErrorText(tErrors, feed.errorCode, true),
-                duration: formatDuration(now - (feed.failingSince ?? now)),
-              })}
-            />
-          ))}
-          {quiet.feeds.map(feed => (
-            <StatFeedRow
-              key={feed.id}
-              feed={feed}
-              text={tFeeds('quietFor', {
-                duration: formatDuration(now - feed.lastArticleAt),
-              })}
-            />
-          ))}
-        </List>
-      )}
-      {moreCount > 0 && (
-        <Button href={ROUTES.feeds} sx={{ mt: 1, ml: -1 }}>
-          {t('moreFeeds', { count: moreCount })}
+      <List dense disablePadding sx={{ mx: -1, mt: 0.5 }}>
+        {shown.map(({ feed, text }) => (
+          <StatFeedRow key={feed.id} feed={feed} text={text} />
+        ))}
+      </List>
+      {rows.length > FEEDS_TO_CHECK_SHOWN && (
+        <Button
+          aria-expanded={showsAll}
+          startIcon={showsAll ? <ExpandLess /> : <ExpandMore />}
+          onClick={() => setShowsAll(!showsAll)}
+          sx={{ mt: 1, ml: -1 }}
+        >
+          {showsAll ? t('showFewer') : t('showAll', { count: rows.length })}
         </Button>
       )}
     </PageSection>

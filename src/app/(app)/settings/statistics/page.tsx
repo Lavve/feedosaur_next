@@ -4,7 +4,6 @@ import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import ArticleChart from '@/components/statistics/ArticleChart'
-import BackupsSection from '@/components/statistics/BackupsSection'
 import FeedsToCheck from '@/components/statistics/FeedsToCheck'
 import StatFeedRow from '@/components/statistics/StatFeedRow'
 import StatusTiles from '@/components/statistics/StatusTiles'
@@ -15,7 +14,6 @@ import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
 import { getWorkerSeenAt, isWorkerRunning } from '@/lib/db/appSettings'
 import { getBackups } from '@/lib/db/backups'
-import { getCleanupSettings } from '@/lib/db/cleanup'
 import {
   countFeeds,
   getArticlesPerDay,
@@ -36,7 +34,8 @@ const StatisticsPage = async () => {
   const t = await getTranslations('statistics')
   const days = getArticlesPerDay()
   const total = days.reduce((sum, { count }) => sum + count, 0)
-  const backups = getBackups()
+  const failing = getFailingFeeds(admin.id)
+  const quiet = getQuietFeeds(admin.id)
   const busiest = getBusiestFeeds(admin.id)
 
   return (
@@ -49,6 +48,9 @@ const StatisticsPage = async () => {
         databaseSize={getDatabaseSize()}
         freeSpace={getFreeDiskSpace()}
       />
+      {failing.length + quiet.length > 0 && (
+        <FeedsToCheck failing={failing} quiet={quiet} now={Date.now()} />
+      )}
       <PageSection
         icon={<BarChart />}
         title={t('newArticles')}
@@ -60,11 +62,6 @@ const StatisticsPage = async () => {
       >
         {total > 0 && <ArticleChart days={days} />}
       </PageSection>
-      <FeedsToCheck
-        failing={getFailingFeeds(admin.id)}
-        quiet={getQuietFeeds(admin.id)}
-        now={Date.now()}
-      />
       {busiest.length > 0 && (
         <PageSection
           icon={<TrendingUp />}
@@ -82,13 +79,7 @@ const StatisticsPage = async () => {
           </List>
         </PageSection>
       )}
-      <StorageSection use={getStorageUse()} />
-      {backups.count > 0 && (
-        <BackupsSection
-          {...backups}
-          keptCount={getCleanupSettings().keptBackups}
-        />
-      )}
+      <StorageSection use={getStorageUse()} backups={getBackups()} />
     </PageContent>
   )
 }
