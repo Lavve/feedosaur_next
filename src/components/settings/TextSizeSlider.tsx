@@ -5,6 +5,7 @@ import type { TextSizeSliderProps } from '@/types/components'
 
 const TextSizeSlider = ({
   label,
+  fullLabel,
   limits,
   value,
   onDrag,
@@ -23,7 +24,7 @@ const TextSizeSlider = ({
       </Box>
       <Box sx={{ px: 1.25 }}>
         <Slider
-          aria-label={label}
+          aria-label={fullLabel}
           getAriaValueText={size => t('textSizeValue', { size })}
           marks
           step={1}

@@ -816,6 +816,8 @@ export type ResetButtonProps = {
 
 export type TextSizeSliderProps = {
   label: string
+  /** For screen readers, which do not read the heading above. */
+  fullLabel: string
   limits: { min: number; max: number }
   value: number
   onDrag?: (size: number) => void

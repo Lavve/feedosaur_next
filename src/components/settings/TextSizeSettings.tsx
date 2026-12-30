@@ -1,6 +1,8 @@
+import { FormatSize } from '@mui/icons-material'
 import { Box, Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import SettingGroup from '@/components/settings/SettingGroup'
 import TextSizeSlider from '@/components/settings/TextSizeSlider'
 import { TEXT_SIZE_LIMITS } from '@/constants/textSize'
 import { TEXT_SIZE_VARIABLE } from '@/constants/theme'
@@ -13,15 +15,20 @@ const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
   const example = getTextSizeStyle({ ...textSize, article: exampleSize })
 
   return (
-    <Stack sx={{ gap: 1 }}>
+    <SettingGroup icon={<FormatSize />} title={t('textSize')}>
+      <Typography variant='body2' color='secondary'>
+        {t('textSizeHelp')}
+      </Typography>
       <TextSizeSlider
-        label={t('appTextSize')}
+        label={t('textSizeIn.app')}
+        fullLabel={t('appTextSize')}
         limits={TEXT_SIZE_LIMITS.app}
         value={textSize.app}
         onSave={app => onSave({ app })}
       />
       <TextSizeSlider
-        label={t('articleTextSize')}
+        label={t('textSizeIn.article')}
+        fullLabel={t('articleTextSize')}
         limits={TEXT_SIZE_LIMITS.article}
         value={textSize.article}
         onDrag={setExampleSize}
@@ -49,10 +56,7 @@ const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
           <Button variant='contained'>{t('previewButton')}</Button>
         </Box>
       </Stack>
-      <Typography variant='body2' color='secondary'>
-        {t('textSizeHelp')}
-      </Typography>
-    </Stack>
+    </SettingGroup>
   )
 }
 

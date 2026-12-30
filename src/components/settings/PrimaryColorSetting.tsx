@@ -1,4 +1,10 @@
-import { Box, ToggleButton, ToggleButtonGroup } from '@mui/material'
+import {
+  Box,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingRow from '@/components/settings/SettingRow'
 import { PRIMARY_COLORS } from '@/constants/theme'
@@ -11,9 +17,13 @@ const PrimaryColorSetting = ({ value, onChange }: PrimaryColorSettingProps) => {
   const t = useTranslations('settings')
 
   return (
-    <SettingRow label={t('color')} labelId='primary-color'>
+    <Stack sx={{ gap: 1 }}>
+      <SettingRow label={t('color')} labelId='primary-color'>
+        <Typography color='secondary'>{t(`colors.${value}`)}</Typography>
+      </SettingRow>
       <ToggleButtonGroup
         exclusive
+        fullWidth
         aria-labelledby='primary-color'
         value={value}
         onChange={(_event, color) => color && onChange(color)}
@@ -41,7 +51,7 @@ const PrimaryColorSetting = ({ value, onChange }: PrimaryColorSettingProps) => {
           )
         })}
       </ToggleButtonGroup>
-    </SettingRow>
+    </Stack>
   )
 }
 
