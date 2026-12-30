@@ -7,7 +7,7 @@ import type { InstalledPluginProps } from '@/types/components'
 
 const UpdatePlugin = (props: InstalledPluginProps) => {
   const t = useTranslations('plugins')
-  const { hasUpdate } = props.installed
+  const { hasUpdate, latestVersion } = props.installed
   const { check, update, isPending } = useUpdatePlugin(props)
 
   return (
@@ -16,7 +16,7 @@ const UpdatePlugin = (props: InstalledPluginProps) => {
       onClick={hasUpdate ? update : check}
       loading={isPending}
     >
-      {t(hasUpdate ? 'update' : 'check')}
+      {hasUpdate ? t('updateTo', { version: latestVersion }) : t('check')}
     </Button>
   )
 }

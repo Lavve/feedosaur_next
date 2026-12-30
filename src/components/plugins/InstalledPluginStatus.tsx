@@ -1,4 +1,4 @@
-import { Alert, Box, Button } from '@mui/material'
+import { Alert, Box, Button, Chip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PluginDetails from '@/components/plugins/PluginDetails'
 import { ROUTES } from '@/constants/routes'
@@ -14,12 +14,15 @@ const InstalledPluginStatus = ({ name, installed }: InstalledPluginProps) => {
         <Box sx={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
           <PluginDetails repository={repository} version={version} />
         </Box>
+        {hasUpdate && (
+          <Chip label={t('hasUpdate')} color='primary' size='small' />
+        )}
         <Button
           href={ROUTES.plugin(id)}
           size='small'
-          aria-label={t(hasUpdate ? 'updateNamed' : 'manageNamed', { name })}
+          aria-label={t('manageNamed', { name })}
         >
-          {t(hasUpdate ? 'update' : 'manage')}
+          {t('manage')}
         </Button>
       </Box>
       {error && (

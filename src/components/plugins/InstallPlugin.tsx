@@ -22,6 +22,7 @@ const InstallPlugin = ({ preview }: InstallPluginProps) => {
         <PluginDetails repository={repository} version={manifest.version} />
       </Box>
       <Typography variant='body2'>{t('access')}</Typography>
+      <Typography variant='body2'>{t('installHelp')}</Typography>
       <Alert severity='warning'>{t('disclaimer')}</Alert>
       <Button
         variant='contained'

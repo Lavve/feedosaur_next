@@ -148,17 +148,23 @@ export const checkPlugin = async (
 }
 
 export const updatePlugin = async (
-  id: number
-): Promise<Failure | { version: string }> => {
+  id: number,
+  version: string
+): Promise<Failure | { version: string; isUpdated: boolean }> => {
   const { plugin, error } = await getInstalled(id)
   if (!plugin) {
     return { error }
   }
   try {
     const { manifest, code } = await fetchPlugin(plugin.repository)
+    if (manifest.version !== version) {
+      saveLatestVersion(plugin.id, manifest.version)
+      revalidate()
+      return { version: manifest.version, isUpdated: false }
+    }
     transaction(() => updateInstalledPlugin(plugin.id, manifest, code))
     revalidate()
-    return { version: manifest.version }
+    return { version: manifest.version, isUpdated: true }
   } catch (cause) {
     return { error: await getReason(cause) }
   }

@@ -26,6 +26,7 @@ export const toManagedPlugin = ({
       id,
       repository,
       version,
+      latestVersion,
       hasUpdate: latestVersion !== version,
       error,
     },

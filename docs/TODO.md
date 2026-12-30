@@ -4,6 +4,7 @@
 
 - [ ] Browser extension: "New category" with a name in the list
 - [ ] Add support for 2FA? SOME login?
+- [ ] AI with BYOK (bring your own key) - how and where?
 
 # Done
 

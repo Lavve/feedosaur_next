@@ -78,7 +78,7 @@ export type PluginInfo = Pick<Plugin, 'id' | 'settings'> & {
 
 export type InstalledPluginInfo = Pick<
   InstalledPlugin,
-  'id' | 'repository' | 'error'
+  'id' | 'repository' | 'latestVersion' | 'error'
 > & {
   version: string
   hasUpdate: boolean

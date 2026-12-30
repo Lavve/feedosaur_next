@@ -21,9 +21,11 @@ export const useUpdatePlugin = ({ name, installed }: InstalledPluginProps) => {
 
   const update = () =>
     startTransition(async () => {
-      const result = await updatePlugin(installed.id)
+      const result = await updatePlugin(installed.id, installed.latestVersion)
       if ('error' in result) {
         showError(result.error)
+      } else if (!result.isUpdated) {
+        showInfo(t('versionChanged', { version: result.version }))
       } else {
         showSuccess(t('updated', { name, version: result.version }))
       }

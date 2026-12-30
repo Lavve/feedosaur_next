@@ -25,7 +25,7 @@ const PluginPage = async ({ params }: IdPageProps) => {
   const { id, repository, manifest, latestVersion, error } = plugin
   const { name, version, description } = manifest
   const hasUpdate = latestVersion !== version
-  const installed = { id, repository, version, hasUpdate, error }
+  const installed = { id, repository, version, latestVersion, hasUpdate, error }
 
   return (
     <PageContent>

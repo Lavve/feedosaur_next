@@ -92,7 +92,7 @@ export const getSettingsNav = cache(
       ].filter(item => item !== false),
     }
     const server: SideNavGroup = {
-      title: t('server'),
+      title: t('administration'),
       items: [
         {
           href: ROUTES.users,
