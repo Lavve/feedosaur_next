@@ -5,7 +5,6 @@
 - [ ] Browser extension: "New category" with a name in the list
 - [ ] Setting for box radius in UI, 0 - 5
 - [ ] If installed PWA, share an url to Feedosaur and trigger a search for feeds
-- [ ] feeds/, categories/, filters/, settings/api, settings/users, settings/plugins; use FAB for "New ..."
 
 # Done
 
@@ -74,6 +73,7 @@
 - [x] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed
 - [x] Collapse the menu in settings on wide screens
 - [x] Make subpages of /feeds and /settings easier to access on sm devices
+- [x] A floating button for adding something, on the pages with feeds, categories, filters, API keys, users and plugins
 - [x] Choose if the page glides or jumps when going to another article
 - [x] A setting that turns the browser's own pull to refresh on or off
 - [x] Relative times count up while the page is open, and a setting shows date and time instead

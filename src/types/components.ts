@@ -335,6 +335,11 @@ export type ExportFeedsProps = {
   hasFeeds: boolean
 }
 
+export type AddButtonProps = {
+  href: string
+  label: string
+}
+
 export type FeedsHeaderProps = {
   hasFeeds: boolean
 }

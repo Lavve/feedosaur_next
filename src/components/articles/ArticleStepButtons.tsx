@@ -45,14 +45,6 @@ const ArticleStepButtons = ({
             display: 'flex',
             gap: 1,
             ...getPlace(position),
-            '& .MuiFab-root, & .MuiFab-root:hover': {
-              color: 'primary.onContainer',
-              backgroundColor: 'primary.container',
-            },
-            '& .MuiFab-root.Mui-disabled': {
-              color: 'action.disabled',
-              backgroundColor: 'action.disabledBackground',
-            },
           }}
         >
           <Fab

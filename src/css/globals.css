@@ -29,21 +29,35 @@ a {
 
 body {
   --player-height: 0px;
+  --bottom-menu-height: 0px;
+  --add-button-height: 0px;
 }
 
 body:has([data-player]) {
   --player-height: 72px;
 }
 
+/* On wider screens the messages do not reach the button in the corner */
+@media (max-width: 1199.95px) {
+  body:has([data-add-button]) {
+    --add-button-height: 68px;
+  }
+}
+
 .notistack-SnackbarContainer {
-  margin-bottom: var(--player-height);
+  margin-bottom: calc(var(--player-height) + var(--add-button-height));
 }
 
 /* Above the menu, which is at the bottom on small screens */
 @media (max-width: 899.95px) {
+  body {
+    --bottom-menu-height: calc(51px + env(safe-area-inset-bottom));
+  }
+
   .notistack-SnackbarContainer {
     margin-bottom: calc(
-      64px + env(safe-area-inset-bottom) + var(--player-height)
+      13px + var(--bottom-menu-height) + var(--player-height) +
+        var(--add-button-height)
     );
   }
 }

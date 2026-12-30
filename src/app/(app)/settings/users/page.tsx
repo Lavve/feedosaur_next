@@ -1,8 +1,8 @@
-import { Add } from '@mui/icons-material'
-import { Button, List, Typography } from '@mui/material'
+import { List, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import AddButton from '@/components/ui/AddButton'
 import UserRow from '@/components/users/UserRow'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
@@ -18,9 +18,7 @@ const UsersPage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('title')}>
-        <Button href={ROUTES.newUser} variant='contained' startIcon={<Add />}>
-          {t('add')}
-        </Button>
+        <AddButton href={ROUTES.newUser} label={t('newTitle')} />
       </PageHeader>
       <Typography variant='body2' color='secondary'>
         {t('help')}

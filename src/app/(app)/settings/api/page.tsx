@@ -1,10 +1,10 @@
-import { Add } from '@mui/icons-material'
-import { Button, Typography } from '@mui/material'
+import { Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import ApiDocsLink from '@/components/apiKeys/ApiDocsLink'
 import ApiKeyList from '@/components/apiKeys/ApiKeyList'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
+import AddButton from '@/components/ui/AddButton'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
@@ -20,9 +20,7 @@ const ApiKeysPage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('title')}>
-        <Button href={ROUTES.newApiKey} variant='contained' startIcon={<Add />}>
-          {t('add')}
-        </Button>
+        <AddButton href={ROUTES.newApiKey} label={t('newTitle')} />
       </PageHeader>
       <Typography variant='body2' color='secondary'>
         {t.rich('help', {

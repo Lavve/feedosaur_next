@@ -83,6 +83,23 @@ export const createAppTheme = (primaryColor: PrimaryColor, font: Font) => {
           },
         })),
       },
+      MuiFab: {
+        styleOverrides: {
+          root: ({ theme }) => {
+            const { primary, action } = theme.vars?.palette ?? {}
+            return {
+              '&, &:hover': {
+                color: primary?.onContainer,
+                backgroundColor: primary?.container,
+              },
+              '&.Mui-disabled': {
+                color: action?.disabled,
+                backgroundColor: action?.disabledBackground,
+              },
+            }
+          },
+        },
+      },
       MuiPopover: {
         styleOverrides: {
           paper: createFloatingStyle,

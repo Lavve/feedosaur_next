@@ -1,11 +1,10 @@
 'use client'
 
-import { Add } from '@mui/icons-material'
-import { Button } from '@mui/material'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import FetchFeeds from '@/components/feeds/FetchFeeds'
 import PageHeader from '@/components/layout/PageHeader'
+import AddButton from '@/components/ui/AddButton'
 import { ROUTES } from '@/constants/routes'
 import type { FeedsHeaderProps } from '@/types/components'
 
@@ -21,26 +20,22 @@ const FeedsHeader = ({ hasFeeds }: FeedsHeaderProps) => {
   const add = {
     [ROUTES.feeds]: hasFeeds && {
       href: ROUTES.addFeed,
-      label: t('feeds.add'),
+      label: t('feeds.addFeed'),
     },
     [ROUTES.categories]: {
       href: ROUTES.newCategory,
-      label: t('categories.create'),
+      label: t('categories.newTitle'),
     },
     [ROUTES.filters]: {
       href: ROUTES.newFilter,
-      label: t('filters.create'),
+      label: t('filters.newTitle'),
     },
   }[pathname]
 
   return (
     <PageHeader title={title ?? t('feeds.title')}>
       {isFeeds && hasFeeds && <FetchFeeds />}
-      {add && (
-        <Button href={add.href} variant='contained' startIcon={<Add />}>
-          {add.label}
-        </Button>
-      )}
+      {add && <AddButton {...add} />}
     </PageHeader>
   )
 }

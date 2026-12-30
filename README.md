@@ -87,7 +87,7 @@ With Docker, a line in cron does the same, though without going back:
 Feedosaur can be installed as an app, and then opens without the browser around it.
 
 - **Android:** open it in Chrome and choose **Add to home screen** in the menu, then **Install**. Feedosaur also shows up when you share a site from another app, to find its feed.
-- **iPhone and iPad:** open it in Safari, press **Share** and choose **Add to Home Screen**. Safari does not let web apps show up when you share, so copy the address of the site and paste it under **Library → Feeds → Add**.
+- **iPhone and iPad:** open it in Safari, press **Share** and choose **Add to Home Screen**. Safari does not let web apps show up when you share, so copy the address of the site and paste it under **Library → Feeds → Add feed**.
 
 Put the app behind a reverse proxy with a certificate first. Android only installs apps over HTTPS, and it keeps your password safe on every phone.
 
@@ -107,7 +107,7 @@ To build it yourself, run `pnpm install` and `pnpm extension:build`. Then open `
 
 ## Plugins
 
-Administrators turn on plugins under **Settings → Plugins**, and can install more from GitHub with **Add**. Plugins from other repositories are not made or checked by us, and we take no responsibility for their quality or what they do. They run in a closed box, where they can read articles but not reach the internet, your files, accounts or passwords. [CONTRIBUTING.md](CONTRIBUTING.md#plugins) describes how to make one.
+Administrators turn on plugins under **Settings → Plugins**, and can install more from GitHub with **Add plugin**. Plugins from other repositories are not made or checked by us, and we take no responsibility for their quality or what they do. They run in a closed box, where they can read articles but not reach the internet, your files, accounts or passwords. [CONTRIBUTING.md](CONTRIBUTING.md#plugins) describes how to make one.
 
 ## Development
 
