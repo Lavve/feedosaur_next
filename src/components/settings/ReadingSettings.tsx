@@ -2,6 +2,7 @@
 
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import StepButtonsPositionSetting from '@/components/settings/StepButtonsPositionSetting'
 import StepButtonsSetting from '@/components/settings/StepButtonsSetting'
 import SwipeSetting from '@/components/settings/SwipeSetting'
 import SwitchSetting from '@/components/settings/SwitchSetting'
@@ -45,10 +46,25 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           onChange={swipeRight => changeSettings({ swipeRight })}
         />
       </Box>
-      <StepButtonsSetting
-        value={settings.stepButtons}
-        onChange={stepButtons => changeSettings({ stepButtons })}
-      />
+      <Box
+        sx={{
+          display: 'flex',
+          gap: 2,
+          flexDirection: { xs: 'column', sm: 'row' },
+        }}
+      >
+        <StepButtonsSetting
+          value={settings.stepButtons}
+          onChange={stepButtons => changeSettings({ stepButtons })}
+        />
+        <StepButtonsPositionSetting
+          value={settings.stepButtonsPosition}
+          isDisabled={settings.stepButtons === 'off'}
+          onChange={stepButtonsPosition =>
+            changeSettings({ stepButtonsPosition })
+          }
+        />
+      </Box>
       <SwitchSetting
         label={t('readOnScroll')}
         help={t('readOnScrollHelp')}

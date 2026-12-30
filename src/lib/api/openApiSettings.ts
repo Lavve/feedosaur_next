@@ -5,6 +5,7 @@ import {
   LIST_DENSITIES,
   NEW_FEED_UNREAD_DAYS,
   STEP_BUTTONS,
+  STEP_BUTTONS_POSITIONS,
   TIME_STYLES,
 } from '@/constants/userSettings'
 import { LOCALES } from '@/i18n/locales'
@@ -45,6 +46,7 @@ const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
   swipeLeft: describeChoice(SWIPE_ACTIONS),
   swipeRight: describeChoice(SWIPE_ACTIONS),
   stepButtons: describeChoice(STEP_BUTTONS),
+  stepButtonsPosition: describeChoice(STEP_BUTTONS_POSITIONS),
   hasSmoothScroll: BOOLEAN,
   hasPullToRefresh: BOOLEAN,
   marksReadOnScroll: BOOLEAN,

@@ -29,6 +29,7 @@ import { useReadUnlessSound } from '@/hooks/articles/useReadUnlessSound'
 import { useReloadArticles } from '@/hooks/articles/useReloadArticles'
 import type { ArticleListProps } from '@/types/components'
 import { getsNewArticles } from '@/utils/articleQuery'
+import { makeRoomForStepButtons } from '@/utils/makeRoomForStepButtons'
 
 const ArticleList = ({
   hasFeeds,
@@ -38,6 +39,7 @@ const ArticleList = ({
   swipe,
   initialDensity,
   stepButtons,
+  stepButtonsPosition,
   isSmooth,
   marksReadOnScroll = false,
   header,
@@ -168,7 +170,15 @@ const ArticleList = ({
         ref={listRef}
         component='div'
         disablePadding
-        sx={{ maxWidth: 800, mx: 'auto' }}
+        sx={{
+          maxWidth: 800,
+          mx: 'auto',
+          ...(stepButtons !== 'off' &&
+            makeRoomForStepButtons(
+              stepButtonsPosition,
+              stepButtons === 'touch'
+            )),
+        }}
       >
         {articles.map(article => (
           <ArticleRow
@@ -211,6 +221,7 @@ const ArticleList = ({
       </Box>
       {stepButtons !== 'off' && (openArticle || isExpanded) && (
         <ArticleStepButtons
+          position={stepButtonsPosition}
           isTouchOnly={stepButtons === 'touch'}
           hasPrevious={!!openArticle && openArticle !== articles[0]}
           hasNext={openArticle !== articles.at(-1)}

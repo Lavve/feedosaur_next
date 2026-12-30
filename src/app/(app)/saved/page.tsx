@@ -31,6 +31,7 @@ const SavedPage = async () => {
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
+      stepButtonsPosition={settings.stepButtonsPosition}
       isSmooth={settings.hasSmoothScroll}
       header={<PageHeader title={t('saved')} />}
     />

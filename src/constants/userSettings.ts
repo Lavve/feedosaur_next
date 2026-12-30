@@ -11,6 +11,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   swipeLeft: 'save',
   swipeRight: 'read',
   stepButtons: 'off',
+  stepButtonsPosition: 'right',
   hasSmoothScroll: false,
   marksReadOnScroll: false,
   hasPullToRefresh: true,
@@ -33,3 +34,5 @@ export const LIST_DENSITIES = [
 ] as const
 
 export const STEP_BUTTONS = ['off', 'touch', 'always'] as const
+
+export const STEP_BUTTONS_POSITIONS = ['left', 'center', 'right'] as const

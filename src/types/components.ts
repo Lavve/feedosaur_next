@@ -98,6 +98,7 @@ import type {
 import type {
   ListDensity,
   StepButtons,
+  StepButtonsPosition,
   SwipeAction,
   TimeSettings,
   TimeStyle,
@@ -463,6 +464,7 @@ export type ArticleListProps = {
   swipe: SwipeSettings
   initialDensity: ListDensity
   stepButtons: StepButtons
+  stepButtonsPosition: StepButtonsPosition
   isSmooth: boolean
   marksReadOnScroll?: boolean
   header?: ReactNode
@@ -484,6 +486,7 @@ export type MenuChoiceProps = {
 }
 
 export type ArticleStepButtonsProps = {
+  position: StepButtonsPosition
   isTouchOnly: boolean
   hasPrevious: boolean
   hasNext: boolean
@@ -539,6 +542,12 @@ export type SwitchSettingProps = {
 export type StepButtonsSettingProps = {
   value: StepButtons
   onChange: (value: StepButtons) => void
+}
+
+export type StepButtonsPositionSettingProps = {
+  value: StepButtonsPosition
+  isDisabled: boolean
+  onChange: (value: StepButtonsPosition) => void
 }
 
 export type SwipeSettingProps = {

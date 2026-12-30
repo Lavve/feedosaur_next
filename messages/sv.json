@@ -955,6 +955,12 @@
     "pullToRefreshHelp": "Kan bara ändras på Android, där webbläsaren laddar om sidan när du drar den neråt. En öppen artikel stängs när det händer.",
     "stepButtons": "Knappar för föregående och nästa",
     "stepButtonsHelp": "Visas medan en artikel är öppen. På en bred skärm ligger de bredvid texten.",
+    "stepButtonsPosition": "Knapparnas plats",
+    "stepButtonsPositions": {
+      "left": "Vänster",
+      "center": "Mitten",
+      "right": "Höger"
+    },
     "stepButtonsChoices": {
       "off": "Av",
       "touch": "På pekskärmar",

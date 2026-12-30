@@ -955,6 +955,12 @@
     "pullToRefreshHelp": "Can only be changed on Android, where the browser reloads the page when you pull it down. An open article closes when that happens.",
     "stepButtons": "Buttons for previous and next",
     "stepButtonsHelp": "Shown while an article is open. On a wide screen they are beside the text.",
+    "stepButtonsPosition": "Position of the buttons",
+    "stepButtonsPositions": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
     "stepButtonsChoices": {
       "off": "Off",
       "touch": "On touch screens",

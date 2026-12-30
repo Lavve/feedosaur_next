@@ -65,6 +65,8 @@ const ArticleBody = ({
           bgcolor: 'background.paper',
           flexWrap: 'wrap',
           alignItems: 'center',
+          justifyContent: 'var(--article-actions-side, flex-start)',
+          '& > :nth-child(3)': { ml: 'var(--article-actions-split, 0)' },
           borderTop: 1,
           borderColor: 'divider',
           py: 1,

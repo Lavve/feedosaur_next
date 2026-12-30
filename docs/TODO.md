@@ -3,7 +3,9 @@
 ## Planned
 
 - [ ] Browser extension: "New category" with a name in the list
-- [ ]
+- [ ] Setting for box radius in UI
+- [ ] If installed PWA, share an url to Feedosaur and trigger a search for feeds
+- [ ] feeds/, categories/, filters/, settings/api, settings/users, settings/plugins; use FAB for New
 
 # Done
 
@@ -19,6 +21,7 @@
   - [x] A dialog that shows matches while typing, also with Ctrl+K
 - [x] Fetch new articles now, with a button or R
 - [x] Swipe an article to mark it as read or save it
+- [x] Choose if the buttons for previous and next are to the left, in the center or to the right
 - [x] A setting that marks articles as read when scrolling past them
 - [x] Decide where "Show read articles" and "Mark all as read" belong
 - [x] Ask before all articles are marked as read

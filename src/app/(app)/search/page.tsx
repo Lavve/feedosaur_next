@@ -29,6 +29,7 @@ const SearchPage = async ({ searchParams }: SearchParamsProps) => {
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
+      stepButtonsPosition={settings.stepButtonsPosition}
       isSmooth={settings.hasSmoothScroll}
     />
   )

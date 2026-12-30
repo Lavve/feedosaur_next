@@ -5,6 +5,7 @@ import {
   LIST_DENSITIES,
   NEW_FEED_UNREAD_DAYS,
   STEP_BUTTONS,
+  STEP_BUTTONS_POSITIONS,
   TIME_STYLES,
 } from '@/constants/userSettings'
 import { isLocale } from '@/i18n/locales'
@@ -33,6 +34,8 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
+  stepButtonsPosition: value =>
+    STEP_BUTTONS_POSITIONS.some(position => position === value),
   hasSmoothScroll: isBoolean,
   marksReadOnScroll: isBoolean,
   hasPullToRefresh: isBoolean,

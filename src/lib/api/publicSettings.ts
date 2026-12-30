@@ -14,6 +14,7 @@ export const PUBLIC_SETTINGS = [
   'swipeLeft',
   'swipeRight',
   'stepButtons',
+  'stepButtonsPosition',
   'hasSmoothScroll',
   'hasPullToRefresh',
   'marksReadOnScroll',
