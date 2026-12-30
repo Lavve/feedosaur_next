@@ -837,7 +837,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {No keys} one {# key} other {# keys}}",
-    "help": "With a key, other programs can use your {appName} account. What they can do is described in the <link>documentation</link>.",
+    "help": "With a key, the <extension>browser extension</extension> and other programs can use your account. What they can do is described in the <link>documentation</link>.",
     "empty": "You have no keys yet.",
     "newTitle": "Create key",
     "name": "Name",
@@ -848,21 +848,25 @@
       "write": "Read and change"
     },
     "accessHelp": {
-      "read": "Can see everything in your account that the API offers, but not change anything.",
-      "write": "Can also change things in your account. Your password and other users are never within reach."
+      "read": "Can see feeds, articles and settings, but not change anything.",
+      "write": "Needed to add feeds with the browser extension. Never reaches your password or other users."
     },
     "password": "Current password",
-    "passwordHelp": "The one you sign in to {appName} with, to confirm that it is you. The key does not get a password of its own.",
+    "passwordHelp": "The one you sign in with. The key does not get a password of its own.",
+    "createdTitle": "The key is created",
     "created": "Copy the key now. It is not shown again. Anyone who has it can use your account, so treat it as a password.",
     "key": "Key",
     "copyKey": "Copy the key",
     "keyCopied": "Key copied",
+    "address": "Address of the server",
+    "copyAddress": "Copy the address",
+    "addressCopied": "Address copied",
     "example": "Try it in a terminal",
     "copyExample": "Copy the example",
     "exampleCopied": "Example copied",
     "done": "Done",
     "details": "{access}. {start}…",
-    "neverUsed": "Never used",
+    "neverUsed": "Never used. Created {date}",
     "lastUsed": "Last used <time></time>",
     "remove": "Delete",
     "removeNamed": "Delete {name}",

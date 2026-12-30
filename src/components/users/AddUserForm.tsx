@@ -2,7 +2,7 @@
 
 import { Button, Stack, TextField, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import BackLink from '@/components/ui/BackLink'
+import DoneButton from '@/components/ui/DoneButton'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import MakeAdminDialog from '@/components/users/MakeAdminDialog'
@@ -32,9 +32,7 @@ const AddUserForm = () => {
       <Stack spacing={2}>
         <PasswordLink token={token} name={values.name.trim()} />
         <FormActions>
-          <Button component={BackLink} href={ROUTES.users} variant='contained'>
-            {t('done')}
-          </Button>
+          <DoneButton href={ROUTES.users}>{t('done')}</DoneButton>
         </FormActions>
       </Stack>
     )

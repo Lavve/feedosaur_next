@@ -190,6 +190,10 @@ export type AddApiKeyFormProps = {
   email: string
 }
 
+export type DoneButtonProps = ChildrenProps & {
+  href: string
+}
+
 export type NewApiKeyProps = {
   apiKey: string
 }

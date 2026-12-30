@@ -5,18 +5,15 @@ import { memo } from 'react'
 import SignOutButton from '@/components/auth/SignOutButton'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { SESSION_TOUCH_INTERVAL_MS } from '@/constants/auth'
-import { useClockText } from '@/hooks/useClockText'
-import { useTimeText } from '@/hooks/useTimeText'
+import { useLocalDate } from '@/hooks/useLocalDate'
 import type { DeviceRowProps } from '@/types/components'
 
 const PHONE = /Android|iOS/
 
 const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
   const t = useTranslations('profile')
-  const { formatDate } = useTimeText()
   const name = device.name ?? t('unknownDevice')
-  const localDate = useClockText(() => formatDate(device.createdAt))
-  const date = localDate ?? formatDate(device.createdAt, 'UTC')
+  const date = useLocalDate(device.createdAt)
 
   const getActivity = () => {
     if (device.isCurrent) {

@@ -2,11 +2,13 @@ import { Button, ListItem, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import RelativeTime from '@/components/ui/RelativeTime'
+import { useLocalDate } from '@/hooks/useLocalDate'
 import type { ApiKeyRowProps } from '@/types/components'
 
 const ApiKeyRow = ({ apiKey, isPending, onRemove }: ApiKeyRowProps) => {
   const t = useTranslations('apiKeys')
-  const { name, access, start, lastUsedAt } = apiKey
+  const { name, access, start, createdAt, lastUsedAt } = apiKey
+  const date = useLocalDate(createdAt)
 
   return (
     <ListItem disableGutters divider sx={{ gap: 1 }}>
@@ -17,13 +19,13 @@ const ApiKeyRow = ({ apiKey, isPending, onRemove }: ApiKeyRowProps) => {
             {t('details', { access: t(`accessChoices.${access}`), start })}
             <br />
             {lastUsedAt === null
-              ? t('neverUsed')
+              ? t('neverUsed', { date })
               : t.rich('lastUsed', {
                   time: () => <RelativeTime time={lastUsedAt} isLong />,
                 })}
           </>
         }
-        slotProps={{ primary: { noWrap: true } }}
+        slotProps={{ primary: { sx: { overflowWrap: 'anywhere' } } }}
       />
       <Button
         color='error'

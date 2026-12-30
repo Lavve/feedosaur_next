@@ -837,7 +837,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {Inga nycklar} one {# nyckel} other {# nycklar}}",
-    "help": "Med en nyckel kan andra program använda ditt konto i {appName}. Vad de kan göra beskrivs i <link>dokumentationen</link>.",
+    "help": "Med en nyckel kan <extension>webbläsartillägget</extension> och andra program använda ditt konto. Vad de kan göra beskrivs i <link>dokumentationen</link>.",
     "empty": "Du har inga nycklar än.",
     "newTitle": "Skapa nyckel",
     "name": "Namn",
@@ -848,21 +848,25 @@
       "write": "Läsa och ändra"
     },
     "accessHelp": {
-      "read": "Kan se allt i ditt konto som API:et erbjuder, men inte ändra något.",
-      "write": "Kan också ändra saker i ditt konto. Ditt lösenord och andra användare går aldrig att komma åt."
+      "read": "Kan se flöden, artiklar och inställningar, men inte ändra något.",
+      "write": "Behövs för att lägga till flöden med webbläsartillägget. Kommer aldrig åt ditt lösenord eller andra användare."
     },
     "password": "Nuvarande lösenord",
-    "passwordHelp": "Det du loggar in med i {appName}, för att bekräfta att det är du. Nyckeln får inget eget lösenord.",
+    "passwordHelp": "Det du loggar in med. Nyckeln får inget eget lösenord.",
+    "createdTitle": "Nyckeln är skapad",
     "created": "Kopiera nyckeln nu. Den visas inte igen. Alla som har den kan använda ditt konto, så behandla den som ett lösenord.",
     "key": "Nyckel",
     "copyKey": "Kopiera nyckeln",
     "keyCopied": "Nyckel kopierad",
+    "address": "Serverns adress",
+    "copyAddress": "Kopiera adressen",
+    "addressCopied": "Adress kopierad",
     "example": "Prova i en terminal",
     "copyExample": "Kopiera exemplet",
     "exampleCopied": "Exempel kopierat",
     "done": "Klar",
     "details": "{access}. {start}…",
-    "neverUsed": "Aldrig använd",
+    "neverUsed": "Aldrig använd. Skapad {date}",
     "lastUsed": "Senast använd <time></time>",
     "remove": "Radera",
     "removeNamed": "Radera {name}",

@@ -25,6 +25,8 @@ export const useFilterForm = ({
   const { showSuccess } = useNotify()
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string>()
+  /** The page it goes to is loaded again, and until then this one is shown. */
+  const [isLeaving, setIsLeaving] = useState(false)
   const nextKey = useRef(initialDraft.conditions.length)
   const [rows, setRows] = useState<Row[]>(
     initialDraft.conditions.map((condition, key) => ({ ...condition, key }))
@@ -71,6 +73,7 @@ export const useFilterForm = ({
         return
       }
       showSuccess(t('savedDone', { count: result.count }))
+      setIsLeaving(true)
       goBack(returnTo)
     })
 
@@ -80,7 +83,7 @@ export const useFilterForm = ({
     templateIds: rest.templateIds,
     rows,
     error,
-    isPending,
+    isPending: isPending || isLeaving,
     isComplete,
     canSave:
       isComplete &&

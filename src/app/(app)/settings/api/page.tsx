@@ -1,10 +1,11 @@
-import { Typography } from '@mui/material'
+import { Link, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import ApiDocsLink from '@/components/apiKeys/ApiDocsLink'
 import ApiKeyList from '@/components/apiKeys/ApiKeyList'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import AddButton from '@/components/ui/AddButton'
+import { EXTENSION_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
@@ -24,6 +25,16 @@ const ApiKeysPage = async () => {
       </PageHeader>
       <Typography variant='body2' color='secondary'>
         {t.rich('help', {
+          extension: text => (
+            <Link
+              component='a'
+              href={EXTENSION_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              {text}
+            </Link>
+          ),
           link: text => <ApiDocsLink>{text}</ApiDocsLink>,
         })}
       </Typography>

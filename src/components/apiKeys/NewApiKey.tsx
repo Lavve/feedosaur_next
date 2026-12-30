@@ -1,17 +1,18 @@
-import { Button, Stack, Typography } from '@mui/material'
+import { Alert, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import BackLink from '@/components/ui/BackLink'
 import CopyField from '@/components/ui/CopyField'
+import DoneButton from '@/components/ui/DoneButton'
+import FormActions from '@/components/ui/FormActions'
 import { API_ROUTES, ROUTES } from '@/constants/routes'
 import type { NewApiKeyProps } from '@/types/components'
 
 const NewApiKey = ({ apiKey }: NewApiKeyProps) => {
   const t = useTranslations('apiKeys')
-  const address = window.location.origin + API_ROUTES.me
+  const { origin } = window.location
 
   return (
     <Stack spacing={2.5}>
-      <Typography>{t('created')}</Typography>
+      <Alert severity='warning'>{t('created')}</Alert>
       <CopyField
         label={t('key')}
         value={apiKey}
@@ -19,19 +20,20 @@ const NewApiKey = ({ apiKey }: NewApiKeyProps) => {
         copiedText={t('keyCopied')}
       />
       <CopyField
+        label={t('address')}
+        value={origin}
+        copyLabel={t('copyAddress')}
+        copiedText={t('addressCopied')}
+      />
+      <CopyField
         label={t('example')}
-        value={`curl -H "Authorization: Bearer ${apiKey}" ${address}`}
+        value={`curl -H "Authorization: Bearer ${apiKey}" ${origin}${API_ROUTES.me}`}
         copyLabel={t('copyExample')}
         copiedText={t('exampleCopied')}
       />
-      <Button
-        component={BackLink}
-        href={ROUTES.apiKeys}
-        variant='contained'
-        sx={{ alignSelf: { sm: 'flex-start' } }}
-      >
-        {t('done')}
-      </Button>
+      <FormActions>
+        <DoneButton href={ROUTES.apiKeys}>{t('done')}</DoneButton>
+      </FormActions>
     </Stack>
   )
 }
