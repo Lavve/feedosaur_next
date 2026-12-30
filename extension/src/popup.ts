@@ -15,9 +15,13 @@ type Feed = {
 
 type Category = { id: number; name: string }
 
+const NEW_CATEGORY = 'new'
+const CATEGORY_NAME_MAX_LENGTH = 40
+
 const form = find<HTMLFormElement>('form')
 const feedList = find('feeds')
 const categoryField = find<HTMLSelectElement>('category')
+const newCategoryField = find<HTMLInputElement>('new-category')
 const addButton = find<HTMLButtonElement>('add')
 const statusText = find('status')
 const errorText = find('error')
@@ -25,6 +29,7 @@ const fields = find<HTMLFieldSetElement>('fields')
 const allBox = find<HTMLInputElement>('all')
 
 let feeds: Feed[] = []
+let categories: Category[] = []
 
 const showError = (key: TextKey | null) => {
   statusText.textContent = ''
@@ -98,12 +103,27 @@ const getChosenUrls = () =>
     .filter(box => box.checked)
     .map(box => box.value)
 
+const hasNewCategory = () => categoryField.value === NEW_CATEGORY
+
+const getNewName = () => newCategoryField.value.trim()
+
+const findCategory = (name: string) =>
+  categories.find(
+    category => category.name.toLowerCase() === name.toLowerCase()
+  )
+
+/** The server refuses a name that is taken, but the user means that one. */
+const getChosenCategory = () =>
+  hasNewCategory()
+    ? (findCategory(getNewName())?.id ?? getNewName())
+    : Number(categoryField.value) || null
+
 const updateChoices = () => {
   const count = getChosenUrls().length
   const total = getBoxes().length
   allBox.checked = count === total
   allBox.indeterminate = count > 0 && count < total
-  addButton.disabled = count === 0
+  addButton.disabled = count === 0 || (hasNewCategory() && !getNewName())
   addButton.textContent =
     count > 1 ? getText('addCount', String(count)) : getText('add')
 }
@@ -132,11 +152,23 @@ const showFeeds = (chosenUrls: string[]) => {
   updateChoices()
 }
 
-const showCategories = (categories: Category[]) => {
-  categoryField.append(
-    ...categories.map(({ id, name }) => new Option(name, String(id)))
+const showCategories = (chosen: number | null) => {
+  categoryField.replaceChildren(
+    new Option(getText('noCategory'), ''),
+    ...categories.map(({ id, name }) => new Option(name, String(id))),
+    new Option(getText('newCategory'), NEW_CATEGORY)
   )
-  find('category-row').hidden = categories.length === 0
+  categoryField.value = String(chosen ?? '')
+  newCategoryField.hidden = true
+  newCategoryField.value = ''
+}
+
+const chooseCategory = () => {
+  newCategoryField.hidden = !hasNewCategory()
+  updateChoices()
+  if (hasNewCategory()) {
+    newCategoryField.focus()
+  }
 }
 
 const sendFeeds = (
@@ -185,7 +217,22 @@ const showResult = async (urls: string[], steps: AddStep[]) => {
   await showUnread()
 }
 
-const add = async () => {
+const setIsAdding = (isAdding: boolean) => {
+  for (const field of [fields, categoryField, newCategoryField, addButton]) {
+    field.disabled = isAdding
+  }
+}
+
+/** It exists even if the feeds could not be added, so it is chosen from then on. */
+const showNewCategory = async (connection: Connection) => {
+  categories = await getCategories(connection)
+  const created = findCategory(getNewName())
+  if (created) {
+    showCategories(created.id)
+  }
+}
+
+const add = async (connection: Connection) => {
   const urls = getChosenUrls()
   const showProgress = (done: number) => {
     addButton.textContent = getText(
@@ -195,14 +242,16 @@ const add = async () => {
     )
   }
   showError(null)
-  fields.disabled = true
-  addButton.disabled = true
+  const category = getChosenCategory()
+  setIsAdding(true)
   showProgress(0)
-  const steps = await sendFeeds(
-    { urls, categoryId: Number(categoryField.value) || null },
-    ({ length }) => showProgress(length)
+  const steps = await sendFeeds({ urls, category }, ({ length }) =>
+    showProgress(length)
   )
-  fields.disabled = false
+  setIsAdding(false)
+  if (hasNewCategory()) {
+    await showNewCategory(connection)
+  }
   await showResult(urls, steps)
 }
 
@@ -220,9 +269,14 @@ const start = async () => {
   )
   form.addEventListener('submit', event => {
     event.preventDefault()
-    add()
+    add(connection)
   })
   feedList.addEventListener('change', updateChoices)
+  categoryField.addEventListener('change', chooseCategory)
+  newCategoryField.addEventListener('input', updateChoices)
+  newCategoryField.maxLength = CATEGORY_NAME_MAX_LENGTH
+  newCategoryField.placeholder = getText('categoryName')
+  newCategoryField.ariaLabel = getText('categoryName')
   allBox.addEventListener('change', () => {
     for (const box of getBoxes()) {
       box.checked = allBox.checked
@@ -238,7 +292,7 @@ const start = async () => {
   }
   showAddress(address)
   statusText.textContent = getText('searching')
-  const [{ data, problem }, categories] = await Promise.all([
+  const [{ data, problem }, found] = await Promise.all([
     findFeeds(connection, address),
     getCategories(connection),
   ])
@@ -247,10 +301,11 @@ const start = async () => {
     return
   }
   feeds = data.feeds
+  categories = found
   const first = feeds.find(({ isAdded }) => !isAdded)
   statusText.textContent = first ? '' : getText('alreadyAdded')
   form.hidden = !first
-  showCategories(categories)
+  showCategories(null)
   showFeeds(first ? [first.url] : [])
   addButton.focus()
 }

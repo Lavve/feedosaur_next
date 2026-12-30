@@ -2,9 +2,8 @@
 
 ## Planned
 
-- [ ] Browser extension: "New category" with a name in the list
 - [ ] Add support for 2FA? SOME login?
-- [ ] AI with BYOK (bring your own key) - how and where?
+- [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
 
 # Done
 
@@ -115,6 +114,7 @@
   - [x] Review the security, and a page that shows the documentation
 - [x] A browser extension for Chrome and Edge, in `extension/`
   - [x] Add several feeds at once, a summary of the site, and a choice of language
+  - [x] "New category" with a name in the list
   - [x] A zip file, so that nobody has to build it
   - [x] Installation in the README
   - [x] Find and add the feeds of a page

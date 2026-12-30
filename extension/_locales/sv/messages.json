@@ -98,6 +98,15 @@
   "noCategory": {
     "message": "Ingen"
   },
+  "newCategory": {
+    "message": "Ny kategori…"
+  },
+  "categoryName": {
+    "message": "Namn på kategorin"
+  },
+  "categoryFailed": {
+    "message": "Kategorin kunde inte skapas. Prova ett annat namn."
+  },
   "add": {
     "message": "Lägg till"
   },

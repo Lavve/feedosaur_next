@@ -98,6 +98,15 @@
   "noCategory": {
     "message": "None"
   },
+  "newCategory": {
+    "message": "New category…"
+  },
+  "categoryName": {
+    "message": "Name of the category"
+  },
+  "categoryFailed": {
+    "message": "The category could not be created. Try another name."
+  },
   "add": {
     "message": "Add"
   },
