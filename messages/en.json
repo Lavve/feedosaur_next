@@ -965,6 +965,7 @@
     "appTextSize": "Text size in the app",
     "articleTextSize": "Text size in articles",
     "preview": "Preview",
+    "previewBox": "Box",
     "previewButton": "Button",
     "textSizeValue": "{size, number} px",
     "textSizeExample": "Dinosaurs never got to choose a font size—and look how that turned out. They ruled the Earth for 165 million years without ever asking for larger letters. Then, a big rock fell from the sky...\nYou’ve got a better chance: pull the handle until this is easy to read—even at breakfast, and even without your glasses.",

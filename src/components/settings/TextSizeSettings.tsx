@@ -1,5 +1,5 @@
 import { FormatSize } from '@mui/icons-material'
-import { Box, Button, Stack, Typography } from '@mui/material'
+import { Box, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import SettingGroup from '@/components/settings/SettingGroup'
@@ -51,9 +51,6 @@ const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
             .map(paragraph => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-        </Box>
-        <Box inert sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Button variant='contained'>{t('previewButton')}</Button>
         </Box>
       </Stack>
     </SettingGroup>

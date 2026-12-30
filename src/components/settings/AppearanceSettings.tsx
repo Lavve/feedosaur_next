@@ -20,7 +20,6 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
   const t = useTranslations('settings')
   const {
     appearance,
-    previewAppearance,
     changeAppearance,
     textSize,
     saveTextSize,
@@ -54,7 +53,6 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
         />
         <CornersSetting
           value={appearance.corners}
-          onDrag={corners => previewAppearance({ corners })}
           onSave={corners => changeAppearance({ corners })}
         />
       </SettingGroup>

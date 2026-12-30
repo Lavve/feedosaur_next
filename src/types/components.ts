@@ -798,7 +798,6 @@ export type FontSettingProps = {
 
 export type CornersSettingProps = {
   value: Corners
-  onDrag: (corners: Corners) => void
   onSave: (corners: Corners) => void
 }
 

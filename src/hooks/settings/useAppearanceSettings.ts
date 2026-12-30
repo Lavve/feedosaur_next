@@ -12,9 +12,6 @@ export const useAppearanceSettings = () => {
   const { appearance, setAppearance } = useAppearance()
   const saved = useRef(appearance)
 
-  const previewAppearance = (changes: Partial<Appearance>) =>
-    setAppearance({ ...appearance, ...changes })
-
   /** Tells if it is saved. */
   const changeAppearance = async (changes: Partial<Appearance>) => {
     const next = { ...appearance, ...changes }
@@ -35,5 +32,5 @@ export const useAppearanceSettings = () => {
     }
   }
 
-  return { appearance, previewAppearance, changeAppearance }
+  return { appearance, changeAppearance }
 }
