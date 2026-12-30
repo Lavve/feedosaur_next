@@ -2,8 +2,8 @@
 
 ## Planned
 
-- [ ] Browser extension: when the Chrome Web Store has approved it, link to [its page](https://chromewebstore.google.com/detail/hbpgodfnfgkedhbaodhcdmdfcpmmbojo) in the README instead of the zip file
-- [ ] Browser extension: "New category" with a name in the list, when the store has approved the first version
+- [ ] Browser extension: "New category" with a name in the list
+- [ ]
 
 # Done
 
@@ -110,7 +110,7 @@
   - [x] Find and add the feeds of a page
   - [x] Settings, and the number of unread on the icon
   - [x] Texts, screenshots and a privacy policy for the Chrome Web Store
-  - [x] Sent to the Chrome Web Store for review
+  - [x] Published in the [Chrome Web Store](https://chromewebstore.google.com/detail/feedosaur/hbpgodfnfgkedhbaodhcdmdfcpmmbojo), and linked from the README
 
 ## Server
 

@@ -95,15 +95,15 @@ Put the app behind a reverse proxy with a certificate first. Android only instal
 
 The extension for Chrome and Edge adds the feeds of the site you are on, and shows the number of unread on its icon.
 
-1. Create a key in Feedosaur under **Settings → API**, with the access **Read and change**.
-2. Download [feedosaur-extension.zip](https://github.com/Lavve/feedosaur_next/releases/latest/download/feedosaur-extension.zip) and unzip it in a folder that you keep, since the browser reads the extension from there.
-3. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
-4. Choose **Load unpacked** and the folder.
-5. Click the icon, and fill in the address of your Feedosaur and the key.
+1. Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/feedosaur/hbpgodfnfgkedhbaodhcdmdfcpmmbojo). Edge first asks you to allow extensions from other stores.
+2. Create a key in Feedosaur under **Settings → API**, with the access **Read and change**.
+3. Click the icon, and fill in the address of your Feedosaur and the key.
 
-It does not update itself. For a new version, replace the files in the same folder and press the reload button of Feedosaur on the page with extensions. The key is kept in the browser without encryption, so use one of its own that you can remove.
+The browser updates it by itself. The key is kept in the browser without encryption, so use one of its own that you can remove.
 
-To build it yourself, run `pnpm install` and `pnpm extension:build`, and load the folder `dist/extension`. The folder `extension` is only the source, and gives an error that `version` is missing.
+If you installed it from a zip file before, remove that one first. It does not update itself.
+
+To build it yourself, run `pnpm install` and `pnpm extension:build`. Then open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, choose **Load unpacked** and the folder `dist/extension`. The folder `extension` is only the source, and gives an error that `version` is missing.
 
 ## Plugins
 

@@ -1,6 +1,6 @@
 # Chrome Web Store
 
-What to fill in when the browser extension is published, in the order of the [dashboard](https://chrome.google.com/webstore/devconsole).
+The extension is [in the store](https://chromewebstore.google.com/detail/feedosaur/hbpgodfnfgkedhbaodhcdmdfcpmmbojo). What to fill in when it is published, in the order of the [dashboard](https://chrome.google.com/webstore/devconsole).
 
 ## Package
 
