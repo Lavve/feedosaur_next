@@ -93,6 +93,7 @@ import type {
 } from '@/types/theme'
 import type {
   ReleaseNotes,
+  UpdateFailure,
   UpdateSettings,
   UpdateStatus,
 } from '@/types/updates'
@@ -833,8 +834,6 @@ export type VersionCardProps = {
   newVersion: string | null
   isLatest: boolean
   notes: ReleaseNotes | undefined
-  checkText: ReactNode
-  waitMs: number
   updateStatus: UpdateStatus | null
 }
 
@@ -842,10 +841,13 @@ export type UpdateNowProps = {
   status: UpdateStatus
 }
 
+export type UpdateFailureProps = {
+  failure: UpdateFailure
+}
+
 export type UpdateProgressProps = Pick<UpdateStatus, 'step' | 'elapsedMs'>
 
 export type UpdateCheckProps = ChildrenProps & {
-  text: ReactNode
   waitMs: number
 }
 

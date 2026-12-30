@@ -1064,11 +1064,12 @@
     "news": "New in {version}",
     "fixes": "Fixed",
     "allVersions": "All versions",
-    "check": "Check for updates",
-    "checked": "Checked <time></time>",
-    "neverChecked": "Not checked yet",
-    "interval": "Looks for new versions every {hours, plural, one {hour} other {# hours}}.",
-    "onlyOnRequest": "New versions are only looked for when you press the button.",
+    "check": "Check for new versions",
+    "checkNow": "Check now",
+    "checked": "Last checked <time></time>",
+    "neverChecked": "Not checked yet.",
+    "interval": "Every {hours, plural, one {hour} other {# hours}}.",
+    "onlyOnRequest": "Only when you press the button.",
     "checkFailure": {
       "noContact": "No contact with GitHub. Check that the server can reach the internet.",
       "tooMany": "GitHub has got too many questions from your network. Try again in an hour.",
@@ -1079,7 +1080,7 @@
     "nothingNew": "No update available. {version} is the latest version.",
     "updateNow": "Update now",
     "confirmTitle": "Update {appName}",
-    "confirmText": "Please confirm that the new version should be fetched and installed on the server. This takes a few minutes, and at the end {appName} restarts and is away for a moment for all users. Articles and settings are kept. If the new version does not start, the previous one comes back.",
+    "confirmText": "Please confirm that the new version should be installed. This takes a few minutes, and at the end {appName} is away for a moment for everyone. If it does not start, the previous one comes back.",
     "updating": "Installing the new version…",
     "updatingHelp": "This takes a few minutes, and {appName} works as usual meanwhile. The page reloads by itself at the end.",
     "steps": {
@@ -1093,12 +1094,17 @@
     "requestFailed": "Could not start the update",
     "noButton": "To update with a button on this page, run this on the server as root, and open the page again:",
     "failure": {
-      "ignored": "The server did not start the update. Try again, or look at: systemctl status feedosaur-update.path",
-      "notBuilt": "The new version could not be installed, and nothing has changed. Why: journalctl -u feedosaur-update",
-      "notStarted": "The new version did not start, so the previous version is running again. Why: journalctl -u feedosaur-update"
+      "ignored": "The server did not start the update, so nothing has changed.",
+      "notBuilt": "The new version could not be installed, so nothing has changed.",
+      "notStarted": "The new version did not start, so {version} is running again."
     },
+    "tryAgain": "Try again",
+    "seeLog": "Run this on the server as root to see what happened:",
+    "command": "Command",
+    "copyCommand": "Copy the command",
+    "commandCopied": "The command is copied",
     "automatic": "Update automatically",
-    "automaticHelp": "Installs new versions at night. If one does not start, the previous version comes back.",
+    "automaticHelp": "Installs new versions at night. If the new version does not start, the previous one comes back.",
     "notSetUp": "Automatic updates are not set up on this server yet. Run this on it as root, and open the page again:",
     "manual": "{appName} cannot update itself on this server. <link>How to update</link>"
   },

@@ -74,7 +74,7 @@ bash /opt/feedosaur/app/deploy/install.sh
 
 The worker asks GitHub every six hours whether there is a new version, and administrators can ask at once under **Settings → Updates**. When there is one, they see an orange dot on **Settings**, and what is new on the same page. Nothing about your server or your feeds is sent. **Look for new versions** under **Settings → Features** turns off the questions, also those about plugins, and automatic updates with them. The button still works.
 
-Without Docker, the same page has a button, **Update now**, and you can turn on **Update automatically** to have new releases installed at night. The previous version comes back if one does not start. `journalctl -u feedosaur-update` shows what happened. If the button or the choice is missing, the page says what to do.
+Without Docker, the same page has a button, **Update now**, and you can turn on **Update automatically** to have new releases installed at night. The previous version comes back if one does not start. `journalctl -u 'feedosaur*' -n 200` shows what happened. If the button or the choice is missing, the page says what to do.
 
 With Docker, a line in cron does the same, though without going back:
 

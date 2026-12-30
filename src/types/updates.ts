@@ -2,7 +2,9 @@ import type { UPDATE_STEPS } from '@/constants/updates'
 
 export type UpdateSettings = { isAutomatic: boolean }
 
-export type UpdateProgress = 'running' | 'ignored' | 'notBuilt' | 'notStarted'
+export type UpdateFailure = 'ignored' | 'notBuilt' | 'notStarted'
+
+export type UpdateProgress = 'running' | UpdateFailure
 
 export type UpdateStep = (typeof UPDATE_STEPS)[number]
 

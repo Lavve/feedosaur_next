@@ -1064,11 +1064,12 @@
     "news": "Nytt i {version}",
     "fixes": "Rättat",
     "allVersions": "Alla versioner",
-    "check": "Sök efter uppdateringar",
-    "checked": "Kontrollerades <time></time>",
-    "neverChecked": "Inte kontrollerat ännu",
-    "interval": "Nya versioner söks automatiskt var {hours, number}:e timme.",
-    "onlyOnRequest": "Nya versioner söks bara när du trycker på knappen.",
+    "check": "Sök efter nya versioner",
+    "checkNow": "Sök nu",
+    "checked": "Senast: <time></time>",
+    "neverChecked": "Inte sökt ännu.",
+    "interval": "Var {hours, number}:e timme.",
+    "onlyOnRequest": "Bara när du trycker på knappen.",
     "checkFailure": {
       "noContact": "Ingen kontakt med GitHub. Kontrollera att servern når internet.",
       "tooMany": "GitHub har fått för många frågor från ditt nätverk. Försök igen om en timme.",
@@ -1079,7 +1080,7 @@
     "nothingNew": "Ingen uppdatering tillgänglig. {version} är den senaste versionen.",
     "updateNow": "Uppdatera nu",
     "confirmTitle": "Uppdatera {appName}",
-    "confirmText": "Bekräfta att den nya versionen ska hämtas och installeras på servern. Det tar några minuter, och på slutet startar {appName} om och är borta en kort stund för alla användare. Artiklar och inställningar finns kvar. Om den nya versionen inte startar kommer den förra tillbaka.",
+    "confirmText": "Bekräfta att den nya versionen ska installeras. Det tar några minuter, och på slutet är {appName} borta en kort stund för alla. Om den inte startar kommer den förra tillbaka.",
     "updating": "Installerar den nya versionen…",
     "updatingHelp": "Det tar några minuter, och {appName} fungerar som vanligt så länge. På slutet laddas sidan om av sig själv.",
     "steps": {
@@ -1093,12 +1094,17 @@
     "requestFailed": "Det gick inte att starta uppdateringen",
     "noButton": "För att kunna uppdatera med en knapp på den här sidan, kör detta på servern som root och öppna sidan igen:",
     "failure": {
-      "ignored": "Servern började inte uppdatera. Försök igen, eller titta på: systemctl status feedosaur-update.path",
-      "notBuilt": "Den nya versionen gick inte att installera, och inget har ändrats. Orsaken: journalctl -u feedosaur-update",
-      "notStarted": "Den nya versionen startade inte, så den förra är igång igen. Orsaken: journalctl -u feedosaur-update"
+      "ignored": "Servern började inte uppdatera, så inget har ändrats.",
+      "notBuilt": "Den nya versionen gick inte att installera, så inget har ändrats.",
+      "notStarted": "Den nya versionen startade inte, så {version} är igång igen."
     },
+    "tryAgain": "Försök igen",
+    "seeLog": "Kör det här på servern som root för att se vad som hände:",
+    "command": "Kommando",
+    "copyCommand": "Kopiera kommandot",
+    "commandCopied": "Kommandot är kopierat",
     "automatic": "Uppdatera automatiskt",
-    "automaticHelp": "Installerar nya versioner på natten. Om en inte startar kommer den förra versionen tillbaka.",
+    "automaticHelp": "Installerar nya versioner på natten. Om den nya versionen inte startar kommer den förra tillbaka.",
     "notSetUp": "Automatiska uppdateringar är inte inställda på denna server ännu. Kör detta på den som root och öppna sidan igen:",
     "manual": "{appName} kan inte uppdatera sig själv på denna server. <link>Så uppdaterar du</link>"
   },

@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import type { DatabaseSync } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
+
+/** The app and the worker start at once, and one waits while the other backs up. */
+const MIGRATION_TIMEOUT_MS = 60_000
 
 type Migration = { name: string; sql: string; checksum: string }
 
@@ -47,10 +50,20 @@ const getPending = (db: DatabaseSync, migrations: Migration[]) => {
 }
 
 const backUp = (db: DatabaseSync, dataDir: string, before: string) => {
+  const source = db.location()
+  if (!source) {
+    return
+  }
   const dir = path.join(dataDir, 'backups')
   mkdirSync(dir, { recursive: true })
   const file = path.join(dir, `before-${before}-${Date.now()}.db`)
-  db.prepare('VACUUM INTO ?').run(file)
+  // It cannot run in the transaction that keeps the other process waiting
+  const reader = new DatabaseSync(source, { readOnly: true })
+  try {
+    reader.prepare('VACUUM INTO ?').run(file)
+  } finally {
+    reader.close()
+  }
 }
 
 export const runMigrations = (db: DatabaseSync, dataDir: string) => {
@@ -63,21 +76,22 @@ export const runMigrations = (db: DatabaseSync, dataDir: string) => {
   `)
 
   const migrations = readMigrations()
-  const { pending, isNewDatabase } = getPending(db, migrations)
-  if (pending.length === 0) {
+  if (getPending(db, migrations).pending.length === 0) {
     return
   }
-  if (!isNewDatabase) {
-    backUp(db, dataDir, path.parse(pending[0].name).name)
-  }
 
-  db.exec('BEGIN IMMEDIATE')
+  const timeout = Number(db.prepare('PRAGMA busy_timeout').get()?.timeout)
+  db.exec(`PRAGMA busy_timeout = ${MIGRATION_TIMEOUT_MS}; BEGIN IMMEDIATE`)
   try {
+    // Read again under the lock: the other process may have been first
+    const { pending, isNewDatabase } = getPending(db, migrations)
+    if (pending.length > 0 && !isNewDatabase) {
+      backUp(db, dataDir, path.parse(pending[0].name).name)
+    }
     const insert = db.prepare(
       'INSERT INTO schema_migrations (name, checksum, applied_at) VALUES (?, ?, ?)'
     )
-    // Read again under the lock: the worker may have started at the same time
-    for (const { name, sql, checksum } of getPending(db, migrations).pending) {
+    for (const { name, sql, checksum } of pending) {
       db.exec(sql)
       insert.run(name, checksum, Date.now())
       console.log(`Applied migration ${name}`)
@@ -86,5 +100,7 @@ export const runMigrations = (db: DatabaseSync, dataDir: string) => {
   } catch (error) {
     db.exec('ROLLBACK')
     throw error
+  } finally {
+    db.exec(`PRAGMA busy_timeout = ${timeout}`)
   }
 }

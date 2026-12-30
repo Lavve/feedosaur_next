@@ -1,7 +1,8 @@
 'use client'
 
-import { Alert, Button, Stack } from '@mui/material'
+import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import UpdateFailure from '@/components/settings/UpdateFailure'
 import UpdateProgress from '@/components/settings/UpdateProgress'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import { useUpdateNow } from '@/hooks/settings/useUpdateNow'
@@ -13,19 +14,15 @@ const UpdateNow = ({ status }: UpdateNowProps) => {
     useUpdateNow(status)
 
   return (
-    <Stack spacing={1.5} sx={{ alignItems: 'flex-start' }}>
-      {failure && (
-        <Alert severity='error' variant='outlined'>
-          {t(`failure.${failure}`)}
-        </Alert>
-      )}
+    <>
       {isRunning ? (
         <UpdateProgress step={step} elapsedMs={elapsedMs} />
       ) : (
-        <Button variant='contained' onClick={ask}>
-          {t('updateNow')}
+        <Button variant='contained' onClick={ask} sx={{ ml: { sm: 'auto' } }}>
+          {t(failure ? 'tryAgain' : 'updateNow')}
         </Button>
       )}
+      {failure && <UpdateFailure failure={failure} />}
       <ConfirmDialog
         isOpen={isAsking}
         title={t('confirmTitle')}
@@ -35,7 +32,7 @@ const UpdateNow = ({ status }: UpdateNowProps) => {
         onCancel={cancel}
         onConfirm={update}
       />
-    </Stack>
+    </>
   )
 }
 

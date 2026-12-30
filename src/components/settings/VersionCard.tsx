@@ -1,8 +1,7 @@
 import { GitHub } from '@mui/icons-material'
-import { Button, Chip, Paper, Stack, Typography } from '@mui/material'
+import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ReleaseNotesList from '@/components/settings/ReleaseNotesList'
-import UpdateCheck from '@/components/settings/UpdateCheck'
 import UpdateNow from '@/components/settings/UpdateNow'
 import Logo from '@/components/ui/Logo'
 import { APP_NAME, RELEASES_URL } from '@/constants/app'
@@ -13,46 +12,47 @@ const VersionCard = ({
   newVersion,
   isLatest,
   notes,
-  checkText,
-  waitMs,
   updateStatus,
 }: VersionCardProps) => {
   const t = useTranslations('updates')
 
   return (
     <Paper variant='outlined' sx={{ overflow: 'hidden' }}>
-      <Stack
-        direction='row'
-        spacing={2.5}
+      <Box
         sx={{
+          display: 'flex',
           alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 2,
           p: { xs: 2, sm: 3 },
           backgroundColor:
             'color-mix(in srgb, var(--mui-palette-primary-main) 10%, transparent)',
         }}
       >
-        <Logo sx={{ fontSize: { xs: 72, sm: 88 } }} />
-        <Stack spacing={0.75} sx={{ alignItems: 'flex-start', minWidth: 0 }}>
-          <Typography color='secondary' variant='body2'>
-            {APP_NAME}
-          </Typography>
-          <Typography component='h2' variant='h5'>
-            {APP_VERSION}
-          </Typography>
-          {newVersion && (
-            <Chip
-              size='small'
-              color='info'
-              label={t('newVersion', { version: newVersion })}
-            />
-          )}
-          {isLatest && (
-            <Chip size='small' color='success' label={t('upToDate')} />
-          )}
+        <Stack direction='row' spacing={2.5} sx={{ alignItems: 'center' }}>
+          <Logo sx={{ fontSize: { xs: 72, sm: 88 } }} />
+          <Stack spacing={0.75} sx={{ alignItems: 'flex-start', minWidth: 0 }}>
+            <Typography color='secondary' variant='body2'>
+              {APP_NAME}
+            </Typography>
+            <Typography component='h2' variant='h5'>
+              {APP_VERSION}
+            </Typography>
+            {newVersion && (
+              <Chip
+                size='small'
+                color='info'
+                label={t('newVersion', { version: newVersion })}
+              />
+            )}
+            {isLatest && (
+              <Chip size='small' color='success' label={t('upToDate')} />
+            )}
+          </Stack>
         </Stack>
-      </Stack>
-      <Stack spacing={2} sx={{ p: { xs: 2, sm: 3 } }}>
         {updateStatus && <UpdateNow status={updateStatus} />}
+      </Box>
+      <Stack spacing={2} sx={{ alignItems: 'flex-start', p: { xs: 2, sm: 3 } }}>
         {notes && (
           <>
             <ReleaseNotesList
@@ -62,16 +62,14 @@ const VersionCard = ({
             <ReleaseNotesList title={t('fixes')} items={notes.fixes} />
           </>
         )}
-        <UpdateCheck text={checkText} waitMs={waitMs}>
-          <Button
-            href={RELEASES_URL}
-            target='_blank'
-            rel='noopener noreferrer'
-            startIcon={<GitHub />}
-          >
-            {t('allVersions')}
-          </Button>
-        </UpdateCheck>
+        <Button
+          href={RELEASES_URL}
+          target='_blank'
+          rel='noopener noreferrer'
+          startIcon={<GitHub />}
+        >
+          {t('allVersions')}
+        </Button>
       </Stack>
     </Paper>
   )

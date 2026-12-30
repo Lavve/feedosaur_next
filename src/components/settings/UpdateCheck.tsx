@@ -1,32 +1,32 @@
 'use client'
 
-import { Box, Button, Stack, Typography } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useUpdateCheck } from '@/hooks/settings/useUpdateCheck'
 import type { UpdateCheckProps } from '@/types/components'
 
-const UpdateCheck = ({ text, waitMs, children }: UpdateCheckProps) => {
+const UpdateCheck = ({ waitMs, children }: UpdateCheckProps) => {
   const t = useTranslations('updates')
   const { check, isChecking, isWaiting } = useUpdateCheck(waitMs)
 
   return (
-    <Stack
-      direction='row'
-      sx={{ alignItems: 'center', flexWrap: 'wrap', columnGap: 2, rowGap: 1 }}
-    >
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <Typography>{t('check')}</Typography>
+        <Typography variant='caption' color='secondary' component='p'>
+          {children}
+        </Typography>
+      </Box>
       <Button
         onClick={check}
         loading={isChecking}
         disabled={isWaiting}
         variant='outlined'
+        sx={{ flexShrink: 0 }}
       >
-        {t('check')}
+        {t('checkNow')}
       </Button>
-      <Typography variant='body2' color='secondary'>
-        {text}
-      </Typography>
-      <Box sx={{ ml: { sm: 'auto' } }}>{children}</Box>
-    </Stack>
+    </Box>
   )
 }
 

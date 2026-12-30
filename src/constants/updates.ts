@@ -26,3 +26,9 @@ export const UPDATE_PROGRESS_POLL_MS = 3000
 export const UPDATE_CHECK_INTERVAL_MS = 6 * HOUR_MS
 export const UPDATE_RETRY_MS = 10 * MINUTE_MS
 export const UPDATE_CHECK_PAUSE_MS = 10 * MINUTE_MS
+/** Why a version does not start is in the logs of the app and the worker. */
+export const UPDATE_LOG_COMMANDS = {
+  ignored: 'systemctl status feedosaur-update.path',
+  notBuilt: 'journalctl -u feedosaur-update -n 100 --no-pager',
+  notStarted: "journalctl -u 'feedosaur*' -n 200 --no-pager",
+}

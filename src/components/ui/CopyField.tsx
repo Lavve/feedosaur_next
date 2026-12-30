@@ -21,11 +21,13 @@ const CopyField = ({
       inputRef={inputRef}
       onFocus={({ target }) => target.select()}
       slotProps={{
-        input: {
-          readOnly: true,
+        htmlInput: {
           sx: isCode
             ? { fontFamily: 'monospace', fontSize: '0.875rem' }
             : undefined,
+        },
+        input: {
+          readOnly: true,
           endAdornment: (
             <InputAdornment position='end'>
               <IconButton onClick={copy} edge='end' aria-label={copyLabel}>
