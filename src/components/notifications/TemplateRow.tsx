@@ -48,6 +48,7 @@ const TemplateRow = ({ template }: TemplateRowProps) => {
     name,
     filterCount,
     source,
+    skipsEmpty,
     places,
     targets,
     problem,
@@ -61,6 +62,9 @@ const TemplateRow = ({ template }: TemplateRowProps) => {
   const shownProblem = isOn && !hasNoFilter ? problem : null
 
   const getSourceText = () => {
+    if (event === 'cleanup' && skipsEmpty) {
+      return t('whenDeleted')
+    }
     if (source === 'all') {
       return t(`sources.${event}`, { count: filterCount })
     }

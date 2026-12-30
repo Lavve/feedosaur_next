@@ -30,6 +30,7 @@ const NewTemplatePage = async () => {
           name: texts.startNames.filter,
           targetIds: null,
           frequency: DEFAULT_FREQUENCY,
+          skipsEmpty: true,
           ...ALL_FEEDS,
           ...texts.startTexts.filter,
         }}

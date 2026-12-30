@@ -3,7 +3,6 @@
 ## Planned
 
 - [ ] Browser extension: "New category" with a name in the list
-- [ ] Clean-up notifications; choise to always send or only when anything has changed
 
 # Done
 
@@ -54,6 +53,7 @@
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
 - [x] Notifications about feeds that fail, and about new versions for administrators
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
+- [x] Clean-up notifications: choose to always send, or only when something was deleted
 - [x] Bug: notifications does not work
 
 ## Look and navigation

@@ -27,7 +27,8 @@ import { isSameTemplate } from '@/utils/template'
 import { hasSource } from '@/utils/templateDraft'
 
 const SELECT_TEMPLATES = `SELECT t.id, t.event, t.preset, t.name, t.title, t.body,
-  t.enabled, t.all_targets, t.source, t.frequency, t.sent_at,
+  t.enabled, t.all_targets, t.source, t.frequency,
+  t.skips_empty, t.sent_at,
   (SELECT json_group_array(subscription_id) FROM notification_template_feeds tf
    WHERE tf.template_id = t.id) AS subscription_ids,
   (SELECT json_group_array(category_id)
@@ -57,6 +58,7 @@ const toTemplate = (
   filterCount: Number(row.filter_count),
   source: row.source as ArticleSource,
   frequency: row.frequency as ArticleFrequency,
+  skipsEmpty: row.skips_empty === 1,
   sentAt: row.sent_at === null ? null : Number(row.sent_at),
   subscriptionIds: JSON.parse(String(row.subscription_ids)),
   categoryIds: JSON.parse(String(row.category_ids)),
@@ -142,6 +144,7 @@ export const getTemplateSummaries = (
         sentAt: template.sentAt,
         filterCount,
         source: template.source,
+        skipsEmpty: template.skipsEmpty,
         places: getPlaces(userId, template),
         targets: targets
           .filter(
@@ -182,7 +185,15 @@ export const addPresetTemplates = (userId: number) => {
 
 /** A text that is not changed is not saved, so it follows the language. */
 const toColumns = (
-  { name, title, body, targetIds, source, frequency }: TemplateDraft,
+  {
+    name,
+    title,
+    body,
+    targetIds,
+    source,
+    frequency,
+    skipsEmpty,
+  }: TemplateDraft,
   preset: TemplatePreset,
   locale: Locale
 ) => {
@@ -197,6 +208,7 @@ const toColumns = (
     allTargets: targetIds === null ? 1 : 0,
     source,
     frequency,
+    skipsEmpty: skipsEmpty ? 1 : 0,
   }
 }
 
@@ -235,9 +247,9 @@ export const addTemplate = (
     .prepare(
       `INSERT INTO notification_templates
          (user_id, event, preset, name, title, body, all_targets, source,
-          frequency)
+          frequency, skips_empty)
        VALUES (:userId, :event, :event, :name, :title, :body, :allTargets,
-         :source, :frequency)`
+         :source, :frequency, :skipsEmpty)`
     )
     .run({ userId, event, ...toColumns(draft, event, locale) })
   saveChosen(Number(lastInsertRowid), draft)
@@ -264,7 +276,7 @@ export const changeTemplate = (
   db.prepare(
     `UPDATE notification_templates SET event = :event, preset = :preset, name = :name, title = :title,
          body = :body, all_targets = :allTargets, source = :source,
-         frequency = :frequency
+         frequency = :frequency, skips_empty = :skipsEmpty
        WHERE id = :id`
   ).run({ id, event: draft.event, preset, ...toColumns(draft, preset, locale) })
   if (draft.event !== 'filter') {

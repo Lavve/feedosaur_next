@@ -55,6 +55,7 @@ export const useTemplateForm = ({
     !isSameTemplate(values, draft) ||
     toKey(targetIds) !== toKey(draft.targetIds) ||
     values.frequency !== draft.frequency ||
+    values.skipsEmpty !== draft.skipsEmpty ||
     values.source !== draft.source ||
     toKey(values.subscriptionIds) !== toKey(draft.subscriptionIds) ||
     toKey(values.categoryIds) !== toKey(draft.categoryIds)

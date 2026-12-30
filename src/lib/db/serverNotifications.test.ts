@@ -37,7 +37,11 @@ const addTestTarget = (id: number) =>
     )
   )
 
-const addTestTemplate = (id: number, event: NotificationEvent) =>
+const addTestTemplate = (
+  id: number,
+  event: NotificationEvent,
+  skipsEmpty = true
+) =>
   transaction(() =>
     addTemplate(
       id,
@@ -46,6 +50,7 @@ const addTestTemplate = (id: number, event: NotificationEvent) =>
         name: event,
         targetIds: null,
         frequency: DEFAULT_FREQUENCY,
+        skipsEmpty,
         ...ALL_FEEDS,
         ...getPresetText(event, 'en'),
       },
@@ -151,4 +156,24 @@ it('tells about the clean-up and sign-ins only those who want it', () => {
   expect(sent[0].body).toContain('Deleted articles: 12')
   expect(sent[0].body).toContain('2 GB')
   expect(sent[1].body).toContain('Unknown device')
+})
+
+it('tells about a clean-up that deleted nothing only when asked to', () => {
+  const cleanUp = (articles: number, backups: number) =>
+    transaction(() =>
+      notifyAboutCleanup({
+        articles,
+        backups,
+        databaseBytes: 5,
+        freeBytes: null,
+      })
+    )
+  addTestTemplate(adminId, 'cleanup')
+  cleanUp(0, 0)
+  expect(getSent()).toHaveLength(0)
+  cleanUp(0, 1)
+  expect(getSent()).toHaveLength(1)
+  addTestTemplate(adminId, 'cleanup', false)
+  cleanUp(0, 0)
+  expect(getSent()).toHaveLength(2)
 })

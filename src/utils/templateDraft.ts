@@ -73,6 +73,7 @@ export const parseTemplateDraft = (
           event === 'article'
             ? parseFrequency(String(input.frequency))
             : DEFAULT_FREQUENCY,
+        skipsEmpty: event !== 'cleanup' || input.skipsEmpty !== false,
         ...(event === 'article' ? parseSource(input) : ALL_FEEDS),
       }
     : null

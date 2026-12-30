@@ -2,6 +2,7 @@
 
 import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import CleanupField from '@/components/notifications/CleanupField'
 import EventField from '@/components/notifications/EventField'
 import FrequencyField from '@/components/notifications/FrequencyField'
 import SourceFields from '@/components/notifications/SourceFields'
@@ -73,6 +74,12 @@ const TemplateForm = (props: TemplateFormProps) => {
             onChange={change}
           />
         </>
+      )}
+      {values.event === 'cleanup' && (
+        <CleanupField
+          skipsEmpty={values.skipsEmpty}
+          onChange={skipsEmpty => change({ skipsEmpty })}
+        />
       )}
       <TemplateTargets
         targets={props.targets}

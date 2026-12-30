@@ -65,6 +65,7 @@ const SHORT_TEMPLATE: TemplateDraft = {
   body: '%url%',
   targetIds: null,
   frequency: DEFAULT_FREQUENCY,
+  skipsEmpty: true,
   ...ALL_FEEDS,
 }
 
@@ -243,6 +244,7 @@ describe('all new articles', () => {
           body: '%articles%',
           targetIds: null,
           frequency: DEFAULT_FREQUENCY,
+          skipsEmpty: true,
           ...ALL_FEEDS,
           ...changes,
         },

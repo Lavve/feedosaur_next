@@ -978,6 +978,11 @@ export type FrequencyFieldProps = {
   onChange: (frequency: ArticleFrequency) => void
 }
 
+export type CleanupFieldProps = {
+  skipsEmpty: boolean
+  onChange: (skipsEmpty: boolean) => void
+}
+
 export type TemplateRowProps = {
   template: TemplateSummary
 }

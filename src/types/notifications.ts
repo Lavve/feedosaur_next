@@ -67,10 +67,12 @@ export type TemplateDraft = Template &
     targetIds: number[] | null
     /** Only used for new articles. */
     frequency: ArticleFrequency
+    /** Only used for the clean-up: not sent when nothing was deleted. */
+    skipsEmpty: boolean
   }
 
 export type NotificationTemplate = TemplateSource &
-  Pick<TemplateDraft, 'event' | 'targetIds' | 'frequency'> & {
+  Pick<TemplateDraft, 'event' | 'targetIds' | 'frequency' | 'skipsEmpty'> & {
     id: number
     preset: TemplatePreset
     /** Null = as in the preset, in the language of the user. */
@@ -93,6 +95,7 @@ export type TemplateSummary = {
   sentAt: number | null
   filterCount: number
   source: ArticleSource
+  skipsEmpty: boolean
   /** The names of the chosen feeds or categories. */
   places: string[]
   /** Those that are on. */

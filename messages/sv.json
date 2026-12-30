@@ -524,7 +524,7 @@
       "signin": "Varje gång någon loggar in på ditt konto med lösenordet",
       "plugin": "En gång för varje ny version",
       "member": "När någon du har bjudit in har valt sitt lösenord",
-      "cleanup": "En gång per dygn, när städningen har gått bra",
+      "cleanup": "Efter den dagliga städningen, om den har gått bra",
       "problem": "När städningen misslyckas, disken nästan är full eller ett tillägg stängs av efter fel"
     },
     "templateTitle": "Rubrik",
@@ -691,6 +691,16 @@
       "hour": "Den första skickas direkt. Det som kommer inom en timme efter det samlas till nästa.",
       "day": "Den första skickas direkt. Det som kommer inom ett dygn efter det samlas till nästa."
     },
+    "cleanupSends": "Skicka",
+    "cleanupChoices": {
+      "deleted": "Bara när något har raderats",
+      "always": "Varje gång"
+    },
+    "cleanupHelp": {
+      "deleted": "Minst en artikel eller en säkerhetskopia",
+      "always": "En gång per dygn, även när inget behövde raderas"
+    },
+    "whenDeleted": "När något har raderats",
     "nothingSent": "Ingen tjänst är på, så inget skickas ännu.",
     "templatesHelp": "Varje mall är en avisering: när den skickas, vart och med vilken text.",
     "newTemplate": "Ny mall",

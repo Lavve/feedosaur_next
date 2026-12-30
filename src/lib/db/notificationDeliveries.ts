@@ -64,9 +64,13 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
   const unread = countUnread(userId)
   const { language } = getUserSettings(userId)
   for (const { details, templateIds } of notices) {
+    const isEmpty =
+      details.event === 'cleanup' && details.articles + details.backups === 0
     const chosen = templates.filter(
-      ({ id, event }) =>
-        event === details.event && (templateIds?.includes(id) ?? true)
+      ({ id, event, skipsEmpty }) =>
+        event === details.event &&
+        (templateIds?.includes(id) ?? true) &&
+        !(isEmpty && skipsEmpty)
     )
     for (const { id: templateId, preset, text, targetIds } of chosen) {
       for (const { id, kind, appUrl, ...target } of targets) {

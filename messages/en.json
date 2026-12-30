@@ -524,7 +524,7 @@
       "signin": "Every time someone signs in to your account with the password",
       "plugin": "Once for each new version",
       "member": "When someone you have invited has chosen a password",
-      "cleanup": "Once a day, when the clean-up went well",
+      "cleanup": "After the daily clean-up, if it went well",
       "problem": "When the clean-up fails, the disk is almost full or a plugin is turned off after errors"
     },
     "templateTitle": "Title",
@@ -691,6 +691,16 @@
       "hour": "The first is sent right away. What comes within an hour after that waits for the next.",
       "day": "The first is sent right away. What comes within a day after that waits for the next."
     },
+    "cleanupSends": "Send",
+    "cleanupChoices": {
+      "deleted": "Only when something was deleted",
+      "always": "Every time"
+    },
+    "cleanupHelp": {
+      "deleted": "At least one article or backup",
+      "always": "Once a day, even when nothing needed to be deleted"
+    },
+    "whenDeleted": "When something was deleted",
     "nothingSent": "No service is on, so nothing is sent yet.",
     "templatesHelp": "Each template is a notification: when it is sent, where and with what text.",
     "newTemplate": "New template",
