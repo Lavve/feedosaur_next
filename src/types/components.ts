@@ -955,6 +955,31 @@ export type FilterRowProps = {
   filter: Filter
 }
 
+export type FilterListProps = {
+  filters: Filter[]
+}
+
+export type FilterSelectRowProps = FilterRowProps &
+  Pick<SelectRowProps, 'isChosen' | 'onToggle'>
+
+export type SelectRowProps = {
+  id: number
+  title: string
+  text: string
+  isChosen: boolean
+  isDimmed: boolean
+  onToggle: (id: number) => void
+}
+
+export type SelectionBarProps = {
+  isSelecting: boolean
+  count: number
+  total: number
+  onToggleAll: () => void
+  onStart: () => void
+  onStop: () => void
+}
+
 export type RemoveFilterProps = {
   id: number
   returnTo: string

@@ -19,6 +19,7 @@ const AddButton = ({ href, label }: AddButtonProps) => (
           md: 'calc(var(--player-height) + 24px)',
         },
         zIndex: 1,
+        'body:has([data-form-actions]) &': { display: 'none' },
         // While the page moves, the button would be placed in it and not on the screen
         animation: `add-button ${PAGE_MOTION_MS}ms ${PAGE_MOTION_MS}ms backwards`,
         '@keyframes add-button': { from: { opacity: 0 } },

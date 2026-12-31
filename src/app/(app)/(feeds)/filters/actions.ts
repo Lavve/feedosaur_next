@@ -11,10 +11,17 @@ import {
   createFilter,
   deleteFilter,
   getFilter,
+  getFilters,
   hasFilterPlace,
+  setFilterEnabled,
 } from '@/lib/db/filters'
 import { getTemplates } from '@/lib/db/notificationTemplates'
-import type { FilterDraft, SaveFilterResult } from '@/types/filters'
+import type {
+  ChangeFiltersResult,
+  Filter,
+  FilterDraft,
+  SaveFilterResult,
+} from '@/types/filters'
 import { parseFilterDraft } from '@/utils/filterDraft'
 
 const getSignedOutText = async () =>
@@ -72,3 +79,33 @@ export const removeFilter = async (
   revalidateAll()
   redirect(returnTo, RedirectType.replace)
 }
+
+const changeChosen = async (
+  ids: number[],
+  change: (userId: number, filter: Filter) => void
+): Promise<ChangeFiltersResult> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { error: await getSignedOutText() }
+  }
+  const chosen = Array.isArray(ids)
+    ? getFilters(user.id).filter(({ id }) => ids.includes(id))
+    : []
+  transaction(() => {
+    for (const filter of chosen) {
+      change(user.id, filter)
+    }
+  })
+  revalidateAll()
+  return { count: chosen.length }
+}
+
+export const switchFilters = async (ids: number[], isEnabled: boolean) =>
+  changeChosen(ids, (userId, filter) => {
+    if (filter.isEnabled !== isEnabled) {
+      setFilterEnabled(userId, filter, isEnabled === true)
+    }
+  })
+
+export const removeFilters = async (ids: number[]) =>
+  changeChosen(ids, (userId, { id }) => deleteFilter(userId, id))

@@ -15,6 +15,12 @@
     "noCategory": "Ingen kategori",
     "signedOut": "Du har blivit utloggad. Logga in och försök igen."
   },
+  "selection": {
+    "start": "Markera",
+    "stop": "Klar",
+    "all": "Markera alla",
+    "count": "{count} av {total} markerade"
+  },
   "nav": {
     "narrowMenu": "Fäll ihop menyn",
     "widenMenu": "Fäll ut menyn",
@@ -410,6 +416,15 @@
     "anyOfWords": "Matchar om något av orden stämmer.",
     "noneOfWords": "Matchar om inget av orden finns.",
     "details": "{action} · {feed} · {count, plural, one {# artikel} other {# artiklar}}",
+    "detailsOff": "Av · {action} · {feed} · {count, plural, one {# artikel} other {# artiklar}}",
+    "turnOn": "Slå på",
+    "turnOff": "Stäng av",
+    "turnedOn": "{count, plural, one {# filter är aktiverat} other {# filter är aktiverade}}",
+    "turnedOff": "{count, plural, one {# filter är avstängt} other {# filter är avstängda}}",
+    "deleted": "{count, plural, one {# filter är raderat} other {# filter är raderade}}",
+    "deleteChosen": "Radera",
+    "deleteChosenTitle": "Radera {count, plural, one {# filter} other {# filter}}",
+    "deleteChosenText": "Bekräfta att {count, plural, one {filtret} other {filtren}} ska raderas. Artiklar som har dolts kommer tillbaka. Artiklar som har sparats förblir sparade. Det går inte att ångra.",
     "isOn": "På: {filter}",
     "conditions": "Villkor",
     "addCondition": "Lägg till villkor",

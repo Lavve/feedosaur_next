@@ -131,6 +131,7 @@ The app must feel fast and be easy to move around in. This comes before new feat
 - "Delete" ("Radera") is when it is gone for good: a filter, a key, a user, old articles. Its confirmation says that it cannot be undone. "Remove" ("Ta bort") is when it only leaves a place and still exists, or can be added again: a feed from the lists of the user, a condition in a filter, a plugin. Never use them as synonyms, and name what is deleted, or where it is removed from
 - How long ago something happened: `<RelativeTime>`, which counts up and follows the user's choice of relative or absolute time. Other dates and durations: `useTimeText()`. Feed errors: save a code and show it with `getFeedErrorText()`
 - English is the source. Jokes belong on empty, loading and error pages; buttons, settings and error reasons stay plain
+- A button that cannot be used right now is disabled, not hidden, so that the layout does not jump. Hide only what the user may not do, what belongs to another mode, or what has nothing to act on, such as clearing an empty field. If it is not obvious why something is disabled, say so in a short visible text. A tooltip is not enough, since it is not seen on phones
 - A button that saves is disabled until something has changed, and a button that sends a form until the required field is filled in. Sign-in and setup are exceptions, since browsers fill them in without telling the page
 - Logs, scripts and code comments are in English and not translated
 - No re-exports or barrel files

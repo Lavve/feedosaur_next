@@ -8,8 +8,8 @@
 - [ ] Read saved articles offline, with the same service worker. Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 - [ ] Show all articles that a filter matches, not only the latest five, and open them from there. Then it is possible to see what a filter has hidden
 - [ ] Choose several rows in a list and change them at once. A button shows a checkbox on each row and one for all rows, which is indeterminate when only some are chosen. The buttons for what can be done are there all the time, and disabled until something is chosen, so that the layout does not jump. Ask before anything is deleted or removed
-  - [ ] Filters: turn on, turn off, delete
   - [ ] Feeds: move to a category, pause, start again, unsubscribe
+- [ ] Mark articles as read automatically after a number of days, chosen for each feed. Empty means never, and saved articles stay saved
 
 # Done
 
@@ -60,6 +60,7 @@
 - [x] The page of a feed or a category shows the filters that apply to it, also those for all feeds
 - [x] Several words in one condition of a filter, and it says if all conditions are needed or one is enough
 - [x] A filter can be turned off on its own page, and one that is off stays off when it is changed
+- [x] Choose several filters in the list and turn them on, turn them off or delete them at once
 - [x] Bug: a filter that was turned off in the list looked like it was on after going back to the list
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
 - [x] Notifications about feeds that fail, and about new versions for administrators

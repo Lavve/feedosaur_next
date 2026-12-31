@@ -15,6 +15,12 @@
     "noCategory": "No category",
     "signedOut": "You have been signed out. Sign in and try again."
   },
+  "selection": {
+    "start": "Select",
+    "stop": "Done",
+    "all": "Select all",
+    "count": "{count} of {total} selected"
+  },
   "nav": {
     "narrowMenu": "Make the menu narrow",
     "widenMenu": "Make the menu wide",
@@ -410,6 +416,15 @@
     "anyOfWords": "Matches if any of the words fits.",
     "noneOfWords": "Matches if none of the words is there.",
     "details": "{action} · {feed} · {count, plural, one {# article} other {# articles}}",
+    "detailsOff": "Off · {action} · {feed} · {count, plural, one {# article} other {# articles}}",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "turnedOn": "{count, plural, one {# filter is} other {# filters are}} on",
+    "turnedOff": "{count, plural, one {# filter is} other {# filters are}} off",
+    "deleted": "{count, plural, one {# filter} other {# filters}} deleted",
+    "deleteChosen": "Delete",
+    "deleteChosenTitle": "Delete {count, plural, one {# filter} other {# filters}}",
+    "deleteChosenText": "Please confirm that {count, plural, one {the filter} other {the filters}} should be deleted. Hidden articles come back. Saved articles stay saved. This cannot be undone.",
     "isOn": "On: {filter}",
     "conditions": "Conditions",
     "addCondition": "Add condition",
