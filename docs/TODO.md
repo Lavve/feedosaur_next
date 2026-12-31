@@ -106,6 +106,7 @@
 
 - [x] Plugins, with reading time as the first one
 - [x] Install plugins from other repositories
+- [x] Skills for AI agents: create a plugin, and try a change in the browser
 - [x] A REST API for other programs
   - [x] Keys, errors, limits and who the key belongs to
   - [x] Articles, search, sync, counts and podcasts

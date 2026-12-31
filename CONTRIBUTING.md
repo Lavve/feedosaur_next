@@ -100,6 +100,8 @@ A plugin adds something that not everyone needs. Administrators turn it on under
 
 Both can show something below the title of an article so far. Open an issue if you need another place, or something else that a plugin cannot do yet.
 
+If you work with an AI agent, the skill [`create-plugin`](.claude/skills/create-plugin/SKILL.md) leads it through the steps below. It is found by itself in this repository. For a repository of your own, copy the folder to `.claude/skills/` there.
+
 ### In your own repository
 
 The repository must be public and on GitHub, with two files at the top. This plugin shows how many links an article has.

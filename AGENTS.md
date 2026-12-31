@@ -165,6 +165,8 @@ Do not change these without a new reason.
 3. Summarize briefly what was done and what comes next.
 4. Wait for an explicit "ok" before the next step.
 
+Skills for work in several steps are in `.claude/skills/`: `create-plugin`, and `try-in-browser`, which every change that is seen or clicked goes through before it counts as done. Rules that always apply belong in this file.
+
 Never run git commands; the user handles git. Commit messages, when asked for: one short line, `<type>: <change>`, in English. Users read the lines with `feat` and `fix` under Settings → Updates, so describe what changes for them.
 
 <!-- BEGIN:nextjs-agent-rules -->
