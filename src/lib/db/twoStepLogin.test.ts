@@ -1,0 +1,86 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { LOGIN_CHALLENGE_LIFETIME_MS } from '@/constants/auth'
+import { encodeBase32 } from '@/lib/auth/base32'
+import { transaction } from '@/lib/db/client'
+import {
+  createLoginChallenge,
+  getLoginChallengeUserId,
+} from '@/lib/db/loginChallenges'
+import {
+  countRecoveryCodes,
+  replaceRecoveryCodes,
+  takeLoginCode,
+  turnOnTwoStepLogin,
+} from '@/lib/db/twoStepLogin'
+import { changeUserAccess } from '@/lib/db/users'
+import { createTestUser } from '@/testing/createTestData'
+import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
+
+// From RFC 6238: the code is right at 59 seconds, which is step 1
+const SECRET = encodeBase32(Buffer.from('12345678901234567890'))
+const CODE = '287082'
+
+startWithEmptyDatabase()
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(59_000)
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+const turnOn = (userId: number, step = 0) =>
+  transaction(() => turnOnTwoStepLogin(userId, SECRET, step)) ?? []
+
+it('accepts a code from the app once', () => {
+  const id = createTestUser()
+  turnOn(id)
+  expect(takeLoginCode(id, '287 082')).toBe(true)
+  expect(takeLoginCode(id, CODE)).toBe(false)
+})
+
+it('does not accept the code that it was turned on with', () => {
+  const id = createTestUser()
+  turnOn(id, 1)
+  expect(takeLoginCode(id, CODE)).toBe(false)
+})
+
+it('accepts a recovery code once, and only from its user', () => {
+  const id = createTestUser()
+  const other = createTestUser('Other')
+  const [code] = turnOn(id)
+  turnOn(other)
+  expect(takeLoginCode(other, code)).toBe(false)
+  expect(takeLoginCode(id, code.toLowerCase())).toBe(true)
+  expect(takeLoginCode(id, code)).toBe(false)
+  expect(countRecoveryCodes(id)).toBe(9)
+})
+
+it('stops old recovery codes when there are new ones', () => {
+  const id = createTestUser()
+  const [old] = turnOn(id)
+  const [code] = transaction(() => replaceRecoveryCodes(id))
+  expect(takeLoginCode(id, old)).toBe(false)
+  expect(takeLoginCode(id, code)).toBe(true)
+})
+
+it('keeps the secret when it is turned on again', () => {
+  const id = createTestUser()
+  const [code] = turnOn(id)
+  expect(turnOn(id)).toEqual([])
+  expect(takeLoginCode(id, code)).toBe(true)
+})
+
+it('forgets a password after a while, or when the user is turned off', () => {
+  const id = createTestUser()
+  const token = createLoginChallenge(id)
+  expect(getLoginChallengeUserId(token)).toBe(id)
+
+  transaction(() => changeUserAccess(id, { role: 'user', isDisabled: true }))
+  expect(getLoginChallengeUserId(token)).toBeNull()
+
+  transaction(() => changeUserAccess(id, { role: 'user', isDisabled: false }))
+  vi.setSystemTime(Date.now() + LOGIN_CHALLENGE_LIFETIME_MS)
+  expect(getLoginChallengeUserId(token)).toBeNull()
+})

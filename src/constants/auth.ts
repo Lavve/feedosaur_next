@@ -24,3 +24,11 @@ export const LOGIN_WINDOW_MS = 15 * MINUTE_MS
 export const LOGIN_WAIT_MINUTES = LOGIN_WINDOW_MS / MINUTE_MS
 export const LOGIN_MAX_PER_CLIENT = 5
 export const LOGIN_MAX_PER_ACCOUNT = 50
+
+/** Low, since the code only has six digits and the password is already known. */
+export const LOGIN_MAX_CODES = 5
+
+/** How long the password counts while the user finds the code. */
+export const LOGIN_CHALLENGE_LIFETIME_MS = 10 * MINUTE_MS
+
+export const RECOVERY_CODE_COUNT = 10

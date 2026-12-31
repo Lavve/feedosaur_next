@@ -1,4 +1,5 @@
 import {
+  LOGIN_MAX_CODES,
   LOGIN_MAX_PER_ACCOUNT,
   LOGIN_MAX_PER_CLIENT,
   LOGIN_WINDOW_MS,
@@ -22,6 +23,9 @@ const getKeys = (email: string, address: string) => {
   }
 }
 
+const CODE_PREFIX = 'code:'
+const getCodeKey = (userId: number) => `${CODE_PREFIX}${userId}`
+
 const getCount = (key: string) => {
   const entry = attempts.get(key)
   return entry && entry.resetAt > Date.now() ? entry.count : 0
@@ -38,7 +42,10 @@ const removeOld = () => {
     if (attempts.size < MAX_ENTRIES) {
       break
     }
-    attempts.delete(key)
+    // Or someone could get new attempts by filling the list with made-up emails
+    if (!key.startsWith(CODE_PREFIX)) {
+      attempts.delete(key)
+    }
   }
 }
 
@@ -78,4 +85,18 @@ export const clearLoginAttempts = (email: string, address: string) => {
   const keys = getKeys(email, address)
   attempts.delete(keys.client)
   attempts.delete(keys.account)
+}
+
+/** Like `registerLoginAttempt()`, for the code of a two-step login. */
+export const registerCodeAttempt = (userId: number) => {
+  const key = getCodeKey(userId)
+  if (getCount(key) >= LOGIN_MAX_CODES) {
+    return false
+  }
+  increase(key)
+  return true
+}
+
+export const clearCodeAttempts = (userId: number) => {
+  attempts.delete(getCodeKey(userId))
 }

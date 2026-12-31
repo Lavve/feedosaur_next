@@ -2,7 +2,8 @@
 
 ## Planned
 
-- [ ] Add support for 2FA? SOME login?
+- [ ] Two-step login (2FA), optional for each user: a code from an authenticator app, and recovery codes. An admin can turn it off for a user who is locked out
+- [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
 
 # Done
