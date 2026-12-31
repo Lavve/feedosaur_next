@@ -4,7 +4,6 @@ import {
   FormControlLabel,
   List,
   ListItem,
-  Paper,
   Radio,
   Stack,
   Typography,
@@ -21,7 +20,15 @@ const FeedCandidateOption = ({
   const { url, title, latestTitles, articleCount, isSubscribed } = candidate
 
   return (
-    <Paper variant='outlined' sx={{ px: 2, py: 1.5, mb: 1 }}>
+    <Box
+      sx={{
+        py: 1.5,
+        borderBottom: 1,
+        borderColor: 'divider',
+        '&:first-of-type': { pt: 0 },
+        '&:last-of-type': { pb: 0, borderBottom: 0 },
+      }}
+    >
       <FormControlLabel
         value={url}
         disabled={isSubscribed}
@@ -70,7 +77,7 @@ const FeedCandidateOption = ({
           </Stack>
         }
       />
-    </Paper>
+    </Box>
   )
 }
 

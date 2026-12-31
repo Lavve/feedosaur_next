@@ -1,8 +1,6 @@
-import { Box } from '@mui/material'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import CategoryForm from '@/components/categories/CategoryForm'
-import CreateFilterButton from '@/components/filters/CreateFilterButton'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
 import { ROUTES } from '@/constants/routes'
@@ -43,11 +41,7 @@ const EditCategoryPage = async ({ params }: IdPageProps) => {
         }}
         feeds={feeds}
         categories={getCategories(user.id)}
-      >
-        <Box sx={{ textAlign: 'right' }}>
-          <CreateFilterButton from='category' id={id} />
-        </Box>
-      </CategoryForm>
+      />
     </PageContent>
   )
 }

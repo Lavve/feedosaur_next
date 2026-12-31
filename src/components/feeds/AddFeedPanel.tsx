@@ -3,6 +3,7 @@
 import { Alert, Button, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import AddFeedForm from '@/components/feeds/AddFeedForm'
+import SettingGroup from '@/components/settings/SettingGroup'
 import { useFindFeeds } from '@/hooks/feeds/useFindFeeds'
 import type { AddFeedPanelProps } from '@/types/components'
 
@@ -16,31 +17,34 @@ const AddFeedPanel = ({
     useFindFeeds(sharedAddress)
 
   return (
-    <Stack spacing={3}>
-      <Stack component='form' action={formAction} noValidate spacing={2}>
-        <TextField
-          name='address'
-          label={t('address')}
-          placeholder='example.com'
-          type='url'
-          autoComplete='off'
-          autoFocus={!sharedAddress}
-          fullWidth
-          value={address}
-          onChange={handleAddressChange}
-          slotProps={{
-            htmlInput: { autoCapitalize: 'none', spellCheck: false },
-          }}
-        />
-        <Button
-          type='submit'
-          variant='contained'
-          loading={isPending}
-          disabled={!address.trim()}
-        >
-          {t('find')}
-        </Button>
-      </Stack>
+    <Stack spacing={2}>
+      <form action={formAction} noValidate>
+        <SettingGroup>
+          <TextField
+            name='address'
+            label={t('address')}
+            placeholder='example.com'
+            type='url'
+            autoComplete='off'
+            autoFocus={!sharedAddress}
+            fullWidth
+            value={address}
+            onChange={handleAddressChange}
+            slotProps={{
+              htmlInput: { autoCapitalize: 'none', spellCheck: false },
+            }}
+          />
+          <Button
+            type='submit'
+            variant={state.candidates ? 'outlined' : 'contained'}
+            sx={{ alignSelf: 'flex-end' }}
+            loading={isPending}
+            disabled={!address.trim()}
+          >
+            {t('find')}
+          </Button>
+        </SettingGroup>
+      </form>
       {state.error && !isPending && (
         <Alert severity='error'>{state.error}</Alert>
       )}

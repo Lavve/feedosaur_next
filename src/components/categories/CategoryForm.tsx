@@ -1,10 +1,13 @@
 'use client'
 
+import { LabelOutlined } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import FeedPicker from '@/components/categories/FeedPicker'
 import LookPicker from '@/components/categories/LookPicker'
 import RemoveCategory from '@/components/categories/RemoveCategory'
+import CreateFilter from '@/components/filters/CreateFilter'
+import SettingGroup from '@/components/settings/SettingGroup'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
@@ -28,8 +31,8 @@ const CategoryForm = (props: CategoryFormProps) => {
     getOtherCategory,
   } = useCategoryForm(props)
 
-  return (
-    <Stack component='form' onSubmit={handleSubmit} spacing={2.5}>
+  const fields = (
+    <>
       <Stack direction='row' spacing={1}>
         <LookPicker color={draft.color} icon={draft.icon} onChange={change} />
         <LimitedTextField
@@ -51,7 +54,21 @@ const CategoryForm = (props: CategoryFormProps) => {
           onChange={subscriptionIds => change({ subscriptionIds })}
         />
       )}
-      {props.children}
+    </>
+  )
+
+  return (
+    <Stack component='form' onSubmit={handleSubmit} spacing={2}>
+      {props.category ? (
+        <>
+          <SettingGroup icon={<LabelOutlined />} title={t('category')}>
+            {fields}
+          </SettingGroup>
+          <CreateFilter from='category' id={props.category.id} />
+        </>
+      ) : (
+        <SettingGroup>{fields}</SettingGroup>
+      )}
       <FormActions
         error={error}
         start={props.category && <RemoveCategory category={props.category} />}

@@ -731,7 +731,7 @@ export type FullArticlesFieldProps = {
   onChange: (event: ChangeEvent<HTMLInputElement>) => void
 }
 
-export type EditFeedFormProps = ChildrenProps & {
+export type EditFeedFormProps = {
   feed: SubscriptionDetails
   categories: Category[]
   returnTo: 'articles' | 'feeds'
@@ -773,13 +773,13 @@ export type StatTileProps = ChildrenProps & {
   hasProblem: boolean
 }
 
-export type PageSectionProps = {
-  icon: ReactNode
-  title: string
+export type PageSectionProps = SectionHeadingProps & {
   text?: ReactNode
   action?: ReactNode
   children?: ReactNode
 }
+
+export type SettingGroupProps = PageSectionProps | ChildrenProps
 
 export type StatusTilesProps = {
   isRunning: boolean
@@ -1105,8 +1105,8 @@ export type FilterPreviewListProps = {
   isComplete: boolean
 }
 
-export type CreateFilterButtonProps = {
-  from: 'article' | 'category' | 'feed'
+export type CreateFilterProps = {
+  from: 'category' | 'feed'
   id: number
 }
 
@@ -1129,7 +1129,7 @@ export type RemoveCategoryProps = {
   category: Category
 }
 
-export type CategoryFormProps = Partial<ChildrenProps> & {
+export type CategoryFormProps = {
   category?: Category
   id: number | null
   draft: CategoryDraft

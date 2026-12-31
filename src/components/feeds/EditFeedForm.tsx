@@ -1,10 +1,14 @@
 'use client'
 
+import { RssFeedOutlined, SyncOutlined } from '@mui/icons-material'
 import { Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
 import FullArticlesField from '@/components/feeds/FullArticlesField'
+import PauseFeed from '@/components/feeds/PauseFeed'
 import RemoveFeed from '@/components/feeds/RemoveFeed'
+import CreateFilter from '@/components/filters/CreateFilter'
+import SettingGroup from '@/components/settings/SettingGroup'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
@@ -22,7 +26,6 @@ const EditFeedForm = ({
   categories,
   returnTo,
   isAdmin,
-  children,
 }: EditFeedFormProps) => {
   const t = useTranslations('feeds')
   const tErrors = useTranslations('feedErrors')
@@ -48,79 +51,90 @@ const EditFeedForm = ({
       component='form'
       action={formAction}
       onSubmit={handleSubmit}
-      spacing={2.5}
+      spacing={2}
     >
       <input type='hidden' name='id' value={feed.id} />
       <input type='hidden' name='returnTo' value={returnTo} />
-      <LimitedTextField
-        name='title'
-        label={t('name')}
-        value={values.title}
-        maxLength={FEED_NAME_MAX_LENGTH}
-        onChange={handleChange}
-        placeholder={feed.feedTitle}
-        helperText={t('nameHelp')}
-        autoComplete='off'
-        slotProps={{ inputLabel: { shrink: true } }}
-      />
-      <TextField
-        name='address'
-        label={t('address')}
-        value={values.address}
-        onChange={handleChange}
-        helperText={t('addressHelp')}
-        autoComplete='off'
-        slotProps={{ htmlInput: { inputMode: 'url', autoCapitalize: 'none' } }}
-      />
-      <TextField
-        name='site'
-        label={t('site')}
-        value={values.site}
-        onChange={handleChange}
-        placeholder={feed.feedSiteUrl}
-        helperText={t('siteHelp')}
-        autoComplete='off'
-        slotProps={{
-          inputLabel: { shrink: true },
-          htmlInput: { inputMode: 'url', autoCapitalize: 'none' },
-        }}
-      />
-      <CategoryField
-        categories={categories}
-        value={category}
-        onChange={setCategory}
-      />
-      <TextField
-        select
-        name='interval'
-        label={t('interval')}
-        value={values.interval}
-        onChange={handleChange}
-        helperText={t('intervalHelp')}
-        slotProps={{
-          inputLabel: { shrink: true },
-          select: { displayEmpty: true },
-        }}
-      >
-        <MenuItem value=''>{t('automatic')}</MenuItem>
-        {FETCH_INTERVALS_MINUTES.map(minutes => (
-          <MenuItem key={minutes} value={String(minutes)}>
-            {formatInterval(minutes)}
-          </MenuItem>
-        ))}
-      </TextField>
-      {feed.fullArticles && (
-        <FullArticlesField
-          isOn={values.fullArticles === 'on'}
-          reason={
-            feed.fullArticles.isOn && feed.fullArticles.errorCode !== null
-              ? getFeedErrorText(tErrors, feed.fullArticles.errorCode, isAdmin)
-              : null
-          }
-          onChange={handleSwitch}
+      <SettingGroup icon={<RssFeedOutlined />} title={t('feed')}>
+        <LimitedTextField
+          name='title'
+          label={t('name')}
+          value={values.title}
+          maxLength={FEED_NAME_MAX_LENGTH}
+          onChange={handleChange}
+          placeholder={feed.feedTitle}
+          helperText={t('nameHelp')}
+          autoComplete='off'
+          slotProps={{ inputLabel: { shrink: true } }}
         />
-      )}
-      {children}
+        <TextField
+          name='address'
+          label={t('address')}
+          value={values.address}
+          onChange={handleChange}
+          helperText={t('addressHelp')}
+          autoComplete='off'
+          slotProps={{
+            htmlInput: { inputMode: 'url', autoCapitalize: 'none' },
+          }}
+        />
+        <TextField
+          name='site'
+          label={t('site')}
+          value={values.site}
+          onChange={handleChange}
+          placeholder={feed.feedSiteUrl}
+          helperText={t('siteHelp')}
+          autoComplete='off'
+          slotProps={{
+            inputLabel: { shrink: true },
+            htmlInput: { inputMode: 'url', autoCapitalize: 'none' },
+          }}
+        />
+        <CategoryField
+          categories={categories}
+          value={category}
+          onChange={setCategory}
+        />
+      </SettingGroup>
+      <SettingGroup icon={<SyncOutlined />} title={t('fetching')}>
+        <TextField
+          select
+          name='interval'
+          label={t('interval')}
+          value={values.interval}
+          onChange={handleChange}
+          helperText={t('intervalHelp')}
+          slotProps={{
+            inputLabel: { shrink: true },
+            select: { displayEmpty: true },
+          }}
+        >
+          <MenuItem value=''>{t('automatic')}</MenuItem>
+          {FETCH_INTERVALS_MINUTES.map(minutes => (
+            <MenuItem key={minutes} value={String(minutes)}>
+              {formatInterval(minutes)}
+            </MenuItem>
+          ))}
+        </TextField>
+        {feed.fullArticles && (
+          <FullArticlesField
+            isOn={values.fullArticles === 'on'}
+            reason={
+              feed.fullArticles.isOn && feed.fullArticles.errorCode !== null
+                ? getFeedErrorText(
+                    tErrors,
+                    feed.fullArticles.errorCode,
+                    isAdmin
+                  )
+                : null
+            }
+            onChange={handleSwitch}
+          />
+        )}
+        <PauseFeed feed={feed} />
+      </SettingGroup>
+      <CreateFilter from='feed' id={feed.id} />
       <FormActions error={state.error} start={<RemoveFeed feed={feed} />}>
         <Button
           type='submit'
