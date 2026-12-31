@@ -4,6 +4,7 @@ import {
   FILTER_FIELDS,
   FILTER_MAX_CONDITIONS,
   FILTER_MAX_VALUE_LENGTH,
+  FILTER_MAX_WORDS,
   FILTER_OPERATORS,
 } from '@/constants/filters'
 import {
@@ -44,17 +45,46 @@ const ACTION = {
     'What happens to the articles. `none` is only for a filter that notifies',
 }
 
-const CONDITIONS = {
+const describeConditions = (schema: string) => ({
   type: 'array',
   minItems: 1,
   maxItems: FILTER_MAX_CONDITIONS,
-  items: ref('FilterCondition'),
+  items: ref(schema),
+})
+
+const CONDITIONS_INPUT = describeConditions('FilterConditionInput')
+
+const TEXT = {
+  type: 'string',
+  minLength: 1,
+  maxLength: FILTER_MAX_VALUE_LENGTH,
+}
+
+const CONDITION = {
+  field: {
+    type: 'string',
+    enum: FILTER_FIELDS,
+    description: '`text` is the content of the article',
+  },
+  op: {
+    type: 'string',
+    enum: FILTER_OPERATORS,
+    description: '`word` only finds whole words. Case does not matter',
+  },
+}
+
+const VALUES = {
+  type: 'array',
+  minItems: 1,
+  maxItems: FILTER_MAX_WORDS,
+  items: TEXT,
+  description: 'One is enough. With `not_contains`, none of them may be there',
 }
 
 const FILTER_INPUT = {
   ...PLACE,
   match: { ...MATCH, default: 'all' },
-  conditions: CONDITIONS,
+  conditions: CONDITIONS_INPUT,
   action: { ...ACTION, default: 'hide' },
 }
 
@@ -78,7 +108,9 @@ export const FILTER_PATHS = {
       summary: 'Add a filter, which is used at once on all articles',
       description: SCAN,
       requestBody: describeBody(describeInput(FILTER_INPUT, ['conditions']), {
-        conditions: [{ field: 'title', op: 'word', value: 'advert' }],
+        conditions: [
+          { field: 'title', op: 'word', values: ['advert', 'sponsored'] },
+        ],
         action: 'hide',
       }),
       responses: {
@@ -94,7 +126,9 @@ export const FILTER_PATHS = {
       summary: 'See which articles a filter would match, without adding it',
       description: SCAN,
       requestBody: describeBody(describeInput(FILTER_INPUT, ['conditions']), {
-        conditions: [{ field: 'title', op: 'word', value: 'advert' }],
+        conditions: [
+          { field: 'title', op: 'word', values: ['advert', 'sponsored'] },
+        ],
         action: 'hide',
       }),
       responses: {
@@ -138,7 +172,7 @@ export const FILTER_PATHS = {
         describeInput({
           ...PLACE,
           match: MATCH,
-          conditions: CONDITIONS,
+          conditions: CONDITIONS_INPUT,
           action: ACTION,
           isEnabled: BOOLEAN,
         }),
@@ -165,7 +199,7 @@ export const FILTER_SCHEMAS = {
     id: INTEGER,
     ...PLACE,
     match: MATCH,
-    conditions: CONDITIONS,
+    conditions: describeConditions('FilterCondition'),
     action: ACTION,
     isEnabled: BOOLEAN,
     notifies: {
@@ -178,20 +212,16 @@ export const FILTER_SCHEMAS = {
     },
   }),
   FilterCondition: describeObject({
-    field: {
-      type: 'string',
-      enum: FILTER_FIELDS,
-      description: '`text` is the content of the article',
-    },
-    op: {
-      type: 'string',
-      enum: FILTER_OPERATORS,
-      description: '`word` only finds whole words. Case does not matter',
-    },
-    value: {
-      type: 'string',
-      minLength: 1,
-      maxLength: FILTER_MAX_VALUE_LENGTH,
-    },
+    ...CONDITION,
+    value: { ...TEXT, description: 'The first of `values`' },
+    values: VALUES,
   }),
+  FilterConditionInput: describeObject(
+    {
+      ...CONDITION,
+      values: VALUES,
+      value: { ...TEXT, description: 'Instead of `values`, when it is one' },
+    },
+    ['values', 'value']
+  ),
 }

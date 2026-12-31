@@ -7,9 +7,10 @@ import {
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
 import { isFeatureOn } from '@/lib/db/features'
+import { readConditions } from '@/lib/db/filterConditions'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
 import { dropArticles, getTemplate } from '@/lib/db/notificationTemplates'
-import type { FilterCondition, FilterMatch } from '@/types/filters'
+import type { FilterMatch } from '@/types/filters'
 import type {
   ArticleFrequency,
   EventDetails,
@@ -75,7 +76,7 @@ const getFoundArticles = (userId: number) => {
         event: 'filter',
         filterName: getFilterName(
           String(row.name ?? ''),
-          JSON.parse(String(row.conditions)) as FilterCondition[]
+          readConditions(row.conditions)
         ),
         articles: [],
       },

@@ -31,7 +31,11 @@ const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
     categoryId: category?.id ?? null,
     match: 'all',
     conditions: [
-      { field: 'title', op: 'contains', value: article?.title ?? '' },
+      {
+        field: 'title',
+        op: 'contains',
+        values: article ? [article.title] : [],
+      },
     ],
     action: 'hide',
     notifies: false,

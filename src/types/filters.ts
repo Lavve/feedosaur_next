@@ -11,8 +11,12 @@ export type FilterAction = (typeof FILTER_ACTIONS)[number]
 export type FilterCondition = {
   field: FilterField
   op: FilterOperator
-  value: string
+  /** One is enough. For `not_contains`, none of them may be there. */
+  values: string[]
 }
+
+/** `text` is what is being written, and counts as one of the words. */
+export type FilterConditionRow = FilterCondition & { key: number; text: string }
 
 export type FilterDraft = {
   subscriptionId: number | null

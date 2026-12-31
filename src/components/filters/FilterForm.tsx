@@ -1,8 +1,15 @@
 'use client'
 
 import { BoltOutlined, FilterAltOutlined, Rule } from '@mui/icons-material'
-import { Button, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
+import {
+  Button,
+  Divider,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+} from '@mui/material'
 import { useTranslations } from 'next-intl'
+import { Fragment } from 'react'
 import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
 import NotifyFields from '@/components/filters/NotifyFields'
@@ -72,15 +79,19 @@ const FilterForm = (props: FilterFormProps) => {
           </Button>
         }
       >
-        {rows.map(row => (
-          <ConditionFields
-            key={row.key}
-            condition={row}
-            onChange={changes => changeCondition(row.key, changes)}
-            onRemove={
-              rows.length > 1 ? () => removeCondition(row.key) : undefined
-            }
-          />
+        {rows.map((row, index) => (
+          <Fragment key={row.key}>
+            {index > 0 && (
+              <Divider>{t(draft.match === 'all' ? 'and' : 'or')}</Divider>
+            )}
+            <ConditionFields
+              condition={row}
+              onChange={changes => changeCondition(row.key, changes)}
+              onRemove={
+                rows.length > 1 ? () => removeCondition(row.key) : undefined
+              }
+            />
+          </Fragment>
         ))}
         {rows.length > 1 && (
           <SettingRow label={t('match')} labelId='filter-match'>

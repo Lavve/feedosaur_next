@@ -1,6 +1,7 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { FILTER_PREVIEW_ARTICLES } from '@/constants/filters'
 import { getDb } from '@/lib/db/client'
+import { readConditions } from '@/lib/db/filterConditions'
 import { createMatcher } from '@/lib/filters/createMatcher'
 import type {
   FilterAction,
@@ -155,7 +156,7 @@ const getActiveFilters = (feedId: number, userId: number | null) =>
       id: Number(row.id),
       userId: Number(row.user_id),
       match: row.match as FilterDraft['match'],
-      conditions: JSON.parse(String(row.conditions)),
+      conditions: readConditions(row.conditions),
       action: row.action as FilterAction,
       notifies: row.notifies === 1,
     }))

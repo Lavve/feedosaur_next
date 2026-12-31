@@ -5,6 +5,7 @@ import {
   getCategoryFeeds,
 } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
+import { readConditions } from '@/lib/db/filterConditions'
 import { applyFilter } from '@/lib/db/filterMatches'
 import type {
   Filter,
@@ -35,7 +36,7 @@ const toFilter = (row: Record<string, SQLOutputValue>): Filter => ({
     row.subscription_id === null ? null : Number(row.subscription_id),
   categoryId: row.category_id === null ? null : Number(row.category_id),
   match: row.match as FilterDraft['match'],
-  conditions: JSON.parse(String(row.conditions)),
+  conditions: readConditions(row.conditions),
   action: row.action as FilterAction,
   notifies: row.notifies === 1,
   name: String(row.name ?? ''),

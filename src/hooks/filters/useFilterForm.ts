@@ -4,15 +4,30 @@ import { saveFilter } from '@/app/(app)/(feeds)/filters/actions'
 import { useAppNavigation } from '@/hooks/useAppNavigation'
 import { useNotify } from '@/hooks/useNotify'
 import type { FilterFormProps } from '@/types/components'
-import type { FilterCondition, FilterDraft } from '@/types/filters'
+import type {
+  FilterCondition,
+  FilterConditionRow,
+  FilterDraft,
+} from '@/types/filters'
+import { cleanWords } from '@/utils/filterWords'
 
-type Row = FilterCondition & { key: number }
-
-const NEW_CONDITION: FilterCondition = {
+const NEW_CONDITION: Omit<FilterConditionRow, 'key'> = {
   field: 'title',
   op: 'contains',
-  value: '',
+  values: [],
+  text: '',
 }
+
+/** A single word is text that can be changed, and several are chips. */
+const toRow = (
+  { values, ...condition }: FilterCondition,
+  key: number
+): FilterConditionRow => ({
+  ...condition,
+  key,
+  values: values.length > 1 ? values : [],
+  text: values.length > 1 ? '' : (values.at(0) ?? ''),
+})
 
 export const useFilterForm = ({
   id,
@@ -30,9 +45,7 @@ export const useFilterForm = ({
   /** The page it goes to is loaded again, and until then this one is shown. */
   const [isLeaving, setIsLeaving] = useState(false)
   const nextKey = useRef(initialDraft.conditions.length)
-  const [rows, setRows] = useState<Row[]>(
-    initialDraft.conditions.map((condition, key) => ({ ...condition, key }))
-  )
+  const [rows, setRows] = useState(initialDraft.conditions.map(toRow))
   const firstChoice =
     templates.find(({ isSending }) => isSending) ?? templates.at(0)
   const [rest, setRest] = useState({
@@ -54,17 +67,17 @@ export const useFilterForm = ({
     subscriptionId: rest.subscriptionId,
     categoryId: rest.categoryId,
     match: rest.match,
-    conditions: rows.map(({ field, op, value }) => ({
+    conditions: rows.map(({ field, op, values, text }) => ({
       field,
       op,
-      value: value.trim(),
+      values: cleanWords([...values, text]),
     })),
     action: rest.action,
     notifies,
     name: rest.name.trim(),
     templateIds: notifies ? rest.templateIds.toSorted((a, b) => a - b) : [],
   }
-  const isComplete = draft.conditions.every(({ value }) => value !== '')
+  const isComplete = draft.conditions.every(({ values }) => values.length > 0)
   const hasChanges =
     isEnabled !== wasEnabled ||
     JSON.stringify(draft) !== JSON.stringify(initialDraft)
@@ -101,7 +114,7 @@ export const useFilterForm = ({
     save,
     change: (changes: Partial<typeof rest>) =>
       setRest(current => ({ ...current, ...changes })),
-    changeCondition: (key: number, changes: Partial<FilterCondition>) =>
+    changeCondition: (key: number, changes: Partial<FilterConditionRow>) =>
       setRows(current =>
         current.map(row => (row.key === key ? { ...row, ...changes } : row))
       ),

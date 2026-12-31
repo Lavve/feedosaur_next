@@ -54,6 +54,7 @@ import type {
 import type {
   Filter,
   FilterCondition,
+  FilterConditionRow,
   FilterDraft,
   FilterPlaces,
 } from '@/types/filters'
@@ -1098,9 +1099,16 @@ export type TemplatePreviewProps = {
 }
 
 export type ConditionFieldsProps = {
-  condition: FilterCondition
-  onChange: (changes: Partial<FilterCondition>) => void
+  condition: FilterConditionRow
+  onChange: (changes: Partial<FilterConditionRow>) => void
   onRemove?: () => void
+}
+
+export type WordsFieldProps = {
+  words: string[]
+  text: string
+  op: FilterCondition['op']
+  onChange: (changes: Partial<FilterConditionRow>) => void
 }
 
 export type FilterPreviewListProps = {

@@ -54,6 +54,20 @@ it('uses a new filter at once', async () => {
   expect(getArticlePage(rex, ALL_ARTICLES).articles).toHaveLength(1)
 })
 
+it('takes one value or several, and answers with both', async () => {
+  const { body } = await add({ conditions: ABOUT_ADVERTS })
+  expect(body.conditions).toEqual([{ ...ABOUT_ADVERTS[0], values: ['advert'] }])
+
+  const values = ['advert', 'skull']
+  const changed = await change(body.id, {
+    conditions: [{ ...body.conditions[0], values }],
+  })
+  expect(changed.body).toMatchObject({ matchCount: 2 })
+  expect(changed.body.conditions[0].values).toEqual(values)
+  const wrong = { field: 'title', op: 'contains', values: [] }
+  expect((await add({ conditions: [wrong] })).status).toBe(400)
+})
+
 it('does nothing with a filter that is off until it is turned on', async () => {
   const { id } = (await add({ conditions: ABOUT_ADVERTS })).body
   await change(id, { isEnabled: false })
@@ -88,7 +102,7 @@ it('keeps the notifications that were chosen in the app', async () => {
       subscriptionId: null,
       categoryId: null,
       match: 'all',
-      conditions: [{ field: 'title', op: 'word', value: 'skull' }],
+      conditions: [{ field: 'title', op: 'word', values: ['skull'] }],
       action: 'none',
       notifies: true,
       name: 'Skulls',

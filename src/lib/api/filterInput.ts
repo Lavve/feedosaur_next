@@ -3,6 +3,7 @@ import {
   FILTER_FIELDS,
   FILTER_MAX_CONDITIONS,
   FILTER_MAX_VALUE_LENGTH,
+  FILTER_MAX_WORDS,
   FILTER_OPERATORS,
 } from '@/constants/filters'
 import { ApiFailure } from '@/lib/api/ApiFailure'
@@ -75,7 +76,7 @@ export const readFilter = (
   })
   if (!draft) {
     throw invalid(
-      `conditions must be 1 to ${FILTER_MAX_CONDITIONS} objects with field (${FILTER_FIELDS.join(', ')}), op (${FILTER_OPERATORS.join(', ')}) and value, a text of 1 to ${FILTER_MAX_VALUE_LENGTH} characters`
+      `conditions must be 1 to ${FILTER_MAX_CONDITIONS} objects with field (${FILTER_FIELDS.join(', ')}), op (${FILTER_OPERATORS.join(', ')}) and values, 1 to ${FILTER_MAX_WORDS} texts of 1 to ${FILTER_MAX_VALUE_LENGTH} characters`
     )
   }
   if (!hasFilterPlace(userId, draft)) {

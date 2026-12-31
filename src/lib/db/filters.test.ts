@@ -37,7 +37,7 @@ const addFilter = (changes: Partial<FilterDraft> = {}, user = userId) => {
       subscriptionId: null,
       categoryId: null,
       match: 'any',
-      conditions: [{ field: 'title', op: 'contains', value: 'advert' }],
+      conditions: [{ field: 'title', op: 'contains', values: ['advert'] }],
       action: 'hide',
       notifies: false,
       name: '',
@@ -100,6 +100,18 @@ describe('a filter that hides', () => {
     saveTestArticles(second.feedId, ['Advert there'])
     expect(getTitles()).toEqual(['Advert here'])
   })
+})
+
+it('knows filters from before a condition could have several words', () => {
+  const id = addFilter()
+  getDb()
+    .prepare('UPDATE filters SET conditions = ? WHERE id = ?')
+    .run('[{"field":"title","op":"contains","value":"advert"}]', id)
+  expect(getFilter(userId, id)?.conditions).toEqual([
+    { field: 'title', op: 'contains', values: ['advert'] },
+  ])
+  saveTestArticles(feedId, ['Advert', 'News'])
+  expect(getTitles()).toEqual(['News'])
 })
 
 describe('the filters of a place', () => {

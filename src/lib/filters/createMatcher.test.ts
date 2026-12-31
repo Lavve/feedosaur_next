@@ -10,11 +10,19 @@ const ARTICLE = {
 }
 const matches = (
   match: 'all' | 'any',
-  ...conditions: [FilterCondition['field'], FilterCondition['op'], string][]
+  ...conditions: [
+    FilterCondition['field'],
+    FilterCondition['op'],
+    ...string[],
+  ][]
 ) =>
   createMatcher({
     match,
-    conditions: conditions.map(([field, op, value]) => ({ field, op, value })),
+    conditions: conditions.map(([field, op, ...values]) => ({
+      field,
+      op,
+      values,
+    })),
   })(ARTICLE)
 
 it('does not care about case', () => {
@@ -35,6 +43,17 @@ it('reads the text and not the HTML', () => {
 it('takes special characters as they are', () => {
   expect(matches('all', ['title', 'contains', '.*'])).toBe(false)
   expect(matches('all', ['title', 'word', '('])).toBe(false)
+})
+
+it('needs only one of the words in a condition', () => {
+  expect(matches('all', ['title', 'contains', 'båt', 'bil'])).toBe(true)
+  expect(matches('all', ['title', 'word', 'båt', 'bil'])).toBe(false)
+  expect(matches('all', ['author', 'equals', 'trixie', 'rex'])).toBe(true)
+})
+
+it('needs none of the words that may not be there', () => {
+  expect(matches('all', ['title', 'not_contains', 'båt', 'tåg'])).toBe(true)
+  expect(matches('all', ['title', 'not_contains', 'båt', 'bil'])).toBe(false)
 })
 
 it('needs all conditions, or only one', () => {

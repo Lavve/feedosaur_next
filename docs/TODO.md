@@ -54,6 +54,7 @@
 
 - [x] Filters
 - [x] The page of a feed or a category shows the filters that apply to it, also those for all feeds
+- [x] Several words in one condition of a filter, and it says if all conditions are needed or one is enough
 - [x] A filter can be turned off on its own page, and one that is off stays off when it is changed
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
 - [x] Notifications about feeds that fail, and about new versions for administrators

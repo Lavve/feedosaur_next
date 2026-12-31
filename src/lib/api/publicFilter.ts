@@ -7,10 +7,11 @@ export const toPublicFilter = (filter: Filter) => ({
   feedId: filter.subscriptionId,
   categoryId: filter.categoryId,
   match: filter.match,
-  conditions: filter.conditions.map(({ field, op, value }) => ({
+  conditions: filter.conditions.map(({ field, op, values }) => ({
     field,
     op,
-    value,
+    value: values[0],
+    values,
   })),
   action: filter.action,
   isEnabled: filter.isEnabled,

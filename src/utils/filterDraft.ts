@@ -3,10 +3,12 @@ import {
   FILTER_FIELDS,
   FILTER_MAX_CONDITIONS,
   FILTER_MAX_VALUE_LENGTH,
+  FILTER_MAX_WORDS,
   FILTER_NAME_MAX_LENGTH,
   FILTER_OPERATORS,
 } from '@/constants/filters'
 import type { FilterCondition, FilterDraft } from '@/types/filters'
+import { cleanWords } from '@/utils/filterWords'
 
 const isOneOf = <T extends string>(
   values: readonly T[],
@@ -24,17 +26,24 @@ const parseIds = (value: unknown) =>
       )
     : []
 
+const isWord = (value: unknown): value is string =>
+  typeof value === 'string' &&
+  value.trim() !== '' &&
+  value.length <= FILTER_MAX_VALUE_LENGTH
+
 const parseCondition = (value: unknown): FilterCondition | null => {
   if (typeof value !== 'object' || value === null) {
     return null
   }
-  const { field, op, value: text } = value as Record<string, unknown>
+  const { field, op, values, value: only } = value as Record<string, unknown>
+  const words = values ?? [only]
   return isOneOf(FILTER_FIELDS, field) &&
     isOneOf(FILTER_OPERATORS, op) &&
-    typeof text === 'string' &&
-    text.trim() !== '' &&
-    text.length <= FILTER_MAX_VALUE_LENGTH
-    ? { field, op, value: text.trim() }
+    Array.isArray(words) &&
+    words.length > 0 &&
+    words.length <= FILTER_MAX_WORDS &&
+    words.every(isWord)
+    ? { field, op, values: cleanWords(words) }
     : null
 }
 

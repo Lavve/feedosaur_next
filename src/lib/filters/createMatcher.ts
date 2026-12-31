@@ -40,11 +40,18 @@ const TESTS: Record<FilterOperator, (value: string) => Test> = {
   equals: value => text => text === value,
 }
 
-const createTest = ({ field, op, value }: FilterCondition) => {
+const createTest = ({ field, op, values }: FilterCondition) => {
   const read = READERS[field]
-  const test = TESTS[op]?.(fold(value))
-  return (article: FilterableArticle) =>
-    Boolean(read && test?.(fold(read(article))))
+  const tests = values.map(value => TESTS[op]?.(fold(value)))
+  return (article: FilterableArticle) => {
+    const text = read && fold(read(article))
+    if (text === undefined || tests.length === 0) {
+      return false
+    }
+    return op === 'not_contains'
+      ? tests.every(test => test(text))
+      : tests.some(test => test?.(text))
+  }
 }
 
 export const createMatcher = ({

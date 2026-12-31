@@ -78,7 +78,7 @@ const addFilter = (changes: Partial<FilterDraft> = {}) =>
       subscriptionId: null,
       categoryId: null,
       match: 'any',
-      conditions: [{ field: 'title', op: 'contains', value: 'egg' }],
+      conditions: [{ field: 'title', op: 'contains', values: ['egg'] }],
       action: 'none',
       notifies: true,
       name: '',
@@ -146,7 +146,7 @@ describe('a filter that notifies', () => {
     addFilter({
       action: 'hide',
       notifies: false,
-      conditions: [{ field: 'title', op: 'contains', value: 'advert' }],
+      conditions: [{ field: 'title', op: 'contains', values: ['advert'] }],
     })
     saveTestArticles(feedId, ['Egg advert', 'Egg'])
     const [message] = getMessages()

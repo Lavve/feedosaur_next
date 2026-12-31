@@ -1,11 +1,8 @@
 import { Close } from '@mui/icons-material'
 import { Box, IconButton, MenuItem, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import {
-  FILTER_FIELDS,
-  FILTER_MAX_VALUE_LENGTH,
-  FILTER_OPERATORS,
-} from '@/constants/filters'
+import WordsField from '@/components/filters/WordsField'
+import { FILTER_FIELDS, FILTER_OPERATORS } from '@/constants/filters'
 import type { ConditionFieldsProps } from '@/types/components'
 import type { FilterField, FilterOperator } from '@/types/filters'
 
@@ -21,7 +18,7 @@ const ConditionFields = ({
       sx={{
         display: 'grid',
         gap: 1,
-        alignItems: 'center',
+        alignItems: 'start',
         gridTemplateColumns: {
           xs: onRemove ? '1fr 1fr auto' : '1fr 1fr',
           sm: onRemove ? '130px 180px 1fr auto' : '130px 180px 1fr',
@@ -56,19 +53,26 @@ const ConditionFields = ({
           </MenuItem>
         ))}
       </TextField>
-      <TextField
-        label={t('value')}
-        value={condition.value}
-        onChange={({ target }) => onChange({ value: target.value })}
-        autoComplete='off'
-        slotProps={{ htmlInput: { maxLength: FILTER_MAX_VALUE_LENGTH } }}
+      <Box
         sx={{
           gridColumn: { xs: '1 / -1', sm: 'auto' },
           gridRow: { xs: 2, sm: 'auto' },
+          minWidth: 0,
         }}
-      />
+      >
+        <WordsField
+          words={condition.values}
+          text={condition.text}
+          op={condition.op}
+          onChange={onChange}
+        />
+      </Box>
       {onRemove && (
-        <IconButton onClick={onRemove} aria-label={t('removeCondition')}>
+        <IconButton
+          onClick={onRemove}
+          aria-label={t('removeCondition')}
+          sx={{ mt: 1 }}
+        >
           <Close />
         </IconButton>
       )}
