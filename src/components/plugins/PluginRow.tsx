@@ -13,7 +13,16 @@ const PluginRow = ({ plugin }: PluginRowProps) => {
     usePluginSettings(plugin)
 
   return (
-    <ListItem divider disableGutters sx={{ display: 'block', py: 2 }}>
+    <ListItem
+      divider
+      disableGutters
+      sx={{
+        display: 'block',
+        py: 2,
+        '&:first-of-type': { pt: 0 },
+        '&:last-of-type': { pb: 0, borderBottom: 0 },
+      }}
+    >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography id={nameId}>{plugin.name}</Typography>

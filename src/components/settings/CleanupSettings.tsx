@@ -18,11 +18,12 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
     days === null ? t('never') : t('days', { count: days })
 
   return (
-    <Stack sx={{ gap: 4 }}>
-      <SettingGroup icon={<Newspaper />} title={t('cleanupArticles')}>
-        <Typography variant='body2' color='secondary'>
-          {t('cleanupHelp')}
-        </Typography>
+    <Stack sx={{ gap: 2 }}>
+      <SettingGroup
+        icon={<Newspaper />}
+        title={t('cleanupArticles')}
+        text={t('cleanupHelp')}
+      >
         <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ gap: 2 }}>
           <CleanupSelect
             label={t('removeRead')}
@@ -50,10 +51,8 @@ const CleanupSettings = (props: CleanupSettingsProps) => {
       <SettingGroup
         icon={<SettingsBackupRestore />}
         title={t('cleanupBackups')}
+        text={t('keptBackupsHelp')}
       >
-        <Typography variant='body2' color='secondary'>
-          {t('keptBackupsHelp')}
-        </Typography>
         <CleanupSelect
           label={t('keptBackups')}
           choices={CLEANUP_CHOICES.keptBackups}

@@ -31,7 +31,11 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
     <ListItem
       disableGutters
       divider
-      sx={{ gap: 1, '&:last-of-type': { borderBottom: 0 } }}
+      sx={{
+        gap: 1,
+        '&:first-of-type': { pt: 0 },
+        '&:last-of-type': { pb: 0, borderBottom: 0 },
+      }}
     >
       <ListItemIcon sx={{ minWidth: 32 }}>
         {PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}

@@ -865,7 +865,7 @@
     "emailNeedsPassword": "Needed to change the email, since you sign in with it.",
     "newPassword": "New password",
     "changePassword": "Change password",
-    "changePasswordHelp": "This also signs you out on all other devices. API keys are not affected.",
+    "changePasswordHelp": "When you change it, you are signed out on all other devices. API keys are not affected.",
     "passwordChanged": "Password changed. Other devices are signed out.",
     "devices": "Devices",
     "thisDevice": "This device. Signed in {date}.",

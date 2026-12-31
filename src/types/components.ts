@@ -616,12 +616,6 @@ export type StepButtonsPositionSettingProps = {
 export type SectionHeadingProps = {
   icon: ReactNode
   title: string
-  variant?: 'h6' | 'subtitle1'
-}
-
-export type SettingGroupProps = ChildrenProps & {
-  icon: ReactNode
-  title: string
 }
 
 export type SwipeSettingProps = {

@@ -27,7 +27,7 @@ const UserAccessForm = ({ user, children }: UserAccessFormProps) => {
   } = useUserAccess(user)
 
   return (
-    <Stack spacing={4}>
+    <Stack spacing={2}>
       <SettingGroup icon={<KeyOutlined />} title={t('access')}>
         <RoleField value={values.role} onChange={role => change({ role })} />
         <SwitchSetting

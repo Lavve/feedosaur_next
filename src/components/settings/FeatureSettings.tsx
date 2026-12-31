@@ -21,7 +21,7 @@ const FeatureSettings = (props: FeatureSettingsProps) => {
     useFeatureSettings(props.settings)
 
   return (
-    <Stack sx={{ gap: 4 }}>
+    <Stack sx={{ gap: 2 }}>
       {GROUPS.map(({ name, icon }) => (
         <SettingGroup key={name} icon={icon} title={t(`groups.${name}`)}>
           {FEATURE_GROUPS[name].map(feature => (

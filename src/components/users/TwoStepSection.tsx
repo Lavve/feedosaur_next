@@ -1,7 +1,7 @@
 'use client'
 
 import { PhonelinkLockOutlined } from '@mui/icons-material'
-import { Button, Typography } from '@mui/material'
+import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
@@ -16,10 +16,11 @@ const TwoStepSection = ({ user }: ManagedUserProps) => {
   )
 
   return (
-    <SettingGroup icon={<PhonelinkLockOutlined />} title={tTwoStep('title')}>
-      <Typography color='secondary' variant='body2'>
-        {t('twoStepHelp')}
-      </Typography>
+    <SettingGroup
+      icon={<PhonelinkLockOutlined />}
+      title={tTwoStep('title')}
+      text={t('twoStepHelp')}
+    >
       <Button
         color='error'
         variant='outlined'

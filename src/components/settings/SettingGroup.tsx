@@ -1,12 +1,11 @@
 import { Stack } from '@mui/material'
-import SectionHeading from '@/components/ui/SectionHeading'
-import type { SettingGroupProps } from '@/types/components'
+import PageSection from '@/components/ui/PageSection'
+import type { PageSectionProps } from '@/types/components'
 
-const SettingGroup = ({ icon, title, children }: SettingGroupProps) => (
-  <Stack component='section' sx={{ gap: 2 }}>
-    <SectionHeading icon={icon} title={title} />
-    {children}
-  </Stack>
+const SettingGroup = ({ children, ...props }: PageSectionProps) => (
+  <PageSection {...props}>
+    {children && <Stack sx={{ gap: 2, pt: 1 }}>{children}</Stack>}
+  </PageSection>
 )
 
 export default SettingGroup

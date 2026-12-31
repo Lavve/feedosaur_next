@@ -865,7 +865,7 @@
     "emailNeedsPassword": "Behövs för att ändra e-postadressen, eftersom du loggar in med den.",
     "newPassword": "Nytt lösenord",
     "changePassword": "Ändra lösenord",
-    "changePasswordHelp": "Detta loggar även ut dig på alla andra enheter. API-nycklar påverkas inte.",
+    "changePasswordHelp": "När du byter lösenord loggas du ut på alla andra enheter. API-nycklar påverkas inte.",
     "passwordChanged": "Lösenord ändrat. Andra enheter är utloggade.",
     "devices": "Enheter",
     "thisDevice": "Denna enhet. Inloggad {date}.",

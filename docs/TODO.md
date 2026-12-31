@@ -94,6 +94,7 @@
 - [x] Two-step sign-in (2FA), optional for each user: a code from an authenticator app, and recovery codes. An admin can turn it off for a user who is locked out
 - [x] Settings and profile
   - [x] Icons for the headings on the settings pages and on import and export, as in the statistics
+  - [x] The groups on the settings pages and on import and export in boxes, like those under notifications, so that it is clear where each one ends
   - [x] Reset the settings for appearance or reading
 - [x] A page for administrators, Settings → Features, that turns parts of the app on and off for everyone
   - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed

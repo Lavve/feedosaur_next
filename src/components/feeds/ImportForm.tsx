@@ -1,9 +1,9 @@
 'use client'
 
 import { UploadFile } from '@mui/icons-material'
-import { Alert, Button, Stack, Typography } from '@mui/material'
+import { Alert, Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import SectionHeading from '@/components/ui/SectionHeading'
+import SettingGroup from '@/components/settings/SettingGroup'
 import { ROUTES } from '@/constants/routes'
 import { useImportFeeds } from '@/hooks/feeds/useImportFeeds'
 
@@ -14,38 +14,50 @@ const ImportForm = () => {
   const { error, result } = state
 
   return (
-    <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-      <SectionHeading icon={<UploadFile />} title={t('importTitle')} />
-      <Typography color='secondary'>{t('importHelp')}</Typography>
-      <input
-        ref={inputRef}
-        type='file'
-        aria-label={t('opmlFile')}
-        accept='.opml,.xml,text/xml,text/x-opml'
-        hidden
-        onChange={handleFileChange}
-      />
-      <Button onClick={chooseFile} loading={isPending} variant='contained'>
-        {t('chooseFile')}
-      </Button>
-      {error && <Alert severity='error'>{error}</Alert>}
-      {result && (
+    <SettingGroup
+      icon={<UploadFile />}
+      title={t('importTitle')}
+      text={t('importHelp')}
+      action={
         <>
-          <Alert severity='success'>
-            {[
-              t('importAdded', { count: result.added }),
-              result.existing > 0 &&
-                t('importExisting', { count: result.existing }),
-              result.invalid > 0 &&
-                t('importInvalid', { count: result.invalid }),
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          </Alert>
-          <Button href={ROUTES.feeds}>{t('showFeeds')}</Button>
+          <input
+            ref={inputRef}
+            type='file'
+            aria-label={t('opmlFile')}
+            accept='.opml,.xml,text/xml,text/x-opml'
+            hidden
+            onChange={handleFileChange}
+          />
+          <Button onClick={chooseFile} loading={isPending} variant='contained'>
+            {t('chooseFile')}
+          </Button>
+        </>
+      }
+    >
+      {(error || result) && (
+        <>
+          {error && <Alert severity='error'>{error}</Alert>}
+          {result && (
+            <>
+              <Alert severity='success'>
+                {[
+                  t('importAdded', { count: result.added }),
+                  result.existing > 0 &&
+                    t('importExisting', { count: result.existing }),
+                  result.invalid > 0 &&
+                    t('importInvalid', { count: result.invalid }),
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              </Alert>
+              <Button href={ROUTES.feeds} sx={{ alignSelf: 'flex-end' }}>
+                {t('showFeeds')}
+              </Button>
+            </>
+          )}
         </>
       )}
-    </Stack>
+    </SettingGroup>
   )
 }
 

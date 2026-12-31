@@ -32,7 +32,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
   const defaults = props.hasPodcasts ? DEFAULT_READING_SETTINGS : others
 
   return (
-    <Stack sx={{ gap: 4 }}>
+    <Stack sx={{ gap: 2 }}>
       <SettingGroup icon={<ViewListOutlined />} title={t('readingGroups.list')}>
         <TimeStyleSetting
           value={settings.timeStyle}

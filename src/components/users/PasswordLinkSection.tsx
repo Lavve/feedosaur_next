@@ -1,7 +1,7 @@
 'use client'
 
 import { LockOutlined } from '@mui/icons-material'
-import { Button, Typography } from '@mui/material'
+import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
 import PasswordLink from '@/components/users/PasswordLink'
@@ -19,24 +19,19 @@ const PasswordLinkSection = ({ user }: ManagedUserProps) => {
   }
 
   return (
-    <SettingGroup icon={<LockOutlined />} title={t('password')}>
-      {token ? (
-        <PasswordLink token={token} name={user.name} />
-      ) : (
-        <>
-          <Typography color='secondary' variant='body2'>
-            {getHelp()}
-          </Typography>
-          <Button
-            variant='outlined'
-            onClick={createLink}
-            loading={isPending}
-            sx={{ alignSelf: 'flex-end' }}
-          >
+    <SettingGroup
+      icon={<LockOutlined />}
+      title={t('password')}
+      text={!token && getHelp()}
+      action={
+        !token && (
+          <Button variant='outlined' onClick={createLink} loading={isPending}>
             {t('createLink')}
           </Button>
-        </>
-      )}
+        )
+      }
+    >
+      {token && <PasswordLink token={token} name={user.name} />}
     </SettingGroup>
   )
 }

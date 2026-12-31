@@ -18,11 +18,11 @@ const PageSection = ({
         gap: 1,
       }}
     >
-      <SectionHeading icon={icon} title={title} variant='subtitle1' />
+      <SectionHeading icon={icon} title={title} />
       {action}
     </Box>
     {text && (
-      <Typography variant='body2' color='secondary'>
+      <Typography variant='body2' color='secondary' sx={{ mt: action ? 1 : 0 }}>
         {text}
       </Typography>
     )}

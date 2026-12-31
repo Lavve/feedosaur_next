@@ -6,7 +6,11 @@ const TwoStepRow = ({ icon, title, text, chip, isOn }: TwoStepRowProps) => (
   <ListItem
     disableGutters
     divider
-    sx={{ gap: 1, '&:last-of-type': { borderBottom: 0 } }}
+    sx={{
+      gap: 1,
+      '&:first-of-type': { pt: 0 },
+      '&:last-of-type': { pb: 0, borderBottom: 0 },
+    }}
   >
     <ListItemIcon sx={{ minWidth: 32 }}>{icon}</ListItemIcon>
     <ListItemText primary={title} secondary={text} />

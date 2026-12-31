@@ -1,7 +1,7 @@
 'use client'
 
 import { WebAssetOutlined } from '@mui/icons-material'
-import { Stack, Typography } from '@mui/material'
+import { Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CornersSetting from '@/components/settings/CornersSetting'
 import FontSetting from '@/components/settings/FontSetting'
@@ -30,11 +30,12 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
 
   return (
-    <Stack sx={{ gap: 4 }}>
-      <SettingGroup icon={<WebAssetOutlined />} title={t('appearanceApp')}>
-        <Typography variant='body2' color='secondary'>
-          {t('appearanceAppHelp')}
-        </Typography>
+    <Stack sx={{ gap: 2 }}>
+      <SettingGroup
+        icon={<WebAssetOutlined />}
+        title={t('appearanceApp')}
+        text={t('appearanceAppHelp')}
+      >
         <LanguageSetting
           value={settings.language}
           onChange={language => changeSettings({ language })}

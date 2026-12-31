@@ -1,8 +1,10 @@
 'use client'
 
-import { Alert, Box, Button, Stack, Typography } from '@mui/material'
+import { LockOutlined } from '@mui/icons-material'
+import { Alert, Box, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PasswordField from '@/components/auth/PasswordField'
+import SettingGroup from '@/components/settings/SettingGroup'
 import { PASSWORD_MIN_LENGTH } from '@/constants/auth'
 import { usePasswordForm } from '@/hooks/profile/usePasswordForm'
 import type { PasswordFormProps } from '@/types/components'
@@ -23,66 +25,70 @@ const PasswordForm = ({ email }: PasswordFormProps) => {
     handleSubmit,
   } = usePasswordForm()
 
-  if (!isOpen) {
-    return (
-      <Button variant='outlined' onClick={open} sx={{ alignSelf: 'flex-end' }}>
-        {t('changePassword')}
-      </Button>
-    )
-  }
-
   return (
-    <Stack
-      component='form'
-      onSubmit={handleSubmit}
-      noValidate
-      sx={{ gap: 2.5 }}
+    <SettingGroup
+      icon={<LockOutlined />}
+      title={t('password')}
+      text={t('changePasswordHelp')}
+      action={
+        !isOpen && (
+          <Button variant='outlined' onClick={open}>
+            {t('changePassword')}
+          </Button>
+        )
+      }
     >
-      {errors.form && <Alert severity='error'>{errors.form}</Alert>}
-      {/* Tells password managers which account it is */}
-      <input
-        type='text'
-        name='username'
-        autoComplete='username'
-        value={email}
-        readOnly
-        hidden
-      />
-      <PasswordField
-        name='currentPassword'
-        label={t('currentPassword')}
-        autoComplete='current-password'
-        autoFocus
-        value={values.currentPassword}
-        onChange={handleChange}
-        error={errors.currentPassword}
-      />
-      <PasswordField
-        name='newPassword'
-        label={t('newPassword')}
-        autoComplete='new-password'
-        value={values.newPassword}
-        onChange={handleChange}
-        error={errors.newPassword}
-        helperText={tAuth('passwordHelp', { min: PASSWORD_MIN_LENGTH })}
-      />
-      <Typography variant='body2' color='secondary'>
-        {t('changePasswordHelp')}
-      </Typography>
-      <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
-        <Button onClick={close} disabled={isPending}>
-          {tCommon('cancel')}
-        </Button>
-        <Button
-          type='submit'
-          variant='contained'
-          loading={isPending}
-          disabled={!canSave}
+      {isOpen && (
+        <Stack
+          component='form'
+          onSubmit={handleSubmit}
+          noValidate
+          sx={{ gap: 2.5 }}
         >
-          {t('changePassword')}
-        </Button>
-      </Box>
-    </Stack>
+          {errors.form && <Alert severity='error'>{errors.form}</Alert>}
+          {/* Tells password managers which account it is */}
+          <input
+            type='text'
+            name='username'
+            autoComplete='username'
+            value={email}
+            readOnly
+            hidden
+          />
+          <PasswordField
+            name='currentPassword'
+            label={t('currentPassword')}
+            autoComplete='current-password'
+            autoFocus
+            value={values.currentPassword}
+            onChange={handleChange}
+            error={errors.currentPassword}
+          />
+          <PasswordField
+            name='newPassword'
+            label={t('newPassword')}
+            autoComplete='new-password'
+            value={values.newPassword}
+            onChange={handleChange}
+            error={errors.newPassword}
+            helperText={tAuth('passwordHelp', { min: PASSWORD_MIN_LENGTH })}
+          />
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
+            <Button onClick={close} disabled={isPending}>
+              {tCommon('cancel')}
+            </Button>
+            <Button
+              type='submit'
+              variant='contained'
+              loading={isPending}
+              disabled={!canSave}
+            >
+              {t('changePassword')}
+            </Button>
+          </Box>
+        </Stack>
+      )}
+    </SettingGroup>
   )
 }
 

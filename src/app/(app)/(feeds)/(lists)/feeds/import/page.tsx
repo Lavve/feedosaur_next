@@ -1,4 +1,3 @@
-import { Divider } from '@mui/material'
 import ExportFeeds from '@/components/feeds/ExportFeeds'
 import ImportForm from '@/components/feeds/ImportForm'
 import { createPageTitle } from '@/i18n/pageTitle'
@@ -13,7 +12,6 @@ const ImportFeedsPage = async () => {
   return (
     <>
       <ImportForm />
-      <Divider />
       <ExportFeeds hasFeeds={hasSubscriptions(user.id)} />
     </>
   )

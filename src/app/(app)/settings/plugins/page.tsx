@@ -38,7 +38,7 @@ const PluginsPage = async () => {
       <Typography variant='body2' color='secondary'>
         {t('help')}
       </Typography>
-      <Stack sx={{ gap: 4 }}>
+      <Stack sx={{ gap: 2 }}>
         {groups.map(group => (
           <SettingGroup key={group.title} icon={group.icon} title={group.title}>
             <List disablePadding>

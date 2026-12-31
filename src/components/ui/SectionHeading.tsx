@@ -1,14 +1,10 @@
 import { Typography } from '@mui/material'
 import type { SectionHeadingProps } from '@/types/components'
 
-const SectionHeading = ({
-  icon,
-  title,
-  variant = 'h6',
-}: SectionHeadingProps) => (
+const SectionHeading = ({ icon, title }: SectionHeadingProps) => (
   <Typography
     component='h2'
-    variant={variant}
+    variant='subtitle1'
     sx={{
       display: 'flex',
       alignItems: 'center',

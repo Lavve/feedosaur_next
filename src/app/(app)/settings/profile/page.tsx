@@ -1,8 +1,4 @@
-import {
-  LockOutlined,
-  PersonOutlined,
-  PhonelinkLockOutlined,
-} from '@mui/icons-material'
+import { PersonOutlined, PhonelinkLockOutlined } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
@@ -28,25 +24,21 @@ const ProfilePage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('title')} />
-      <Stack sx={{ gap: 4 }}>
+      <Stack sx={{ gap: 2 }}>
         <SettingGroup icon={<PersonOutlined />} title={t('account')}>
           <ProfileForm user={user} />
         </SettingGroup>
-        <SettingGroup icon={<LockOutlined />} title={t('password')}>
-          <PasswordForm email={user.email} />
-        </SettingGroup>
+        <PasswordForm email={user.email} />
         <SettingGroup
           icon={<PhonelinkLockOutlined />}
           title={tTwoStep('title')}
+          action={
+            <Button href={ROUTES.twoStep} variant='outlined'>
+              {tTwoStep(twoStep ? 'manage' : 'turnOn')}
+            </Button>
+          }
         >
           <TwoStepStatus status={twoStep} />
-          <Button
-            href={ROUTES.twoStep}
-            variant='outlined'
-            sx={{ alignSelf: 'flex-end' }}
-          >
-            {tTwoStep(twoStep ? 'manage' : 'turnOn')}
-          </Button>
         </SettingGroup>
         <DeviceList devices={await getDevices(user.id)} now={Date.now()} />
       </Stack>

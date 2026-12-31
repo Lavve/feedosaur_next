@@ -15,10 +15,11 @@ const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
   const example = getTextSizeStyle({ ...textSize, article: exampleSize })
 
   return (
-    <SettingGroup icon={<FormatSize />} title={t('textSize')}>
-      <Typography variant='body2' color='secondary'>
-        {t('textSizeHelp')}
-      </Typography>
+    <SettingGroup
+      icon={<FormatSize />}
+      title={t('textSize')}
+      text={t('textSizeHelp')}
+    >
       <TextSizeSlider
         label={t('textSizeIn.app')}
         fullLabel={t('appTextSize')}
@@ -36,7 +37,7 @@ const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
       />
       <Stack
         spacing={1.5}
-        sx={{ p: 2, borderRadius: 1, backgroundColor: 'background.paper' }}
+        sx={{ p: 2, borderRadius: 1, backgroundColor: 'background.default' }}
       >
         <Typography variant='caption' color='secondary'>
           {t('preview')}
