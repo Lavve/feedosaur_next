@@ -1,17 +1,7 @@
 'use client'
 
-import {
-  BoltOutlined,
-  FilterAltOutlined,
-  PowerSettingsNew,
-} from '@mui/icons-material'
-import {
-  Button,
-  Stack,
-  Switch,
-  ToggleButton,
-  ToggleButtonGroup,
-} from '@mui/material'
+import { BoltOutlined, FilterAltOutlined, Rule } from '@mui/icons-material'
+import { Button, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
@@ -20,6 +10,7 @@ import PlaceField from '@/components/filters/PlaceField'
 import RemoveFilter from '@/components/filters/RemoveFilter'
 import SettingGroup from '@/components/settings/SettingGroup'
 import SettingRow from '@/components/settings/SettingRow'
+import SwitchSetting from '@/components/settings/SwitchSetting'
 import FormActions from '@/components/ui/FormActions'
 import { FILTER_ACTIONS, FILTER_MAX_CONDITIONS } from '@/constants/filters'
 import { useFilterForm } from '@/hooks/filters/useFilterForm'
@@ -27,6 +18,7 @@ import type { FilterFormProps } from '@/types/components'
 
 const FilterForm = (props: FilterFormProps) => {
   const t = useTranslations('filters')
+  const tCommon = useTranslations('common')
   const {
     draft,
     isEnabled,
@@ -51,23 +43,24 @@ const FilterForm = (props: FilterFormProps) => {
 
   return (
     <Stack component='form' action={save} spacing={2}>
-      {props.id !== null && (
-        <SettingGroup
-          icon={<PowerSettingsNew />}
-          title={t('use')}
-          text={t('useHelp')}
-          action={
-            <Switch
-              edge='end'
-              checked={isEnabled}
-              onChange={(_event, isChecked) => setIsEnabled(isChecked)}
-              slotProps={{ input: { 'aria-label': t('use') } }}
-            />
-          }
+      <SettingGroup icon={<FilterAltOutlined />} title={tCommon('general')}>
+        {props.id !== null && (
+          <SwitchSetting
+            label={t('use')}
+            help={t('useHelp')}
+            isOn={isEnabled}
+            onChange={setIsEnabled}
+          />
+        )}
+        <PlaceField
+          places={props.places}
+          subscriptionId={draft.subscriptionId}
+          categoryId={draft.categoryId}
+          onChange={change}
         />
-      )}
+      </SettingGroup>
       <SettingGroup
-        icon={<FilterAltOutlined />}
+        icon={<Rule />}
         title={t('conditions')}
         action={
           <Button
@@ -79,12 +72,6 @@ const FilterForm = (props: FilterFormProps) => {
           </Button>
         }
       >
-        <PlaceField
-          places={props.places}
-          subscriptionId={draft.subscriptionId}
-          categoryId={draft.categoryId}
-          onChange={change}
-        />
         {rows.map(row => (
           <ConditionFields
             key={row.key}
