@@ -1,5 +1,7 @@
-import { Paper, Typography } from '@mui/material'
+import { VisibilityOutlined } from '@mui/icons-material'
+import { Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import SettingGroup from '@/components/settings/SettingGroup'
 import type { TemplatePreviewProps } from '@/types/components'
 
 const TemplatePreview = ({
@@ -8,20 +10,19 @@ const TemplatePreview = ({
   const t = useTranslations('notifications')
 
   return (
-    <Paper component='section' variant='outlined' sx={{ p: 2 }}>
-      <Typography component='h2' variant='caption' color='secondary'>
-        {t('preview')}
-      </Typography>
-      <Typography sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>
-        {title}
-      </Typography>
-      <Typography
-        variant='body2'
-        sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
-      >
-        {body}
-      </Typography>
-    </Paper>
+    <SettingGroup icon={<VisibilityOutlined />} title={t('preview')}>
+      <div>
+        <Typography sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>
+          {title}
+        </Typography>
+        <Typography
+          variant='body2'
+          sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+        >
+          {body}
+        </Typography>
+      </div>
+    </SettingGroup>
   )
 }
 

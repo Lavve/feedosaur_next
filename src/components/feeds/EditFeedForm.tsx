@@ -28,6 +28,7 @@ const EditFeedForm = ({
   isAdmin,
 }: EditFeedFormProps) => {
   const t = useTranslations('feeds')
+  const tCommon = useTranslations('common')
   const tErrors = useTranslations('feedErrors')
   const { formatInterval } = useTimeText()
   const {
@@ -55,7 +56,7 @@ const EditFeedForm = ({
     >
       <input type='hidden' name='id' value={feed.id} />
       <input type='hidden' name='returnTo' value={returnTo} />
-      <SettingGroup icon={<RssFeedOutlined />} title={t('feed')}>
+      <SettingGroup icon={<RssFeedOutlined />} title={tCommon('general')}>
         <LimitedTextField
           name='title'
           label={t('name')}

@@ -1,5 +1,10 @@
 'use client'
 
+import {
+  ChatBubbleOutlineOutlined,
+  NotificationsOutlined,
+  SendOutlined,
+} from '@mui/icons-material'
 import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CleanupField from '@/components/notifications/CleanupField'
@@ -11,6 +16,7 @@ import TemplateField from '@/components/notifications/TemplateField'
 import TemplatePreview from '@/components/notifications/TemplatePreview'
 import TemplateTargets from '@/components/notifications/TemplateTargets'
 import VariableButtons from '@/components/notifications/VariableButtons'
+import SettingGroup from '@/components/settings/SettingGroup'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import {
@@ -24,6 +30,7 @@ import type { TemplateFormProps } from '@/types/components'
 
 const TemplateForm = (props: TemplateFormProps) => {
   const t = useTranslations('notifications')
+  const tCommon = useTranslations('common')
   const {
     values,
     unknown,
@@ -48,89 +55,103 @@ const TemplateForm = (props: TemplateFormProps) => {
     props.filterCount === 0
 
   return (
-    <Stack component='form' action={save} spacing={2.5}>
-      <EventField
-        events={props.events}
-        value={values.event}
-        onChange={changeEvent}
-      />
-      {isUnused && (
-        <Alert
-          severity='warning'
-          action={
-            <Button
-              href={ROUTES.filters}
-              color='inherit'
-              size='small'
-              sx={{ whiteSpace: 'nowrap' }}
-            >
-              {t('showFilters')}
-            </Button>
-          }
-        >
-          {t('problems.noFilter')}
-        </Alert>
-      )}
-      {values.event !== 'filter' && props.filterCount > 0 && (
-        <Alert severity='warning'>
-          {t('leavesFilters', { count: props.filterCount })}
-        </Alert>
-      )}
-      {values.event === 'article' && (
-        <>
-          <FrequencyField
-            value={values.frequency}
-            onChange={frequency => change({ frequency })}
-          />
-          <SourceFields
-            feeds={props.feeds}
-            categories={props.categories}
-            source={values.source}
-            subscriptionIds={values.subscriptionIds}
-            categoryIds={values.categoryIds}
-            onChange={change}
-          />
-        </>
-      )}
-      {values.event === 'cleanup' && (
-        <CleanupField
-          skipsEmpty={values.skipsEmpty}
-          onChange={skipsEmpty => change({ skipsEmpty })}
+    <Stack component='form' action={save} spacing={2}>
+      <SettingGroup icon={<NotificationsOutlined />} title={tCommon('general')}>
+        <EventField
+          events={props.events}
+          value={values.event}
+          onChange={changeEvent}
         />
-      )}
-      <TemplateTargets
-        targets={props.targets}
-        targetIds={values.targetIds}
-        onChange={targetIds => change({ targetIds })}
-      />
-      <TemplateField
-        label={t('templateTitle')}
-        value={values.title}
-        maxLength={TEMPLATE_TITLE_MAX_LENGTH}
-        unknownVariable={unknown.title}
-        inputRef={titleRef}
-        onChange={title => change({ title })}
-        onFocus={() => choose('title')}
-      />
-      <TemplateField
-        isMultiline
-        label={t('templateBody')}
-        value={values.body}
-        maxLength={TEMPLATE_BODY_MAX_LENGTH}
-        unknownVariable={unknown.body}
-        inputRef={bodyRef}
-        onChange={body => change({ body })}
-        onFocus={() => choose('body')}
-      />
-      <VariableButtons event={values.event} onInsert={insert} />
+        {isUnused && (
+          <Alert
+            severity='warning'
+            action={
+              <Button
+                href={ROUTES.filters}
+                color='inherit'
+                size='small'
+                sx={{ whiteSpace: 'nowrap' }}
+              >
+                {t('showFilters')}
+              </Button>
+            }
+          >
+            {t('problems.noFilter')}
+          </Alert>
+        )}
+        {values.event !== 'filter' && props.filterCount > 0 && (
+          <Alert severity='warning'>
+            {t('leavesFilters', { count: props.filterCount })}
+          </Alert>
+        )}
+        {values.event === 'article' && (
+          <>
+            <FrequencyField
+              value={values.frequency}
+              onChange={frequency => change({ frequency })}
+            />
+            <SourceFields
+              feeds={props.feeds}
+              categories={props.categories}
+              source={values.source}
+              subscriptionIds={values.subscriptionIds}
+              categoryIds={values.categoryIds}
+              onChange={change}
+            />
+          </>
+        )}
+        {values.event === 'cleanup' && (
+          <CleanupField
+            skipsEmpty={values.skipsEmpty}
+            onChange={skipsEmpty => change({ skipsEmpty })}
+          />
+        )}
+        <LimitedTextField
+          label={t('name')}
+          autoComplete='off'
+          value={values.name}
+          maxLength={TEMPLATE_NAME_MAX_LENGTH}
+          onChange={({ target }) => change({ name: target.value })}
+        />
+      </SettingGroup>
+      <SettingGroup icon={<SendOutlined />} title={t('targets')}>
+        <TemplateTargets
+          targets={props.targets}
+          targetIds={values.targetIds}
+          onChange={targetIds => change({ targetIds })}
+        />
+      </SettingGroup>
+      <SettingGroup
+        icon={<ChatBubbleOutlineOutlined />}
+        title={t('message')}
+        action={
+          <Button variant='outlined' onClick={reset} disabled={isDefault}>
+            {t('reset')}
+          </Button>
+        }
+      >
+        <TemplateField
+          label={t('templateTitle')}
+          value={values.title}
+          maxLength={TEMPLATE_TITLE_MAX_LENGTH}
+          unknownVariable={unknown.title}
+          inputRef={titleRef}
+          onChange={title => change({ title })}
+          onFocus={() => choose('title')}
+        />
+        <TemplateField
+          isMultiline
+          label={t('templateBody')}
+          value={values.body}
+          maxLength={TEMPLATE_BODY_MAX_LENGTH}
+          unknownVariable={unknown.body}
+          inputRef={bodyRef}
+          onChange={body => change({ body })}
+          onFocus={() => choose('body')}
+        />
+        <VariableButtons event={values.event} onInsert={insert} />
+      </SettingGroup>
       <TemplatePreview template={preview} />
-      <LimitedTextField
-        label={t('name')}
-        autoComplete='off'
-        value={values.name}
-        maxLength={TEMPLATE_NAME_MAX_LENGTH}
-        onChange={({ target }) => change({ name: target.value })}
-      />
       <FormActions
         error={error}
         start={
@@ -139,9 +160,6 @@ const TemplateForm = (props: TemplateFormProps) => {
           )
         }
       >
-        <Button onClick={reset} disabled={isDefault}>
-          {t('reset')}
-        </Button>
         <Button
           type='submit'
           variant='contained'

@@ -1,5 +1,6 @@
 'use client'
 
+import { SendOutlined, TuneOutlined } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import AddressField from '@/components/notifications/AddressField'
@@ -9,6 +10,7 @@ import RemoveTarget from '@/components/notifications/RemoveTarget'
 import TargetSteps from '@/components/notifications/TargetSteps'
 import TelegramFields from '@/components/notifications/TelegramFields'
 import WebhookFields from '@/components/notifications/WebhookFields'
+import SettingGroup from '@/components/settings/SettingGroup'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import { TARGET_NAME_MAX_LENGTH } from '@/constants/notifications'
@@ -42,19 +44,29 @@ const TargetForm = (props: TargetFormProps) => {
     test,
   } = useTargetForm(props)
   const Fields = FIELDS[kind]
+  const isAlone = props.id !== null && props.isWorking
 
   return (
-    <Stack component='form' action={save} spacing={2.5}>
-      {props.id === null && <KindPicker value={kind} onChange={changeKind} />}
+    <Stack component='form' action={save} spacing={2}>
+      {props.id === null && (
+        <SettingGroup icon={<SendOutlined />} title={t('kind')}>
+          <KindPicker value={kind} onChange={changeKind} />
+        </SettingGroup>
+      )}
       {!props.isWorking && <TargetSteps kind={kind} />}
-      <Fields fields={fields} isSaved={isSaved} onChange={changeFields} />
-      <LimitedTextField
-        label={t('name')}
-        autoComplete='off'
-        value={name}
-        maxLength={TARGET_NAME_MAX_LENGTH}
-        onChange={({ target }) => changeName(target.value)}
-      />
+      <SettingGroup
+        icon={<TuneOutlined />}
+        title={isAlone ? undefined : t('details')}
+      >
+        <Fields fields={fields} isSaved={isSaved} onChange={changeFields} />
+        <LimitedTextField
+          label={t('name')}
+          autoComplete='off'
+          value={name}
+          maxLength={TARGET_NAME_MAX_LENGTH}
+          onChange={({ target }) => changeName(target.value)}
+        />
+      </SettingGroup>
       <FormActions
         error={error}
         start={props.id !== null && <RemoveTarget id={props.id} />}

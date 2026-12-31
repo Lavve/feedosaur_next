@@ -17,6 +17,7 @@ import type { CategoryFormProps } from '@/types/components'
 
 const CategoryForm = (props: CategoryFormProps) => {
   const t = useTranslations('categories')
+  const tCommon = useTranslations('common')
   const {
     draft,
     error,
@@ -31,43 +32,36 @@ const CategoryForm = (props: CategoryFormProps) => {
     getOtherCategory,
   } = useCategoryForm(props)
 
-  const fields = (
-    <>
-      <Stack direction='row' spacing={1}>
-        <LookPicker color={draft.color} icon={draft.icon} onChange={change} />
-        <LimitedTextField
-          label={t('name')}
-          value={draft.name}
-          maxLength={CATEGORY_NAME_MAX_LENGTH}
-          onChange={({ target }) => change({ name: target.value })}
-          helperText={willMerge && t('willMerge')}
-          autoComplete='off'
-          autoFocus={props.id === null}
-          fullWidth
-        />
-      </Stack>
-      {props.feeds.length > 0 && (
-        <FeedPicker
-          feeds={props.feeds}
-          getOtherCategory={getOtherCategory}
-          chosen={draft.subscriptionIds}
-          onChange={subscriptionIds => change({ subscriptionIds })}
-        />
-      )}
-    </>
-  )
-
   return (
     <Stack component='form' onSubmit={handleSubmit} spacing={2}>
-      {props.category ? (
-        <>
-          <SettingGroup icon={<LabelOutlined />} title={t('category')}>
-            {fields}
-          </SettingGroup>
-          <CreateFilter from='category' id={props.category.id} />
-        </>
-      ) : (
-        <SettingGroup>{fields}</SettingGroup>
+      <SettingGroup
+        icon={<LabelOutlined />}
+        title={props.category && tCommon('general')}
+      >
+        <Stack direction='row' spacing={1}>
+          <LookPicker color={draft.color} icon={draft.icon} onChange={change} />
+          <LimitedTextField
+            label={t('name')}
+            value={draft.name}
+            maxLength={CATEGORY_NAME_MAX_LENGTH}
+            onChange={({ target }) => change({ name: target.value })}
+            helperText={willMerge && t('willMerge')}
+            autoComplete='off'
+            autoFocus={props.id === null}
+            fullWidth
+          />
+        </Stack>
+        {props.feeds.length > 0 && (
+          <FeedPicker
+            feeds={props.feeds}
+            getOtherCategory={getOtherCategory}
+            chosen={draft.subscriptionIds}
+            onChange={subscriptionIds => change({ subscriptionIds })}
+          />
+        )}
+      </SettingGroup>
+      {props.category && (
+        <CreateFilter from='category' id={props.category.id} />
       )}
       <FormActions
         error={error}

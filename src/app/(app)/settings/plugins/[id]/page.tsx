@@ -6,6 +6,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import PluginDetails from '@/components/plugins/PluginDetails'
 import RemovePlugin from '@/components/plugins/RemovePlugin'
 import UpdatePlugin from '@/components/plugins/UpdatePlugin'
+import SettingGroup from '@/components/settings/SettingGroup'
 import FormActions from '@/components/ui/FormActions'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
@@ -30,13 +31,15 @@ const PluginPage = async ({ params }: IdPageProps) => {
   return (
     <PageContent>
       <PageHeader title={name} backHref={ROUTES.plugins} />
-      <Box sx={{ overflowWrap: 'anywhere' }}>
-        <Typography>{description}</Typography>
-        <PluginDetails repository={repository} version={version} />
-      </Box>
-      {hasUpdate && (
-        <Typography>{t('newVersion', { version: latestVersion })}</Typography>
-      )}
+      <SettingGroup>
+        <Box sx={{ overflowWrap: 'anywhere' }}>
+          <Typography>{description}</Typography>
+          <PluginDetails repository={repository} version={version} />
+        </Box>
+        {hasUpdate && (
+          <Typography>{t('newVersion', { version: latestVersion })}</Typography>
+        )}
+      </SettingGroup>
       <FormActions start={<RemovePlugin name={name} installed={installed} />}>
         <UpdatePlugin name={name} installed={installed} />
       </FormActions>

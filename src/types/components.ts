@@ -779,7 +779,7 @@ export type PageSectionProps = SectionHeadingProps & {
   children?: ReactNode
 }
 
-export type SettingGroupProps = PageSectionProps | ChildrenProps
+export type SettingGroupProps = Partial<PageSectionProps>
 
 export type StatusTilesProps = {
   isRunning: boolean

@@ -1,6 +1,8 @@
-import { Box, Link, Paper, Typography } from '@mui/material'
+import { FormatListNumberedOutlined } from '@mui/icons-material'
+import { Box, Link, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
+import SettingGroup from '@/components/settings/SettingGroup'
 import { TARGET_LINKS, TARGET_STEPS } from '@/constants/notifications'
 import type { TargetKindProps } from '@/types/components'
 
@@ -22,11 +24,8 @@ const TargetSteps = ({ kind }: TargetKindProps) => {
   const t = useTranslations('notifications.steps')
 
   return (
-    <Paper component='section' variant='outlined' sx={{ p: 2 }}>
-      <Typography component='h2' sx={{ fontWeight: 600 }}>
-        {t('title')}
-      </Typography>
-      <Box component='ol' sx={{ m: 0, mt: 1, pl: 2.5 }}>
+    <SettingGroup icon={<FormatListNumberedOutlined />} title={t('title')}>
+      <Box component='ol' sx={{ m: 0, pl: 2.5 }}>
         {TARGET_STEPS.map(step => (
           <Typography
             key={step}
@@ -38,7 +37,7 @@ const TargetSteps = ({ kind }: TargetKindProps) => {
           </Typography>
         ))}
       </Box>
-    </Paper>
+    </SettingGroup>
   )
 }
 

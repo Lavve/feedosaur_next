@@ -4,6 +4,7 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
+- [ ] Show the filters that already apply to a feed or a category on its page, not only the button that creates one
 
 # Done
 

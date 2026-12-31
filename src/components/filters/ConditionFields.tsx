@@ -23,8 +23,8 @@ const ConditionFields = ({
         gap: 1,
         alignItems: 'center',
         gridTemplateColumns: {
-          xs: '1fr 1fr auto',
-          sm: '130px 180px 1fr auto',
+          xs: onRemove ? '1fr 1fr auto' : '1fr 1fr',
+          sm: onRemove ? '130px 180px 1fr auto' : '130px 180px 1fr',
         },
       }}
     >

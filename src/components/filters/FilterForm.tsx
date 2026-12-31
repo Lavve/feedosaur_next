@@ -1,19 +1,15 @@
 'use client'
 
-import {
-  Box,
-  Button,
-  Stack,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from '@mui/material'
+import { BoltOutlined, FilterAltOutlined } from '@mui/icons-material'
+import { Button, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
 import NotifyFields from '@/components/filters/NotifyFields'
 import PlaceField from '@/components/filters/PlaceField'
 import RemoveFilter from '@/components/filters/RemoveFilter'
+import SettingGroup from '@/components/settings/SettingGroup'
+import SettingRow from '@/components/settings/SettingRow'
 import FormActions from '@/components/ui/FormActions'
 import { FILTER_ACTIONS, FILTER_MAX_CONDITIONS } from '@/constants/filters'
 import { useFilterForm } from '@/hooks/filters/useFilterForm'
@@ -42,58 +38,59 @@ const FilterForm = (props: FilterFormProps) => {
   )
 
   return (
-    <Stack component='form' action={save} spacing={2.5}>
-      <PlaceField
-        places={props.places}
-        subscriptionId={draft.subscriptionId}
-        categoryId={draft.categoryId}
-        onChange={change}
-      />
-      {rows.map(row => (
-        <ConditionFields
-          key={row.key}
-          condition={row}
-          onChange={changes => changeCondition(row.key, changes)}
-          onRemove={
-            rows.length > 1 ? () => removeCondition(row.key) : undefined
-          }
-        />
-      ))}
-      <Box
-        sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}
-      >
-        <Button
-          onClick={addCondition}
-          disabled={rows.length >= FILTER_MAX_CONDITIONS}
-        >
-          {t('addCondition')}
-        </Button>
-        {rows.length > 1 && (
-          <ToggleButtonGroup
-            exclusive
-            size='small'
-            color='primary'
-            aria-label={t('match')}
-            value={draft.match}
-            onChange={(_event, match) => match && change({ match })}
-            sx={{ ml: 'auto' }}
+    <Stack component='form' action={save} spacing={2}>
+      <SettingGroup
+        icon={<FilterAltOutlined />}
+        title={t('conditions')}
+        action={
+          <Button
+            variant='outlined'
+            onClick={addCondition}
+            disabled={rows.length >= FILTER_MAX_CONDITIONS}
           >
-            <ToggleButton value='all'>{t('matchAll')}</ToggleButton>
-            <ToggleButton value='any'>{t('matchAny')}</ToggleButton>
-          </ToggleButtonGroup>
-        )}
-      </Box>
-      <FilterPreviewList draft={draft} isComplete={isComplete} />
-      <Box
-        sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}
+            {t('addCondition')}
+          </Button>
+        }
       >
-        <Typography id='filter-action' sx={{ flex: 1 }}>
-          {t('action')}
-        </Typography>
+        <PlaceField
+          places={props.places}
+          subscriptionId={draft.subscriptionId}
+          categoryId={draft.categoryId}
+          onChange={change}
+        />
+        {rows.map(row => (
+          <ConditionFields
+            key={row.key}
+            condition={row}
+            onChange={changes => changeCondition(row.key, changes)}
+            onRemove={
+              rows.length > 1 ? () => removeCondition(row.key) : undefined
+            }
+          />
+        ))}
+        {rows.length > 1 && (
+          <SettingRow label={t('match')} labelId='filter-match'>
+            <ToggleButtonGroup
+              exclusive
+              size='small'
+              color='primary'
+              aria-labelledby='filter-match'
+              value={draft.match}
+              onChange={(_event, match) => match && change({ match })}
+              sx={{ ml: 'auto' }}
+            >
+              <ToggleButton value='all'>{t('matchAll')}</ToggleButton>
+              <ToggleButton value='any'>{t('matchAny')}</ToggleButton>
+            </ToggleButtonGroup>
+          </SettingRow>
+        )}
+      </SettingGroup>
+      <SettingGroup icon={<BoltOutlined />} title={t('action')}>
         <ToggleButtonGroup
           exclusive
           color='primary'
-          aria-labelledby='filter-action'
+          aria-label={t('action')}
+          sx={{ '& .MuiToggleButton-root': { flex: 'auto', px: 1 } }}
           value={draft.action}
           onChange={(_event, action) => action && change({ action })}
         >
@@ -103,18 +100,19 @@ const FilterForm = (props: FilterFormProps) => {
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
-      </Box>
-      {canNotify && (
-        <NotifyFields
-          isOn={draft.notifies}
-          isPossible={draft.action !== 'hide'}
-          name={name}
-          templates={props.templates}
-          templateIds={templateIds}
-          hasTargets={props.hasTargets}
-          onChange={change}
-        />
-      )}
+        {canNotify && (
+          <NotifyFields
+            isOn={draft.notifies}
+            isPossible={draft.action !== 'hide'}
+            name={name}
+            templates={props.templates}
+            templateIds={templateIds}
+            hasTargets={props.hasTargets}
+            onChange={change}
+          />
+        )}
+      </SettingGroup>
+      <FilterPreviewList draft={draft} isComplete={isComplete} />
       <FormActions
         error={error}
         start={props.id !== null && <RemoveFilter id={props.id} />}
