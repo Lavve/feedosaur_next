@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import { createPasswordLink } from '@/lib/db/passwordLinks'
+import { turnOffTwoStepLogin } from '@/lib/db/twoStepLogin'
 import {
   addUser,
   changeUserAccess,
@@ -100,6 +101,18 @@ export const submitPasswordLink = async (
   const token = createPasswordLink(id)
   revalidatePath(ROUTES.settings, 'layout')
   return { token }
+}
+
+/** For someone who has lost both the app and the recovery codes. */
+export const turnOffUserTwoStep = async (
+  id: number
+): Promise<{ error: string | null }> => {
+  const error = await getChangeError(id)
+  if (!error) {
+    turnOffTwoStepLogin(id)
+    revalidatePath(ROUTES.settings, 'layout')
+  }
+  return { error }
 }
 
 export const removeUser = async (id: number): Promise<{ error: string }> => {

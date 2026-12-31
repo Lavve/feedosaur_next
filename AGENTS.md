@@ -64,6 +64,7 @@ Data is read in Server Components, and forms use Server Actions. What happens of
 - Settings for the whole server are in `app_settings` and only administrators may change them. Check the role in the API route or action too, not only in the page (`requireAdmin()`).
 - What an administrator can turn off is in `src/constants/features.ts`. Ask `isFeatureOn()` in the page, the route and the worker, not only where it is shown. Turning something off never removes what users have made.
 - A user without a password has an empty `password_hash`, and chooses one with a link from an administrator (`password_links`).
+- Two-step login is optional for each user (`src/lib/db/twoStepLogin.ts`). Every way to sign in asks `hasTwoStepLogin()` before `startSession()`, and goes to the page for the code with `startLoginChallenge()` if it is on. A code is checked with `getCodeError()`, which limits the attempts and uses up the code.
 - User settings are JSON with defaults in code. Text size belongs to the device and is kept in a cookie, so that the server renders the right size at once.
 - New subscriptions: how many days back count as unread is a user setting, 3 days by default.
 

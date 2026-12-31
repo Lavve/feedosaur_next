@@ -2,7 +2,6 @@
 
 ## Planned
 
-- [ ] Two-step login (2FA), optional for each user: a code from an authenticator app, and recovery codes. An admin can turn it off for a user who is locked out
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
 
@@ -92,6 +91,7 @@
 
 - [x] Sign-in
 - [x] Users: add, disable and delete, and links for a new password
+- [x] Two-step sign-in (2FA), optional for each user: a code from an authenticator app, and recovery codes. An admin can turn it off for a user who is locked out
 - [x] Settings and profile
   - [x] Icons for the headings on the settings pages and on import and export, as in the statistics
   - [x] Reset the settings for appearance or reading
