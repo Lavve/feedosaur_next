@@ -26,6 +26,32 @@ export type PasswordErrors = Partial<
   Record<keyof PasswordDraft | 'form', string>
 >
 
+export type QrCode = { size: number; path: string }
+
+export type TwoStepSetup = {
+  secret: string
+  appAddress: string
+  qrCode: QrCode
+}
+
+export type TwoStepChange = { currentPassword: string; code: string }
+
+export type TwoStepConfirmation = TwoStepChange & { secret: string }
+
+export type TwoStepErrors = Partial<
+  Record<keyof TwoStepChange | 'form', string>
+>
+
+export type TwoStepSetupResult = {
+  setup?: TwoStepSetup
+  errors?: TwoStepErrors
+}
+
+export type RecoveryCodesResult = {
+  codes?: string[]
+  errors?: TwoStepErrors
+}
+
 export type Device = {
   id: string
   name: string | null

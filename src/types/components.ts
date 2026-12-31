@@ -29,7 +29,7 @@ import type {
   Counts,
 } from '@/types/articles'
 import type { Attachment } from '@/types/attachments'
-import type { Device, User, UserRole } from '@/types/auth'
+import type { Device, QrCode, User, UserRole } from '@/types/auth'
 import type {
   Category,
   CategoryChoice,
@@ -219,6 +219,32 @@ export type ProfileFormProps = {
 
 export type PasswordFormProps = {
   email: string
+}
+
+export type CodeFieldProps = Pick<
+  PasswordFieldProps,
+  'value' | 'onChange' | 'autoFocus' | 'error'
+> & { isRecovery?: boolean }
+
+export type TwoStepProps = PasswordFormProps & {
+  isOn: boolean
+  codesLeft: number
+}
+
+export type TurnOnTwoStepProps = PasswordFormProps & {
+  onCodes: (codes: string[]) => void
+}
+
+export type ChangeTwoStepProps = TurnOnTwoStepProps &
+  Pick<TwoStepProps, 'codesLeft'>
+
+export type RecoveryCodesProps = {
+  codes: string[]
+}
+
+export type QrCodeImageProps = {
+  qrCode: QrCode
+  label: string
 }
 
 export type DeviceListProps = {

@@ -10,6 +10,8 @@ const ACCEPTED_STEPS = [0, -1, 1]
 
 export const createSecret = () => encodeBase32(randomBytes(SECRET_LENGTH))
 
+export const isSecret = (text: string) => /^[A-Z2-7]{32}$/.test(text)
+
 /** As in RFC 6238, with the choices that all authenticator apps support. */
 const createCode = (key: Buffer, step: number) => {
   const counter = Buffer.alloc(8)

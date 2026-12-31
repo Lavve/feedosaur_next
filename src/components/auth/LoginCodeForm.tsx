@@ -1,8 +1,9 @@
 'use client'
 
-import { Alert, Button, Stack, TextField } from '@mui/material'
+import { Alert, Button, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { submitLoginCode } from '@/app/login/actions'
+import CodeField from '@/components/auth/CodeField'
 import MenuLink from '@/components/ui/MenuLink'
 import { ROUTES } from '@/constants/routes'
 import { useAuthForm } from '@/hooks/auth/useAuthForm'
@@ -19,26 +20,11 @@ const LoginCodeForm = ({ sharedAddress }: LoginFormProps) => {
     <Stack component='form' action={formAction} noValidate spacing={2}>
       <input type='hidden' name='url' value={sharedAddress} />
       {state.error && <Alert severity='error'>{state.error}</Alert>}
-      <TextField
+      <CodeField
         key={String(isRecovery)}
-        name='code'
-        label={t(isRecovery ? 'recoveryCode' : 'code')}
-        autoComplete={isRecovery ? 'off' : 'one-time-code'}
+        isRecovery={isRecovery}
         autoFocus
-        required
-        fullWidth
-        error={Boolean(state.fieldErrors?.code)}
-        helperText={
-          state.fieldErrors?.code ??
-          t(isRecovery ? 'recoveryCodeHelp' : 'codeHelp')
-        }
-        slotProps={{
-          htmlInput: {
-            inputMode: isRecovery ? 'text' : 'numeric',
-            autoCapitalize: 'characters',
-            spellCheck: false,
-          },
-        }}
+        error={state.fieldErrors?.code}
       />
       <Button type='submit' variant='contained' loading={isPending}>
         {t('signIn')}

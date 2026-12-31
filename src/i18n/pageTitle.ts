@@ -36,6 +36,7 @@ type TitleKey =
   | 'settings.reading'
   | 'settings.cleanup'
   | 'statistics.title'
+  | 'twoStep.title'
   | 'updates.title'
   | 'users.title'
   | 'users.newTitle'
@@ -53,6 +54,7 @@ const SECTIONS: Partial<Record<string, 'nav.library' | 'nav.settings'>> = {
   plugins: 'nav.settings',
   profile: 'nav.settings',
   statistics: 'nav.settings',
+  twoStep: 'nav.settings',
   updates: 'nav.settings',
   users: 'nav.settings',
 }

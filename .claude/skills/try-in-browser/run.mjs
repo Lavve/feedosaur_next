@@ -222,6 +222,7 @@ const openTab = async (send, { width, height, mobile }) => {
     mobile,
     deviceScaleFactor: 1,
   })
+  await call('Emulation.setTouchEmulationEnabled', { enabled: mobile })
   return call
 }
 

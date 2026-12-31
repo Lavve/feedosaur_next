@@ -818,6 +818,37 @@
       "newerApi": "Tillägget är gjort för en annan version av {appName}"
     }
   },
+  "twoStep": {
+    "title": "Tvåstegsinloggning",
+    "intro": "När du loggar in anger du också en kod från en app i mobilen. Då kan ingen logga in med bara ditt lösenord.",
+    "appHelp": "Du behöver en autentiseringsapp, eller en lösenordshanterare som har koder. API-nycklar påverkas inte.",
+    "isOn": "På. {count, plural, =0 {Du har inga reservkoder kvar, så skapa nya.} one {Du har # reservkod kvar.} other {Du har # reservkoder kvar.}}",
+    "change": "Ändra",
+    "continue": "Fortsätt",
+    "turnOn": "Slå på",
+    "turnOff": "Stäng av",
+    "turnedOff": "Tvåstegsinloggning är avstängd",
+    "scan": "Skanna bilden med din autentiseringsapp. Skriv sedan koden som appen visar.",
+    "qrCode": "QR-kod för din autentiseringsapp",
+    "openApp": "Öppna i en app på den här mobilen",
+    "secret": "Eller skriv in den här nyckeln i appen",
+    "copySecret": "Kopiera nyckeln",
+    "secretCopied": "Nyckeln är kopierad",
+    "turnOnHelp": "Detta loggar även ut dig på alla andra enheter.",
+    "changeHelp": "Ange ditt lösenord och en kod för att stänga av, eller för att skapa nya reservkoder. De gamla slutar då att fungera.",
+    "newCodes": "Nya reservkoder",
+    "codesTitle": "Spara dina reservkoder",
+    "saveCodes": "Tvåstegsinloggning är på. Spara koderna nu, de visas inte igen. Om du tappar bort mobilen behöver du en av dem för att logga in. Varje kod fungerar en gång.",
+    "codes": "Reservkoder",
+    "copyCodes": "Kopiera reservkoderna",
+    "codesCopied": "Reservkoderna är kopierade",
+    "done": "Klar",
+    "errors": {
+      "wrongFirstCode": "Koden är fel. Prova nästa kod som appen visar. Är den också fel, kontrollera klockan i mobilen och på servern.",
+      "alreadyOn": "Tvåstegsinloggning är redan på. Ladda om sidan.",
+      "alreadyOff": "Tvåstegsinloggning är redan avstängd. Ladda om sidan."
+    }
+  },
   "profile": {
     "title": "Profil",
     "account": "Konto",

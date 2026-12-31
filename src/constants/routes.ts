@@ -7,6 +7,7 @@ export const ROUTES = {
   search: '/search',
   settings: '/settings',
   profile: '/settings/profile',
+  twoStep: '/settings/profile/two-step',
   appearance: '/settings/appearance',
   reading: '/settings/reading',
   cleanup: '/settings/cleanup',

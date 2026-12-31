@@ -5,10 +5,9 @@ import { getTranslations } from 'next-intl/server'
 import { LOGIN_WAIT_MINUTES, PASSWORD_MAX_LENGTH } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
 import { getClientAddress } from '@/lib/auth/clientAddress'
+import { getCodeError } from '@/lib/auth/getCodeError'
 import {
-  clearCodeAttempts,
   clearLoginAttempts,
-  registerCodeAttempt,
   registerLoginAttempt,
 } from '@/lib/auth/loginLimiter'
 import { hashPassword, verifyPassword } from '@/lib/auth/password'
@@ -21,7 +20,7 @@ import {
 } from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import { notifyAboutSignIn } from '@/lib/db/serverNotifications'
-import { hasTwoStepLogin, takeLoginCode } from '@/lib/db/twoStepLogin'
+import { hasTwoStepLogin } from '@/lib/db/twoStepLogin'
 import { getCredentials } from '@/lib/db/users'
 import type { AuthFormState, User } from '@/types/auth'
 import { getAddFeedPath } from '@/utils/addFeedPath'
@@ -101,17 +100,10 @@ export const submitLoginCode = async (
   if (!user) {
     return { error: t('codeTooLate') }
   }
-  const code = getText(formData, 'code').trim()
-  if (!code) {
-    return { fieldErrors: { code: t('codeMissing') } }
+  const code = await getCodeError(user.id, getText(formData, 'code'))
+  if (code) {
+    return { fieldErrors: { code } }
   }
-  if (!registerCodeAttempt(user.id)) {
-    return { error: t('tooManyAttempts', { minutes: LOGIN_WAIT_MINUTES }) }
-  }
-  if (!takeLoginCode(user.id, code)) {
-    return { fieldErrors: { code: t('wrongCode') } }
-  }
-  clearCodeAttempts(user.id)
   await endLoginChallenge(user.id)
   return finishSignIn(user, getSharedAddress({ url: getText(formData, 'url') }))
 }

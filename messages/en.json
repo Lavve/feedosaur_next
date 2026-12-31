@@ -818,6 +818,37 @@
       "newerApi": "The plugin is made for another version of {appName}"
     }
   },
+  "twoStep": {
+    "title": "Two-step sign-in",
+    "intro": "When you sign in, you also enter a code from an app on your phone. Then nobody can sign in with only your password.",
+    "appHelp": "You need an authenticator app, or a password manager that has codes. API keys are not affected.",
+    "isOn": "On. {count, plural, =0 {You have no recovery codes left, so create new ones.} one {You have # recovery code left.} other {You have # recovery codes left.}}",
+    "change": "Change",
+    "continue": "Continue",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "turnedOff": "Two-step sign-in is off",
+    "scan": "Scan the picture with your authenticator app. Then enter the code that the app shows.",
+    "qrCode": "QR code for your authenticator app",
+    "openApp": "Open in an app on this phone",
+    "secret": "Or enter this key in the app",
+    "copySecret": "Copy the key",
+    "secretCopied": "Key copied",
+    "turnOnHelp": "This also signs you out on all other devices.",
+    "changeHelp": "Enter your password and a code to turn it off, or to create new recovery codes. The old ones then stop working.",
+    "newCodes": "New recovery codes",
+    "codesTitle": "Save your recovery codes",
+    "saveCodes": "Two-step sign-in is on. Save the codes now, they are not shown again. If you lose your phone, you need one of them to sign in. Each code works once.",
+    "codes": "Recovery codes",
+    "copyCodes": "Copy the recovery codes",
+    "codesCopied": "Recovery codes copied",
+    "done": "Done",
+    "errors": {
+      "wrongFirstCode": "The code is wrong. Try the next one that the app shows. If it is still wrong, check the clock of the phone and of the server.",
+      "alreadyOn": "Two-step sign-in is already on. Load the page again.",
+      "alreadyOff": "Two-step sign-in is already off. Load the page again."
+    }
+  },
   "profile": {
     "title": "Profile",
     "account": "Account",
