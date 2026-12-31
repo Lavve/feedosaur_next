@@ -34,3 +34,4 @@ export const LOGIN_MAX_CODES = 5
 export const LOGIN_CHALLENGE_LIFETIME_MS = 10 * MINUTE_MS
 
 export const RECOVERY_CODE_COUNT = 10
+export const FEW_RECOVERY_CODES = 3

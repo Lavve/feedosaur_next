@@ -2,12 +2,13 @@ import { Button, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CodeField from '@/components/auth/CodeField'
 import PasswordField from '@/components/auth/PasswordField'
+import TwoStepStatus from '@/components/twoStep/TwoStepStatus'
 import FormActions from '@/components/ui/FormActions'
 import { useCodeKind } from '@/hooks/auth/useCodeKind'
 import { useChangeTwoStep } from '@/hooks/twoStep/useChangeTwoStep'
 import type { ChangeTwoStepProps } from '@/types/components'
 
-const ChangeTwoStep = ({ email, codesLeft, onCodes }: ChangeTwoStepProps) => {
+const ChangeTwoStep = ({ email, status, onCodes }: ChangeTwoStepProps) => {
   const t = useTranslations('twoStep')
   const tAuth = useTranslations('auth')
   const tProfile = useTranslations('profile')
@@ -29,7 +30,7 @@ const ChangeTwoStep = ({ email, codesLeft, onCodes }: ChangeTwoStepProps) => {
       noValidate
       sx={{ gap: 2.5 }}
     >
-      <Typography>{t('isOn', { count: codesLeft })}</Typography>
+      <TwoStepStatus status={status} />
       <Typography variant='body2' color='secondary'>
         {t('changeHelp')}
       </Typography>

@@ -29,7 +29,13 @@ import type {
   Counts,
 } from '@/types/articles'
 import type { Attachment } from '@/types/attachments'
-import type { Device, QrCode, User, UserRole } from '@/types/auth'
+import type {
+  Device,
+  QrCode,
+  TwoStepStatus,
+  User,
+  UserRole,
+} from '@/types/auth'
 import type {
   Category,
   CategoryChoice,
@@ -226,17 +232,27 @@ export type CodeFieldProps = Pick<
   'value' | 'onChange' | 'autoFocus' | 'error'
 > & { isRecovery?: boolean }
 
-export type TwoStepProps = PasswordFormProps & {
-  isOn: boolean
-  codesLeft: number
+export type TwoStepStatusProps = {
+  status: TwoStepStatus | null
 }
+
+export type TwoStepRowProps = {
+  icon: ReactNode
+  title: string
+  text: string
+  chip: string
+  isOn?: boolean
+}
+
+export type TwoStepProps = PasswordFormProps & TwoStepStatusProps
 
 export type TurnOnTwoStepProps = PasswordFormProps & {
   onCodes: (codes: string[]) => void
 }
 
-export type ChangeTwoStepProps = TurnOnTwoStepProps &
-  Pick<TwoStepProps, 'codesLeft'>
+export type ChangeTwoStepProps = TurnOnTwoStepProps & {
+  status: TwoStepStatus
+}
 
 export type RecoveryCodesProps = {
   codes: string[]

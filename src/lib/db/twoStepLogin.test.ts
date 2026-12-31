@@ -7,7 +7,7 @@ import {
   getLoginChallengeUser,
 } from '@/lib/db/loginChallenges'
 import {
-  countRecoveryCodes,
+  getTwoStepStatus,
   replaceRecoveryCodes,
   takeLoginCode,
   turnOnTwoStepLogin,
@@ -54,7 +54,7 @@ it('accepts a recovery code once, and only from its user', () => {
   expect(takeLoginCode(other, code)).toBe(false)
   expect(takeLoginCode(id, code.toLowerCase())).toBe(true)
   expect(takeLoginCode(id, code)).toBe(false)
-  expect(countRecoveryCodes(id)).toBe(9)
+  expect(getTwoStepStatus(id)?.codesLeft).toBe(9)
 })
 
 it('stops old recovery codes when there are new ones', () => {

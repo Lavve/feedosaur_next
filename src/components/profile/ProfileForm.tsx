@@ -60,7 +60,7 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
         variant='contained'
         loading={isPending}
         disabled={!canSave}
-        sx={{ alignSelf: { sm: 'flex-end' } }}
+        sx={{ alignSelf: 'flex-end' }}
       >
         {t('save')}
       </Button>

@@ -31,7 +31,7 @@ const PasswordLinkSection = ({ user }: ManagedUserProps) => {
             variant='outlined'
             onClick={createLink}
             loading={isPending}
-            sx={{ alignSelf: 'flex-start' }}
+            sx={{ alignSelf: 'flex-end' }}
           >
             {t('createLink')}
           </Button>

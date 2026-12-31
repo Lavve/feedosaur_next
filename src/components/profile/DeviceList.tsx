@@ -34,7 +34,7 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
           color='error'
           onClick={() => ask(null)}
           disabled={isPending}
-          sx={{ alignSelf: { sm: 'flex-start' } }}
+          sx={{ alignSelf: 'flex-end' }}
         >
           {t('signOutOthers')}
         </Button>

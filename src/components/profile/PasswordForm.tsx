@@ -25,11 +25,7 @@ const PasswordForm = ({ email }: PasswordFormProps) => {
 
   if (!isOpen) {
     return (
-      <Button
-        variant='outlined'
-        onClick={open}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
-      >
+      <Button variant='outlined' onClick={open} sx={{ alignSelf: 'flex-end' }}>
         {t('changePassword')}
       </Button>
     )

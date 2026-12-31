@@ -28,7 +28,7 @@ const InstallPlugin = ({ preview }: InstallPluginProps) => {
         variant='contained'
         onClick={install}
         loading={isPending}
-        sx={{ alignSelf: { sm: 'flex-start' } }}
+        sx={{ alignSelf: 'flex-end' }}
       >
         {t('install')}
       </Button>

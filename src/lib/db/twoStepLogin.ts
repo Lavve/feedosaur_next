@@ -4,6 +4,7 @@ import { encodeBase32 } from '@/lib/auth/base32'
 import { findCodeStep } from '@/lib/auth/oneTimeCode'
 import { hashToken } from '@/lib/auth/token'
 import { getDb } from '@/lib/db/client'
+import type { TwoStepStatus } from '@/types/auth'
 
 const RECOVERY_CODE_LENGTH = 10
 const RECOVERY_CODE_BYTES = 7
@@ -33,12 +34,19 @@ export const replaceRecoveryCodes = (userId: number) => {
   return codes.map(code => `${code.slice(0, 5)}-${code.slice(5)}`)
 }
 
-export const countRecoveryCodes = (userId: number) =>
-  Number(
-    getDb()
-      .prepare('SELECT COUNT(*) AS count FROM recovery_codes WHERE user_id = ?')
-      .get(userId)?.count
-  )
+export const getTwoStepStatus = (userId: number): TwoStepStatus | null => {
+  const row = getDb()
+    .prepare(
+      `SELECT created_at,
+         (SELECT COUNT(*) FROM recovery_codes c WHERE c.user_id = t.user_id)
+           AS codes_left
+       FROM two_step_logins t WHERE user_id = ?`
+    )
+    .get(userId)
+  return row
+    ? { since: Number(row.created_at), codesLeft: Number(row.codes_left) }
+    : null
+}
 
 /**
  * Must run in a transaction.

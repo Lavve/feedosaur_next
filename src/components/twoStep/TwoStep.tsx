@@ -9,7 +9,7 @@ import TurnOnTwoStep from '@/components/twoStep/TurnOnTwoStep'
 import { ROUTES } from '@/constants/routes'
 import type { TwoStepProps } from '@/types/components'
 
-const TwoStep = ({ email, isOn, codesLeft }: TwoStepProps) => {
+const TwoStep = ({ email, status }: TwoStepProps) => {
   const t = useTranslations('twoStep')
   const [codes, setCodes] = useState<string[]>()
 
@@ -20,10 +20,10 @@ const TwoStep = ({ email, isOn, codesLeft }: TwoStepProps) => {
         backHref={ROUTES.profile}
       />
       {codes && <RecoveryCodes codes={codes} />}
-      {!codes && isOn && (
-        <ChangeTwoStep email={email} codesLeft={codesLeft} onCodes={setCodes} />
+      {!codes && status && (
+        <ChangeTwoStep email={email} status={status} onCodes={setCodes} />
       )}
-      {!codes && !isOn && <TurnOnTwoStep email={email} onCodes={setCodes} />}
+      {!codes && !status && <TurnOnTwoStep email={email} onCodes={setCodes} />}
     </>
   )
 }

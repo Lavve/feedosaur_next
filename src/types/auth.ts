@@ -28,6 +28,8 @@ export type PasswordErrors = Partial<
 
 export type QrCode = { size: number; path: string }
 
+export type TwoStepStatus = { since: number; codesLeft: number }
+
 export type TwoStepSetup = {
   secret: string
   appAddress: string

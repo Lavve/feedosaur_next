@@ -24,7 +24,7 @@ const TwoStepSection = ({ user }: ManagedUserProps) => {
         color='error'
         variant='outlined'
         onClick={ask}
-        sx={{ alignSelf: 'flex-start' }}
+        sx={{ alignSelf: 'flex-end' }}
       >
         {tTwoStep('turnOff')}
       </Button>
