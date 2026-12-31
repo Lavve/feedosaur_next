@@ -1,7 +1,17 @@
 'use client'
 
-import { BoltOutlined, FilterAltOutlined } from '@mui/icons-material'
-import { Button, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material'
+import {
+  BoltOutlined,
+  FilterAltOutlined,
+  PowerSettingsNew,
+} from '@mui/icons-material'
+import {
+  Button,
+  Stack,
+  Switch,
+  ToggleButton,
+  ToggleButtonGroup,
+} from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ConditionFields from '@/components/filters/ConditionFields'
 import FilterPreviewList from '@/components/filters/FilterPreviewList'
@@ -19,6 +29,8 @@ const FilterForm = (props: FilterFormProps) => {
   const t = useTranslations('filters')
   const {
     draft,
+    isEnabled,
+    setIsEnabled,
     name,
     templateIds,
     rows,
@@ -39,6 +51,21 @@ const FilterForm = (props: FilterFormProps) => {
 
   return (
     <Stack component='form' action={save} spacing={2}>
+      {props.id !== null && (
+        <SettingGroup
+          icon={<PowerSettingsNew />}
+          title={t('use')}
+          text={t('useHelp')}
+          action={
+            <Switch
+              edge='end'
+              checked={isEnabled}
+              onChange={(_event, isChecked) => setIsEnabled(isChecked)}
+              slotProps={{ input: { 'aria-label': t('use') } }}
+            />
+          }
+        />
+      )}
       <SettingGroup
         icon={<FilterAltOutlined />}
         title={t('conditions')}

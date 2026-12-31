@@ -46,6 +46,7 @@ const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
       <FilterForm
         id={null}
         draft={draft}
+        isEnabled
         places={places}
         returnTo={returnTo}
         templates={getTemplateOptions(user.id, user.role, await getLocale())}

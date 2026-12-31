@@ -24,7 +24,8 @@ const revalidateAll = () => revalidatePath(ROUTES.home, 'layout')
 
 export const saveFilter = async (
   id: number | null,
-  input: FilterDraft
+  input: FilterDraft,
+  isEnabled: boolean
 ): Promise<SaveFilterResult> => {
   const user = await getCurrentUser()
   if (!user) {
@@ -52,7 +53,7 @@ export const saveFilter = async (
   const checked = { ...draft, templateIds }
   const count = transaction(() =>
     filter
-      ? changeFilter(user.id, filter, checked)
+      ? changeFilter(user.id, filter, checked, isEnabled === true)
       : createFilter(user.id, checked).count
   )
   revalidateAll()

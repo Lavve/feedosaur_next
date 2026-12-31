@@ -17,6 +17,7 @@ const NEW_CONDITION: FilterCondition = {
 export const useFilterForm = ({
   id,
   draft: initialDraft,
+  isEnabled: wasEnabled,
   returnTo,
   templates,
 }: FilterFormProps) => {
@@ -24,6 +25,7 @@ export const useFilterForm = ({
   const { goBack } = useAppNavigation()
   const { showSuccess } = useNotify()
   const [isPending, startTransition] = useTransition()
+  const [isEnabled, setIsEnabled] = useState(wasEnabled)
   const [error, setError] = useState<string>()
   /** The page it goes to is loaded again, and until then this one is shown. */
   const [isLeaving, setIsLeaving] = useState(false)
@@ -63,22 +65,28 @@ export const useFilterForm = ({
     templateIds: notifies ? rest.templateIds.toSorted((a, b) => a - b) : [],
   }
   const isComplete = draft.conditions.every(({ value }) => value !== '')
-  const hasChanges = JSON.stringify(draft) !== JSON.stringify(initialDraft)
+  const hasChanges =
+    isEnabled !== wasEnabled ||
+    JSON.stringify(draft) !== JSON.stringify(initialDraft)
 
   const save = () =>
     startTransition(async () => {
-      const result = await saveFilter(id, draft)
+      const result = await saveFilter(id, draft, isEnabled)
       if ('error' in result) {
         setError(result.error)
         return
       }
-      showSuccess(t('savedDone', { count: result.count }))
+      showSuccess(
+        isEnabled ? t('savedDone', { count: result.count }) : t('savedOff')
+      )
       setIsLeaving(true)
       goBack(returnTo)
     })
 
   return {
     draft,
+    isEnabled,
+    setIsEnabled,
     name: rest.name,
     templateIds: rest.templateIds,
     rows,

@@ -35,6 +35,7 @@ const EditFilterPage = async ({
     notifies,
     name,
     templateIds,
+    isEnabled,
   } = filter
   const returnTo = getFilterReturnPath(await searchParams)
 
@@ -53,6 +54,7 @@ const EditFilterPage = async ({
           name,
           templateIds,
         }}
+        isEnabled={isEnabled}
         templates={getTemplateOptions(user.id, user.role, await getLocale())}
         hasTargets={countActiveTargets(user.id) > 0}
         canNotify={isFeatureOn('notifications')}

@@ -962,6 +962,7 @@ export type RemoveFilterProps = {
 export type FilterFormProps = {
   id: number | null
   draft: FilterDraft
+  isEnabled: boolean
   places: FilterPlaces
   returnTo: string
   templates: TemplateOption[]
