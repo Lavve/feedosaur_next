@@ -10,11 +10,15 @@ import { isFeatureOn } from '@/lib/db/features'
 import { getFilter, getFilterPlaces } from '@/lib/db/filters'
 import { countActiveTargets } from '@/lib/db/notificationTargets'
 import { getTemplateOptions } from '@/lib/db/notificationTemplates'
-import type { IdPageProps } from '@/types/components'
+import type { IdPageProps, SearchParamsProps } from '@/types/components'
+import { getFilterReturnPath } from '@/utils/filterReturnPath'
 
 export const generateMetadata = createPageTitle('filters.editTitle')
 
-const EditFilterPage = async ({ params }: IdPageProps) => {
+const EditFilterPage = async ({
+  params,
+  searchParams,
+}: IdPageProps & SearchParamsProps) => {
   const user = await requireUser()
   const t = await getTranslations('filters')
   const filter = getFilter(user.id, Number((await params).id))
@@ -32,10 +36,11 @@ const EditFilterPage = async ({ params }: IdPageProps) => {
     name,
     templateIds,
   } = filter
+  const returnTo = getFilterReturnPath(await searchParams)
 
   return (
     <PageContent>
-      <PageHeader title={t('editTitle')} backHref={ROUTES.filters} />
+      <PageHeader title={t('editTitle')} backHref={returnTo} />
       <FilterForm
         id={id}
         draft={{
@@ -52,7 +57,7 @@ const EditFilterPage = async ({ params }: IdPageProps) => {
         hasTargets={countActiveTargets(user.id) > 0}
         canNotify={isFeatureOn('notifications')}
         places={getFilterPlaces(user.id)}
-        returnTo={ROUTES.filters}
+        returnTo={returnTo}
       />
     </PageContent>
   )

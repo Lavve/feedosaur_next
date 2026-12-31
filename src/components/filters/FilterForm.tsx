@@ -115,7 +115,11 @@ const FilterForm = (props: FilterFormProps) => {
       <FilterPreviewList draft={draft} isComplete={isComplete} />
       <FormActions
         error={error}
-        start={props.id !== null && <RemoveFilter id={props.id} />}
+        start={
+          props.id !== null && (
+            <RemoveFilter id={props.id} returnTo={props.returnTo} />
+          )
+        }
       >
         <Button
           type='submit'

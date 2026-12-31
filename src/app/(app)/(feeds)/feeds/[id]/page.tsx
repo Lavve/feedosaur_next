@@ -7,6 +7,7 @@ import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getCategories } from '@/lib/db/categories'
+import { getPlaceFilters } from '@/lib/db/filters'
 import { getSubscriptionDetails } from '@/lib/db/subscriptions'
 import type { EditFeedPageProps } from '@/types/components'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
@@ -35,6 +36,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
       <EditFeedForm
         feed={feed}
         categories={getCategories(user.id)}
+        filters={getPlaceFilters(user.id, 'feed', feed.id)}
         returnTo={returnTo}
         isAdmin={user.role === 'admin'}
       />

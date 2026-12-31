@@ -11,6 +11,7 @@ import {
   getCategory,
   getCategoryFeeds,
 } from '@/lib/db/categories'
+import { getPlaceFilters } from '@/lib/db/filters'
 import type { IdPageProps } from '@/types/components'
 
 export const generateMetadata = createPageTitle('categories.editTitle')
@@ -41,6 +42,7 @@ const EditCategoryPage = async ({ params }: IdPageProps) => {
         }}
         feeds={feeds}
         categories={getCategories(user.id)}
+        filters={getPlaceFilters(user.id, 'category', id)}
       />
     </PageContent>
   )

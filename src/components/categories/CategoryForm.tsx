@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import FeedPicker from '@/components/categories/FeedPicker'
 import LookPicker from '@/components/categories/LookPicker'
 import RemoveCategory from '@/components/categories/RemoveCategory'
-import CreateFilter from '@/components/filters/CreateFilter'
+import PlaceFilters from '@/components/filters/PlaceFilters'
 import SettingGroup from '@/components/settings/SettingGroup'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import FormActions from '@/components/ui/FormActions'
@@ -60,8 +60,12 @@ const CategoryForm = (props: CategoryFormProps) => {
           />
         )}
       </SettingGroup>
-      {props.category && (
-        <CreateFilter from='category' id={props.category.id} />
+      {props.category && props.filters && (
+        <PlaceFilters
+          from='category'
+          id={props.category.id}
+          filters={props.filters}
+        />
       )}
       <FormActions
         error={error}

@@ -59,12 +59,15 @@ export const saveFilter = async (
   return { count }
 }
 
-export const removeFilter = async (id: number): Promise<{ error: string }> => {
+export const removeFilter = async (
+  id: number,
+  returnTo: string
+): Promise<{ error: string }> => {
   const user = await getCurrentUser()
   if (!user) {
     return { error: await getSignedOutText() }
   }
   deleteFilter(user.id, Number(id))
   revalidateAll()
-  redirect(ROUTES.filters, RedirectType.replace)
+  redirect(returnTo, RedirectType.replace)
 }

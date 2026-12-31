@@ -51,6 +51,28 @@ export const getFilters = (userId: number) =>
     .all(userId)
     .map(toFilter)
 
+const PLACE_CONDITIONS = {
+  feed: `fi.subscription_id = :id OR fi.category_id = (
+    SELECT category_id FROM subscriptions WHERE id = :id AND user_id = :userId)`,
+  category: 'fi.category_id = :id',
+}
+
+/** Those that work on its articles, with the ones for only this place first. */
+export const getPlaceFilters = (
+  userId: number,
+  place: keyof typeof PLACE_CONDITIONS,
+  id: number
+) =>
+  getDb()
+    .prepare(
+      `${SELECT_FILTERS} WHERE fi.user_id = :userId AND (
+         ${PLACE_CONDITIONS[place]}
+         OR (fi.subscription_id IS NULL AND fi.category_id IS NULL))
+       ORDER BY fi.subscription_id IS NULL, fi.category_id IS NULL, fi.id DESC`
+    )
+    .all({ userId, id })
+    .map(toFilter)
+
 export const countFilters = (userId: number) =>
   Number(
     getDb()

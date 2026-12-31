@@ -734,6 +734,7 @@ export type FullArticlesFieldProps = {
 export type EditFeedFormProps = {
   feed: SubscriptionDetails
   categories: Category[]
+  filters: Filter[]
   returnTo: 'articles' | 'feeds'
   isAdmin: boolean
 }
@@ -955,6 +956,7 @@ export type FilterRowProps = {
 
 export type RemoveFilterProps = {
   id: number
+  returnTo: string
 }
 
 export type FilterFormProps = {
@@ -1105,9 +1107,15 @@ export type FilterPreviewListProps = {
   isComplete: boolean
 }
 
-export type CreateFilterProps = {
+export type PlaceFilterRowProps = FilterRowProps & {
+  from: PlaceFiltersProps['from']
+  fromId: number
+}
+
+export type PlaceFiltersProps = {
   from: 'category' | 'feed'
   id: number
+  filters: Filter[]
 }
 
 type FilterPlace = Pick<FilterDraft, 'subscriptionId' | 'categoryId'>
@@ -1135,6 +1143,7 @@ export type CategoryFormProps = {
   draft: CategoryDraft
   feeds: CategoryFeed[]
   categories: Category[]
+  filters?: Filter[]
 }
 
 export type ColorPickerProps = {

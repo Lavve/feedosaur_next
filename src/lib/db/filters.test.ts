@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { setRead } from '@/lib/db/articleStates'
+import { getCategoryId } from '@/lib/db/categories'
 import { getDb, transaction } from '@/lib/db/client'
 import {
   createFilter,
   deleteFilter,
   getFilter,
+  getPlaceFilters,
   setFilterEnabled,
 } from '@/lib/db/filters'
 import {
@@ -97,6 +99,36 @@ describe('a filter that hides', () => {
     saveTestArticles(feedId, ['Advert here'])
     saveTestArticles(second.feedId, ['Advert there'])
     expect(getTitles()).toEqual(['Advert here'])
+  })
+})
+
+describe('the filters of a place', () => {
+  const getIds = (place: 'feed' | 'category', id: number, user = userId) =>
+    getPlaceFilters(user, place, id).map(filter => filter.id)
+
+  it('are its own, those of its category and those for all feeds', () => {
+    const news = createTestFeed(userId, 'https://example.org/a', 'News')
+    const other = createTestFeed(userId, 'https://example.org/b', 'Other')
+    const newsId = getCategoryId(userId, 'News')
+    const forFeed = addFilter({ subscriptionId: news.subscriptionId })
+    const forCategory = addFilter({ categoryId: newsId })
+    const forAll = addFilter()
+    addFilter({ subscriptionId: other.subscriptionId })
+    addFilter({ categoryId: getCategoryId(userId, 'Other') })
+    expect(getIds('feed', news.subscriptionId)).toEqual([
+      forFeed,
+      forCategory,
+      forAll,
+    ])
+    expect(getIds('category', Number(newsId))).toEqual([forCategory, forAll])
+  })
+
+  it('are never those of someone else', () => {
+    const feed = createTestFeed(userId, 'https://example.org/a', 'News')
+    addFilter({ subscriptionId: feed.subscriptionId })
+    addFilter()
+    const other = createTestUser('Other')
+    expect(getIds('feed', feed.subscriptionId, other)).toEqual([])
   })
 })
 

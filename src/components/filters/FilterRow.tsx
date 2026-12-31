@@ -1,29 +1,16 @@
 'use client'
 
 import { ListItem, ListItemButton, ListItemText, Switch } from '@mui/material'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'
+import { useFilterText } from '@/hooks/filters/useFilterText'
 import { useFilterToggle } from '@/hooks/filters/useFilterToggle'
 import type { FilterRowProps } from '@/types/components'
 
 const FilterRow = ({ filter }: FilterRowProps) => {
   const t = useTranslations('filters')
-  const locale = useLocale()
   const { isEnabled, toggle } = useFilterToggle(filter)
-  const conditions = filter.conditions.map(({ field, op, value }) =>
-    t('condition', {
-      field: t(`fields.${field}`),
-      operator: t(`operators.${op}`),
-      value,
-    })
-  )
-  const summary = new Intl.ListFormat(locale, {
-    type: filter.match === 'all' ? 'conjunction' : 'disjunction',
-  }).format(conditions)
-  const actions = [
-    filter.action !== 'none' && t(`actions.${filter.action}`),
-    filter.notifies && t('notifies'),
-  ].filter(text => text !== false)
+  const { summary, action, place } = useFilterText(filter)
 
   return (
     <ListItem
@@ -47,8 +34,8 @@ const FilterRow = ({ filter }: FilterRowProps) => {
         <ListItemText
           primary={summary}
           secondary={t('details', {
-            action: actions.join(' · '),
-            feed: filter.placeName ?? t('allFeeds'),
+            action,
+            feed: place,
             count: filter.matchCount,
           })}
           sx={{ pr: 2, overflowWrap: 'anywhere' }}

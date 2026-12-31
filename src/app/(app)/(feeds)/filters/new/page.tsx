@@ -11,17 +11,15 @@ import { countActiveTargets } from '@/lib/db/notificationTargets'
 import { getTemplateOptions } from '@/lib/db/notificationTemplates'
 import type { SearchParamsProps } from '@/types/components'
 import type { FilterDraft } from '@/types/filters'
+import { getFilterReturnPath } from '@/utils/filterReturnPath'
 
 export const generateMetadata = createPageTitle('filters.newTitle')
 
 const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
   const user = await requireUser()
   const t = await getTranslations('filters')
-  const {
-    article: articleId,
-    feed: feedId,
-    category: categoryId,
-  } = await searchParams
+  const query = await searchParams
+  const { article: articleId, feed: feedId, category: categoryId } = query
   const places = getFilterPlaces(user.id)
   const article = articleId
     ? getArticleForFilter(user.id, Number(articleId))
@@ -40,7 +38,7 @@ const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
     name: '',
     templateIds: [],
   }
-  const returnTo = article ? ROUTES.home : ROUTES.filters
+  const returnTo = article ? ROUTES.home : getFilterReturnPath(query)
 
   return (
     <PageContent>

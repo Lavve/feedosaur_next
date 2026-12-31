@@ -7,7 +7,7 @@ import CategoryField from '@/components/feeds/CategoryField'
 import FullArticlesField from '@/components/feeds/FullArticlesField'
 import PauseFeed from '@/components/feeds/PauseFeed'
 import RemoveFeed from '@/components/feeds/RemoveFeed'
-import CreateFilter from '@/components/filters/CreateFilter'
+import PlaceFilters from '@/components/filters/PlaceFilters'
 import SettingGroup from '@/components/settings/SettingGroup'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import FormActions from '@/components/ui/FormActions'
@@ -24,6 +24,7 @@ import type { EditFeedFormProps } from '@/types/components'
 const EditFeedForm = ({
   feed,
   categories,
+  filters,
   returnTo,
   isAdmin,
 }: EditFeedFormProps) => {
@@ -135,7 +136,7 @@ const EditFeedForm = ({
         )}
         <PauseFeed feed={feed} />
       </SettingGroup>
-      <CreateFilter from='feed' id={feed.id} />
+      <PlaceFilters from='feed' id={feed.id} filters={filters} />
       <FormActions error={state.error} start={<RemoveFeed feed={feed} />}>
         <Button
           type='submit'
