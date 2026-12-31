@@ -20,6 +20,11 @@ const StorageSection = ({ use, backups }: StorageSectionProps) => {
     <PageSection
       icon={<StorageOutlined />}
       title={t('storage')}
+      action={
+        <Button href={ROUTES.cleanup} variant='outlined' sx={{ flexShrink: 0 }}>
+          {t('cleanup')}
+        </Button>
+      }
       text={
         use
           ? t.rich('measured', {
@@ -28,33 +33,34 @@ const StorageSection = ({ use, backups }: StorageSectionProps) => {
           : t('notMeasured')
       }
     >
-      {use && (
-        <Stack
-          component='ul'
-          spacing={1.5}
-          sx={{ my: 2, p: 0, listStyle: 'none' }}
-        >
-          {STORAGE_PARTS.map(part => (
-            <StorageRow
-              key={part}
-              label={t(`parts.${part}`)}
-              size={formatSize(use.parts[part])}
-              share={use.parts[part] / total}
-            />
-          ))}
-        </Stack>
+      {(use || backups.count > 0) && (
+        <>
+          {use && (
+            <Stack
+              component='ul'
+              spacing={1.5}
+              sx={{ my: 2, p: 0, listStyle: 'none' }}
+            >
+              {STORAGE_PARTS.map(part => (
+                <StorageRow
+                  key={part}
+                  label={t(`parts.${part}`)}
+                  size={formatSize(use.parts[part])}
+                  share={use.parts[part] / total}
+                />
+              ))}
+            </Stack>
+          )}
+          {backups.count > 0 && (
+            <Typography variant='body2'>
+              {t('backups', {
+                count: backups.count,
+                size: formatSize(backups.bytes),
+              })}
+            </Typography>
+          )}
+        </>
       )}
-      {backups.count > 0 && (
-        <Typography variant='body2'>
-          {t('backups', {
-            count: backups.count,
-            size: formatSize(backups.bytes),
-          })}
-        </Typography>
-      )}
-      <Button href={ROUTES.cleanup} sx={{ mt: 1, ml: -1 }}>
-        {t('cleanup')}
-      </Button>
     </PageSection>
   )
 }

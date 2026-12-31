@@ -16,19 +16,17 @@ const TwoStepSection = ({ user }: ManagedUserProps) => {
   )
 
   return (
-    <SettingGroup
-      icon={<PhonelinkLockOutlined />}
-      title={tTwoStep('title')}
-      text={t('twoStepHelp')}
-    >
-      <Button
-        color='error'
-        variant='outlined'
-        onClick={ask}
-        sx={{ alignSelf: 'flex-end' }}
-      >
-        {tTwoStep('turnOff')}
-      </Button>
+    <>
+      <SettingGroup
+        icon={<PhonelinkLockOutlined />}
+        title={tTwoStep('title')}
+        text={t('twoStepHelp')}
+        action={
+          <Button color='error' variant='outlined' onClick={ask}>
+            {tTwoStep('turnOff')}
+          </Button>
+        }
+      />
       <ConfirmDialog
         isOpen={isAsking}
         title={t('twoStepTitle', { name: user.name })}
@@ -38,7 +36,7 @@ const TwoStepSection = ({ user }: ManagedUserProps) => {
         onCancel={cancel}
         onConfirm={confirm}
       />
-    </SettingGroup>
+    </>
   )
 }
 

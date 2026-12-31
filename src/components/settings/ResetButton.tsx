@@ -23,7 +23,6 @@ const ResetButton = ({
     <FormActions>
       <Button
         variant='outlined'
-        color='inherit'
         disabled={isDisabled}
         onClick={() => setIsAsking(true)}
       >

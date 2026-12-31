@@ -16,7 +16,22 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
   const name = device?.name ?? t('unknownDevice')
 
   return (
-    <SettingGroup icon={<DevicesOutlined />} title={t('devices')}>
+    <SettingGroup
+      icon={<DevicesOutlined />}
+      title={t('devices')}
+      action={
+        devices.length > 2 && (
+          <Button
+            variant='outlined'
+            color='error'
+            onClick={() => ask(null)}
+            disabled={isPending}
+          >
+            {t('signOutOthers')}
+          </Button>
+        )
+      }
+    >
       <List disablePadding>
         {devices.map(item => (
           <DeviceRow
@@ -28,17 +43,6 @@ const DeviceList = ({ devices, now }: DeviceListProps) => {
           />
         ))}
       </List>
-      {devices.length > 2 && (
-        <Button
-          variant='outlined'
-          color='error'
-          onClick={() => ask(null)}
-          disabled={isPending}
-          sx={{ alignSelf: 'flex-end' }}
-        >
-          {t('signOutOthers')}
-        </Button>
-      )}
       <ConfirmDialog
         isOpen={isAsking}
         title={device ? t('signOutTitle', { name }) : t('signOutOthersTitle')}

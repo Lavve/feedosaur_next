@@ -1,4 +1,4 @@
-import { Box, Divider, Link, Typography } from '@mui/material'
+import { Box, Link, Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -63,18 +63,21 @@ const UpdatesPage = async () => {
         notes={hasNotes ? latest?.notes : undefined}
         updateStatus={newVersion || isInstalling ? updateStatus : null}
       />
-      <UpdateCheck waitMs={getUpdateCheckWait()}>
-        {looksByItself
-          ? t('interval', { hours: UPDATE_CHECK_INTERVAL_MS / HOUR_MS })
-          : t('onlyOnRequest')}{' '}
-        {getCheckText()}
-      </UpdateCheck>
-      {support === 'ready' && looksByItself && (
-        <>
-          <Divider />
+      <UpdateCheck
+        waitMs={getUpdateCheckWait()}
+        text={
+          <>
+            {looksByItself
+              ? t('interval', { hours: UPDATE_CHECK_INTERVAL_MS / HOUR_MS })
+              : t('onlyOnRequest')}{' '}
+            {getCheckText()}
+          </>
+        }
+      >
+        {support === 'ready' && looksByItself && (
           <UpdateSettings settings={getUpdateSettings()} />
-        </>
-      )}
+        )}
+      </UpdateCheck>
       {support !== 'none' && !hasButton && (
         <>
           <Typography color='secondary'>

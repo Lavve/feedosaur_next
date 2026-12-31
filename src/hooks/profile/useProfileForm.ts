@@ -14,11 +14,9 @@ export const useProfileForm = (user: User) => {
   const { showSuccess } = useNotify()
   const [isPending, startTransition] = useTransition()
   const [errors, setErrors] = useState<ProfileErrors>({})
-  const [values, setValues] = useState({
-    name: user.name,
-    email: user.email,
-    currentPassword: '',
-  })
+  const saved = { name: user.name, email: user.email, currentPassword: '' }
+  const [values, setValues] = useState(saved)
+  const [isOpen, setIsOpen] = useState(false)
 
   const name = values.name.trim()
   const email = values.email.trim()
@@ -28,6 +26,12 @@ export const useProfileForm = (user: User) => {
     name !== '' &&
     email !== '' &&
     (!needsPassword || values.currentPassword !== '')
+
+  const open = () => {
+    setValues(saved)
+    setErrors({})
+    setIsOpen(true)
+  }
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setValues(current => ({ ...current, [target.name]: target.value }))
@@ -44,12 +48,15 @@ export const useProfileForm = (user: User) => {
       if (Object.values(result).some(Boolean)) {
         return
       }
-      setValues({ name, email, currentPassword: '' })
+      setIsOpen(false)
       showSuccess(t('saved'))
     })
   }
 
   return {
+    isOpen,
+    open,
+    close: () => setIsOpen(false),
     values,
     errors,
     isPending,

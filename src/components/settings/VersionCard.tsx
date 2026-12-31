@@ -23,7 +23,7 @@ const VersionCard = ({
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 2,
-          p: { xs: 2, sm: 3 },
+          p: 2,
           backgroundColor:
             'color-mix(in srgb, var(--mui-palette-primary-main) 10%, transparent)',
         }}
@@ -51,7 +51,7 @@ const VersionCard = ({
         </Stack>
         {updateStatus && <UpdateNow status={updateStatus} />}
       </Box>
-      <Stack spacing={2} sx={{ alignItems: 'flex-start', p: { xs: 2, sm: 3 } }}>
+      <Stack spacing={2} sx={{ alignItems: 'flex-start', p: 2 }}>
         {notes && (
           <>
             <ReleaseNotesList
@@ -61,7 +61,13 @@ const VersionCard = ({
             <ReleaseNotesList title={t('fixes')} items={notes.fixes} />
           </>
         )}
-        <Button href={RELEASES_URL} target='_blank' rel='noopener noreferrer'>
+        <Button
+          variant='outlined'
+          href={RELEASES_URL}
+          target='_blank'
+          rel='noopener noreferrer'
+          sx={{ alignSelf: 'flex-end' }}
+        >
           {t('allVersions')}
         </Button>
       </Stack>

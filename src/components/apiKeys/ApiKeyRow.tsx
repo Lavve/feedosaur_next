@@ -29,6 +29,7 @@ const ApiKeyRow = ({ apiKey, isPending, onRemove }: ApiKeyRowProps) => {
       />
       <Button
         color='error'
+        variant='outlined'
         onClick={() => onRemove(apiKey)}
         disabled={isPending}
         aria-label={t('removeNamed', { name })}

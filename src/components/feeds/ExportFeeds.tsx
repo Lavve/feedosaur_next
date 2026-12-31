@@ -20,7 +20,7 @@ const ExportFeeds = ({ hasFeeds }: ExportFeedsProps) => {
           href={API_ROUTES.exportFeeds}
           download
           disabled={!hasFeeds}
-          variant='contained'
+          variant='outlined'
         >
           {t('export')}
         </Button>

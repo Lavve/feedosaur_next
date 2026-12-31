@@ -7,7 +7,7 @@ const CreateFilterButton = ({ from, id }: CreateFilterButtonProps) => {
   const t = useTranslations('filters')
 
   return (
-    <Button href={`${ROUTES.newFilter}?${from}=${id}`}>
+    <Button variant='outlined' href={`${ROUTES.newFilter}?${from}=${id}`}>
       {t('createFrom')}
     </Button>
   )

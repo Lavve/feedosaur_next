@@ -41,7 +41,7 @@ const EditFeedPage = async ({ params, searchParams }: EditFeedPageProps) => {
         returnTo={returnTo}
         isAdmin={user.role === 'admin'}
       >
-        <Box>
+        <Box sx={{ textAlign: 'right' }}>
           <CreateFilterButton from='feed' id={feed.id} />
         </Box>
         <PauseFeed feed={feed} />

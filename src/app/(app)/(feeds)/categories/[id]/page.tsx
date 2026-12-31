@@ -44,7 +44,7 @@ const EditCategoryPage = async ({ params }: IdPageProps) => {
         feeds={feeds}
         categories={getCategories(user.id)}
       >
-        <Box>
+        <Box sx={{ textAlign: 'right' }}>
           <CreateFilterButton from='category' id={id} />
         </Box>
       </CategoryForm>

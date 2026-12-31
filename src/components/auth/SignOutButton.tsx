@@ -11,7 +11,7 @@ const SignOutButton = () => {
 
   return (
     <>
-      <Button onClick={ask} sx={{ flexShrink: 0 }}>
+      <Button variant='outlined' onClick={ask} sx={{ flexShrink: 0 }}>
         {t('signOut')}
       </Button>
       <SignOutDialog {...dialog} />

@@ -29,7 +29,7 @@ const NotificationsPage = async () => {
         title={t('targets')}
         text={t(targets.length > 0 ? 'help' : 'empty')}
         action={
-          <Button href={ROUTES.newTarget} variant='contained'>
+          <Button href={ROUTES.newTarget} variant='outlined'>
             {t('add')}
           </Button>
         }
@@ -51,19 +51,18 @@ const NotificationsPage = async () => {
         title={t('templates')}
         text={t(isSending ? 'templatesHelp' : 'nothingSent')}
         action={
-          <Button
-            href={ROUTES.newTemplate}
-            variant={targets.length > 0 ? 'contained' : 'outlined'}
-          >
+          <Button href={ROUTES.newTemplate} variant='outlined'>
             {t('newTemplate')}
           </Button>
         }
       >
-        <List disablePadding sx={{ mt: 1 }}>
-          {templates.map(template => (
-            <TemplateRow key={template.id} template={template} />
-          ))}
-        </List>
+        {templates.length > 0 && (
+          <List disablePadding sx={{ mt: 1 }}>
+            {templates.map(template => (
+              <TemplateRow key={template.id} template={template} />
+            ))}
+          </List>
+        )}
       </PageSection>
     </PageContent>
   )

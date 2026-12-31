@@ -30,6 +30,7 @@ const FailingFeedRow = ({ feed, now, isAdmin }: FailingFeedRowProps) => {
         loading={isPending}
         variant='outlined'
         color='error'
+        sx={{ flexShrink: 0 }}
       >
         {t('retry')}
       </Button>

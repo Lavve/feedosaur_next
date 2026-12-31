@@ -1,8 +1,9 @@
 import { ComputerOutlined, SmartphoneOutlined } from '@mui/icons-material'
-import { Button, ListItem, ListItemIcon, ListItemText } from '@mui/material'
+import { Button } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import SignOutButton from '@/components/auth/SignOutButton'
+import DetailRow from '@/components/settings/DetailRow'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { SESSION_TOUCH_INTERVAL_MS } from '@/constants/auth'
 import { useLocalDate } from '@/hooks/useLocalDate'
@@ -28,24 +29,17 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
   }
 
   return (
-    <ListItem
-      disableGutters
-      divider
-      sx={{
-        gap: 1,
-        '&:first-of-type': { pt: 0 },
-        '&:last-of-type': { pb: 0, borderBottom: 0 },
-      }}
+    <DetailRow
+      icon={PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
+      title={name}
+      text={getActivity()}
     >
-      <ListItemIcon sx={{ minWidth: 32 }}>
-        {PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
-      </ListItemIcon>
-      <ListItemText primary={name} secondary={getActivity()} />
       {device.isCurrent ? (
         <SignOutButton />
       ) : (
         <Button
           color='error'
+          variant='outlined'
           onClick={() => onSignOut(device)}
           disabled={isPending}
           aria-label={t('signOutNamed', { name })}
@@ -54,7 +48,7 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
           {t('signOut')}
         </Button>
       )}
-    </ListItem>
+    </DetailRow>
   )
 }
 

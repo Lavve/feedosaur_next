@@ -236,12 +236,11 @@ export type TwoStepStatusProps = {
   status: TwoStepStatus | null
 }
 
-export type TwoStepRowProps = {
+export type DetailRowProps = {
   icon: ReactNode
   title: string
-  text: string
-  chip: string
-  isOn?: boolean
+  text: ReactNode
+  children?: ReactNode
 }
 
 export type TwoStepProps = PasswordFormProps & TwoStepStatusProps
@@ -900,7 +899,7 @@ export type UpdateFailureProps = {
 
 export type UpdateProgressProps = Pick<UpdateStatus, 'step' | 'elapsedMs'>
 
-export type UpdateCheckProps = ChildrenProps & {
+export type UpdateCheckProps = Pick<PageSectionProps, 'text' | 'children'> & {
   waitMs: number
 }
 

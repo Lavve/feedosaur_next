@@ -14,17 +14,18 @@ const PauseFeed = ({ feed }: PauseFeedProps) => {
   })
 
   return (
-    <Box>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+      <Typography variant='body2' color='secondary' sx={{ flex: 1 }}>
+        {t(isPaused ? 'resumeHelp' : 'pauseHelp')}
+      </Typography>
       <Button
-        variant={isPaused ? 'contained' : 'text'}
+        variant='outlined'
         onClick={() => setPaused(!isPaused)}
         loading={isPending}
+        sx={{ flexShrink: 0 }}
       >
         {t(isPaused ? 'resume' : 'pause')}
       </Button>
-      <Typography variant='body2' color='secondary' sx={{ px: 1, mt: 0.5 }}>
-        {t(isPaused ? 'resumeHelp' : 'pauseHelp')}
-      </Typography>
     </Box>
   )
 }

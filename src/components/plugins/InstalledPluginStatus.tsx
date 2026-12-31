@@ -19,7 +19,7 @@ const InstalledPluginStatus = ({ name, installed }: InstalledPluginProps) => {
         )}
         <Button
           href={ROUTES.plugin(id)}
-          size='small'
+          variant='outlined'
           aria-label={t('manageNamed', { name })}
         >
           {t('manage')}

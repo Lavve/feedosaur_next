@@ -28,7 +28,7 @@ const ImportForm = () => {
             hidden
             onChange={handleFileChange}
           />
-          <Button onClick={chooseFile} loading={isPending} variant='contained'>
+          <Button onClick={chooseFile} loading={isPending} variant='outlined'>
             {t('chooseFile')}
           </Button>
         </>
@@ -38,22 +38,29 @@ const ImportForm = () => {
         <>
           {error && <Alert severity='error'>{error}</Alert>}
           {result && (
-            <>
-              <Alert severity='success'>
-                {[
-                  t('importAdded', { count: result.added }),
-                  result.existing > 0 &&
-                    t('importExisting', { count: result.existing }),
-                  result.invalid > 0 &&
-                    t('importInvalid', { count: result.invalid }),
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              </Alert>
-              <Button href={ROUTES.feeds} sx={{ alignSelf: 'flex-end' }}>
-                {t('showFeeds')}
-              </Button>
-            </>
+            <Alert
+              severity='success'
+              action={
+                <Button
+                  color='inherit'
+                  size='small'
+                  href={ROUTES.feeds}
+                  sx={{ whiteSpace: 'nowrap' }}
+                >
+                  {t('showFeeds')}
+                </Button>
+              }
+            >
+              {[
+                t('importAdded', { count: result.added }),
+                result.existing > 0 &&
+                  t('importExisting', { count: result.existing }),
+                result.invalid > 0 &&
+                  t('importInvalid', { count: result.invalid }),
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            </Alert>
           )}
         </>
       )}

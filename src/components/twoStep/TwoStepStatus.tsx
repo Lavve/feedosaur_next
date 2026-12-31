@@ -5,9 +5,9 @@ import {
   SmartphoneOutlined,
   WarningAmberOutlined,
 } from '@mui/icons-material'
-import { List } from '@mui/material'
+import { Chip, List } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import TwoStepRow from '@/components/twoStep/TwoStepRow'
+import DetailRow from '@/components/settings/DetailRow'
 import { FEW_RECOVERY_CODES, RECOVERY_CODE_COUNT } from '@/constants/auth'
 import { useLocalDate } from '@/hooks/useLocalDate'
 import type { TwoStepStatusProps } from '@/types/components'
@@ -19,15 +19,19 @@ const TwoStepStatus = ({ status }: TwoStepStatusProps) => {
 
   return (
     <List disablePadding>
-      <TwoStepRow
+      <DetailRow
         icon={<SmartphoneOutlined />}
         title={t('app')}
         text={status ? t('appOn', { date }) : t('intro')}
-        chip={t(status ? 'on' : 'off')}
-        isOn={status !== null}
-      />
+      >
+        <Chip
+          label={t(status ? 'on' : 'off')}
+          size='small'
+          color={status ? 'primary' : 'default'}
+        />
+      </DetailRow>
       {status && (
-        <TwoStepRow
+        <DetailRow
           icon={
             hasFew ? <WarningAmberOutlined color='warning' /> : <KeyOutlined />
           }
@@ -35,11 +39,15 @@ const TwoStepStatus = ({ status }: TwoStepStatusProps) => {
           text={t(hasFew ? 'fewCodes' : 'codesHelp', {
             count: status.codesLeft,
           })}
-          chip={t('codesLeft', {
-            count: status.codesLeft,
-            total: RECOVERY_CODE_COUNT,
-          })}
-        />
+        >
+          <Chip
+            label={t('codesLeft', {
+              count: status.codesLeft,
+              total: RECOVERY_CODE_COUNT,
+            })}
+            size='small'
+          />
+        </DetailRow>
       )}
     </List>
   )

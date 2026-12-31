@@ -1,4 +1,4 @@
-import { PersonOutlined, PhonelinkLockOutlined } from '@mui/icons-material'
+import { PhonelinkLockOutlined } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
@@ -25,9 +25,7 @@ const ProfilePage = async () => {
     <PageContent>
       <PageHeader title={t('title')} />
       <Stack sx={{ gap: 2 }}>
-        <SettingGroup icon={<PersonOutlined />} title={t('account')}>
-          <ProfileForm user={user} />
-        </SettingGroup>
+        <ProfileForm user={user} />
         <PasswordForm email={user.email} />
         <SettingGroup
           icon={<PhonelinkLockOutlined />}
