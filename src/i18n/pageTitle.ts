@@ -9,6 +9,7 @@ type TitleKey =
   | 'auth.signInTitle'
   | 'auth.setupPageTitle'
   | 'auth.inviteTitle'
+  | 'auth.codeTitle'
   | 'feeds.title'
   | 'feeds.addFeed'
   | 'feeds.editFeed'

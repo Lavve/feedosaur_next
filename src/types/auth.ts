@@ -7,7 +7,7 @@ export type User = {
   role: UserRole
 }
 
-export type AuthField = 'name' | 'email' | 'password'
+export type AuthField = 'name' | 'email' | 'password' | 'code'
 
 export type AuthFormState = {
   error?: string

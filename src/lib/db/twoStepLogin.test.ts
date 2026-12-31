@@ -4,7 +4,7 @@ import { encodeBase32 } from '@/lib/auth/base32'
 import { transaction } from '@/lib/db/client'
 import {
   createLoginChallenge,
-  getLoginChallengeUserId,
+  getLoginChallengeUser,
 } from '@/lib/db/loginChallenges'
 import {
   countRecoveryCodes,
@@ -12,7 +12,7 @@ import {
   takeLoginCode,
   turnOnTwoStepLogin,
 } from '@/lib/db/twoStepLogin'
-import { changeUserAccess } from '@/lib/db/users'
+import { changePasswordHash, changeUserAccess } from '@/lib/db/users'
 import { createTestUser } from '@/testing/createTestData'
 import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
 
@@ -75,12 +75,19 @@ it('keeps the secret when it is turned on again', () => {
 it('forgets a password after a while, or when the user is turned off', () => {
   const id = createTestUser()
   const token = createLoginChallenge(id)
-  expect(getLoginChallengeUserId(token)).toBe(id)
+  expect(getLoginChallengeUser(token)?.id).toBe(id)
 
   transaction(() => changeUserAccess(id, { role: 'user', isDisabled: true }))
-  expect(getLoginChallengeUserId(token)).toBeNull()
+  expect(getLoginChallengeUser(token)).toBeNull()
 
   transaction(() => changeUserAccess(id, { role: 'user', isDisabled: false }))
   vi.setSystemTime(Date.now() + LOGIN_CHALLENGE_LIFETIME_MS)
-  expect(getLoginChallengeUserId(token)).toBeNull()
+  expect(getLoginChallengeUser(token)).toBeNull()
+})
+
+it('forgets the password when it is changed', () => {
+  const id = createTestUser()
+  const token = createLoginChallenge(id)
+  changePasswordHash(id, 'hash')
+  expect(getLoginChallengeUser(token)).toBeNull()
 })

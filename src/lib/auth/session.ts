@@ -1,8 +1,18 @@
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
-import { SESSION_COOKIE, SESSION_COOKIE_MAX_AGE_S } from '@/constants/auth'
+import {
+  LOGIN_CHALLENGE_COOKIE,
+  LOGIN_CHALLENGE_LIFETIME_MS,
+  SESSION_COOKIE,
+  SESSION_COOKIE_MAX_AGE_S,
+} from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
+import {
+  createLoginChallenge,
+  deleteLoginChallenges,
+  getLoginChallengeUser,
+} from '@/lib/db/loginChallenges'
 import {
   createSession,
   deleteOtherSessions,
@@ -36,21 +46,43 @@ export const requireAdmin = async () => {
   return user
 }
 
-/** Returns the name of the device. */
-export const startSession = async (userId: number) => {
-  const requestHeaders = await headers()
-  const deviceName = getDeviceName(requestHeaders.get('user-agent') ?? '')
-  const token = createSession(userId, deviceName)
+const setCookie = async (name: string, value: string, maxAge: number) => {
+  const protocol = (await headers()).get('x-forwarded-proto')
   const cookieStore = await cookies()
-  cookieStore.set(SESSION_COOKIE, token, {
+  cookieStore.set(name, value, {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    maxAge: SESSION_COOKIE_MAX_AGE_S,
+    maxAge,
     // Many run the app over plain HTTP at home, where a secure cookie is dropped
-    secure: requestHeaders.get('x-forwarded-proto')?.startsWith('https'),
+    secure: protocol?.startsWith('https'),
   })
+}
+
+/** Returns the name of the device. */
+export const startSession = async (userId: number) => {
+  const deviceName = getDeviceName((await headers()).get('user-agent') ?? '')
+  const token = createSession(userId, deviceName)
+  await setCookie(SESSION_COOKIE, token, SESSION_COOKIE_MAX_AGE_S)
   return deviceName
+}
+
+/** Remembers that the password was right, until the user has given the code. */
+export const startLoginChallenge = (userId: number) =>
+  setCookie(
+    LOGIN_CHALLENGE_COOKIE,
+    createLoginChallenge(userId),
+    LOGIN_CHALLENGE_LIFETIME_MS / 1000
+  )
+
+export const getChallengedUser = async () => {
+  const token = (await cookies()).get(LOGIN_CHALLENGE_COOKIE)?.value
+  return token ? getLoginChallengeUser(token) : null
+}
+
+export const endLoginChallenge = async (userId: number) => {
+  deleteLoginChallenges(userId)
+  ;(await cookies()).delete(LOGIN_CHALLENGE_COOKIE)
 }
 
 export const endSession = async () => {

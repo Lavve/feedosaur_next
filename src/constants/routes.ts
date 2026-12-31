@@ -1,6 +1,7 @@
 export const ROUTES = {
   home: '/',
   login: '/login',
+  loginCode: '/login/code',
   setup: '/setup',
   saved: '/saved',
   search: '/search',

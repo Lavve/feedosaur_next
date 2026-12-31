@@ -243,6 +243,13 @@ const createView = async (send, address, view, user) => {
     value: view.name,
     url: address,
   })
+  // The settings of the user do not count on pages where nobody is signed in
+  await call('Network.setExtraHTTPHeaders', {
+    headers: { 'Accept-Language': view.language },
+  })
+  await call('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-color-scheme', value: view.theme }],
+  })
 
   const run = async expression => {
     const { result, exceptionDetails } = await call('Runtime.evaluate', {

@@ -3,6 +3,8 @@ const DAY_MS = 24 * 60 * MINUTE_MS
 
 export const SESSION_COOKIE = 'feedosaur_session'
 
+export const LOGIN_CHALLENGE_COOKIE = 'feedosaur_login'
+
 export const SESSION_LIFETIME_MS = 90 * DAY_MS
 
 /** The longest lifetime browsers accept. */

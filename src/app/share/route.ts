@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server'
 import { ROUTES } from '@/constants/routes'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getAddFeedPath } from '@/utils/addFeedPath'
+import { getLoginPath } from '@/utils/loginPath'
 import { getSharedAddress } from '@/utils/sharedAddress'
 
 /** Opened when another app shares a site. Keeps its address while signing in. */
@@ -14,6 +15,6 @@ export const GET = async ({ nextUrl }: NextRequest) => {
   redirect(
     (await getCurrentUser())
       ? getAddFeedPath(address)
-      : `${ROUTES.login}?${new URLSearchParams({ url: address })}`
+      : getLoginPath(ROUTES.login, address)
   )
 }

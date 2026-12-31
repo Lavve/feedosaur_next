@@ -1,5 +1,6 @@
 // Sets a new password and signs the user out everywhere.
 // Usage: DATA_DIR=/path/to/data node scripts/reset-password.mjs you@example.com
+// Add --turn-off-two-step for someone who has lost the authenticator app.
 
 import { existsSync } from 'node:fs'
 import path from 'node:path'
@@ -28,9 +29,17 @@ const askHidden = async question => {
   return answer
 }
 
-const email = process.argv[2]
+const TURN_OFF_TWO_STEP = '--turn-off-two-step'
+const options = process.argv.slice(2)
+const email = options.find(option => !option.startsWith('--'))
+const unknown = options.find(
+  option => option !== email && option !== TURN_OFF_TWO_STEP
+)
+if (unknown) {
+  fail(`Unknown option ${unknown}. Nothing was changed.`)
+}
 if (!email) {
-  fail('Usage: node scripts/reset-password.mjs you@example.com')
+  fail('Usage: node scripts/reset-password.mjs you@example.com [--turn-off-two-step]')
 }
 
 const file = path.resolve(process.env.DATA_DIR ?? 'data', 'feedosaur.db')
@@ -54,5 +63,17 @@ db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(
   user.id
 )
 db.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id)
+db.prepare('DELETE FROM login_challenges WHERE user_id = ?').run(user.id)
+if (options.includes(TURN_OFF_TWO_STEP)) {
+  db.prepare('DELETE FROM two_step_logins WHERE user_id = ?').run(user.id)
+}
+const hasTwoStep = db
+  .prepare('SELECT 1 FROM two_step_logins WHERE user_id = ?')
+  .get(user.id)
 db.close()
 console.log('The password was changed. All devices are signed out.')
+console.log(
+  hasTwoStep
+    ? `Two-step sign-in is still on. Add ${TURN_OFF_TWO_STEP} to turn it off.`
+    : 'Two-step sign-in is off.'
+)

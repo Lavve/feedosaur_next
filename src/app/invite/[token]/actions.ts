@@ -4,11 +4,16 @@ import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { ROUTES } from '@/constants/routes'
 import { hashPassword } from '@/lib/auth/password'
-import { endSession, startSession } from '@/lib/auth/session'
+import {
+  endSession,
+  startLoginChallenge,
+  startSession,
+} from '@/lib/auth/session'
 import { transaction } from '@/lib/db/client'
 import { getPasswordLinkUser, takePasswordLink } from '@/lib/db/passwordLinks'
 import { notifyAboutMember } from '@/lib/db/serverNotifications'
 import { deleteAllSessions } from '@/lib/db/sessions'
+import { hasTwoStepLogin } from '@/lib/db/twoStepLogin'
 import { changePasswordHash, getManagedUser } from '@/lib/db/users'
 import type { AuthFormState } from '@/types/auth'
 import { getNewPasswordError } from '@/utils/authValidation'
@@ -46,6 +51,10 @@ export const choosePassword = async (
     return { error: t('linkUsed') }
   }
   await endSession()
+  if (hasTwoStepLogin(user.id)) {
+    await startLoginChallenge(user.id)
+    redirect(ROUTES.loginCode, RedirectType.replace)
+  }
   await startSession(user.id)
   redirect(ROUTES.home, RedirectType.replace)
 }

@@ -1,6 +1,7 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { removeAbandonedFeeds } from '@/lib/db/abandonedFeeds'
 import { getDb } from '@/lib/db/client'
+import { deleteLoginChallenges } from '@/lib/db/loginChallenges'
 import { addPresetTemplates } from '@/lib/db/notificationTemplates'
 import { deleteAllSessions } from '@/lib/db/sessions'
 import type { User, UserRole } from '@/types/auth'
@@ -60,6 +61,7 @@ export const changePasswordHash = (id: number, passwordHash: string) => {
   getDb()
     .prepare('UPDATE users SET password_hash = ? WHERE id = ?')
     .run(passwordHash, id)
+  deleteLoginChallenges(id)
 }
 
 const toManagedUser = (row: Record<string, SQLOutputValue>): ManagedUser => ({
