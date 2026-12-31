@@ -30,7 +30,7 @@ const SelectionBar = ({
         />
       )}
       <Button
-        variant='outlined'
+        variant={isSelecting ? 'contained' : 'outlined'}
         disabled={total === 0}
         onClick={isSelecting ? onStop : onStart}
         sx={{ ml: 'auto' }}

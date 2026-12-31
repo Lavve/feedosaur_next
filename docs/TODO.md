@@ -10,6 +10,7 @@
 - [ ] Choose several rows in a list and change them at once. A button shows a checkbox on each row and one for all rows, which is indeterminate when only some are chosen. The buttons for what can be done are there all the time, and disabled until something is chosen, so that the layout does not jump. Ask before anything is deleted or removed
   - [ ] Feeds: move to a category, pause, start again, unsubscribe
 - [ ] Mark articles as read automatically after a number of days, chosen for each feed. Empty means never, and saved articles stay saved
+- [ ] Setting for toast placement, per device
 
 # Done
 
