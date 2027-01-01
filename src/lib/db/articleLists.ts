@@ -40,7 +40,7 @@ type Condition = {
 
 const COLUMNS = `a.id, a.title, a.url, a.author, a.image_url, a.sort_at,
   substr(a.content_html, 1, ${EXCERPT_SOURCE_LENGTH}) AS html_start,
-  COALESCE(s.title, f.title) AS feed_title,
+  COALESCE(s.title, f.title) AS feed_title, f.language,
   f.id AS feed_id, fic.changed_at AS icon_version,
   s.id AS subscription_id, s.category_id,
   st.saved_at, ${IS_UNREAD} AS is_unread`
@@ -63,6 +63,7 @@ const toArticle = (
   title: String(row.title),
   url: toText(row.url),
   author: toText(row.author),
+  language: toText(row.language) ?? '',
   feedTitle: String(row.feed_title),
   feedIcon: getIconAddress(row),
   category: getCategory(row),

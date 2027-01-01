@@ -63,6 +63,16 @@ describe('RSS', () => {
     expect(item.images).toEqual(['https://example.com/a.jpg'])
   })
 
+  it('knows the language', () => {
+    expect(parseFeed(rss('', '<language>sv-se</language>')).language).toBe(
+      'sv-SE'
+    )
+    expect(parseFeed(rss('', '<dc:language>de</dc:language>')).language).toBe(
+      'de'
+    )
+    expect(parseFeed(rss('')).language).toBeNull()
+  })
+
   it('reads a feed without articles', () => {
     expect(parseFeed(rss('')).items).toEqual([])
   })

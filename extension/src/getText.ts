@@ -1,3 +1,4 @@
+import de from '../_locales/de/messages.json'
 import en from '../_locales/en/messages.json'
 import sv from '../_locales/sv/messages.json'
 
@@ -9,7 +10,7 @@ type Text = {
 export type TextKey = keyof typeof en
 export type Language = keyof typeof LANGUAGES
 
-const LANGUAGES = { en, sv }
+const LANGUAGES = { en, sv, de }
 const NAME = 'language'
 
 let language: Language = 'en'

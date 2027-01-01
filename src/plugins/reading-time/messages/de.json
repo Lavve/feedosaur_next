@@ -1,0 +1,8 @@
+{
+  "name": "Lesezeit",
+  "description": "Zeigt, wie lange man für einen Artikel braucht. Fehlt bei kurzen Texten, weil sie oft nur eine Einleitung sind.",
+  "minutes": "{minutes, number} Min. Lesezeit",
+  "settings": {
+    "wordsPerMinute": "Wörter pro Minute"
+  }
+}

@@ -43,12 +43,14 @@ const getDetails = ({ feedTitle, sortAt }) =>
 const createRow = article => {
   const row = document.createElement('li')
   const button = document.createElement('button')
+  const title = document.createElement('span')
   const details = document.createElement('span')
   button.type = 'button'
-  button.textContent = article.title
+  title.textContent = article.title
+  title.lang = article.language ?? ''
   details.className = 'small'
   details.textContent = getDetails(article)
-  button.append(details)
+  button.append(title, details)
   button.addEventListener('click', () => {
     listTop = scrollY
     history.pushState({ offlineArticle: article.id }, '')
@@ -65,6 +67,9 @@ const show = id => {
   get('list').hidden = Boolean(article)
   get('article').hidden = !article
   if (article) {
+    for (const name of ['article-title', 'content']) {
+      get(name).lang = article.language ?? ''
+    }
     get('article-title').textContent = article.title
     get('article-details').textContent = [getDetails(article), article.author]
       .filter(Boolean)

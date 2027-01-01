@@ -7,7 +7,8 @@
   - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
   - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
   - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
-- [ ] More languages, one at a time: German first, then French, Spanish and Brazilian Portuguese. Each one should be read by someone who speaks it. Check that long words fit on a phone
+- [ ] More languages, one at a time: French first, then Spanish and Brazilian Portuguese. Each one should be read by someone who speaks it. Check that long words fit on a phone
+  - [ ] Let someone who speaks German read the German texts
 - [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
 - [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
@@ -42,6 +43,7 @@
   - [x] Add a setting that keeps the article unread until the episode has been heard
   - [x] Add a setting that plays the next episode by itself
 - [x] Remove old articles that nobody has saved
+- [x] Articles are marked with the language of their feed, for screen readers and the translation of the browser
 
 ## Feeds and categories
 
@@ -115,6 +117,7 @@
   - [x] Share an url to the installed app and search for its feeds
   - [x] Keep the shared address while signing in
 - [x] Support for more languages. English only for now
+  - [x] German
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
 

@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/locales'
 import type { Template, TemplatePreset } from '@/types/notifications'
 import { getSize } from '@/utils/size'
 import { fillTemplate } from '@/utils/template'
+import de from '../../../messages/de.json'
 import en from '../../../messages/en.json'
 import sv from '../../../messages/sv.json'
 
@@ -11,11 +12,13 @@ import sv from '../../../messages/sv.json'
 const TEXTS = {
   en: en.notifications.sent,
   sv: sv.notifications.sent,
+  de: de.notifications.sent,
 } satisfies Record<Locale, unknown>
 
 const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
   en: en.feedErrors,
   sv: { ...en.feedErrors, ...sv.feedErrors },
+  de: { ...en.feedErrors, ...de.feedErrors },
 }
 
 export const getSentTexts = (locale: Locale) => TEXTS[locale]

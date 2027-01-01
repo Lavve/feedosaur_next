@@ -27,6 +27,7 @@ const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
     }
     saveFeedSuccess(feed.id, {
       title: parsed.title && truncate(parsed.title, FEED_NAME_MAX_LENGTH),
+      language: parsed.language,
       siteUrl: resolveUrl(parsed.siteUrl, result.finalUrl),
       iconUrl: resolveUrl(parsed.iconUrl, result.finalUrl),
       etag: result.etag,

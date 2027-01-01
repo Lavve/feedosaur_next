@@ -39,6 +39,7 @@ const ArticleRow = ({
   })
   const {
     title,
+    language,
     author,
     feedTitle,
     feedIcon,
@@ -110,6 +111,7 @@ const ArticleRow = ({
                 >
                   <Typography
                     component='h2'
+                    lang={language}
                     color={isRead && !isOpen ? 'secondary' : 'textPrimary'}
                     sx={{
                       fontWeight: isRead && !isFull ? 400 : 600,
@@ -171,6 +173,7 @@ const ArticleRow = ({
                 </Typography>
                 {isDetailed && excerpt && (
                   <Typography
+                    lang={language}
                     variant='body2'
                     color='secondary'
                     sx={{

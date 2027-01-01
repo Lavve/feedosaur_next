@@ -1,0 +1,4 @@
+{
+  "name": "Ganze Artikel",
+  "description": "Ruft den ganzen Artikel von der Website ab, wenn der Feed nur eine Einleitung enthält. Für welche Feeds das gilt, wählst du unter Feed bearbeiten."
+}

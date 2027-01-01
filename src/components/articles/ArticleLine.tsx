@@ -8,7 +8,8 @@ import type { ArticleLineProps } from '@/types/components'
 
 const ArticleLine = ({ article }: ArticleLineProps) => {
   const t = useTranslations('common')
-  const { title, feedTitle, feedIcon, sortAt, isRead, isSaved } = article
+  const { title, language, feedTitle, feedIcon, sortAt, isRead, isSaved } =
+    article
 
   return (
     <Box
@@ -23,6 +24,7 @@ const ArticleLine = ({ article }: ArticleLineProps) => {
       <FeedIcon src={feedIcon} title={feedTitle} />
       <Typography
         component='h2'
+        lang={language}
         noWrap
         color={isRead ? 'secondary' : 'textPrimary'}
         sx={{ flex: 1, fontWeight: isRead ? 400 : 600, lineHeight: 1.3 }}

@@ -2,7 +2,7 @@
  * To add a language: put its file in messages/ and its code here. Texts that
  * are missing in the file are shown in English.
  */
-export const LOCALES = ['en', 'sv'] as const
+export const LOCALES = ['en', 'sv', 'de'] as const
 
 export type Locale = (typeof LOCALES)[number]
 

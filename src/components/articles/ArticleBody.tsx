@@ -37,6 +37,7 @@ const ArticleBody = ({
       {html && (
         <div
           className='article-text'
+          lang={article.language}
           // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized before it was saved, in sanitizeArticle.ts
           dangerouslySetInnerHTML={{ __html: html }}
         />

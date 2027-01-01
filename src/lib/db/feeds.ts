@@ -11,6 +11,7 @@ import type { FeedToFetch } from '@/types/feeds'
 
 type FeedDetails = {
   title: string | null
+  language: string | null
   siteUrl: string | null
   iconUrl: string | null
   etag: string | null
@@ -114,12 +115,13 @@ export const saveFeedSuccess = (
   }
   db.prepare(
     `UPDATE feeds SET
-       title = COALESCE(?, title), site_url = ?, icon_url = ?,
+       title = COALESCE(?, title), language = ?, site_url = ?, icon_url = ?,
        etag = ?, last_modified = ?,
        last_article_at = (SELECT MAX(sort_at) FROM articles WHERE feed_id = ?)
      WHERE id = ?`
   ).run(
     details.title,
+    details.language,
     details.siteUrl,
     details.iconUrl,
     details.etag,

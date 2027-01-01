@@ -22,6 +22,8 @@ export type Article = {
   url: string | null
   author: string | null
   feedTitle: string
+  /** Empty = unknown, and not the same language as the app. For `lang`. */
+  language: string
   feedIcon: string | null
   category: number | 'none' | null
   /** Null for a saved article from a feed that the user has left. */

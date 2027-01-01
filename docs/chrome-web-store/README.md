@@ -30,7 +30,7 @@ Feedosaur is a free RSS reader that you run on your own server. You need one to 
 • Click the icon to see which feeds the site has, and what they last wrote about
 • Add one, several or all of them, and choose a category
 • See the number of unread articles without opening a new tab
-• Light and dark, in English and Swedish
+• Light and dark, in English, Swedish and German
 
 HOW TO START
 1. Create an API key in your RSS reader, under Settings → API. Choose the access "Read and change".
@@ -53,7 +53,7 @@ Feedosaur är en gratis RSS-läsare som du kör på din egen server. Du behöver
 • Klicka på ikonen för att se vilka flöden sidan har, och vad de senast skrev om
 • Lägg till ett, flera eller alla, och välj kategori
 • Se antalet olästa artiklar utan att öppna en ny flik
-• Ljust och mörkt, på svenska och engelska
+• Ljust och mörkt, på svenska, engelska och tyska
 
 SÅ KOMMER DU IGÅNG
 1. Skapa en API-nyckel i din RSS-läsare, under Inställningar → API. Välj åtkomsten "Läsa och ändra".

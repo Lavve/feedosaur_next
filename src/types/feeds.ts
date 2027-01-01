@@ -21,6 +21,7 @@ export type ParsedItem = {
 
 export type ParsedFeed = {
   title: string | null
+  language: string | null
   siteUrl: string | null
   iconUrl: string | null
   items: ParsedItem[]

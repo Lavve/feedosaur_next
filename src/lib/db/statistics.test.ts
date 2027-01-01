@@ -19,6 +19,7 @@ startWithEmptyDatabase()
 
 const NO_DETAILS = {
   title: null,
+  language: null,
   siteUrl: null,
   iconUrl: null,
   etag: null,

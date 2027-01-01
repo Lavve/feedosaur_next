@@ -34,14 +34,14 @@ export const createOfflineArticles = (
   const ids = saved.map(({ id }) => id)
   const contents = getArticleContents(userId, ids)
   const articles = saved.flatMap((article): OfflineArticle | [] => {
-    const { id, title, author, feedTitle, sortAt, imageUrl } = article
+    const { id, title, language, author, feedTitle, sortAt, imageUrl } = article
     const { html = null, attachments = [], youTubeId } = contents[id] ?? {}
     const hasMedia =
       imageUrl !== null ||
       attachments.length > 0 ||
       Boolean(youTubeId) ||
       HAS_MEDIA.test(html ?? '')
-    const details = { id, title, author, feedTitle, sortAt, hasMedia }
+    const details = { id, title, language, author, feedTitle, sortAt, hasMedia }
     const version = createHash('sha1')
       .update(JSON.stringify([details, html]))
       .digest('base64url')

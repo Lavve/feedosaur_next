@@ -4,7 +4,7 @@ import type { getDateArguments } from '@/utils/dateFormat'
 
 export type OfflineArticle = Pick<
   Article,
-  'id' | 'title' | 'author' | 'feedTitle' | 'sortAt'
+  'id' | 'title' | 'language' | 'author' | 'feedTitle' | 'sortAt'
 > & {
   html: string | null
   /** Has images, sound or video, which are left out. */

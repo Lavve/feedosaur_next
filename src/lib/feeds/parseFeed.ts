@@ -10,6 +10,7 @@ import { MAX_ARTICLES_PER_FETCH } from '@/constants/feeds'
 import { FeedError } from '@/lib/feeds/errors'
 import type { ParsedFeed, ParsedItem } from '@/types/feeds'
 import { findDate } from '@/utils/dates'
+import { findLanguage } from '@/utils/findLanguage'
 import { escapeHtml, toPlainText } from '@/utils/text'
 
 type Media = MediaNs.ItemOrFeed | undefined
@@ -56,6 +57,11 @@ const getMedia = (media: Media) => {
 
 const parseRss = (feed: RssFeed.Feed<string>): ParsedFeed => ({
   title: toPlainText(feed.title),
+  language: findLanguage([
+    feed.language,
+    feed.dc?.languages?.[0],
+    feed.xml?.lang,
+  ]),
   siteUrl: feed.link ?? null,
   iconUrl: feed.image?.url ?? null,
   items: (feed.items ?? []).map((item): ParsedItem => {
@@ -110,6 +116,7 @@ const parseAtom = (feed: AtomFeed.Feed<string>): ParsedFeed => {
     links?.find(({ rel }) => !rel || rel === 'alternate')?.href ?? null
   return {
     title: toPlainText(feed.title?.value),
+    language: findLanguage([feed.xml?.lang]),
     siteUrl: findLink(feed.links),
     iconUrl: feed.icon ?? feed.logo ?? null,
     items: (feed.entries ?? []).map((entry): ParsedItem => {
@@ -145,6 +152,7 @@ const parseAtom = (feed: AtomFeed.Feed<string>): ParsedFeed => {
 
 const parseRdf = (feed: RdfFeed.Feed<string>): ParsedFeed => ({
   title: toPlainText(feed.title),
+  language: findLanguage([feed.dc?.languages?.[0], feed.xml?.lang]),
   siteUrl: feed.link ?? null,
   iconUrl: feed.image?.url ?? null,
   items: (feed.items ?? []).map((item): ParsedItem => {
@@ -169,6 +177,7 @@ const parseRdf = (feed: RdfFeed.Feed<string>): ParsedFeed => ({
 
 const parseJson = (feed: JsonFeed.Feed<string>): ParsedFeed => ({
   title: toPlainText(feed.title),
+  language: findLanguage([feed.language]),
   siteUrl: feed.home_page_url ?? null,
   iconUrl: feed.icon ?? feed.favicon ?? null,
   items: (feed.items ?? []).map(

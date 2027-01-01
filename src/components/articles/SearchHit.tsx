@@ -14,7 +14,7 @@ const SearchHit = ({
   onClick,
 }: SearchHitProps) => {
   const ref = useShowWhenActive(isActive)
-  const { title, feedTitle, feedIcon, sortAt, isRead } = article
+  const { title, language, feedTitle, feedIcon, sortAt, isRead } = article
 
   return (
     <ListItemButton
@@ -32,6 +32,7 @@ const SearchHit = ({
       <FeedIcon src={feedIcon} title={feedTitle} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography
+          lang={language}
           noWrap
           color={isRead ? 'secondary' : 'textPrimary'}
           sx={{ fontWeight: isRead ? 400 : 600, lineHeight: 1.4 }}
