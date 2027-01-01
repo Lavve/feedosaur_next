@@ -389,6 +389,8 @@ export type PageContentProps = ChildrenProps & {
 export type PageColumnsProps = {
   left: ReactNode
   right: ReactNode
+  /** Stays in view while the left one is scrolled. */
+  isRightSticky?: boolean
 }
 
 export type PageHeaderProps = {

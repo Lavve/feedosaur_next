@@ -58,6 +58,7 @@
 
 - [x] Filters
 - [x] The page of a feed or a category shows the filters that apply to it, also those for all feeds
+- [x] The page of a filter shows the matching articles beside the conditions on wide screens, and they stay in view
 - [x] Show all articles that a filter matches, also those it has hidden, and open them from there
 - [x] Several words in one condition of a filter, and it says if all conditions are needed or one is enough
 - [x] A filter can be turned off on its own page, and one that is off stays off when it is changed

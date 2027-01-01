@@ -3,6 +3,7 @@ import { Box, IconButton, MenuItem, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import WordsField from '@/components/filters/WordsField'
 import { FILTER_FIELDS, FILTER_OPERATORS } from '@/constants/filters'
+import { TWO_COLUMNS } from '@/constants/layout'
 import type { ConditionFieldsProps } from '@/types/components'
 import type { FilterField, FilterOperator } from '@/types/filters'
 
@@ -12,6 +13,7 @@ const ConditionFields = ({
   onRemove,
 }: ConditionFieldsProps) => {
   const t = useTranslations('filters')
+  const narrowColumns = onRemove ? '1fr 1fr auto' : '1fr 1fr'
 
   return (
     <Box
@@ -20,9 +22,10 @@ const ConditionFields = ({
         gap: 1,
         alignItems: 'start',
         gridTemplateColumns: {
-          xs: onRemove ? '1fr 1fr auto' : '1fr 1fr',
+          xs: narrowColumns,
           sm: onRemove ? '130px 180px 1fr auto' : '130px 180px 1fr',
         },
+        [TWO_COLUMNS]: { gridTemplateColumns: narrowColumns },
       }}
     >
       <TextField
@@ -58,6 +61,7 @@ const ConditionFields = ({
           gridColumn: { xs: '1 / -1', sm: 'auto' },
           gridRow: { xs: 2, sm: 'auto' },
           minWidth: 0,
+          [TWO_COLUMNS]: { gridColumn: '1 / -1', gridRow: 2 },
         }}
       >
         <WordsField

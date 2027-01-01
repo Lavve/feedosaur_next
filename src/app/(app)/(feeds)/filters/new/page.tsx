@@ -45,7 +45,7 @@ const NewFilterPage = async ({ searchParams }: SearchParamsProps) => {
   const returnTo = article ? ROUTES.home : getFilterReturnPath(query)
 
   return (
-    <PageContent>
+    <PageContent hasColumns>
       <PageHeader title={t('newTitle')} backHref={returnTo} />
       <FilterForm
         id={null}

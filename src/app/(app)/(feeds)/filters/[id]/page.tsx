@@ -40,7 +40,7 @@ const EditFilterPage = async ({
   const returnTo = getFilterReturnPath(await searchParams)
 
   return (
-    <PageContent>
+    <PageContent hasColumns>
       <PageHeader title={t('editTitle')} backHref={returnTo} />
       <FilterForm
         id={id}

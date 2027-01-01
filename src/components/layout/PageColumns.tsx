@@ -3,7 +3,11 @@ import { TWO_COLUMNS } from '@/constants/layout'
 import type { PageColumnsProps } from '@/types/components'
 
 /** Side by side where there is room, or else the left one above the right one. */
-const PageColumns = ({ left, right }: PageColumnsProps) => (
+const PageColumns = ({
+  left,
+  right,
+  isRightSticky = false,
+}: PageColumnsProps) => (
   <Box
     sx={{
       display: 'grid',
@@ -14,7 +18,16 @@ const PageColumns = ({ left, right }: PageColumnsProps) => (
     }}
   >
     <Stack spacing={2}>{left}</Stack>
-    <Stack spacing={2}>{right}</Stack>
+    <Stack
+      spacing={2}
+      sx={
+        isRightSticky
+          ? { [TWO_COLUMNS]: { position: 'sticky', top: 16 } }
+          : undefined
+      }
+    >
+      {right}
+    </Stack>
   </Box>
 )
 
