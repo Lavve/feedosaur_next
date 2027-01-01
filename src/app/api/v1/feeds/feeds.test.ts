@@ -29,11 +29,14 @@ let rex = 0
 let bones = ''
 
 const find = (...urls: string[]) =>
-  vi
-    .mocked(discoverFeeds)
-    .mockResolvedValue(
-      urls.map(url => ({ url, title: url, latestTitles: [], articleCount: 0 }))
-    )
+  vi.mocked(discoverFeeds).mockResolvedValue(
+    urls.map(url => ({
+      url,
+      title: url,
+      latestArticles: [],
+      articleCount: 0,
+    }))
+  )
 
 beforeEach(() => {
   rex = createTestUser()

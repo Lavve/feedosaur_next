@@ -47,6 +47,7 @@ import type { CleanupSettings } from '@/types/cleanup'
 import type { FeatureStates, FeatureUse } from '@/types/features'
 import type {
   FeedCandidate,
+  LatestArticle,
   Subscription,
   SubscriptionDetails,
   SubscriptionGroup,
@@ -533,6 +534,8 @@ export type AddFeedFormProps = {
   categories: Category[]
   canFetchArticles: boolean
 }
+
+export type LatestArticlesProps = { articles: LatestArticle[] }
 
 export type FeedCandidateOptionProps = {
   candidate: FeedCandidate

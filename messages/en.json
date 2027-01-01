@@ -245,6 +245,8 @@
     "category": "Category",
     "noCategory": "None",
     "alreadyAdded": "You already have this feed",
+    "latestArticles": "Latest articles",
+    "alreadyFollowed": "Already followed",
     "candidateInfo": "{url} · {count, plural, one {# article} other {# articles}}",
     "editFeed": "Edit feed",
     "fetching": "Fetching",

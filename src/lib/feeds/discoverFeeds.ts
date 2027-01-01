@@ -5,10 +5,10 @@ import { findFeedLinks } from '@/lib/feeds/findFeedLinks'
 import { isHtml, parseFeed } from '@/lib/feeds/parseFeed'
 import { createArticles } from '@/lib/feeds/pipeline'
 import type { FeedCandidate } from '@/types/feeds'
+import { getLatestArticles } from '@/utils/latestArticles'
 
 type FoundFeed = Omit<FeedCandidate, 'isSubscribed'>
 
-const LATEST_TITLES = 3
 const NO_VALIDATORS = { etag: null, lastModified: null }
 const COMMENT_FEED = /\bcomments\b|\bkommentarer\b/i
 
@@ -28,7 +28,7 @@ const readFeed = ({ body, finalUrl, feedUrl }: Page): FoundFeed => {
   return {
     url: feedUrl,
     title: feed.title ?? new URL(finalUrl).hostname,
-    latestTitles: articles.slice(0, LATEST_TITLES).map(({ title }) => title),
+    latestArticles: getLatestArticles(articles),
     articleCount: articles.length,
   }
 }
@@ -45,8 +45,9 @@ const readFeeds = async (urls: string[]) => {
   const feeds = new Map<string, FoundFeed>()
   for (const result of results) {
     if (result.status === 'fulfilled') {
-      const { title, latestTitles } = result.value
-      const content = latestTitles.join('\n') || title
+      const { title, latestArticles } = result.value
+      const content =
+        latestArticles.map(article => article.title).join('\n') || title
       if (!feeds.has(content)) {
         feeds.set(content, result.value)
       }

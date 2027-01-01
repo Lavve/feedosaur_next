@@ -54,7 +54,7 @@ const start = () => {
         {
           url: `https://${host}/feed`,
           title: host,
-          latestTitles: ['A'],
+          latestArticles: [],
           articleCount: 1,
         },
       ]

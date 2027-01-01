@@ -35,6 +35,7 @@ const AddFeedForm = ({
         {state.error && <Alert severity='error'>{state.error}</Alert>}
         <input type='hidden' name='url' value={url} />
         <RadioGroup
+          role={candidates.length === 1 ? 'group' : 'radiogroup'}
           aria-label={t('foundFeeds')}
           value={url}
           onChange={handleUrlChange}

@@ -16,7 +16,7 @@ export const POST = withApiKey(async (request, { user, key }) => {
     feeds: found.map(feed => ({
       url: feed.url,
       title: feed.title,
-      latestTitles: feed.latestTitles,
+      latestTitles: feed.latestArticles.map(({ title }) => title),
       articleCount: feed.articleCount,
       isAdded: feed.isSubscribed,
     })),

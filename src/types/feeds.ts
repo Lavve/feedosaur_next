@@ -67,10 +67,12 @@ export type RefreshResult = {
 
 export type RefetchResult = RefreshResult | { error: string }
 
+export type LatestArticle = Pick<ArticleDraft, 'title' | 'publishedAt'>
+
 export type FeedCandidate = {
   url: string
   title: string
-  latestTitles: string[]
+  latestArticles: LatestArticle[]
   articleCount: number
   isSubscribed: boolean
 }

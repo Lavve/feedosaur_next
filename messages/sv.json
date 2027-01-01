@@ -245,6 +245,8 @@
     "category": "Kategori",
     "noCategory": "Ingen",
     "alreadyAdded": "Du har redan detta flöde",
+    "latestArticles": "Senaste artiklarna",
+    "alreadyFollowed": "Du följer redan",
     "candidateInfo": "{url} · {count, plural, one {# artikel} other {# artiklar}}",
     "editFeed": "Redigera flöde",
     "fetching": "Hämtning",

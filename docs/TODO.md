@@ -9,7 +9,6 @@
   - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Make IconButton move obvious and clear that they're clickable buttons
-- [ ] List of latest articles when searching for feeds needs to be fixed and more appealing
 
 # Done
 
@@ -57,6 +56,7 @@
 - [x] Choose several feeds in the list and move them to a category, pause them, start them again or unsubscribe from them at once
 - [x] Ask before two categories are merged, and before the address of a feed is changed
 - [x] Ask before all feeds are fetched
+- [x] The latest articles of a feed that is found are in a list, with how old they are
 - [x] Suggest feeds from the sites that the user's own articles often link to. The worker looks for the feeds, without AI or other services, and an administrator can turn it off
   - [x] Hide a suggestion for good, and show the hidden ones again
   - [x] New suggestions are shown at the top of the feeds and with a dot on Library, until the page with them is opened
