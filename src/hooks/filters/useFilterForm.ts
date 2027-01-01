@@ -106,6 +106,7 @@ export const useFilterForm = ({
     error,
     isPending: isPending || isLeaving,
     isComplete,
+    canShowAll: id !== null && wasEnabled && !hasChanges,
     canSave:
       isComplete &&
       (!notifies || draft.templateIds.length > 0) &&

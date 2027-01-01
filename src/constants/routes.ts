@@ -40,6 +40,7 @@ export const ROUTES = {
   filters: '/filters',
   newFilter: '/filters/new',
   editFilter: (id: number) => `/filters/${id}`,
+  filterArticles: (id: number) => `/filters/${id}/articles`,
 } as const
 
 export const API_ROUTES = {

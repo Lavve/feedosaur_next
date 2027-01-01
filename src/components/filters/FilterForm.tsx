@@ -36,6 +36,7 @@ const FilterForm = (props: FilterFormProps) => {
     error,
     isPending,
     isComplete,
+    canShowAll,
     canSave,
     save,
     change,
@@ -137,7 +138,12 @@ const FilterForm = (props: FilterFormProps) => {
           />
         )}
       </SettingGroup>
-      <FilterPreviewList draft={draft} isComplete={isComplete} />
+      <FilterPreviewList
+        id={props.id}
+        draft={draft}
+        isComplete={isComplete}
+        canShowAll={canShowAll}
+      />
       <FormActions
         error={error}
         start={

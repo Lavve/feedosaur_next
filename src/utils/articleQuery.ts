@@ -2,7 +2,7 @@ import { MAX_IDS_PER_REQUEST, MAX_SEARCH_LENGTH } from '@/constants/articles'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleQuery, ArticleView } from '@/types/articles'
 
-const VIEWS: ArticleView[] = ['unread', 'all', 'saved', 'search']
+const VIEWS: ArticleView[] = ['unread', 'all', 'saved', 'search', 'filter']
 
 type SearchParams = Record<string, string | string[] | undefined>
 
@@ -17,6 +17,7 @@ export const parseArticleQuery = (params: SearchParams): ArticleQuery => ({
   subscriptionId: toId(params.feed),
   order: params.order === 'oldest' ? 'oldest' : 'newest',
   search: String(params.q ?? '').slice(0, MAX_SEARCH_LENGTH),
+  filterId: toId(params.filter),
 })
 
 export const parseIds = (text: string) =>
@@ -31,6 +32,7 @@ export const toQueryString = ({
   category,
   subscriptionId,
   search,
+  filterId,
 }: Omit<ArticleQuery, 'order'>) => {
   const params = new URLSearchParams()
   if (view !== 'unread') {
@@ -44,6 +46,9 @@ export const toQueryString = ({
   }
   if (view === 'search' && search) {
     params.set('q', search)
+  }
+  if (view === 'filter' && filterId) {
+    params.set('filter', String(filterId))
   }
   const text = params.toString()
   return text && `?${text}`

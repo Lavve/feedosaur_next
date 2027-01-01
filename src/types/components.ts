@@ -1192,8 +1192,11 @@ export type WordsFieldProps = {
 }
 
 export type FilterPreviewListProps = {
+  id: number | null
   draft: FilterDraft
   isComplete: boolean
+  /** Only those of a filter that is saved and on are known. */
+  canShowAll: boolean
 }
 
 export type PlaceFilterRowProps = FilterRowProps & {

@@ -1,11 +1,17 @@
 import { ArticleOutlined } from '@mui/icons-material'
-import { Box, Typography } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
+import { ROUTES } from '@/constants/routes'
 import { useFilterPreview } from '@/hooks/filters/useFilterPreview'
 import type { FilterPreviewListProps } from '@/types/components'
 
-const FilterPreviewList = ({ draft, isComplete }: FilterPreviewListProps) => {
+const FilterPreviewList = ({
+  id,
+  draft,
+  isComplete,
+  canShowAll,
+}: FilterPreviewListProps) => {
   const t = useTranslations('filters')
   const preview = useFilterPreview(draft, isComplete)
 
@@ -19,9 +25,26 @@ const FilterPreviewList = ({ draft, isComplete }: FilterPreviewListProps) => {
             ? t('matches', { count: preview.count, total: preview.total })
             : t('previewHelp')
         }
+        action={
+          id !== null &&
+          preview && (
+            <Button
+              variant='outlined'
+              href={ROUTES.filterArticles(id)}
+              disabled={!canShowAll || preview.count === 0}
+            >
+              {t('showAll', { count: preview.count })}
+            </Button>
+          )
+        }
       >
         {preview && preview.count > 0 && (
           <>
+            {id !== null && !canShowAll && (
+              <Typography variant='body2' color='secondary'>
+                {t('showAllHelp')}
+              </Typography>
+            )}
             {preview.latest.map(({ id, title, feedTitle }) => (
               <Box key={id}>
                 <Typography variant='body2' noWrap>

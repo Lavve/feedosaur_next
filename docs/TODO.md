@@ -5,7 +5,7 @@
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
 - [ ] Read saved articles offline, with the service worker that shows notifications (`public/sw.js`). Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
-- [ ] Show all articles that a filter matches, not only the latest five, and open them from there. Then it is possible to see what a filter has hidden
+- [ ] Add toggle in admin -> functions to turn on/off pull to refresh
 
 # Done
 
@@ -56,6 +56,7 @@
 
 - [x] Filters
 - [x] The page of a feed or a category shows the filters that apply to it, also those for all feeds
+- [x] Show all articles that a filter matches, also those it has hidden, and open them from there
 - [x] Several words in one condition of a filter, and it says if all conditions are needed or one is enough
 - [x] A filter can be turned off on its own page, and one that is off stays off when it is changed
 - [x] Choose several filters in the list and turn them on, turn them off or delete them at once

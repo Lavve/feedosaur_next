@@ -77,6 +77,20 @@ describe('a filter that hides', () => {
     expect(getTitles()).toEqual(['Advert 1'])
   })
 
+  it('has a list of its matches, which only its user can see', () => {
+    saveTestArticles(feedId, ['Advert 1', 'News 1'])
+    const query = {
+      ...ALL_ARTICLES,
+      view: 'filter' as const,
+      filterId: addFilter(),
+    }
+    expect(getTitles(query)).toEqual(['Advert 1'])
+    const other = createTestUser('Other')
+    createTestFeed(other)
+    expect(getTitles(ALL_ARTICLES, other)).toEqual(['Advert 1', 'News 1'])
+    expect(getTitles(query, other)).toEqual([])
+  })
+
   it('looks again when the feed changes the article', () => {
     saveTestArticles(feedId, [{ title: 'News', guid: '1' }])
     addFilter()

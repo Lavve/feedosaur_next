@@ -92,6 +92,18 @@ export const getFeedCondition = ({
   return { sql: 'TRUE', parameters: {} }
 }
 
+/** What a filter matches is shown also when a filter hides it. */
+const getVisibleCondition = ({ view, filterId }: ArticleQuery): Condition =>
+  view === 'filter'
+    ? {
+        sql: `a.id IN (
+          SELECT fm.article_id FROM filter_matches fm
+          JOIN filters fi ON fi.id = fm.filter_id
+          WHERE fi.id = :filterId AND fi.user_id = :userId)`,
+        parameters: { filterId: filterId ?? null },
+      }
+    : { sql: IS_VISIBLE, parameters: {} }
+
 const getDirection = (order: ArticleOrder) =>
   order === 'oldest' ? 'ASC' : 'DESC'
 
@@ -201,6 +213,7 @@ export const getArticlePage = (
     return getFoundPage(userId, query, cursor, limit)
   }
   const feeds = getFeedCondition(query)
+  const visible = getVisibleCondition(query)
   const after = getCursorCondition(cursor, 'a.sort_at', query.order)
   const direction = getDirection(query.order)
   const rows = getDb()
@@ -208,7 +221,7 @@ export const getArticlePage = (
       `SELECT ${COLUMNS}
        ${FROM_SUBSCRIBED}
        ${JOIN_ICON}
-       WHERE ${feeds.sql} AND ${after.sql} AND ${IS_VISIBLE}
+       WHERE ${feeds.sql} AND ${after.sql} AND ${visible.sql}
          AND ${query.view === 'unread' ? IS_UNREAD : 'TRUE'}
        ORDER BY a.sort_at ${direction}, a.id ${direction}
        LIMIT :limit`
@@ -217,6 +230,7 @@ export const getArticlePage = (
       userId,
       limit: limit + 1,
       ...feeds.parameters,
+      ...visible.parameters,
       ...after.parameters,
     })
   return createPage(rows, 'sort_at', limit)
@@ -250,6 +264,7 @@ export const getListedArticles = (
   ids: number[]
 ): Article[] => {
   const feeds = getFeedCondition(query)
+  const visible = getVisibleCondition(query)
   const keepsSaved = query.view === 'saved' || query.view === 'search'
   const rows = getDb()
     .prepare(
@@ -262,9 +277,14 @@ export const getListedArticles = (
        ${JOIN_STATE}
        WHERE a.id IN (SELECT value FROM json_each(:ids)) AND ${feeds.sql}
          AND (${keepsSaved ? 'st.saved_at IS NOT NULL' : 'FALSE'}
-           OR (s.id IS NOT NULL AND ${IS_VISIBLE}))`
+           OR (s.id IS NOT NULL AND ${visible.sql}))`
     )
-    .all({ userId, ids: JSON.stringify(ids), ...feeds.parameters })
+    .all({
+      userId,
+      ids: JSON.stringify(ids),
+      ...feeds.parameters,
+      ...visible.parameters,
+    })
   const pluginData = getPluginData(rows.map(({ id }) => Number(id)))
   return rows.map(row => toArticle(row, pluginData.get(Number(row.id))))
 }

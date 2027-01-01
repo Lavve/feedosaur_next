@@ -49,7 +49,7 @@ If an article must have two words, make one condition for each and choose **All*
 
 ## Good to know
 
-- A filter also works on the articles that are already there. **Matching articles** shows the latest of them before you save. Notifications are only about new ones.
+- A filter also works on the articles that are already there. **Matching articles** shows the latest of them before you save. When the filter is saved and enabled, **Show all** opens the whole list, also with those it has hidden. Notifications are only about new ones.
 - If you turn off or delete a filter, the articles it has hidden come back, and those it has marked as read are unread again unless you have opened or marked them yourself. Saved articles stay saved.
 - When several filters match an article, all of them work. If one of them hides it, no notification is sent about it.
 - **Text** is what the feed sends. Many feeds only send the beginning of the article.

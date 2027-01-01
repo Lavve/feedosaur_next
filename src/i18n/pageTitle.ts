@@ -21,6 +21,7 @@ type TitleKey =
   | 'filters.title'
   | 'filters.newTitle'
   | 'filters.editTitle'
+  | 'filters.preview'
   | 'nav.saved'
   | 'notifications.title'
   | 'notifications.newTitle'
