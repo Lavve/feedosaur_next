@@ -32,6 +32,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
     playsNextEpisode,
   } = user ? getUserSettings(user.id) : DEFAULT_USER_SETTINGS
   const hasPodcasts = isFeatureOn('podcasts')
+  const canPull = hasPullToRefresh && isFeatureOn('pullToRefresh')
 
   return (
     <PluginsProvider plugins={user ? getActivePlugins() : []}>
@@ -79,9 +80,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
                     flex: 1,
                     minHeight: 0,
                     overflowY: 'auto',
-                    overscrollBehaviorY: hasPullToRefresh
-                      ? undefined
-                      : 'contain',
+                    overscrollBehaviorY: canPull ? undefined : 'contain',
                   }}
                 >
                   <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>

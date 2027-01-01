@@ -27,9 +27,22 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   const isAndroid = useIsAndroid()
-  const { keepsUnreadUntilHeard, playsNextEpisode, ...others } =
-    DEFAULT_READING_SETTINGS
-  const defaults = props.hasPodcasts ? DEFAULT_READING_SETTINGS : others
+  const {
+    keepsUnreadUntilHeard,
+    playsNextEpisode,
+    hasPullToRefresh,
+    ...others
+  } = DEFAULT_READING_SETTINGS
+  const defaults = {
+    ...others,
+    ...(props.hasPodcasts && { keepsUnreadUntilHeard, playsNextEpisode }),
+    ...(props.canPullToRefresh && { hasPullToRefresh }),
+  }
+  const canPullToRefresh = props.canPullToRefresh && isAndroid
+  const reasonOff = props.canPullToRefresh
+    ? 'pullToRefreshAndroid'
+    : 'pullToRefreshOff'
+  const pullToRefreshHelp = canPullToRefresh ? 'pullToRefreshHelp' : reasonOff
 
   return (
     <Stack sx={{ gap: 2 }}>
@@ -56,14 +69,13 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
             onChange={swipeRight => changeSettings({ swipeRight })}
           />
         </Box>
-        {isAndroid && (
-          <SwitchSetting
-            label={t('pullToRefresh')}
-            help={t('pullToRefreshHelp')}
-            isOn={settings.hasPullToRefresh}
-            onChange={hasPullToRefresh => changeSettings({ hasPullToRefresh })}
-          />
-        )}
+        <SwitchSetting
+          label={t('pullToRefresh')}
+          help={t(pullToRefreshHelp)}
+          isOn={props.canPullToRefresh && settings.hasPullToRefresh}
+          isDisabled={!canPullToRefresh}
+          onChange={hasPullToRefresh => changeSettings({ hasPullToRefresh })}
+        />
       </SettingGroup>
       <SettingGroup
         icon={<MarkEmailUnreadOutlined />}

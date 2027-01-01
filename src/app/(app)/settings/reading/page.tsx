@@ -19,6 +19,7 @@ const ReadingSettingsPage = async () => {
       <ReadingSettings
         settings={getUserSettings(user.id)}
         hasPodcasts={isFeatureOn('podcasts')}
+        canPullToRefresh={isFeatureOn('pullToRefresh')}
       />
     </PageContent>
   )

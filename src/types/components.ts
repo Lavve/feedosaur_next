@@ -916,6 +916,7 @@ export type UnreadDaysSettingProps = {
 export type ReadingSettingsProps = {
   settings: UserSettings
   hasPodcasts: boolean
+  canPullToRefresh: boolean
 }
 
 export type LanguageSettingProps = {

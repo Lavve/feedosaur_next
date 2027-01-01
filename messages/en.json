@@ -1155,6 +1155,8 @@
     "smoothScrollHelp": "The page glides to the article you open. Off if your device is set to reduced motion.",
     "pullToRefresh": "Pull down to reload",
     "pullToRefreshHelp": "An open article is closed when the page reloads.",
+    "pullToRefreshAndroid": "Can only be changed on Android.",
+    "pullToRefreshOff": "Turned off for everyone on this server.",
     "stepButtons": "Buttons for previous and next",
     "stepButtonsHelp": "Shown while an article is open. On a wide screen they are beside the text.",
     "stepButtonsPosition": "Position of the buttons",
@@ -1223,6 +1225,7 @@
       "api": "API",
       "notifications": "Notifications",
       "podcasts": "Podcasts",
+      "pullToRefresh": "Pull down to reload",
       "updates": "Look for new versions"
     },
     "descriptions": {
@@ -1237,6 +1240,10 @@
       "podcasts": {
         "on": "Plays sound in the app and remembers where you were.",
         "off": "Sound files are shown as ordinary links."
+      },
+      "pullToRefresh": {
+        "on": "Only applies to Android. Everyone can turn it off for themselves under Reading.",
+        "off": "The page does not reload on Android when someone pulls down, and nobody can turn it on under Reading."
       },
       "updates": {
         "on": "Asks GitHub about new versions of the app and of installed plugins.",
@@ -1255,6 +1262,10 @@
       "podcasts": {
         "title": "Turn off podcasts",
         "text": "Please confirm that podcasts should be turned off for everyone on this server. What is playing stops. Everyone can go on from where they were if you turn it on again."
+      },
+      "pullToRefresh": {
+        "title": "Turn off Pull down to reload",
+        "text": "Please confirm that it should be turned off for everyone on this server. Nobody can turn it on under Reading, but what each user has chosen is still there if you turn it on again."
       },
       "updates": {
         "title": "Stop looking for new versions",

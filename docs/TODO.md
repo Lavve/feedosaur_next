@@ -5,7 +5,6 @@
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
 - [ ] Read saved articles offline, with the service worker that shows notifications (`public/sw.js`). Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
-- [ ] Add toggle in admin -> functions to turn on/off pull to refresh
 
 # Done
 
@@ -114,6 +113,7 @@
   - [x] API: every key stops working, with an error of its own that the browser extension can explain
   - [x] Notifications: nothing is queued or sent, and what waits is dropped. Warn that administrators are not told about problems on the server either
   - [x] Podcasts: no player, only a link to the file
+  - [x] Pull to refresh: off for everyone. The setting for it is always shown, and says why when it cannot be used
   - [x] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
   - [x] Ask before a part is turned off
 

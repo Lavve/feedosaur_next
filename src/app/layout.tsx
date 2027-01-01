@@ -10,6 +10,7 @@ import { APP_NAME } from '@/constants/app'
 import { DARK_COLORS, LIGHT_COLORS } from '@/constants/theme'
 import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getCurrentUser } from '@/lib/auth/session'
+import { isFeatureOn } from '@/lib/db/features'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { getMessagePlace } from '@/lib/theme/getMessagePlace'
 import { getTextSize } from '@/lib/theme/getTextSize'
@@ -50,6 +51,7 @@ const RootLayout = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()
   const { themeMode, primaryColor, font, corners, hasPullToRefresh } =
     await getSettings()
+  const canPull = hasPullToRefresh && isFeatureOn('pullToRefresh')
 
   return (
     // The color scheme script changes <html> before React starts
@@ -57,7 +59,7 @@ const RootLayout = async ({ children }: ChildrenProps) => {
       lang={await getLocale()}
       style={{
         ...getTextSizeStyle(await getTextSize()),
-        overscrollBehaviorY: hasPullToRefresh ? undefined : 'contain',
+        overscrollBehaviorY: canPull ? undefined : 'contain',
       }}
       suppressHydrationWarning
     >
