@@ -479,7 +479,7 @@
   },
   "notifications": {
     "title": "Aviseringar",
-    "summary": "{targets, plural, =0 {Ingen tjänst} one {# tjänst} other {# tjänster}} · {templates, plural, =0 {ingen mall} one {# mall} other {# mallar}}",
+    "summary": "{targets, plural, =0 {{templates, plural, =0 {Inget skickas} one {# mall} other {# mallar}}} one {# tjänst{templates, plural, =0 {} one { · # mall} other { · # mallar}}} other {# tjänster{templates, plural, =0 {} one { · # mall} other { · # mallar}}}}",
     "help": "Hit skickas dina aviseringar.",
     "targets": "Tjänster",
     "add": "Lägg till tjänst",

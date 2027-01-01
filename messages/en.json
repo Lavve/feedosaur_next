@@ -479,7 +479,7 @@
   },
   "notifications": {
     "title": "Notifications",
-    "summary": "{targets, plural, =0 {No service} one {# service} other {# services}} · {templates, plural, =0 {no template} one {# template} other {# templates}}",
+    "summary": "{targets, plural, =0 {{templates, plural, =0 {Nothing is sent} one {# template} other {# templates}}} one {# service{templates, plural, =0 {} one { · # template} other { · # templates}}} other {# services{templates, plural, =0 {} one { · # template} other { · # templates}}}}",
     "help": "Your notifications are sent here.",
     "targets": "Services",
     "add": "Add service",
