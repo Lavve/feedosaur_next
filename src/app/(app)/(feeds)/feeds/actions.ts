@@ -53,7 +53,7 @@ export const findFeeds = async (
     return { error: t('addressMissing') }
   }
   try {
-    return { candidates: await manage.findFeeds(user.id, address) }
+    return { address, candidates: await manage.findFeeds(user.id, address) }
   } catch (error) {
     return { error: await getFailureText(error, user) }
   }

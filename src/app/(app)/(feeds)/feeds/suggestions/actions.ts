@@ -3,11 +3,12 @@
 import { revalidatePath } from 'next/cache'
 import { getTranslations } from 'next-intl/server'
 import { getCurrentUser } from '@/lib/auth/session'
+import { transaction } from '@/lib/db/client'
 import { isFeatureOn } from '@/lib/db/features'
 import {
+  hideSuggestion,
   saveSuggestionsSeen,
-  setSuggestionHidden,
-  showHiddenSuggestions,
+  showSuggestionAgain,
 } from '@/lib/db/feedSuggestions'
 
 const change = async (action: (userId: number) => void) => {
@@ -24,9 +25,15 @@ const change = async (action: (userId: number) => void) => {
   return { error: '' }
 }
 
-export const hideSuggestion = async (host: string, isHidden: boolean) =>
-  change(userId => setSuggestionHidden(userId, String(host), isHidden))
-
-export const showAllSuggestions = async () => change(showHiddenSuggestions)
+export const hideSuggestions = async (hosts: string[], isHidden: boolean) =>
+  change(userId =>
+    transaction(() => {
+      for (const host of hosts) {
+        isHidden
+          ? hideSuggestion(userId, String(host))
+          : showSuggestionAgain(userId, String(host))
+      }
+    })
+  )
 
 export const markSuggestionsSeen = async () => change(saveSuggestionsSeen)

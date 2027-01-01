@@ -41,6 +41,7 @@ const FeedsPage = async () => {
       )}
       {newSuggestions.length > 0 && (
         <SuggestionsBox
+          origin='feeds'
           title={t('suggestions.newTitle')}
           text={t('suggestions.newText', {
             count: newSuggestions.length,

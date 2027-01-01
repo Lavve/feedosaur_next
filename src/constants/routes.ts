@@ -1,3 +1,5 @@
+import type { SuggestionsOrigin } from '@/types/suggestions'
+
 export const ROUTES = {
   home: '/',
   login: '/login',
@@ -32,6 +34,10 @@ export const ROUTES = {
   feeds: '/feeds',
   addFeed: '/feeds/add',
   suggestions: '/feeds/suggestions',
+  suggestionsFrom: (origin: SuggestionsOrigin | null) =>
+    `/feeds/suggestions${origin ? `?from=${origin}` : ''}`,
+  hiddenSuggestions: (origin: SuggestionsOrigin | null) =>
+    `/feeds/suggestions/hidden${origin ? `?from=${origin}` : ''}`,
   suggestedFeed: (feedUrl: string) =>
     `/feeds/add?${new URLSearchParams({ url: feedUrl, from: 'suggestions' })}`,
   share: '/share',

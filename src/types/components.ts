@@ -94,7 +94,11 @@ import type {
   QuietFeedInStatistics,
   StorageUse,
 } from '@/types/statistics'
-import type { FeedSuggestion } from '@/types/suggestions'
+import type {
+  FeedSuggestion,
+  HiddenSuggestion,
+  SuggestionsOrigin,
+} from '@/types/suggestions'
 import type {
   Appearance,
   Corners,
@@ -411,10 +415,23 @@ export type FeedListProps = {
 
 export type FeedSuggestionsProps = {
   suggestions: FeedSuggestion[]
-  hiddenCount: number
+  hasHidden: boolean
+  origin: SuggestionsOrigin | null
 }
 
-export type SuggestionsBoxProps = { title: string; text?: string }
+export type HiddenSuggestionsProps = { suggestions: HiddenSuggestion[] }
+
+export type HiddenSuggestionRowProps = {
+  suggestion: HiddenSuggestion
+  isDisabled: boolean
+  onShowAgain: (hosts: string[]) => void
+}
+
+export type SuggestionsBoxProps = {
+  title: string
+  text?: string
+  origin: SuggestionsOrigin
+}
 
 export type FeedSuggestionRowProps = {
   suggestion: FeedSuggestion
@@ -1078,8 +1095,8 @@ export type FilterListProps = {
 export type FilterSelectRowProps = FilterRowProps &
   Pick<SelectRowProps, 'isChosen' | 'onToggle'>
 
-export type SelectRowProps = {
-  id: number
+export type SelectRowProps<Id extends number | string = number> = {
+  id: Id
   title: string
   text?: string
   icon?: ReactNode
@@ -1087,7 +1104,7 @@ export type SelectRowProps = {
   isChosen: boolean
   isDimmed: boolean
   isOneLine?: boolean
-  onToggle: (id: number) => void
+  onToggle: (id: Id) => void
 }
 
 export type SelectionBarProps = {

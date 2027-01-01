@@ -8,10 +8,7 @@ import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getCategories } from '@/lib/db/categories'
 import { isFeatureOn } from '@/lib/db/features'
-import {
-  countHiddenSuggestions,
-  getFeedSuggestions,
-} from '@/lib/db/feedSuggestions'
+import { getFeedSuggestions } from '@/lib/db/feedSuggestions'
 import { isPluginEnabled } from '@/lib/db/plugins'
 import type { SearchParamsProps } from '@/types/components'
 import { getSharedAddress } from '@/utils/sharedAddress'
@@ -27,7 +24,6 @@ const AddFeedPage = async ({ searchParams }: SearchParamsProps) => {
   const suggestionCount = hasSuggestions
     ? getFeedSuggestions(user.id).length
     : 0
-  const hiddenCount = hasSuggestions ? countHiddenSuggestions(user.id) : 0
 
   return (
     <PageContent>
@@ -43,8 +39,9 @@ const AddFeedPage = async ({ searchParams }: SearchParamsProps) => {
         canFetchArticles={isPluginEnabled('full-articles')}
         sharedAddress={sharedAddress}
       />
-      {suggestionCount + hiddenCount > 0 && (
+      {hasSuggestions && (
         <SuggestionsBox
+          origin='addFeed'
           title={t('suggestions.count', { count: suggestionCount })}
         />
       )}

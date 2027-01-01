@@ -6,7 +6,11 @@ import {
 import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import { getDb } from '@/lib/db/client'
 import { isFeatureOn } from '@/lib/db/features'
-import type { FeedSuggestion, LinkedSite } from '@/types/suggestions'
+import type {
+  FeedSuggestion,
+  HiddenSuggestion,
+  LinkedSite,
+} from '@/types/suggestions'
 import {
   findSuggestedSites,
   getHost,
@@ -188,24 +192,46 @@ export const countHiddenSuggestions = (userId: number) =>
       .get(userId)?.count
   )
 
-export const setSuggestionHidden = (
-  userId: number,
-  host: LinkedSite['host'],
-  isHidden: boolean
-) => {
+/** Only what has been suggested, also if the articles no longer link there. */
+export const hideSuggestion = (userId: number, host: LinkedSite['host']) => {
   getDb()
     .prepare(
-      isHidden
-        ? `INSERT OR IGNORE INTO hidden_suggestions (user_id, host)
-           SELECT user_id, host FROM feed_suggestions
-           WHERE user_id = ? AND host = ?`
-        : 'DELETE FROM hidden_suggestions WHERE user_id = ? AND host = ?'
+      `INSERT OR IGNORE INTO hidden_suggestions (user_id, host)
+       SELECT user_id, host FROM feed_suggestions
+       WHERE user_id = :userId AND host = :host
+       UNION
+       SELECT user_id, host FROM seen_suggestions
+       WHERE user_id = :userId AND host = :host`
     )
-    .run(userId, host)
+    .run({ userId, host })
 }
 
-export const showHiddenSuggestions = (userId: number) => {
-  getDb()
-    .prepare('DELETE FROM hidden_suggestions WHERE user_id = ?')
-    .run(userId)
+export const showSuggestionAgain = (
+  userId: number,
+  host: LinkedSite['host']
+) => {
+  const db = getDb()
+  // Not new when it comes back, and can be hidden again with undo
+  db.prepare(
+    `INSERT OR IGNORE INTO seen_suggestions (user_id, host)
+     SELECT user_id, host FROM hidden_suggestions
+     WHERE user_id = ? AND host = ?`
+  ).run(userId, host)
+  db.prepare(
+    'DELETE FROM hidden_suggestions WHERE user_id = ? AND host = ?'
+  ).run(userId, host)
 }
+
+export const getHiddenSuggestions = (userId: number): HiddenSuggestion[] =>
+  getDb()
+    .prepare(
+      `SELECT h.host, c.title FROM hidden_suggestions h
+       LEFT JOIN checked_sites c ON c.host = h.host
+       WHERE h.user_id = ?
+       ORDER BY COALESCE(c.title, h.host) COLLATE NOCASE, h.host`
+    )
+    .all(userId)
+    .map(row => ({
+      host: String(row.host),
+      title: row.title === null ? null : String(row.title),
+    }))

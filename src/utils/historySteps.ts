@@ -20,6 +20,7 @@ export const getLevel = (address: string) => {
   const isInMenu =
     rest.length === 0 ||
     pathname === ROUTES.importFeeds ||
+    pathname === ROUTES.suggestions ||
     (first === 'settings' && rest.length === 1)
   return isInMenu ? 1 : 2
 }

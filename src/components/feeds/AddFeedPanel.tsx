@@ -20,29 +20,32 @@ const AddFeedPanel = ({
     <Stack spacing={2}>
       <form action={formAction} noValidate>
         <SettingGroup>
-          <TextField
-            name='address'
-            label={t('address')}
-            placeholder='example.com'
-            type='url'
-            autoComplete='off'
-            autoFocus={!sharedAddress}
-            fullWidth
-            value={address}
-            onChange={handleAddressChange}
-            slotProps={{
-              htmlInput: { autoCapitalize: 'none', spellCheck: false },
-            }}
-          />
-          <Button
-            type='submit'
-            variant={state.candidates ? 'outlined' : 'contained'}
-            sx={{ alignSelf: 'flex-end' }}
-            loading={isPending}
-            disabled={!address.trim()}
-          >
-            {t('find')}
-          </Button>
+          <Stack direction='row' spacing={1}>
+            <TextField
+              name='address'
+              label={t('findAddress')}
+              placeholder='example.com'
+              type='url'
+              autoComplete='off'
+              autoFocus={!sharedAddress}
+              fullWidth
+              value={address}
+              onChange={handleAddressChange}
+              slotProps={{
+                htmlInput: { autoCapitalize: 'none', spellCheck: false },
+              }}
+            />
+            <Button
+              type='submit'
+              variant={state.candidates ? 'outlined' : 'contained'}
+              aria-label={t('findFeeds')}
+              sx={{ flexShrink: 0 }}
+              loading={isPending}
+              disabled={!address.trim() || address.trim() === state.address}
+            >
+              {t('find')}
+            </Button>
+          </Stack>
         </SettingGroup>
       </form>
       {state.error && !isPending && (

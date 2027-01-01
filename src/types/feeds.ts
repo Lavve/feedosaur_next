@@ -113,6 +113,8 @@ export type OpmlFeed = {
 }
 
 export type FindFeedState = {
+  /** The address that the candidates were found at. */
+  address?: string
   error?: string
   candidates?: FeedCandidate[]
 }

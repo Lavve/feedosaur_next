@@ -15,6 +15,7 @@ type TitleKey =
   | 'feeds.editFeed'
   | 'feeds.importExport'
   | 'feeds.suggestions.title'
+  | 'feeds.suggestions.hiddenTitle'
   | 'categories.title'
   | 'categories.newTitle'
   | 'categories.editTitle'

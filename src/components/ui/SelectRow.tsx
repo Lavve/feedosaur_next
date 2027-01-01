@@ -2,7 +2,7 @@ import { Checkbox, ListItem, ListItemButton, ListItemText } from '@mui/material'
 import { memo } from 'react'
 import type { SelectRowProps } from '@/types/components'
 
-const SelectRow = ({
+const SelectRow = <Id extends number | string>({
   id,
   title,
   text,
@@ -12,7 +12,7 @@ const SelectRow = ({
   isDimmed,
   isOneLine,
   onToggle,
-}: SelectRowProps) => (
+}: SelectRowProps<Id>) => (
   <ListItem divider disablePadding>
     <ListItemButton
       role='checkbox'
@@ -39,4 +39,4 @@ const SelectRow = ({
   </ListItem>
 )
 
-export default memo(SelectRow)
+export default memo(SelectRow) as typeof SelectRow

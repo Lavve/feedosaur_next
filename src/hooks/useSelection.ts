@@ -1,13 +1,13 @@
 import { useCallback, useState } from 'react'
 
 /** Rows that are chosen to be changed at once. */
-export const useSelection = (ids: number[]) => {
+export const useSelection = <Id extends number | string>(ids: Id[]) => {
   const [isSelecting, setIsSelecting] = useState(false)
-  const [marked, setMarked] = useState<number[]>([])
+  const [marked, setMarked] = useState<Id[]>([])
   const chosen = ids.filter(id => marked.includes(id))
 
   const toggle = useCallback(
-    (id: number) =>
+    (id: Id) =>
       setMarked(current =>
         current.includes(id)
           ? current.filter(item => item !== id)
@@ -15,7 +15,7 @@ export const useSelection = (ids: number[]) => {
       ),
     []
   )
-  const toggleMany = (many: number[]) =>
+  const toggleMany = (many: Id[]) =>
     setMarked(current => {
       const others = current.filter(id => !many.includes(id))
       return many.every(id => current.includes(id))

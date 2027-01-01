@@ -1,14 +1,15 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { DAY_MS } from '@/constants/time'
-import { transaction } from '@/lib/db/client'
+import { getDb, transaction } from '@/lib/db/client'
 import { saveFeatures } from '@/lib/db/features'
 import {
   countHiddenSuggestions,
   getFeedSuggestions,
+  getHiddenSuggestions,
   getNewSuggestions,
+  hideSuggestion,
   saveSuggestionsSeen,
-  setSuggestionHidden,
-  showHiddenSuggestions,
+  showSuggestionAgain,
 } from '@/lib/db/feedSuggestions'
 import { discoverFeeds } from '@/lib/feeds/discoverFeeds'
 import { FeedError } from '@/lib/feeds/errors'
@@ -104,24 +105,42 @@ it('visits each site once, and not at all when it is turned off', async () => {
   expect(discoverFeeds).toHaveBeenCalledTimes(3)
 })
 
-it('never suggests what the user has hidden, until all are shown again', async () => {
+it('never suggests what the user has hidden, until it is shown again', async () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   const { rex, trixie } = start()
   await run()
-  setSuggestionHidden(rex, 'liked.com', true)
-  setSuggestionHidden(trixie, 'not-suggested.com', true)
+  saveSuggestionsSeen(rex)
+  hideSuggestion(rex, 'liked.com')
+  hideSuggestion(rex, 'also.com')
+  hideSuggestion(rex, 'not-suggested.com')
   vi.setSystemTime(Date.now() + 200 * DAY_MS)
   await run()
 
-  expect(getHosts(rex)).toEqual(['also.com'])
-  expect(countHiddenSuggestions(rex)).toBe(1)
+  expect(getHosts(rex)).toEqual([])
+  expect(getHiddenSuggestions(rex)).toEqual([
+    { host: 'also.com', title: 'also.com' },
+    { host: 'liked.com', title: 'liked.com' },
+  ])
   expect(countHiddenSuggestions(trixie)).toBe(0)
 
-  showHiddenSuggestions(trixie)
+  showSuggestionAgain(trixie, 'liked.com')
+  showSuggestionAgain(rex, 'liked.com')
   expect(countHiddenSuggestions(rex)).toBe(1)
-  showHiddenSuggestions(rex)
-  await run()
-  expect(getHosts(rex)).toContain('liked.com')
+  expect(getHosts(rex)).toEqual(['liked.com'])
+  expect(getNewSuggestions(rex)).toEqual([])
+})
+
+it('can hide a site again that is no longer suggested', () => {
+  const rex = createTestUser('rex')
+  getDb()
+    .prepare('INSERT INTO hidden_suggestions (user_id, host) VALUES (?, ?)')
+    .run(rex, 'forgotten.com')
+  showSuggestionAgain(rex, 'forgotten.com')
+  expect(getHiddenSuggestions(rex)).toEqual([])
+  hideSuggestion(rex, 'forgotten.com')
+  expect(getHiddenSuggestions(rex)).toEqual([
+    { host: 'forgotten.com', title: null },
+  ])
 })
 
 it('calls a suggestion new until the user has seen it', async () => {

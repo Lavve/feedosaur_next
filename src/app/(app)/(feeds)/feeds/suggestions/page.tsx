@@ -11,22 +11,29 @@ import {
   countHiddenSuggestions,
   getFeedSuggestions,
 } from '@/lib/db/feedSuggestions'
+import type { SearchParamsProps } from '@/types/components'
+import { getSuggestionsOrigin } from '@/utils/suggestionsOrigin'
 
 export const generateMetadata = createPageTitle('feeds.suggestions.title')
 
-const SuggestionsPage = async () => {
+const SuggestionsPage = async ({ searchParams }: SearchParamsProps) => {
   const user = await requireUser()
   if (!isFeatureOn('feedSuggestions')) {
     redirect(ROUTES.feeds)
   }
   const t = await getTranslations('feeds.suggestions')
+  const origin = getSuggestionsOrigin((await searchParams).from)
 
   return (
     <PageContent>
-      <PageHeader title={t('title')} backHref={ROUTES.feeds} />
+      <PageHeader
+        title={t('title')}
+        backHref={origin ? ROUTES[origin] : undefined}
+      />
       <FeedSuggestions
         suggestions={getFeedSuggestions(user.id)}
-        hiddenCount={countHiddenSuggestions(user.id)}
+        hasHidden={countHiddenSuggestions(user.id) > 0}
+        origin={origin}
       />
     </PageContent>
   )

@@ -22,6 +22,8 @@ it('knows how deep a page is', () => {
     '/settings': 1,
     '/settings/reading': 1,
     '/feeds/import': 1,
+    '/feeds/suggestions?from=addFeed': 1,
+    '/feeds/suggestions/hidden': 2,
     '/?view=all&feed=3': 2,
     '/feeds/3': 2,
     '/settings/users/3': 2,
@@ -44,6 +46,17 @@ describe('findEarlierStep', () => {
     expect(
       findEarlier(['/feeds', '/settings/statistics', '/feeds/3'], '/feeds')
     ).toBe(1)
+  })
+
+  it('goes back from the suggestions to where they were opened', () => {
+    const steps = ['/feeds', '/feeds/add', '/feeds/suggestions?from=addFeed']
+    expect(findEarlier(steps, '/feeds/add')).toBe(1)
+    expect(
+      findEarlier(
+        [...steps, '/feeds/suggestions/hidden?from=addFeed'],
+        '/feeds/suggestions?from=addFeed'
+      )
+    ).toBe(2)
   })
 
   it('does not skip another part of the app', () => {

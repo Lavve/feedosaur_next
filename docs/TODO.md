@@ -7,8 +7,10 @@
   - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
   - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
   - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
+- [ ] More languages, one at a time: German first, then French, Spanish and Brazilian Portuguese. Each one should be read by someone who speaks it. Check that long words fit on a phone
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
+- [ ] Click toast message to dismiss, if not action button
 
 # Done
 
@@ -58,8 +60,8 @@
 - [x] Ask before all feeds are fetched
 - [x] The latest articles of a feed that is found are in a list, with how old they are
 - [x] Suggest feeds from the sites that the user's own articles often link to. The worker looks for the feeds, without AI or other services, and an administrator can turn it off
-  - [x] Hide a suggestion for good, and show the hidden ones again
-  - [x] New suggestions are shown at the top of the feeds and with a dot on Library, until the page with them is opened
+  - [x] Hide a suggestion for good. The hidden ones are in a list, where one or several are shown again
+  - [x] New suggestions are shown at the top of the feeds and with a dot on Library and Suggestions in its menu, until the page with them is opened
 
 ## Filters and notifications
 

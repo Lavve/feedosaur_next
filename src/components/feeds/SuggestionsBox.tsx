@@ -5,7 +5,7 @@ import PageSection from '@/components/ui/PageSection'
 import { ROUTES } from '@/constants/routes'
 import type { SuggestionsBoxProps } from '@/types/components'
 
-const SuggestionsBox = ({ title, text }: SuggestionsBoxProps) => {
+const SuggestionsBox = ({ title, text, origin }: SuggestionsBoxProps) => {
   const t = useTranslations('feeds.suggestions')
 
   return (
@@ -16,7 +16,7 @@ const SuggestionsBox = ({ title, text }: SuggestionsBoxProps) => {
       action={
         <Button
           variant='outlined'
-          href={ROUTES.suggestions}
+          href={ROUTES.suggestionsFrom(origin)}
           sx={{ flexShrink: 0 }}
         >
           {t('open')}
