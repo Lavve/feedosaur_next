@@ -8,6 +8,7 @@ import {
 } from '@mui/icons-material'
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import PageColumns from '@/components/layout/PageColumns'
 import ArticleButtonSettings from '@/components/settings/ArticleButtonSettings'
 import OfflineSetting from '@/components/settings/OfflineSetting'
 import ResetButton from '@/components/settings/ResetButton'
@@ -50,115 +51,144 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
 
   return (
     <Stack sx={{ gap: 2 }}>
-      <SettingGroup icon={<ViewListOutlined />} title={t('readingGroups.list')}>
-        <TimeStyleSetting
-          value={settings.timeStyle}
-          onChange={timeStyle => changeSettings({ timeStyle })}
-        />
-        <Box
-          sx={{
-            display: 'flex',
-            gap: 2,
-            flexDirection: { xs: 'column', sm: 'row' },
-          }}
-        >
-          <SwipeSetting
-            label={t('swipeLeft')}
-            value={settings.swipeLeft}
-            onChange={swipeLeft => changeSettings({ swipeLeft })}
-          />
-          <SwipeSetting
-            label={t('swipeRight')}
-            value={settings.swipeRight}
-            onChange={swipeRight => changeSettings({ swipeRight })}
-          />
-        </Box>
-        <SwitchSetting
-          label={t('pullToRefresh')}
-          help={t(pullToRefreshHelp)}
-          isOn={props.canPullToRefresh && settings.hasPullToRefresh}
-          isDisabled={!canPullToRefresh}
-          onChange={hasPullToRefresh => changeSettings({ hasPullToRefresh })}
-        />
-      </SettingGroup>
-      <SettingGroup
-        icon={<MarkEmailUnreadOutlined />}
-        title={t('readingGroups.unread')}
-      >
-        <UnreadDaysSetting
-          value={settings.newFeedUnreadDays}
-          onChange={newFeedUnreadDays => changeSettings({ newFeedUnreadDays })}
-        />
-        <SwitchSetting
-          label={t('readOnScroll')}
-          help={t('readOnScrollHelp')}
-          isOn={settings.marksReadOnScroll}
-          onChange={marksReadOnScroll => changeSettings({ marksReadOnScroll })}
-        />
-        <SwitchSetting
-          label={t('unreadOutside')}
-          help={t('unreadOutsideHelp')}
-          isOn={settings.showsUnreadOutside}
-          onChange={showsUnreadOutside =>
-            changeSettings({ showsUnreadOutside })
-          }
-        />
-      </SettingGroup>
-      <SettingGroup
-        icon={<ArticleOutlined />}
-        title={t('readingGroups.article')}
-      >
-        <Box
-          sx={{
-            display: 'flex',
-            gap: 2,
-            flexDirection: { xs: 'column', sm: 'row' },
-          }}
-        >
-          <StepButtonsSetting
-            value={settings.stepButtons}
-            onChange={stepButtons => changeSettings({ stepButtons })}
-          />
-          {settings.stepButtons !== 'off' && (
-            <StepButtonsPositionSetting
-              value={settings.stepButtonsPosition}
-              onChange={stepButtonsPosition =>
-                changeSettings({ stepButtonsPosition })
-              }
+      <PageColumns
+        left={
+          <>
+            <SettingGroup
+              icon={<ViewListOutlined />}
+              title={t('readingGroups.list')}
+            >
+              <TimeStyleSetting
+                value={settings.timeStyle}
+                onChange={timeStyle => changeSettings({ timeStyle })}
+              />
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: 2,
+                  flexDirection: { xs: 'column', sm: 'row' },
+                }}
+              >
+                <SwipeSetting
+                  label={t('swipeLeft')}
+                  value={settings.swipeLeft}
+                  onChange={swipeLeft => changeSettings({ swipeLeft })}
+                />
+                <SwipeSetting
+                  label={t('swipeRight')}
+                  value={settings.swipeRight}
+                  onChange={swipeRight => changeSettings({ swipeRight })}
+                />
+              </Box>
+              <SwitchSetting
+                label={t('pullToRefresh')}
+                help={t(pullToRefreshHelp)}
+                isOn={props.canPullToRefresh && settings.hasPullToRefresh}
+                isDisabled={!canPullToRefresh}
+                onChange={hasPullToRefresh =>
+                  changeSettings({ hasPullToRefresh })
+                }
+              />
+            </SettingGroup>
+            <SettingGroup
+              icon={<MarkEmailUnreadOutlined />}
+              title={t('readingGroups.unread')}
+            >
+              <UnreadDaysSetting
+                value={settings.newFeedUnreadDays}
+                onChange={newFeedUnreadDays =>
+                  changeSettings({ newFeedUnreadDays })
+                }
+              />
+              <SwitchSetting
+                label={t('readOnScroll')}
+                help={t('readOnScrollHelp')}
+                isOn={settings.marksReadOnScroll}
+                onChange={marksReadOnScroll =>
+                  changeSettings({ marksReadOnScroll })
+                }
+              />
+              <SwitchSetting
+                label={t('unreadOutside')}
+                help={t('unreadOutsideHelp')}
+                isOn={settings.showsUnreadOutside}
+                onChange={showsUnreadOutside =>
+                  changeSettings({ showsUnreadOutside })
+                }
+              />
+            </SettingGroup>
+            <SettingGroup
+              icon={<ArticleOutlined />}
+              title={t('readingGroups.article')}
+            >
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: 2,
+                  flexDirection: { xs: 'column', sm: 'row' },
+                }}
+              >
+                <StepButtonsSetting
+                  value={settings.stepButtons}
+                  onChange={stepButtons => changeSettings({ stepButtons })}
+                />
+                {settings.stepButtons !== 'off' && (
+                  <StepButtonsPositionSetting
+                    value={settings.stepButtonsPosition}
+                    onChange={stepButtonsPosition =>
+                      changeSettings({ stepButtonsPosition })
+                    }
+                  />
+                )}
+              </Box>
+              <SwitchSetting
+                label={t('smoothScroll')}
+                help={t('smoothScrollHelp')}
+                isOn={settings.hasSmoothScroll}
+                onChange={hasSmoothScroll =>
+                  changeSettings({ hasSmoothScroll })
+                }
+              />
+            </SettingGroup>
+          </>
+        }
+        right={
+          <>
+            <ArticleButtonSettings
+              settings={settings}
+              onChange={changeSettings}
             />
-          )}
-        </Box>
-        <SwitchSetting
-          label={t('smoothScroll')}
-          help={t('smoothScrollHelp')}
-          isOn={settings.hasSmoothScroll}
-          onChange={hasSmoothScroll => changeSettings({ hasSmoothScroll })}
-        />
-      </SettingGroup>
-      <ArticleButtonSettings settings={settings} onChange={changeSettings} />
-      {props.hasPodcasts && (
-        <SettingGroup icon={<Podcasts />} title={t('readingGroups.podcasts')}>
-          <SwitchSetting
-            label={t('unreadUntilHeard')}
-            help={t('unreadUntilHeardHelp')}
-            isOn={settings.keepsUnreadUntilHeard}
-            onChange={keepsUnreadUntilHeard =>
-              changeSettings({ keepsUnreadUntilHeard })
-            }
-          />
-          <SwitchSetting
-            label={t('playsNextEpisode')}
-            help={t('playsNextEpisodeHelp')}
-            isOn={settings.playsNextEpisode}
-            onChange={playsNextEpisode => changeSettings({ playsNextEpisode })}
-          />
-        </SettingGroup>
-      )}
-      <OfflineSetting
-        support={offline.support}
-        isOn={offline.isOn}
-        isPending={offline.isPending}
-        onChange={offline.change}
+            {props.hasPodcasts && (
+              <SettingGroup
+                icon={<Podcasts />}
+                title={t('readingGroups.podcasts')}
+              >
+                <SwitchSetting
+                  label={t('unreadUntilHeard')}
+                  help={t('unreadUntilHeardHelp')}
+                  isOn={settings.keepsUnreadUntilHeard}
+                  onChange={keepsUnreadUntilHeard =>
+                    changeSettings({ keepsUnreadUntilHeard })
+                  }
+                />
+                <SwitchSetting
+                  label={t('playsNextEpisode')}
+                  help={t('playsNextEpisodeHelp')}
+                  isOn={settings.playsNextEpisode}
+                  onChange={playsNextEpisode =>
+                    changeSettings({ playsNextEpisode })
+                  }
+                />
+              </SettingGroup>
+            )}
+            <OfflineSetting
+              support={offline.support}
+              isOn={offline.isOn}
+              isPending={offline.isPending}
+              onChange={offline.change}
+            />
+          </>
+        }
       />
       <ResetButton
         label={t('resetReading')}

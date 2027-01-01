@@ -114,6 +114,7 @@
   - [x] Icons for the headings on the settings pages and on import and export, as in the statistics
   - [x] The groups on the settings pages and on import and export in boxes, like those under notifications, so that it is clear where each one ends
   - [x] Reset the settings for appearance or reading
+  - [x] Two columns on the pages for appearance and articles on wide screens
 - [x] A page for administrators, Settings → Features, that turns parts of the app on and off for everyone
   - [x] The page, and one place that both the app and the worker ask. Everything is on from the start. What is turned off is hidden and stops, also when its address is opened, but nothing is removed
   - [x] API: every key stops working, with an error of its own that the browser extension can explain

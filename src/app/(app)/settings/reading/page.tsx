@@ -15,7 +15,7 @@ const ReadingSettingsPage = async () => {
   const t = await getTranslations('settings')
 
   return (
-    <PageContent>
+    <PageContent hasColumns>
       <PageHeader title={t('reading')} />
       <Typography variant='body2' color='secondary'>
         {t('followsAccount')}
