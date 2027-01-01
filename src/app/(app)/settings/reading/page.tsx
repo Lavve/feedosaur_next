@@ -1,3 +1,4 @@
+import { Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -16,6 +17,9 @@ const ReadingSettingsPage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('reading')} />
+      <Typography variant='body2' color='secondary'>
+        {t('followsAccount')}
+      </Typography>
       <ReadingSettings
         settings={getUserSettings(user.id)}
         hasPodcasts={isFeatureOn('podcasts')}

@@ -1091,7 +1091,8 @@
     "corners": "Hörn",
     "cornersValue": "Rutor {box} px, knappar {button} px",
     "appearanceApp": "Appen",
-    "appearanceAppHelp": "Följer ditt konto.",
+    "followsAccount": "Inställningarna följer ditt konto, om inget annat står.",
+    "thisDevice": "Denna enhet",
     "textSize": "Textstorlek",
     "textSizeIn": {
       "app": "I appen",
@@ -1104,9 +1105,8 @@
     "previewButton": "Knapp",
     "textSizeValue": "{size, number} px",
     "textSizeExample": "Dinosaurier fick aldrig välja en textstorlek, och se hur det gick. De regerade på jorden i 165 miljoner år, utan att ens be om större bokstäver. Sen föll en stor sten från himlen.\nDu har bättre chans: dra handtaget tills detta är lätt att läsa, även vid frukost och utan dina glasögon.",
-    "textSizeHelp": "Gäller bara denna enhet.",
     "messagePlace": "Meddelanden i appen",
-    "messagePlaceHelp": "Var bekräftelser och fel visas. Gäller bara denna enhet.",
+    "messagePlaceHelp": "Var bekräftelser och fel visas.",
     "messageVertical": "Höjd",
     "messageHorizontal": "Sida",
     "messagePlaces": {
@@ -1120,15 +1120,16 @@
     "reset": "Återställ",
     "resetAppearance": "Återställ utseende",
     "resetAppearanceText": "Bekräfta att tema, färg, typsnitt, hörn, textstorlekar, meddelandenas plats och vibration ska bli som från början. Temat följer då enheten. Språket ändras inte. Textstorlekarna och meddelandenas plats ändras bara på denna enhet.",
-    "resetReading": "Återställ läsning",
-    "resetReadingText": "Bekräfta att alla inställningar på den här sidan ska bli som från början. Flöden och artiklar ändras inte.",
-    "reading": "Läsning",
+    "resetReading": "Återställ inställningar",
+    "resetReadingText": "Bekräfta att alla inställningar på den här sidan ska bli som från början. Läsning offline stängs av på denna enhet. Flöden och sparade artiklar ändras inte.",
+    "reading": "Artiklar",
     "readingSummary": "Listan, olästa och öppna artiklar",
     "readingGroups": {
       "list": "Listan",
       "unread": "Olästa",
       "article": "Öppen artikel",
       "buttons": "Knappar på artiklar",
+      "offline": "Offline",
       "podcasts": "Poddar"
     },
     "unreadInNewFeeds": "Olästa när ett flöde läggs till",
@@ -1143,7 +1144,7 @@
       "absolute": "Håll muspekaren över en tid för att se hur länge sedan det var."
     },
     "timeStyles": {
-      "relative": "Tid sedan, till exempel 5 min",
+      "relative": "Relativ tid, till exempel 5 min",
       "absolute": "Datum och klockslag, till exempel 14:32"
     },
     "readOnScroll": "Markera artiklar som lästa när du skrollar förbi",
@@ -1184,6 +1185,12 @@
       "filter": "Skapa filter",
       "open": "Öppna originalartikeln"
     },
+    "offline": "Läs sparade artiklar offline",
+    "offlineHelp": "Detta sparar enbart text, inte bilder, ljud eller video.",
+    "offlineNeedsHttps": "Kräver att {appName} öppnas med HTTPS.",
+    "offlineUnsupported": "Stöds inte av webbläsaren.",
+    "offlineReady": "{count, plural, =0 {Det du sparar går nu att läsa offline} one {# artikel går att läsa offline} other {# artiklar går att läsa offline}}",
+    "offlineFailed": "Det gick inte att hämta artiklarna",
     "swipeActions": {
       "read": "Växla läst/oläst",
       "save": "Spara",
@@ -1256,8 +1263,8 @@
         "off": "Ljudfiler visas som vanliga länkar."
       },
       "pullToRefresh": {
-        "on": "Användarna kan själva slå på eller av det under Läsning. Gäller mobil och surfplatta.",
-        "off": "Sidan laddas inte om när någon drar neråt, och ingen kan slå på det under Läsning."
+        "on": "Användarna kan själva slå på eller av det under Inställningar → Artiklar. Gäller mobil och surfplatta.",
+        "off": "Sidan laddas inte om när någon drar neråt, och ingen kan slå på det under Inställningar → Artiklar."
       },
       "updates": {
         "on": "Frågar GitHub efter nya versioner av appen och installerade tillägg.",
@@ -1279,7 +1286,7 @@
       },
       "pullToRefresh": {
         "title": "Stäng av Dra neråt för att ladda om",
-        "text": "Bekräfta att det ska stängas av för alla på denna server. Ingen kan slå på det under Läsning, men vars och ens val finns kvar om du slår på det igen."
+        "text": "Bekräfta att det ska stängas av för alla på denna server. Ingen kan slå på det under Inställningar → Artiklar, men vars och ens val finns kvar om du slår på det igen."
       },
       "updates": {
         "title": "Sluta söka efter nya versioner",
@@ -1287,6 +1294,18 @@
       },
       "confirm": "Stäng av"
     }
+  },
+  "offline": {
+    "title": "Ingen kontakt med servern",
+    "text": "Försöker igen av sig själv.",
+    "retry": "Försök igen",
+    "checking": "Försöker igen…",
+    "stillAway": "Fortfarande ingen kontakt. Försöker igen av sig själv.",
+    "saved": "Sparade artiklar",
+    "empty": "Det finns inga sparade artiklar på denna enhet.",
+    "back": "Tillbaka till listan",
+    "toApp": "Tillbaka till appen",
+    "noMedia": "Bilder, ljud och video visas när du är online."
   },
   "updates": {
     "title": "Uppdateringar",

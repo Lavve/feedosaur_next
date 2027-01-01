@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import SettingGroup from '@/components/settings/SettingGroup'
 import TextSizeSlider from '@/components/settings/TextSizeSlider'
+import ThisDeviceChip from '@/components/settings/ThisDeviceChip'
 import { TEXT_SIZE_LIMITS } from '@/constants/textSize'
 import { TEXT_SIZE_VARIABLE } from '@/constants/theme'
 import type { TextSizeSettingsProps } from '@/types/components'
@@ -18,7 +19,7 @@ const TextSizeSettings = ({ textSize, onSave }: TextSizeSettingsProps) => {
     <SettingGroup
       icon={<FormatSize />}
       title={t('textSize')}
-      text={t('textSizeHelp')}
+      action={<ThisDeviceChip />}
     >
       <TextSizeSlider
         label={t('textSizeIn.app')}

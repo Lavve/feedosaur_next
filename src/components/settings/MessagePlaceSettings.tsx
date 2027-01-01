@@ -3,6 +3,7 @@ import { Box, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SettingGroup from '@/components/settings/SettingGroup'
 import SettingRow from '@/components/settings/SettingRow'
+import ThisDeviceChip from '@/components/settings/ThisDeviceChip'
 import { MESSAGE_HORIZONTAL, MESSAGE_VERTICAL } from '@/constants/messagePlace'
 import type { MessagePlaceSettingsProps } from '@/types/components'
 
@@ -17,6 +18,7 @@ const MessagePlaceSettings = ({
       icon={<ChatBubbleOutlineOutlined />}
       title={t('messagePlace')}
       text={t('messagePlaceHelp')}
+      action={<ThisDeviceChip />}
     >
       <SettingRow label={t('messageVertical')} labelId='message-vertical'>
         <ToggleButtonGroup

@@ -1,7 +1,7 @@
+import { SERVICE_WORKER } from '@/constants/offline'
 import type { PushSupport } from '@/types/push'
 import { joinPushAddress } from '@/utils/pushAddress'
 
-const SERVICE_WORKER = '/sw.js'
 const RETRY_WAITS_MS = [1000, 3000]
 
 /** An iPad says that it is a Mac. */

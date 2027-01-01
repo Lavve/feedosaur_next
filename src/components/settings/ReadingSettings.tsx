@@ -9,6 +9,7 @@ import {
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleButtonSettings from '@/components/settings/ArticleButtonSettings'
+import OfflineSetting from '@/components/settings/OfflineSetting'
 import ResetButton from '@/components/settings/ResetButton'
 import SettingGroup from '@/components/settings/SettingGroup'
 import StepButtonsPositionSetting from '@/components/settings/StepButtonsPositionSetting'
@@ -19,6 +20,7 @@ import TimeStyleSetting from '@/components/settings/TimeStyleSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { DEFAULT_READING_SETTINGS } from '@/constants/userSettings'
 import { useIsPhoneOrTablet } from '@/hooks/settings/useIsPhoneOrTablet'
+import { useOfflineSetting } from '@/hooks/settings/useOfflineSetting'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
 import type { ReadingSettingsProps } from '@/types/components'
@@ -28,6 +30,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
   const isPhoneOrTablet = useIsPhoneOrTablet()
+  const offline = useOfflineSetting()
   const {
     keepsUnreadUntilHeard,
     playsNextEpisode,
@@ -151,11 +154,20 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           />
         </SettingGroup>
       )}
+      <OfflineSetting
+        support={offline.support}
+        isOn={offline.isOn}
+        isPending={offline.isPending}
+        onChange={offline.change}
+      />
       <ResetButton
         label={t('resetReading')}
         text={t('resetReadingText')}
-        isDisabled={hasValues(settings, defaults)}
-        onReset={() => changeSettings(defaults)}
+        isDisabled={hasValues(settings, defaults) && !offline.isOn}
+        onReset={() => {
+          offline.turnOff()
+          changeSettings(defaults)
+        }}
       />
     </Stack>
   )

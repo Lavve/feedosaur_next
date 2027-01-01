@@ -1,5 +1,6 @@
 import { Box } from '@mui/material'
 import AppNav from '@/components/layout/AppNav'
+import OfflineSync from '@/components/offline/OfflineSync'
 import PlayerBar from '@/components/player/PlayerBar'
 import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -42,6 +43,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
         initialCounts={user ? getCounts(user.id) : NO_COUNTS}
         showsUnreadOutside={user !== null && showsUnreadOutside}
       >
+        {user && <OfflineSync />}
         <FetchProvider>
           <PlayerProvider
             initialSpeed={playbackSpeed}

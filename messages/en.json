@@ -1091,7 +1091,8 @@
     "corners": "Corners",
     "cornersValue": "Boxes {box} px, buttons {button} px",
     "appearanceApp": "The app",
-    "appearanceAppHelp": "Follows your account.",
+    "followsAccount": "The settings follow your account, unless something else is stated.",
+    "thisDevice": "This device",
     "textSize": "Text size",
     "textSizeIn": {
       "app": "In the app",
@@ -1104,9 +1105,8 @@
     "previewButton": "Button",
     "textSizeValue": "{size, number} px",
     "textSizeExample": "Dinosaurs never got to choose a font size—and look how that turned out. They ruled the Earth for 165 million years without ever asking for larger letters. Then, a big rock fell from the sky...\nYou’ve got a better chance: pull the handle until this is easy to read—even at breakfast, and even without your glasses.",
-    "textSizeHelp": "Only for this device.",
     "messagePlace": "Messages in the app",
-    "messagePlaceHelp": "Where confirmations and errors are shown. Only for this device.",
+    "messagePlaceHelp": "Where confirmations and errors are shown.",
     "messageVertical": "Height",
     "messageHorizontal": "Side",
     "messagePlaces": {
@@ -1120,15 +1120,16 @@
     "reset": "Reset",
     "resetAppearance": "Reset appearance",
     "resetAppearanceText": "Please confirm that theme, color, font, corners, text sizes, the place of the messages and vibration should be as they were from the start. The theme then follows the device. The language is not changed. The text sizes and the place of the messages are only changed on this device.",
-    "resetReading": "Reset reading",
-    "resetReadingText": "Please confirm that all settings on this page should be as they were from the start. Feeds and articles are not changed.",
-    "reading": "Reading",
+    "resetReading": "Reset settings",
+    "resetReadingText": "Please confirm that all settings on this page should be as they were from the start. Reading offline is turned off on this device. Feeds and saved articles are not changed.",
+    "reading": "Articles",
     "readingSummary": "The list, unread and open articles",
     "readingGroups": {
       "list": "The list",
       "unread": "Unread",
       "article": "Open article",
       "buttons": "Buttons on articles",
+      "offline": "Offline",
       "podcasts": "Podcasts"
     },
     "unreadInNewFeeds": "Unread when a feed is added",
@@ -1143,7 +1144,7 @@
       "absolute": "Hold the pointer over a time to see how long ago it was."
     },
     "timeStyles": {
-      "relative": "Time since, such as 5 min",
+      "relative": "Relative time, such as 5 min",
       "absolute": "Date and time, such as 14:32"
     },
     "readOnScroll": "Mark articles as read when scrolling past them",
@@ -1184,6 +1185,12 @@
       "filter": "Create filter",
       "open": "Open the original"
     },
+    "offline": "Read saved articles offline",
+    "offlineHelp": "This keeps only the text, not images, sound or video.",
+    "offlineNeedsHttps": "{appName} must be opened with HTTPS.",
+    "offlineUnsupported": "Not supported by the browser.",
+    "offlineReady": "{count, plural, =0 {What you save can now be read offline} one {# article can be read offline} other {# articles can be read offline}}",
+    "offlineFailed": "Could not get the articles",
     "swipeActions": {
       "read": "Toggle read/unread",
       "save": "Save",
@@ -1256,8 +1263,8 @@
         "off": "Sound files are shown as ordinary links."
       },
       "pullToRefresh": {
-        "on": "Users can turn it on or off for themselves under Reading. Applies to phones and tablets.",
-        "off": "The page does not reload when someone pulls down, and nobody can turn it on under Reading."
+        "on": "Users can turn it on or off for themselves under Settings → Articles. Applies to phones and tablets.",
+        "off": "The page does not reload when someone pulls down, and nobody can turn it on under Settings → Articles."
       },
       "updates": {
         "on": "Asks GitHub about new versions of the app and of installed plugins.",
@@ -1279,7 +1286,7 @@
       },
       "pullToRefresh": {
         "title": "Turn off Pull down to reload",
-        "text": "Please confirm that it should be turned off for everyone on this server. Nobody can turn it on under Reading, but what each user has chosen is still there if you turn it on again."
+        "text": "Please confirm that it should be turned off for everyone on this server. Nobody can turn it on under Settings → Articles, but what each user has chosen is still there if you turn it on again."
       },
       "updates": {
         "title": "Stop looking for new versions",
@@ -1287,6 +1294,18 @@
       },
       "confirm": "Turn off"
     }
+  },
+  "offline": {
+    "title": "No contact with the server",
+    "text": "Tries again by itself.",
+    "retry": "Try again",
+    "checking": "Trying again…",
+    "stillAway": "Still no contact. Tries again by itself.",
+    "saved": "Saved articles",
+    "empty": "There are no saved articles on this device.",
+    "back": "Back to the list",
+    "toApp": "Back to the app",
+    "noMedia": "Images, sound and video are shown when you are online."
   },
   "updates": {
     "title": "Updates",

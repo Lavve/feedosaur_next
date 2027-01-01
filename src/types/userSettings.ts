@@ -28,7 +28,7 @@ export type TimeStyle = (typeof TIME_STYLES)[number]
 
 export type TimeSettings = { timeStyle: TimeStyle; loadedAt: number }
 
-/** What is on the page Settings → Reading. */
+/** What is on the page Settings → Articles. */
 export type ReadingSettings = {
   newFeedUnreadDays: number
   swipeLeft: SwipeAction

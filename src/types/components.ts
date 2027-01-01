@@ -73,6 +73,7 @@ import type {
   TemplateValues,
   TemplateVariable,
 } from '@/types/notifications'
+import type { OfflineSupport } from '@/types/offline'
 import type { Track } from '@/types/player'
 import type {
   ActivePlugin,
@@ -908,6 +909,14 @@ export type TextSizeSettingsProps = {
 export type MessagePlaceSettingsProps = {
   place: MessagePlace
   onChange: (changes: Partial<MessagePlace>) => void
+}
+
+export type OfflineSettingProps = {
+  /** Null until the browser has been asked. */
+  support: OfflineSupport | null
+  isOn: boolean
+  isPending: boolean
+  onChange: (isOn: boolean) => void
 }
 
 export type ResetButtonProps = {

@@ -1,5 +1,6 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useTransition } from 'react'
+import { hasContact } from '@/lib/api/client'
 
 /** Next.js shows an old copy of the page when the user goes back in the browser. */
 export const useRefreshOnReturn = () => {
@@ -11,7 +12,12 @@ export const useRefreshOnReturn = () => {
   const [isRefreshing, startTransition] = useTransition()
 
   const refresh = useCallback(
-    () => startTransition(() => router.refresh()),
+    () =>
+      startTransition(async () => {
+        if (await hasContact()) {
+          router.refresh()
+        }
+      }),
     [router]
   )
 

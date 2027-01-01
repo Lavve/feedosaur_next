@@ -42,11 +42,7 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
 
   return (
     <Stack sx={{ gap: 2 }}>
-      <SettingGroup
-        icon={<WebAssetOutlined />}
-        title={t('appearanceApp')}
-        text={t('appearanceAppHelp')}
-      >
+      <SettingGroup icon={<WebAssetOutlined />} title={t('appearanceApp')}>
         <LanguageSetting
           value={settings.language}
           onChange={language => changeSettings({ language })}

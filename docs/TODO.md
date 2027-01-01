@@ -4,7 +4,6 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
-- [ ] Read saved articles offline, with the service worker that shows notifications (`public/sw.js`). Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 
 # Done
 
@@ -17,6 +16,7 @@
 - [x] Order of articles: newest or oldest first
 - [x] Full text as a plugin: fetch the whole article from the site
 - [x] Choose the button in the corner of an article, and which ones are shown below it. A button is only shown in one of the places
+- [x] Read saved articles offline, as a choice for each device. Only the text of the last 200, and only reading. Signing out removes them from the device, and the pages of the app are not kept, so that an update never shows old ones
 - [x] Article search
   - [x] A dialog that shows matches while typing, also with Ctrl+K
 - [x] Fetch new articles now, with a button or R

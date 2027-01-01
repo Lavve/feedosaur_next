@@ -1,3 +1,4 @@
+import { Typography } from '@mui/material'
 import { getTranslations } from 'next-intl/server'
 import PageContent from '@/components/layout/PageContent'
 import PageHeader from '@/components/layout/PageHeader'
@@ -13,6 +14,9 @@ const AppearancePage = async () => {
   return (
     <PageContent>
       <PageHeader title={t('appearance')} />
+      <Typography variant='body2' color='secondary'>
+        {t('followsAccount')}
+      </Typography>
       <AppearanceSettings
         settings={getUserSettings(user.id)}
         textSize={await getTextSize()}

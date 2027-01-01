@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import '@/css/fonts.css'
 import '@/css/globals.css'
 import '@/css/articleText.css'
+import OfflineCleaner from '@/components/offline/OfflineCleaner'
 import { APP_NAME } from '@/constants/app'
 import { DARK_COLORS, LIGHT_COLORS } from '@/constants/theme'
 import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
@@ -78,6 +79,7 @@ const RootLayout = async ({ children }: ChildrenProps) => {
               initialAppearance={{ themeMode, primaryColor, font, corners }}
               initialMessagePlace={await getMessagePlace()}
             >
+              {!user && <OfflineCleaner />}
               {children}
             </AppProviders>
           </NextIntlClientProvider>

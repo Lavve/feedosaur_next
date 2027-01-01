@@ -89,7 +89,9 @@ Feedosaur can be installed as an app, and then opens without the browser around 
 - **Android:** open it in Chrome and choose **Add to home screen** in the menu, then **Install**. Feedosaur also shows up when you share a site from another app, to find its feed.
 - **iPhone and iPad:** open it in Safari, press **Share** and choose **Add to Home Screen**. Safari does not let web apps show up when you share, so copy the address of the site and paste it under **Library → Feeds → Add feed**.
 
-Put the app behind a reverse proxy with a certificate first. Android only installs apps over HTTPS, and it keeps your password safe on every phone.
+To read saved articles without a connection, turn on **Read saved articles offline** under **Settings → Articles** on that phone. It keeps the text, but not images, sound or video, and removes it when you sign out. On an iPhone, do it in the app on the home screen.
+
+Put the app behind a reverse proxy with a certificate first. Android only installs apps over HTTPS, offline reading needs it too, and it keeps your password safe on every phone.
 
 ## In the browser
 

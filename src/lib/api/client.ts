@@ -19,6 +19,7 @@ import type {
   RefetchResult,
 } from '@/types/feeds'
 import type { FilterDraft, FilterPreview } from '@/types/filters'
+import type { OfflineChanges } from '@/types/offline'
 import type { Track } from '@/types/player'
 import type { PluginState } from '@/types/plugins'
 import type {
@@ -38,6 +39,18 @@ const request = async (url: string, init?: RequestInit) => {
     throw new Error(`${url} answered ${response.status}`)
   }
   return response
+}
+
+/**
+ * Ask before a page is refreshed by itself. When Next.js gets no answer it loads
+ * the whole page again, and the user loses what they were reading.
+ */
+export const hasContact = async () => {
+  try {
+    return (await fetch(API_ROUTES.health, { cache: 'no-store' })).ok
+  } catch {
+    return false
+  }
 }
 
 const sendJson = (method: 'PATCH' | 'POST', url: string, body: unknown) =>
@@ -75,6 +88,18 @@ export const fetchArticleContents = async (
   ids: number[]
 ): Promise<ArticleContents> =>
   (await request(`${API_ROUTES.articleContents}?ids=${ids.join()}`)).json()
+
+/** Takes the versions of the articles that the device has, by their ids. */
+export const fetchOfflineChanges = async (
+  known: Record<string, string>
+): Promise<OfflineChanges> =>
+  (
+    await request(API_ROUTES.offlineArticles, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ known }),
+    })
+  ).json()
 
 export const fetchListedArticles = async (
   query: ArticleQuery,
