@@ -15,29 +15,32 @@ const AddPluginPanel = () => {
     <Stack spacing={2}>
       <form action={formAction} noValidate>
         <SettingGroup>
-          <TextField
-            name='address'
-            label={t('address')}
-            placeholder='https://github.com/name/repository'
-            type='url'
-            autoComplete='off'
-            autoFocus
-            fullWidth
-            value={address}
-            onChange={handleAddressChange}
-            slotProps={{
-              htmlInput: { autoCapitalize: 'none', spellCheck: false },
-            }}
-          />
-          <Button
-            type='submit'
-            variant={state.preview ? 'outlined' : 'contained'}
-            loading={isPending}
-            disabled={!address.trim()}
-            sx={{ alignSelf: 'flex-end' }}
-          >
-            {t('find')}
-          </Button>
+          <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+            <TextField
+              name='address'
+              label={t('address')}
+              placeholder='https://github.com/name/repository'
+              type='url'
+              autoComplete='off'
+              autoFocus
+              fullWidth
+              value={address}
+              onChange={handleAddressChange}
+              slotProps={{
+                htmlInput: { autoCapitalize: 'none', spellCheck: false },
+              }}
+            />
+            <Button
+              type='submit'
+              variant={state.preview ? 'outlined' : 'contained'}
+              loading={isPending}
+              disabled={!address.trim()}
+              aria-label={t('findNamed')}
+              sx={{ flexShrink: 0 }}
+            >
+              {t('find')}
+            </Button>
+          </Stack>
         </SettingGroup>
       </form>
       {state.error && !isPending && (

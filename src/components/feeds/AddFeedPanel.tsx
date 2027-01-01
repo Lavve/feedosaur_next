@@ -20,7 +20,7 @@ const AddFeedPanel = ({
     <Stack spacing={2}>
       <form action={formAction} noValidate>
         <SettingGroup>
-          <Stack direction='row' spacing={1}>
+          <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
             <TextField
               name='address'
               label={t('findAddress')}
