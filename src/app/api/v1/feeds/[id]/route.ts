@@ -73,6 +73,7 @@ export const PATCH = withApiKey<Params>(
         customSiteUrl: keep(customSiteUrl, current.customSiteUrl),
         category: keep(category, current.category),
         intervalMinutes: keep(intervalMinutes, current.intervalMinutes),
+        readAfterDays: current.readAfterDays,
         hasFullArticles: hasFullArticles ?? null,
       }
     }).catch(error => {

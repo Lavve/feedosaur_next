@@ -15,6 +15,7 @@ import LimitedTextField from '@/components/ui/LimitedTextField'
 import {
   FEED_NAME_MAX_LENGTH,
   FETCH_INTERVALS_MINUTES,
+  READ_AFTER_DAYS,
 } from '@/constants/feeds'
 import { useEditFeed } from '@/hooks/feeds/useEditFeed'
 import { useTimeText } from '@/hooks/useTimeText'
@@ -98,6 +99,25 @@ const EditFeedForm = ({
           value={category}
           onChange={setCategory}
         />
+        <TextField
+          select
+          name='readAfterDays'
+          label={t('readAfter')}
+          value={values.readAfterDays}
+          onChange={handleChange}
+          helperText={t('readAfterHelp')}
+          slotProps={{
+            inputLabel: { shrink: true },
+            select: { displayEmpty: true },
+          }}
+        >
+          <MenuItem value=''>{t('readAfterNever')}</MenuItem>
+          {READ_AFTER_DAYS.map(days => (
+            <MenuItem key={days} value={String(days)}>
+              {t('readAfterDays', { days })}
+            </MenuItem>
+          ))}
+        </TextField>
       </SettingGroup>
       <SettingGroup icon={<SyncOutlined />} title={t('fetching')}>
         <TextField

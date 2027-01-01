@@ -3,7 +3,11 @@
 import { revalidatePath } from 'next/cache'
 import { RedirectType, redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import { FETCH_INTERVALS_MINUTES, OPML_MAX_FEEDS } from '@/constants/feeds'
+import {
+  FETCH_INTERVALS_MINUTES,
+  OPML_MAX_FEEDS,
+  READ_AFTER_DAYS,
+} from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
 import { getFailureText } from '@/i18n/getFailureText'
 import { getCurrentUser } from '@/lib/auth/session'
@@ -111,10 +115,9 @@ export const importFeeds = async (
   return { result }
 }
 
-const toInterval = (value: string) => {
-  const minutes = Number(value)
-  return FETCH_INTERVALS_MINUTES.includes(minutes) ? minutes : null
-}
+/** Anything else is what is not chosen: automatic, or never. */
+const toChoice = (choices: number[], value: string) =>
+  choices.find(choice => String(choice) === value) ?? null
 
 export const editFeed = async (
   _previous: EditFeedState,
@@ -142,7 +145,14 @@ export const editFeed = async (
       customTitle: getText(formData, 'title'),
       customSiteUrl,
       ...readCategory(formData),
-      intervalMinutes: toInterval(getText(formData, 'interval')),
+      intervalMinutes: toChoice(
+        FETCH_INTERVALS_MINUTES,
+        getText(formData, 'interval')
+      ),
+      readAfterDays: toChoice(
+        READ_AFTER_DAYS,
+        getText(formData, 'readAfterDays')
+      ),
       hasFullArticles: formData.has('fullArticles'),
     }))
   } catch (error) {

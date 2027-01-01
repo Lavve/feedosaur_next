@@ -143,6 +143,8 @@ export type SubscriptionDetails = {
   customTitle: string | null
   category: string | null
   intervalMinutes: number | null
+  /** Null = never. */
+  readAfterDays: number | null
   isPaused: boolean
   fullArticles: { isOn: boolean; errorCode: string | null } | null
 }
@@ -153,7 +155,11 @@ export type EditFeedState = {
 
 export type SubscriptionChanges = Pick<
   SubscriptionDetails,
-  'customTitle' | 'customSiteUrl' | 'category' | 'intervalMinutes'
+  | 'customTitle'
+  | 'customSiteUrl'
+  | 'category'
+  | 'intervalMinutes'
+  | 'readAfterDays'
 > & {
   /** Only for a category that does not exist yet. */
   categoryLook?: CategoryLook

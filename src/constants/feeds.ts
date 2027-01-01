@@ -61,3 +61,6 @@ export const ALLOWED_IFRAME_HOSTS = [
   'youtube.com',
   'player.vimeo.com',
 ]
+
+/** How long articles can stay unread, for each feed. */
+export const READ_AFTER_DAYS = [1, 2, 3, 7, 14, 30, 90]

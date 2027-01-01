@@ -293,7 +293,8 @@ export const getSubscriptionDetails = (
     .prepare(
       `SELECT s.id, f.url, f.site_url, s.site_url AS custom_site_url,
          f.title AS feed_title, s.title, c.name AS category,
-         s.interval_minutes, s.paused_at, s.full_text, s.feed_id
+         s.interval_minutes, s.read_after_days, s.paused_at, s.full_text,
+         s.feed_id
        FROM subscriptions s
        JOIN feeds f ON f.id = s.feed_id
        LEFT JOIN categories c ON c.id = s.category_id
@@ -310,6 +311,7 @@ export const getSubscriptionDetails = (
         customTitle: row.title === null ? null : String(row.title),
         category: row.category === null ? null : String(row.category),
         intervalMinutes: toNumberOrNull(row.interval_minutes),
+        readAfterDays: toNumberOrNull(row.read_after_days),
         isPaused: row.paused_at !== null,
         fullArticles: isPluginEnabled('full-articles')
           ? {
@@ -351,6 +353,7 @@ export const changeSubscription = (
     category,
     categoryLook,
     intervalMinutes,
+    readAfterDays,
     hasFullArticles,
   }: SubscriptionChanges
 ) => {
@@ -367,12 +370,13 @@ export const changeSubscription = (
   }
   db.prepare(
     `UPDATE subscriptions SET title = ?, site_url = ?, interval_minutes = ?,
-       full_text = COALESCE(?, full_text)
+       read_after_days = ?, full_text = COALESCE(?, full_text)
      WHERE user_id = ? AND id = ?`
   ).run(
     customTitle,
     customSiteUrl,
     intervalMinutes,
+    readAfterDays,
     hasFullArticles === null ? null : Number(hasFullArticles),
     userId,
     subscriptionId

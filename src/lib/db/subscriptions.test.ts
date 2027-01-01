@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { DAY_MS } from '@/constants/time'
 import { getArticlePage } from '@/lib/db/articleLists'
+import { setRead } from '@/lib/db/articleStates'
 import { getCategories } from '@/lib/db/categories'
 import { getDb, transaction } from '@/lib/db/client'
 import { getDueFeeds, saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
 import {
   addSubscription,
+  changeSubscription,
   countFailingFeeds,
   getSubscriptionDetails,
   getSubscriptionGroups,
@@ -17,7 +20,9 @@ import {
   ALL_ARTICLES,
   createTestFeed,
   createTestUser,
+  getArticleId,
   saveTestArticles,
+  UNREAD,
 } from '@/testing/createTestData'
 import { startWithEmptyDatabase } from '@/testing/startWithEmptyDatabase'
 
@@ -183,5 +188,39 @@ describe('fetching', () => {
       return Number(row?.next_fetch_at) - Date.now()
     }
     expect(getWait(4)).toBeGreaterThan(getWait(1) * 4)
+  })
+})
+
+describe('a feed whose articles are read after some days', () => {
+  const change = (subscriptionId: number, readAfterDays: number | null) =>
+    transaction(() =>
+      changeSubscription(userId, subscriptionId, {
+        customTitle: null,
+        customSiteUrl: null,
+        category: null,
+        intervalMinutes: null,
+        readAfterDays,
+        hasFullArticles: null,
+      })
+    )
+  const getUnread = () =>
+    getArticlePage(userId, UNREAD)
+      .articles.map(({ title }) => title)
+      .sort()
+
+  it('keeps what is new and what the user has marked as unread', () => {
+    const { feedId, subscriptionId } = createTestFeed(userId)
+    saveTestArticles(feedId, ['Old', 'Old but kept', 'New'])
+    getDb()
+      .prepare("UPDATE articles SET first_seen_at = ? WHERE title LIKE 'Old%'")
+      .run(Date.now() - 4 * DAY_MS)
+    setRead(userId, getArticleId('Old but kept'), false)
+
+    change(subscriptionId, 7)
+    expect(getUnread()).toEqual(['New', 'Old', 'Old but kept'])
+    change(subscriptionId, 3)
+    expect(getUnread()).toEqual(['New', 'Old but kept'])
+    change(subscriptionId, null)
+    expect(getUnread()).toEqual(['New', 'Old', 'Old but kept'])
   })
 })

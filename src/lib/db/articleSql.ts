@@ -1,3 +1,5 @@
+import { DAY_MS } from '@/constants/time'
+
 /**
  * SQL that decides what a user sees. It expects the tables a (articles),
  * s (subscriptions) and st (article_states), and the user as :userId.
@@ -15,7 +17,10 @@ export const IS_VISIBLE = `(s.paused_at IS NULL OR a.first_seen_at <= s.paused_a
 
 export const IS_UNREAD = `CASE
   WHEN st.is_read IS NOT NULL THEN st.is_read = 0
-  ELSE a.sort_at >= s.unread_from AND NOT ${hasFilterMatch('mark_read')}
+  ELSE a.sort_at >= s.unread_from
+    AND (s.read_after_days IS NULL
+      OR a.first_seen_at >= unixepoch() * 1000 - s.read_after_days * ${DAY_MS})
+    AND NOT ${hasFilterMatch('mark_read')}
 END`
 
 export const JOIN_STATE = `LEFT JOIN article_states st
