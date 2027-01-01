@@ -1128,6 +1128,7 @@
       "list": "Listan",
       "unread": "Olästa",
       "article": "Öppen artikel",
+      "buttons": "Knappar på artiklar",
       "podcasts": "Poddar"
     },
     "unreadInNewFeeds": "Olästa när ett flöde läggs till",
@@ -1172,6 +1173,16 @@
       "off": "Av",
       "touch": "På pekskärmar",
       "always": "Alltid"
+    },
+    "cornerButton": "Knapp i hörnet",
+    "cornerButtonHelp": "Visas inte på raderna i den kompakta listan.",
+    "buttonsBelow": "Knappar under en öppen artikel",
+    "buttonInCorner": "Finns redan i hörnet.",
+    "articleButtons": {
+      "read": "Växla läst/oläst",
+      "save": "Spara",
+      "filter": "Skapa filter",
+      "open": "Öppna originalartikeln"
     },
     "swipeActions": {
       "read": "Växla läst/oläst",

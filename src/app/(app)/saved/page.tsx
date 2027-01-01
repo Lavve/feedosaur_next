@@ -6,6 +6,7 @@ import { requireUser } from '@/lib/auth/session'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type { ArticleQuery } from '@/types/articles'
+import { getArticleButtons } from '@/utils/articleButtons'
 
 export const generateMetadata = createPageTitle('nav.saved')
 
@@ -29,6 +30,7 @@ const SavedPage = async () => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
+      buttons={getArticleButtons(settings)}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       stepButtonsPosition={settings.stepButtonsPosition}

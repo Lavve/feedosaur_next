@@ -54,6 +54,14 @@ const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
   },
   swipeLeft: describeChoice(SWIPE_ACTIONS),
   swipeRight: describeChoice(SWIPE_ACTIONS),
+  cornerButton: describeChoice(
+    SWIPE_ACTIONS,
+    'In the corner of an article. It is not shown below the article as well'
+  ),
+  hasReadButton: BOOLEAN,
+  hasSaveButton: BOOLEAN,
+  hasFilterButton: BOOLEAN,
+  hasOpenButton: BOOLEAN,
   stepButtons: describeChoice(STEP_BUTTONS),
   stepButtonsPosition: describeChoice(STEP_BUTTONS_POSITIONS),
   hasSmoothScroll: BOOLEAN,

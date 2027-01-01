@@ -37,6 +37,7 @@ const ArticleList = ({
   initialPage,
   loadedAt: pageLoadedAt,
   swipe,
+  buttons,
   initialDensity,
   stepButtons,
   stepButtonsPosition,
@@ -185,6 +186,7 @@ const ArticleList = ({
             key={article.id}
             article={article}
             swipe={swipe}
+            buttons={buttons}
             density={density}
             isOpen={article.id === openId}
             content={contents[article.id]}

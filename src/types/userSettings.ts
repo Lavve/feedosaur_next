@@ -11,6 +11,13 @@ import type { Appearance } from '@/types/theme'
 
 export type SwipeAction = (typeof SWIPE_ACTIONS)[number]
 
+export type ArticleAction = Exclude<SwipeAction, 'nothing'> | 'filter'
+
+export type ArticleButtons = {
+  corner: SwipeAction
+  below: ArticleAction[]
+}
+
 export type ListDensity = (typeof LIST_DENSITIES)[number]
 
 export type StepButtons = (typeof STEP_BUTTONS)[number]
@@ -26,6 +33,11 @@ export type ReadingSettings = {
   newFeedUnreadDays: number
   swipeLeft: SwipeAction
   swipeRight: SwipeAction
+  cornerButton: SwipeAction
+  hasReadButton: boolean
+  hasSaveButton: boolean
+  hasFilterButton: boolean
+  hasOpenButton: boolean
   stepButtons: StepButtons
   stepButtonsPosition: StepButtonsPosition
   hasSmoothScroll: boolean

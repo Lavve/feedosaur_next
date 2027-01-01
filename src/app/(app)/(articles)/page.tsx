@@ -13,6 +13,7 @@ import { getArticlePage } from '@/lib/db/articleLists'
 import { getSubscriptionSource, hasSubscriptions } from '@/lib/db/subscriptions'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type { SearchParamsProps } from '@/types/components'
+import { getArticleButtons } from '@/utils/articleButtons'
 import { parseArticleQuery } from '@/utils/articleQuery'
 
 export const metadata: Metadata = { title: APP_NAME }
@@ -41,6 +42,7 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
+      buttons={getArticleButtons(settings)}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       stepButtonsPosition={settings.stepButtonsPosition}

@@ -4,7 +4,7 @@ import { SWIPE_ACTIONS } from '@/constants/swipe'
 import type { SwipeSettingProps } from '@/types/components'
 import type { SwipeAction } from '@/types/userSettings'
 
-const SwipeSetting = ({ label, value, onChange }: SwipeSettingProps) => {
+const SwipeSetting = ({ label, help, value, onChange }: SwipeSettingProps) => {
   const t = useTranslations('settings')
 
   return (
@@ -12,6 +12,7 @@ const SwipeSetting = ({ label, value, onChange }: SwipeSettingProps) => {
       select
       fullWidth
       label={label}
+      helperText={help}
       value={value}
       onChange={({ target }) => onChange(target.value as SwipeAction)}
     >

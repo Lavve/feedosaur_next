@@ -10,6 +10,7 @@ import { getFilter } from '@/lib/db/filters'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type { ArticleQuery } from '@/types/articles'
 import type { IdPageProps } from '@/types/components'
+import { getArticleButtons } from '@/utils/articleButtons'
 import { getFilterName } from '@/utils/filterName'
 
 export const generateMetadata = createPageTitle('filters.preview')
@@ -43,6 +44,7 @@ const FilterArticlesPage = async ({ params }: IdPageProps) => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
+      buttons={getArticleButtons(settings)}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       stepButtonsPosition={settings.stepButtonsPosition}

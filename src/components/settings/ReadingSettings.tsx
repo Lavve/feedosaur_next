@@ -8,6 +8,7 @@ import {
 } from '@mui/icons-material'
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import ArticleButtonSettings from '@/components/settings/ArticleButtonSettings'
 import ResetButton from '@/components/settings/ResetButton'
 import SettingGroup from '@/components/settings/SettingGroup'
 import StepButtonsPositionSetting from '@/components/settings/StepButtonsPositionSetting'
@@ -131,6 +132,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           onChange={hasSmoothScroll => changeSettings({ hasSmoothScroll })}
         />
       </SettingGroup>
+      <ArticleButtonSettings settings={settings} onChange={changeSettings} />
       {props.hasPodcasts && (
         <SettingGroup icon={<Podcasts />} title={t('readingGroups.podcasts')}>
           <SwitchSetting

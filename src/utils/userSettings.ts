@@ -35,6 +35,11 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   corners: value => CORNERS.some(corners => corners === value),
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
+  cornerButton: isSwipeAction,
+  hasReadButton: isBoolean,
+  hasSaveButton: isBoolean,
+  hasFilterButton: isBoolean,
+  hasOpenButton: isBoolean,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
   stepButtonsPosition: value =>
     STEP_BUTTONS_POSITIONS.some(position => position === value),

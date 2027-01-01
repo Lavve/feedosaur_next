@@ -106,6 +106,8 @@ import type {
   UpdateStatus,
 } from '@/types/updates'
 import type {
+  ArticleAction,
+  ArticleButtons,
   ListDensity,
   StepButtons,
   StepButtonsPosition,
@@ -548,6 +550,7 @@ export type ArticleListProps = {
   initialPage: ArticlePage
   loadedAt: number
   swipe: SwipeSettings
+  buttons: ArticleButtons
   initialDensity: ListDensity
   stepButtons: StepButtons
   stepButtonsPosition: StepButtonsPosition
@@ -595,6 +598,7 @@ export type ArticleCategoryProps = {
 export type ArticleRowProps = {
   article: Article
   swipe: SwipeSettings
+  buttons: ArticleButtons
   density: ListDensity
   isOpen: boolean
   content: ArticleContent | undefined
@@ -640,15 +644,31 @@ export type SectionHeadingProps = {
   title: string
 }
 
+export type ArticleButtonSettingsProps = {
+  settings: UserSettings
+  onChange: (changes: Partial<UserSettings>) => void
+}
+
 export type SwipeSettingProps = {
   label: string
+  help?: string
   value: SwipeAction
   onChange: (action: SwipeAction) => void
+}
+
+export type ArticleButtonProps = {
+  action: ArticleAction
+  article: Article
+  iconSize: string
+  onToggleRead: (article: Article) => void
+  onToggleSaved: (article: Article) => void
+  onOpen?: () => void
 }
 
 export type ArticleBodyProps = {
   article: Article
   content: ArticleContent | undefined
+  buttons: ArticleAction[]
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
 }

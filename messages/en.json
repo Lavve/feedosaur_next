@@ -1128,6 +1128,7 @@
       "list": "The list",
       "unread": "Unread",
       "article": "Open article",
+      "buttons": "Buttons on articles",
       "podcasts": "Podcasts"
     },
     "unreadInNewFeeds": "Unread when a feed is added",
@@ -1172,6 +1173,16 @@
       "off": "Off",
       "touch": "On touch screens",
       "always": "Always"
+    },
+    "cornerButton": "Button in the corner",
+    "cornerButtonHelp": "Not shown on the rows of the compact list.",
+    "buttonsBelow": "Buttons below an open article",
+    "buttonInCorner": "Already in the corner.",
+    "articleButtons": {
+      "read": "Toggle read/unread",
+      "save": "Save",
+      "filter": "Create filter",
+      "open": "Open the original"
     },
     "swipeActions": {
       "read": "Toggle read/unread",
