@@ -1,0 +1,18 @@
+Lägg till flödena från sidan du är på i din egen Feedosaur, och se på ikonen hur många artiklar du har kvar att läsa.
+
+Feedosaur är en gratis RSS-läsare som du kör på din egen server. Du behöver en för att använda tillägget.
+
+• Klicka på ikonen för att se vilka flöden sidan har, och vad de senast skrev om
+• Lägg till ett, flera eller alla, och välj kategori
+• Se antalet olästa artiklar utan att öppna en ny flik
+• Ljust och mörkt, på svenska, engelska, tyska och franska
+
+SÅ KOMMER DU IGÅNG
+1. Skapa en API-nyckel i din RSS-läsare, under Inställningar → API. Välj åtkomsten "Läsa och ändra".
+2. Klicka på tilläggets ikon.
+3. Fyll i adressen till din server och nyckeln.
+
+INTEGRITET
+Adressen till en sida skickas bara när du klickar på ikonen, och bara till din egen server. Det finns ingen reklam och ingen spårning. Nyckeln sparas okrypterad i webbläsaren, så skapa en som bara är till för tillägget. Du kan ta bort den när du vill.
+
+Källkoden är öppen: https://github.com/Lavve/feedosaur_next

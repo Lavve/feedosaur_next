@@ -1,0 +1,18 @@
+Füge die Feeds der Website, auf der du bist, zu deinem eigenen Feedosaur hinzu, und sieh am Symbol, wie viele Artikel du noch zu lesen hast.
+
+Feedosaur ist ein kostenloser RSS-Reader, den du auf deinem eigenen Server betreibst. Du brauchst einen, um diese Erweiterung zu nutzen.
+
+• Klicke auf das Symbol, um zu sehen, welche Feeds die Website hat und worüber sie zuletzt geschrieben haben
+• Füge einen, mehrere oder alle hinzu und wähle eine Kategorie
+• Sieh die Zahl der ungelesenen Artikel, ohne einen neuen Tab zu öffnen
+• Hell und dunkel, auf Deutsch, Englisch, Französisch und Schwedisch
+
+SO FÄNGST DU AN
+1. Erstelle in deinem RSS-Reader unter Einstellungen → API einen API-Schlüssel. Wähle den Zugriff „Lesen und ändern“.
+2. Klicke auf das Symbol der Erweiterung.
+3. Gib die Adresse deines Servers und den Schlüssel ein.
+
+DATENSCHUTZ
+Die Adresse einer Seite wird nur gesendet, wenn du auf das Symbol klickst, und nur an deinen eigenen Server. Es gibt keine Werbung und kein Tracking. Der Schlüssel wird unverschlüsselt in deinem Browser gespeichert. Erstelle deshalb einen eigenen nur für die Erweiterung. Du kannst ihn jederzeit löschen.
+
+Der Quellcode ist offen: https://github.com/Lavve/feedosaur_next

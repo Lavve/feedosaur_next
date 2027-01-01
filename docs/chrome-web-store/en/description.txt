@@ -1,0 +1,18 @@
+Add the feeds of the site you are on to your own Feedosaur, and see on the icon how many articles you have left to read.
+
+Feedosaur is a free RSS reader that you run on your own server. You need one to use this extension.
+
+• Click the icon to see which feeds the site has, and what they last wrote about
+• Add one, several or all of them, and choose a category
+• See the number of unread articles without opening a new tab
+• Light and dark, in English, Swedish, German and French
+
+HOW TO START
+1. Create an API key in your RSS reader, under Settings → API. Choose the access "Read and change".
+2. Click the icon of the extension.
+3. Fill in the address of your server and the key.
+
+PRIVACY
+The address of a page is only sent when you click the icon, and only to your own server. There are no ads and no tracking. The key is kept in your browser without encryption, so create one just for the extension. You can remove it at any time.
+
+The source code is open: https://github.com/Lavve/feedosaur_next

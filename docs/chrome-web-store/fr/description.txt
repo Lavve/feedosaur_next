@@ -1,0 +1,18 @@
+Ajoutez les flux du site que vous consultez à votre propre Feedosaur, et voyez sur l’icône combien d’articles il vous reste à lire.
+
+Feedosaur est un lecteur RSS gratuit que vous hébergez sur votre propre serveur. Il vous en faut un pour utiliser cette extension.
+
+• Cliquez sur l’icône pour voir les flux du site et leurs derniers articles
+• Ajoutez-en un, plusieurs ou tous, et choisissez une catégorie
+• Voyez le nombre d’articles non lus sans ouvrir de nouvel onglet
+• Clair et sombre, en français, allemand, anglais et suédois
+
+POUR COMMENCER
+1. Créez une clé API dans votre lecteur RSS, sous Paramètres → API. Choisissez l’accès « Lecture et modification ».
+2. Cliquez sur l’icône de l’extension.
+3. Saisissez l’adresse de votre serveur et la clé.
+
+CONFIDENTIALITÉ
+L’adresse d’une page n’est envoyée que lorsque vous cliquez sur l’icône, et uniquement à votre propre serveur. Il n’y a ni publicité ni pistage. La clé est conservée dans votre navigateur sans chiffrement : créez-en une réservée à l’extension. Vous pouvez la supprimer à tout moment.
+
+Le code source est ouvert : https://github.com/Lavve/feedosaur_next

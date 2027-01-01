@@ -84,7 +84,7 @@ To add a language:
    <option value="es" lang="es">Español</option>
    ```
 
-The text for the store is in [`docs/chrome-web-store/`](docs/chrome-web-store/README.md), if you want to translate that too.
+The text for the store is in [`docs/chrome-web-store/en/description.txt`](docs/chrome-web-store/en/description.txt), if you want to translate that too. Put yours in a folder named after the code of the language.
 
 ## Plugins
 

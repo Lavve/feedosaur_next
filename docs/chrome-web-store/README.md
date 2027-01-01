@@ -18,53 +18,9 @@ Upload `feedosaur-extension.zip` from the latest [release](https://github.com/La
 | Support URL | https://github.com/Lavve/feedosaur_next/issues |
 | Mature content | No |
 
-Choose the language above the description to fill in the Swedish text and pictures. The pictures in `en` are for all languages, and those in `sv` are localized.
+Every language has a folder named after its code, with the text for the store in `description.txt`. Choose the language above the description, and paste the text there. A language can only be chosen when the uploaded package has it.
 
-### Description, English
-
-```text
-Add the feeds of the site you are on to your own Feedosaur, and see on the icon how many articles you have left to read.
-
-Feedosaur is a free RSS reader that you run on your own server. You need one to use this extension.
-
-• Click the icon to see which feeds the site has, and what they last wrote about
-• Add one, several or all of them, and choose a category
-• See the number of unread articles without opening a new tab
-• Light and dark, in English, Swedish, German and French
-
-HOW TO START
-1. Create an API key in your RSS reader, under Settings → API. Choose the access "Read and change".
-2. Click the icon of the extension.
-3. Fill in the address of your server and the key.
-
-PRIVACY
-The address of a page is only sent when you click the icon, and only to your own server. There are no ads and no tracking. The key is kept in your browser without encryption, so create one just for the extension. You can remove it at any time.
-
-The source code is open: https://github.com/Lavve/feedosaur_next
-```
-
-### Description, Swedish
-
-```text
-Lägg till flödena från sidan du är på i din egen Feedosaur, och se på ikonen hur många artiklar du har kvar att läsa.
-
-Feedosaur är en gratis RSS-läsare som du kör på din egen server. Du behöver en för att använda tillägget.
-
-• Klicka på ikonen för att se vilka flöden sidan har, och vad de senast skrev om
-• Lägg till ett, flera eller alla, och välj kategori
-• Se antalet olästa artiklar utan att öppna en ny flik
-• Ljust och mörkt, på svenska, engelska och tyska
-
-SÅ KOMMER DU IGÅNG
-1. Skapa en API-nyckel i din RSS-läsare, under Inställningar → API. Välj åtkomsten "Läsa och ändra".
-2. Klicka på tilläggets ikon.
-3. Fyll i adressen till din server och nyckeln.
-
-INTEGRITET
-Adressen till en sida skickas bara när du klickar på ikonen, och bara till din egen server. Det finns ingen reklam och ingen spårning. Nyckeln sparas okrypterad i webbläsaren, så skapa en som bara är till för tillägget. Du kan ta bort den när du vill.
-
-Källkoden är öppen: https://github.com/Lavve/feedosaur_next
-```
+The pictures in `en` are for all languages. A folder with pictures of its own, such as `sv`, has them for that language only.
 
 ### Screenshots
 
