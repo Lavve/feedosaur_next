@@ -1,0 +1,4 @@
+{
+  "name": "Articles entiers",
+  "description": "Récupère l’article entier sur le site quand le flux ne contient qu’une introduction. Choisissez les flux concernés sous Modifier le flux."
+}

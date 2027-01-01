@@ -1,0 +1,199 @@
+{
+  "description": {
+    "message": "Abonnez-vous au site que vous consultez et voyez combien d’articles non lus vous avez dans Feedosaur."
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "intro": {
+    "message": "Reliez l’extension à votre propre Feedosaur. Vous créez une clé dans Feedosaur, sous Paramètres → API."
+  },
+  "server": {
+    "message": "Adresse"
+  },
+  "serverHelp": {
+    "message": "L’adresse que vous utilisez pour ouvrir Feedosaur"
+  },
+  "key": {
+    "message": "Clé API"
+  },
+  "keyHelp": {
+    "message": "La clé doit pouvoir lire et modifier pour ajouter des flux. Pour voir seulement le nombre de non lus, une clé de lecture suffit. Elle est conservée dans ce navigateur sans chiffrement."
+  },
+  "sentData": {
+    "message": "Quand vous cliquez sur l’icône, l’adresse de la page ouverte est envoyée à votre Feedosaur, qui y cherche des flux. L’extension n’envoie rien à personne d’autre."
+  },
+  "connect": {
+    "message": "Relier"
+  },
+  "connectedTo": {
+    "message": "Relié à"
+  },
+  "account": {
+    "message": "Compte"
+  },
+  "disconnect": {
+    "message": "Supprimer la liaison"
+  },
+  "notConnected": {
+    "message": "Feedosaur : cliquez pour relier"
+  },
+  "unread": {
+    "message": "Feedosaur, non lus : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidServer": {
+    "message": "Saisissez une adresse, par exemple https://rss.example.com"
+  },
+  "notAllowed": {
+    "message": "L’extension a besoin de votre autorisation pour contacter le serveur."
+  },
+  "unauthorized": {
+    "message": "La clé API ne fonctionne pas. Vérifiez qu’elle est complète et qu’elle n’a pas été supprimée."
+  },
+  "apiDisabled": {
+    "message": "L’API est désactivée sur le serveur. Un administrateur peut l’activer dans Feedosaur, sous Paramètres → Fonctions."
+  },
+  "unreachable": {
+    "message": "Feedosaur ne répond pas. Vérifiez l’adresse et que le serveur fonctionne."
+  },
+  "notFeedosaur": {
+    "message": "Il n’y a pas de Feedosaur à cette adresse."
+  },
+  "moved": {
+    "message": "Le serveur redirige les visiteurs vers une autre adresse. Utilisez celle que vous voyez quand Feedosaur est ouvert."
+  },
+  "unreadCount": {
+    "message": "Non lus : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searching": {
+    "message": "Recherche de flux…"
+  },
+  "chooseFeed": {
+    "message": "Flux"
+  },
+  "latest": {
+    "message": "Dernier : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "isAdded": {
+    "message": "Déjà ajouté"
+  },
+  "category": {
+    "message": "Catégorie"
+  },
+  "noCategory": {
+    "message": "Aucune"
+  },
+  "newCategory": {
+    "message": "Nouvelle catégorie…"
+  },
+  "categoryName": {
+    "message": "Nom de la catégorie"
+  },
+  "categoryFailed": {
+    "message": "La catégorie n’a pas pu être créée. Essayez un autre nom."
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "adding": {
+    "message": "Ajout de $DONE$ sur $COUNT$…",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "added": {
+    "message": "$TITLE$ a été ajouté.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAPage": {
+    "message": "Ouvrez un site auquel vous voulez vous abonner, puis cliquez à nouveau sur l’icône."
+  },
+  "alreadyAdded": {
+    "message": "Vous avez déjà tout ce que propose ce site."
+  },
+  "noFeed": {
+    "message": "Aucun flux trouvé. Le site n’en a peut-être pas, ou il refuse l’accès à Feedosaur."
+  },
+  "readOnly": {
+    "message": "La clé API permet seulement de lire. Pour ajouter des flux, utilisez une clé qui permet aussi de modifier."
+  },
+  "selectAll": {
+    "message": "Tout sélectionner"
+  },
+  "oneFeed": {
+    "message": "1 flux"
+  },
+  "feedCount": {
+    "message": "$COUNT$ flux",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "alreadyCount": {
+    "message": "vous en avez $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addCount": {
+    "message": "Ajouter $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addedCount": {
+    "message": "$COUNT$ flux ont été ajoutés.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAdded": {
+    "message": "Impossible d’ajouter : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooMany": {
+    "message": "Trop de demandes en peu de temps. Attendez une minute et réessayez."
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "browserLanguage": {
+    "message": "Celle du navigateur"
+  }
+}

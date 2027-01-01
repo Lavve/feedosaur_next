@@ -1,0 +1,8 @@
+{
+  "name": "Temps de lecture",
+  "description": "Affiche le temps nécessaire pour lire un article. Absent pour les textes courts, car ce ne sont souvent que des introductions.",
+  "minutes": "{minutes, number} min de lecture",
+  "settings": {
+    "wordsPerMinute": "Mots par minute"
+  }
+}

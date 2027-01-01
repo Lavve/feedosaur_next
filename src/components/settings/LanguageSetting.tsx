@@ -11,6 +11,11 @@ const getLanguageName = (locale: string) => {
   return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
 }
 
+const LANGUAGES = LOCALES.map(locale => ({
+  locale,
+  name: getLanguageName(locale),
+})).sort((a, b) => a.name.localeCompare(b.name, 'en'))
+
 const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
   const t = useTranslations('settings')
   const locale = useLocale()
@@ -24,9 +29,13 @@ const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
       value={value ?? locale}
       onChange={({ target }) => onChange(target.value as Locale)}
     >
-      {LOCALES.map(option => (
-        <MenuItem key={option} value={option} lang={option}>
-          {getLanguageName(option)}
+      {LANGUAGES.map(language => (
+        <MenuItem
+          key={language.locale}
+          value={language.locale}
+          lang={language.locale}
+        >
+          {language.name}
         </MenuItem>
       ))}
     </TextField>

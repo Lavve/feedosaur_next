@@ -1,5 +1,6 @@
 import de from '@/plugins/reading-time/messages/de.json'
 import en from '@/plugins/reading-time/messages/en.json'
+import fr from '@/plugins/reading-time/messages/fr.json'
 import sv from '@/plugins/reading-time/messages/sv.json'
 import type { Plugin } from '@/types/plugins'
 import { countWords } from '@/utils/countWords'
@@ -8,7 +9,7 @@ const MIN_WORDS = 100
 
 export const readingTime = {
   id: 'reading-time',
-  messages: { en, sv, de },
+  messages: { en, sv, de, fr },
   settings: {
     wordsPerMinute: { type: 'number', default: 230, min: 50, max: 1000 },
   },
