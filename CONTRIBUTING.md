@@ -23,7 +23,7 @@ You do not need to know how to code. The texts are in [`messages/`](messages), o
 3. Add the code to the list in [`src/i18n/locales.ts`](src/i18n/locales.ts):
 
    ```ts
-   export const LOCALES = ['en', 'sv', 'de', 'fr'] as const
+   export const LOCALES = ['en', 'sv', 'de', 'fr', 'es'] as const
    ```
 
 That is all. The language shows up in the settings, and is chosen by itself for everyone whose browser uses it.
@@ -68,20 +68,20 @@ Translate only what is to the right of `"message"`. Keep words between dollar si
 
 To add a language:
 
-1. Copy the folder `extension/_locales/en` to a new one named after the code of the language, with two letters, such as `extension/_locales/es`.
+1. Copy the folder `extension/_locales/en` to a new one named after the code of the language, with two letters, such as `extension/_locales/it`.
 2. Translate all the texts. None can be left out here.
 3. Add the language to [`extension/src/getText.ts`](extension/src/getText.ts), in two places:
 
    ```ts
-   import es from '../_locales/es/messages.json'
+   import it from '../_locales/it/messages.json'
 
-   const LANGUAGES = { en, sv, de, fr, es }
+   const LANGUAGES = { en, sv, de, fr, es, it }
    ```
 
 4. Add it to the list in [`extension/options.html`](extension/options.html), with its own name for itself, in alphabetical order:
 
    ```html
-   <option value="es" lang="es">Español</option>
+   <option value="it" lang="it">Italiano</option>
    ```
 
 The text for the store is in [`docs/chrome-web-store/en/description.txt`](docs/chrome-web-store/en/description.txt), if you want to translate that too. Put yours in a folder named after the code of the language.

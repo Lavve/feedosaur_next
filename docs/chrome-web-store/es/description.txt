@@ -1,0 +1,18 @@
+Añade los feeds del sitio en el que estás a tu propio Feedosaur, y mira en el icono cuántos artículos te quedan por leer.
+
+Feedosaur es un lector de RSS gratuito que funciona en tu propio servidor. Necesitas uno para usar esta extensión.
+
+• Haz clic en el icono para ver qué feeds tiene el sitio y qué han publicado últimamente
+• Añade uno, varios o todos, y elige una categoría
+• Mira cuántos artículos tienes sin leer sin abrir otra pestaña
+• Claro y oscuro, en español, alemán, francés, inglés y sueco
+
+CÓMO EMPEZAR
+1. Crea una clave de API en tu lector de RSS, en Ajustes → API. Elige el acceso «Leer y modificar».
+2. Haz clic en el icono de la extensión.
+3. Escribe la dirección de tu servidor y la clave.
+
+PRIVACIDAD
+La dirección de una página solo se envía cuando haces clic en el icono, y solo a tu propio servidor. No hay anuncios ni rastreo. La clave se guarda en tu navegador sin cifrar, así que crea una solo para la extensión. Puedes eliminarla cuando quieras.
+
+El código fuente es abierto: https://github.com/Lavve/feedosaur_next

@@ -6,6 +6,7 @@ import { getSize } from '@/utils/size'
 import { fillTemplate } from '@/utils/template'
 import de from '../../../messages/de.json'
 import en from '../../../messages/en.json'
+import es from '../../../messages/es.json'
 import fr from '../../../messages/fr.json'
 import sv from '../../../messages/sv.json'
 
@@ -15,6 +16,7 @@ const TEXTS = {
   sv: sv.notifications.sent,
   de: de.notifications.sent,
   fr: fr.notifications.sent,
+  es: es.notifications.sent,
 } satisfies Record<Locale, unknown>
 
 const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
@@ -22,6 +24,7 @@ const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
   sv: { ...en.feedErrors, ...sv.feedErrors },
   de: { ...en.feedErrors, ...de.feedErrors },
   fr: { ...en.feedErrors, ...fr.feedErrors },
+  es: { ...en.feedErrors, ...es.feedErrors },
 }
 
 export const getSentTexts = (locale: Locale) => TEXTS[locale]

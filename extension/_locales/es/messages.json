@@ -1,0 +1,199 @@
+{
+  "description": {
+    "message": "Suscríbete al sitio en el que estás y mira cuántos artículos sin leer tienes en Feedosaur."
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "intro": {
+    "message": "Conecta la extensión con tu propio Feedosaur. La clave se crea en Feedosaur, en Ajustes → API."
+  },
+  "server": {
+    "message": "Dirección"
+  },
+  "serverHelp": {
+    "message": "La dirección que usas para abrir Feedosaur"
+  },
+  "key": {
+    "message": "Clave de API"
+  },
+  "keyHelp": {
+    "message": "La clave debe poder leer y modificar para añadir feeds. Para ver solo el número de artículos sin leer, basta con una que pueda leer. Se guarda en este navegador sin cifrar."
+  },
+  "sentData": {
+    "message": "Al hacer clic en el icono, la dirección de la página en la que estás se envía a tu Feedosaur, que busca feeds en ella. La extensión no envía nada a nadie más."
+  },
+  "connect": {
+    "message": "Conectar"
+  },
+  "connectedTo": {
+    "message": "Conectado a"
+  },
+  "account": {
+    "message": "Cuenta"
+  },
+  "disconnect": {
+    "message": "Quitar la conexión"
+  },
+  "notConnected": {
+    "message": "Feedosaur: haz clic para conectar"
+  },
+  "unread": {
+    "message": "Feedosaur, sin leer: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidServer": {
+    "message": "Escribe una dirección, como https://rss.example.com"
+  },
+  "notAllowed": {
+    "message": "La extensión necesita tu permiso para contactar con el servidor."
+  },
+  "unauthorized": {
+    "message": "La clave de API no funciona. Comprueba que esté completa y que no se haya eliminado."
+  },
+  "apiDisabled": {
+    "message": "La API está desactivada en el servidor. Un administrador puede activarla en Feedosaur, en Ajustes → Funciones."
+  },
+  "unreachable": {
+    "message": "Feedosaur no responde. Comprueba la dirección y que el servidor esté en marcha."
+  },
+  "notFeedosaur": {
+    "message": "No hay ningún Feedosaur en esta dirección."
+  },
+  "moved": {
+    "message": "El servidor envía a los visitantes a otra dirección. Usa la que ves cuando Feedosaur está abierto."
+  },
+  "unreadCount": {
+    "message": "$COUNT$ sin leer",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searching": {
+    "message": "Buscando feeds…"
+  },
+  "chooseFeed": {
+    "message": "Feeds"
+  },
+  "latest": {
+    "message": "Último: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "isAdded": {
+    "message": "Ya añadido"
+  },
+  "category": {
+    "message": "Categoría"
+  },
+  "noCategory": {
+    "message": "Ninguna"
+  },
+  "newCategory": {
+    "message": "Nueva categoría…"
+  },
+  "categoryName": {
+    "message": "Nombre de la categoría"
+  },
+  "categoryFailed": {
+    "message": "No se pudo crear la categoría. Prueba con otro nombre."
+  },
+  "add": {
+    "message": "Añadir"
+  },
+  "adding": {
+    "message": "Añadiendo $DONE$ de $COUNT$…",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "added": {
+    "message": "$TITLE$ se ha añadido.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAPage": {
+    "message": "Abre un sitio al que quieras suscribirte y vuelve a hacer clic en el icono."
+  },
+  "alreadyAdded": {
+    "message": "Ya tienes todo lo de este sitio."
+  },
+  "noFeed": {
+    "message": "No se encontró ningún feed. Puede que el sitio no tenga, o que no deje entrar a Feedosaur."
+  },
+  "readOnly": {
+    "message": "La clave de API solo puede leer. Conecta con una que también pueda modificar para añadir feeds."
+  },
+  "selectAll": {
+    "message": "Seleccionar todo"
+  },
+  "oneFeed": {
+    "message": "1 feed"
+  },
+  "feedCount": {
+    "message": "$COUNT$ feeds",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "alreadyCount": {
+    "message": "ya tienes $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addCount": {
+    "message": "Añadir $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addedCount": {
+    "message": "Se han añadido $COUNT$ feeds.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAdded": {
+    "message": "No se pudo añadir: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooMany": {
+    "message": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "browserLanguage": {
+    "message": "El del navegador"
+  }
+}
