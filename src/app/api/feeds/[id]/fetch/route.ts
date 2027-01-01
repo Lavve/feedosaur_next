@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import { getFailureText } from '@/i18n/getFailureText'
 import { withUser } from '@/lib/api/withUser'
 import { getSubscribedFeed } from '@/lib/db/subscriptions'
+import { startFetchNow } from '@/lib/feeds/fetchPause'
 import { refreshFeed } from '@/lib/feeds/refreshFeed'
 import type { RefetchResult } from '@/types/feeds'
 
@@ -15,6 +16,9 @@ export const POST = withUser<{ id: string }>(async (_request, user, params) => {
     return answer({
       error: (await getTranslations('feeds.errors'))('notFound'),
     })
+  }
+  if (!startFetchNow(feed.id)) {
+    return answer({ isTooSoon: true })
   }
   try {
     return answer(await refreshFeed(feed))

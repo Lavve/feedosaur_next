@@ -6,17 +6,17 @@ import { useTranslations } from 'next-intl'
 import { useRefetchFeed } from '@/hooks/feeds/useRefetchFeed'
 import type { FeedButtonProps } from '@/types/components'
 
-const RefetchFeedButton = ({ id, title, isPlain }: FeedButtonProps) => {
+const RefetchFeedButton = ({ id, title }: FeedButtonProps) => {
   const t = useTranslations('feeds')
-  const { refetch, isPending } = useRefetchFeed({ id, title })
+  const { refetch, isPending, isWaiting } = useRefetchFeed({ id, title })
 
   return (
-    <Tooltip title={t('refetch')}>
+    <Tooltip title={t(isWaiting ? 'waitToFetch' : 'refetch')}>
       <span>
         <IconButton
-          color={isPlain ? 'default' : 'tinted'}
           onClick={refetch}
           loading={isPending}
+          disabled={isWaiting}
           aria-label={t('refetchNamed', { title })}
         >
           <CloudDownloadOutlined fontSize='small' />

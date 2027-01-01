@@ -12,7 +12,7 @@ const FailingFeedRow = ({ feed, now, isAdmin }: FailingFeedRowProps) => {
   const t = useTranslations('feeds')
   const tErrors = useTranslations('feedErrors')
   const { formatDuration } = useTimeText()
-  const { refetch, isPending } = useRefetchFeed(feed)
+  const { refetch, isPending, isWaiting } = useRefetchFeed(feed)
   const duration = formatDuration(now - (feed.failingSince ?? now))
 
   return (
@@ -28,6 +28,7 @@ const FailingFeedRow = ({ feed, now, isAdmin }: FailingFeedRowProps) => {
       <Button
         onClick={refetch}
         loading={isPending}
+        disabled={isWaiting}
         variant='outlined'
         color='error'
         sx={{ flexShrink: 0 }}

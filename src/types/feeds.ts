@@ -65,7 +65,8 @@ export type RefreshResult = {
   unchanged: boolean
 }
 
-export type RefetchResult = RefreshResult | { error: string }
+export type RefetchResult =
+  RefreshResult | { error: string } | { isTooSoon: true }
 
 export type LatestArticle = Pick<ArticleDraft, 'title' | 'publishedAt'>
 

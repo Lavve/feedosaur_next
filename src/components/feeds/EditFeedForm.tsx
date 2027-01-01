@@ -4,6 +4,7 @@ import { RssFeedOutlined, SyncOutlined } from '@mui/icons-material'
 import { Button, MenuItem, Stack, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryField from '@/components/feeds/CategoryField'
+import FetchFeedNow from '@/components/feeds/FetchFeedNow'
 import FullArticlesField from '@/components/feeds/FullArticlesField'
 import PauseFeed from '@/components/feeds/PauseFeed'
 import RemoveFeed from '@/components/feeds/RemoveFeed'
@@ -119,7 +120,11 @@ const EditFeedForm = ({
           ))}
         </TextField>
       </SettingGroup>
-      <SettingGroup icon={<SyncOutlined />} title={t('fetching')}>
+      <SettingGroup
+        icon={<SyncOutlined />}
+        title={t('fetching')}
+        action={<FetchFeedNow feed={feed} />}
+      >
         <TextField
           select
           name='interval'

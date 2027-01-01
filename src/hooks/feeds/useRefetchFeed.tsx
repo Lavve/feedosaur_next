@@ -1,8 +1,8 @@
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import FetchingText from '@/components/feeds/FetchingText'
-import { FETCH_MESSAGE_DELAY_MS } from '@/constants/feeds'
+import { FETCH_MESSAGE_DELAY_MS, FETCH_NOW_MIN_AGE_MS } from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
 import { useNotify } from '@/hooks/useNotify'
 import { sendRefetchFeed } from '@/lib/api/client'
@@ -16,12 +16,26 @@ export const useRefetchFeed = ({
   const t = useTranslations('feeds')
   const router = useRouter()
   const { refresh: refreshCounts } = useCounts()
-  const { showError, showSuccess, showProgress, closeMessage } = useNotify()
+  const { showError, showInfo, showSuccess, showProgress, closeMessage } =
+    useNotify()
   const [isPending, setIsPending] = useState(false)
+  const [isWaiting, setIsWaiting] = useState(false)
+
+  useEffect(() => {
+    if (!isWaiting) {
+      return
+    }
+    const timer = setTimeout(() => setIsWaiting(false), FETCH_NOW_MIN_AGE_MS)
+    return () => clearTimeout(timer)
+  }, [isWaiting])
 
   const showResult = (result: RefetchResult) => {
     if ('error' in result) {
       showError(t('refetchFailed', { title, reason: result.error }))
+      return
+    }
+    if ('isTooSoon' in result) {
+      showInfo(t('fetchTooSoon', { title }))
       return
     }
     const { newArticles, changedArticles } = result
@@ -45,6 +59,7 @@ export const useRefetchFeed = ({
     setIsPending(true)
     try {
       showResult(await sendRefetchFeed(id))
+      setIsWaiting(true)
     } catch {
       showError(t('errors.fetchNow'))
     } finally {
@@ -58,5 +73,5 @@ export const useRefetchFeed = ({
     }
   }
 
-  return { refetch, isPending }
+  return { refetch, isPending, isWaiting }
 }

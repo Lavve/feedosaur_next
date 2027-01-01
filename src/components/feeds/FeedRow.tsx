@@ -2,22 +2,19 @@ import { ListItem, ListItemButton, ListItemText } from '@mui/material'
 import EditFeedButton from '@/components/feeds/EditFeedButton'
 import FeedIcon from '@/components/feeds/FeedIcon'
 import FeedStatusChip from '@/components/feeds/FeedStatusChip'
-import RefetchFeedButton from '@/components/feeds/RefetchFeedButton'
 import ResumeFeedButton from '@/components/feeds/ResumeFeedButton'
 import type { FeedRowProps } from '@/types/components'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 
 const FeedRow = ({ subscription, now }: FeedRowProps) => {
   const isPaused = subscription.status === 'paused'
-  const FetchButton = isPaused ? ResumeFeedButton : RefetchFeedButton
 
   return (
     <ListItem
       divider
       disablePadding
-      // MUI only leaves room for one button
       sx={{
-        '& > .MuiListItemButton-root': { pr: 11 },
+        '& > .MuiListItemButton-root': { pr: isPaused ? 11 : 5.5 },
         '& > .MuiListItemSecondaryAction-root': {
           display: 'flex',
           gap: 1,
@@ -26,7 +23,9 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
       }}
       secondaryAction={
         <>
-          <FetchButton id={subscription.id} title={subscription.title} />
+          {isPaused && (
+            <ResumeFeedButton id={subscription.id} title={subscription.title} />
+          )}
           <EditFeedButton id={subscription.id} title={subscription.title} />
         </>
       }
