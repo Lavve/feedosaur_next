@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from '@mui/material'
+import { Button, ListItem, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes'
 import type { FeedSuggestionRowProps } from '@/types/components'
@@ -12,20 +12,20 @@ const FeedSuggestionRow = ({
   const { host, title, feedUrl, feedCount, articleCount } = suggestion
 
   return (
-    <Box
-      component='li'
-      sx={{ display: 'flex', alignItems: 'center', gap: 1, py: 0.5 }}
-    >
-      <Box sx={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
-        <Typography>{title}</Typography>
-        <Typography variant='body2' color='secondary'>
-          {host}
-          <br />
-          {feedCount > 1
-            ? t('fromFeeds', { count: feedCount })
-            : t('fromArticles', { count: articleCount })}
-        </Typography>
-      </Box>
+    <ListItem divider disableGutters sx={{ gap: 1, px: 1 }}>
+      <ListItemText
+        primary={title}
+        secondary={
+          <>
+            {host}
+            <br />
+            {feedCount > 1
+              ? t('fromFeeds', { count: feedCount })
+              : t('fromArticles', { count: articleCount })}
+          </>
+        }
+        sx={{ overflowWrap: 'anywhere' }}
+      />
       <Button
         disabled={isDisabled}
         onClick={() => onHide(suggestion)}
@@ -40,7 +40,7 @@ const FeedSuggestionRow = ({
       >
         {t('show')}
       </Button>
-    </Box>
+    </ListItem>
   )
 }
 

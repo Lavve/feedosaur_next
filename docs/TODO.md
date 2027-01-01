@@ -10,7 +10,6 @@
 - [ ] More languages, one at a time: German first, then French, Spanish and Brazilian Portuguese. Each one should be read by someone who speaks it. Check that long words fit on a phone
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
-- [ ] Click toast message to dismiss, if not action button
 
 # Done
 
@@ -52,6 +51,7 @@
 - [x] Icons of feeds, fetched by the worker
 - [x] How many days back a new feed counts as unread (3 by default)
 - [x] Persistent toast when force-fetching feed(s) from /feeds view
+- [x] Click a message to close it, except one with an action button
 - [x] Create a category while adding or editing a feed
   - [x] A tidier way to choose its icon and color
 - [x] Mark the articles of a feed as read automatically after a number of days. Those marked as unread by the user stay unread

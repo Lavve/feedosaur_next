@@ -174,7 +174,6 @@
   "feeds": {
     "suggestions": {
       "title": "Förslag på flöden",
-      "listTitle": "Från dina artiklar",
       "count": "{count, plural, =0 {Inga förslag just nu} other {# förslag på flöden}}",
       "newTitle": "Nya flöden till dig",
       "newText": "{count, plural, offset:2 =1 {{first}} =2 {{first} och {second}} other {{first}, {second} och # till}}, från webbplatser som dina artiklar ofta länkar till",

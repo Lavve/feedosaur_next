@@ -1,7 +1,7 @@
 import { Close } from '@mui/icons-material'
 import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import { type SnackbarAction, useSnackbar } from 'notistack'
+import { type OptionsObject, type SnackbarAction, useSnackbar } from 'notistack'
 import { type ReactNode, useMemo } from 'react'
 import {
   MESSAGE_MIN_VISIBLE_MS,
@@ -38,14 +38,29 @@ export const useNotify = () => {
         <Close fontSize='small' />
       </IconButton>
     )
+    const showClosable = (message: ReactNode, options: OptionsObject) => {
+      const key = enqueueSnackbar(message, {
+        ...options,
+        SnackbarProps: {
+          style: { cursor: 'pointer' },
+          onClick: () => {
+            // The text of an error can be selected, to copy it
+            if (!window.getSelection()?.toString()) {
+              closeSnackbar(key)
+            }
+          },
+        },
+      })
+    }
     return {
       showInfo: (text: string) =>
-        enqueueSnackbar(text, { autoHideDuration: getVisibleTime(text) }),
+        showClosable(text, { autoHideDuration: getVisibleTime(text) }),
       showSuccess: (
         text: string,
         { visibleMs, action, isOnlyOnce, place }: Options = {}
       ) =>
-        enqueueSnackbar(text, {
+        // A click next to undo must not take the button away
+        (action ? enqueueSnackbar : showClosable)(text, {
           variant: 'success',
           autoHideDuration: visibleMs ?? getVisibleTime(text),
           action,
@@ -53,7 +68,7 @@ export const useNotify = () => {
           ...(isOnlyOnce && { key: text, preventDuplicate: true }),
         }),
       showError: (text: string) =>
-        enqueueSnackbar(text, {
+        showClosable(text, {
           variant: 'error',
           persist: true,
           key: text,
@@ -61,7 +76,7 @@ export const useNotify = () => {
           action: closeAction,
         }),
       showProgress: (key: string, message: ReactNode) =>
-        enqueueSnackbar(message, {
+        showClosable(message, {
           persist: true,
           key,
           style: { position: 'relative' },
