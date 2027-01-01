@@ -381,6 +381,16 @@ export type AppLinkProps = Omit<
   href: string
 }
 
+export type PageContentProps = ChildrenProps & {
+  /** Has `PageColumns`, and may be wider than other pages. */
+  hasColumns?: boolean
+}
+
+export type PageColumnsProps = {
+  left: ReactNode
+  right: ReactNode
+}
+
 export type PageHeaderProps = {
   title: string
   backHref?: string

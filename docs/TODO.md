@@ -154,6 +154,7 @@
 - [x] Statistics for administrators: articles per day, feeds to look at and the size of the database
   - [x] How many fetches there were in the last day, and how many gave something new or failed
   - [x] How many feeds wait to be fetched, and for how long, when fetching has fallen behind
+  - [x] Two columns where there is room
 - [x] Tests that run with every change
 - [x] Check the history for private data
 - [x] Screenshots of the app in the README, in light and dark
