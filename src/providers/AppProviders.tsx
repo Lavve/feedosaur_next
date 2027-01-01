@@ -1,22 +1,20 @@
 'use client'
 
 import { CssBaseline } from '@mui/material'
-import { SnackbarProvider } from 'notistack'
 import AppearanceProvider from '@/providers/AppearanceProvider'
-import type { AppearanceProviderProps } from '@/types/components'
+import MessageProvider from '@/providers/MessageProvider'
+import type { AppProvidersProps } from '@/types/components'
 
 const AppProviders = ({
   initialAppearance,
+  initialMessagePlace,
   children,
-}: AppearanceProviderProps) => (
+}: AppProvidersProps) => (
   <AppearanceProvider initialAppearance={initialAppearance}>
     <CssBaseline enableColorScheme />
-    <SnackbarProvider
-      maxSnack={3}
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-    >
+    <MessageProvider initialPlace={initialMessagePlace}>
       {children}
-    </SnackbarProvider>
+    </MessageProvider>
   </AppearanceProvider>
 )
 

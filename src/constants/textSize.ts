@@ -14,4 +14,3 @@ export const DEFAULT_TEXT_SIZE: TextSize = { app: 16, article: 16 }
  * the browser's own storage, every page would start in the wrong size.
  */
 export const TEXT_SIZE_COOKIE = 'text-size'
-export const TEXT_SIZE_COOKIE_MAX_AGE_S = 400 * 24 * 60 * 60

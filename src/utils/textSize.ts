@@ -1,8 +1,8 @@
+import { DEVICE_COOKIE_MAX_AGE_S } from '@/constants/app'
 import {
   BROWSER_TEXT_SIZE,
   DEFAULT_TEXT_SIZE,
   TEXT_SIZE_COOKIE,
-  TEXT_SIZE_COOKIE_MAX_AGE_S,
   TEXT_SIZE_LIMITS,
 } from '@/constants/textSize'
 import { TEXT_SIZE_VARIABLE } from '@/constants/theme'
@@ -22,7 +22,7 @@ export const parseTextSize = (cookie: string | undefined): TextSize => {
 }
 
 export const createTextSizeCookie = ({ app, article }: TextSize) =>
-  `${TEXT_SIZE_COOKIE}=${app}-${article}; path=/; max-age=${TEXT_SIZE_COOKIE_MAX_AGE_S}; samesite=lax`
+  `${TEXT_SIZE_COOKIE}=${app}-${article}; path=/; max-age=${DEVICE_COOKIE_MAX_AGE_S}; samesite=lax`
 
 /**
  * For <html>. A percentage keeps the size that the user has chosen in the

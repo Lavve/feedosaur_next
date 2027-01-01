@@ -7,11 +7,14 @@ import {
   MESSAGE_MIN_VISIBLE_MS,
   MESSAGE_VISIBLE_MS_PER_CHARACTER,
 } from '@/constants/app'
+import type { MessagePlace } from '@/types/theme'
 
 type Options = {
   visibleMs?: number
   action?: SnackbarAction
   isOnlyOnce?: boolean
+  /** Otherwise where the user wants the messages. */
+  place?: MessagePlace
 }
 
 const getVisibleTime = (text: string) =>
@@ -40,12 +43,13 @@ export const useNotify = () => {
         enqueueSnackbar(text, { autoHideDuration: getVisibleTime(text) }),
       showSuccess: (
         text: string,
-        { visibleMs, action, isOnlyOnce }: Options = {}
+        { visibleMs, action, isOnlyOnce, place }: Options = {}
       ) =>
         enqueueSnackbar(text, {
           variant: 'success',
           autoHideDuration: visibleMs ?? getVisibleTime(text),
           action,
+          ...(place && { anchorOrigin: place }),
           ...(isOnlyOnce && { key: text, preventDuplicate: true }),
         }),
       showError: (text: string) =>

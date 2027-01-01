@@ -93,6 +93,7 @@ import type {
   Appearance,
   Corners,
   Font,
+  MessagePlace,
   PrimaryColor,
   TextSize,
   ThemeMode,
@@ -787,6 +788,14 @@ export type AppearanceProviderProps = ChildrenProps & {
   initialAppearance: Appearance
 }
 
+export type MessageProviderProps = ChildrenProps & {
+  initialPlace: MessagePlace
+}
+
+export type AppProvidersProps = AppearanceProviderProps & {
+  initialMessagePlace: MessagePlace
+}
+
 export type ThemeModeSyncProps = {
   mode: Appearance['themeMode']
 }
@@ -874,6 +883,11 @@ export type CornersSettingProps = {
 export type TextSizeSettingsProps = {
   textSize: TextSize
   onSave: (changes: Partial<TextSize>) => void
+}
+
+export type MessagePlaceSettingsProps = {
+  place: MessagePlace
+  onChange: (changes: Partial<MessagePlace>) => void
 }
 
 export type ResetButtonProps = {

@@ -7,7 +7,6 @@
 - [ ] Push notifications straight from the app, as a service of its own under Notifications ("This device"). Needs a service worker (`sw.ts`), HTTPS, and on iPhone that the app is installed. Signing out removes it from the device
 - [ ] Read saved articles offline, with the same service worker. Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 - [ ] Show all articles that a filter matches, not only the latest five, and open them from there. Then it is possible to see what a filter has hidden
-- [ ] Setting for toast placement, per device
 
 # Done
 
@@ -73,6 +72,7 @@
 - [x] Theme mode and primary color
 - [x] Font: 4 or 5 to choose from. Load only the chosen one
 - [x] Text size for the app and for articles, per device
+- [x] Choose where messages are shown, per device
 - [x] Fine-tune the colors
 - [x] Logo and icon
 - [x] Polish the logo

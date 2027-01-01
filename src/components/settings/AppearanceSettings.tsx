@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import CornersSetting from '@/components/settings/CornersSetting'
 import FontSetting from '@/components/settings/FontSetting'
 import LanguageSetting from '@/components/settings/LanguageSetting'
+import MessagePlaceSettings from '@/components/settings/MessagePlaceSettings'
 import PrimaryColorSetting from '@/components/settings/PrimaryColorSetting'
 import ResetButton from '@/components/settings/ResetButton'
 import SettingGroup from '@/components/settings/SettingGroup'
@@ -23,6 +24,8 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
     changeAppearance,
     textSize,
     saveTextSize,
+    place,
+    changePlace,
     isDefault,
     reset,
     resetCount,
@@ -57,6 +60,7 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
           onSave={corners => changeAppearance({ corners })}
         />
       </SettingGroup>
+      <MessagePlaceSettings place={place} onChange={changePlace} />
       <TextSizeSettings
         key={resetCount}
         textSize={textSize}

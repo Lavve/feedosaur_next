@@ -52,7 +52,12 @@ body:has([data-form-actions]) {
   }
 }
 
+body:has([data-add-button]) .messages-in-corner {
+  --page-button-height: 68px;
+}
+
 .notistack-SnackbarContainer {
+  margin-top: env(safe-area-inset-top);
   margin-bottom: calc(var(--player-height) + var(--page-button-height));
 }
 

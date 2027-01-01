@@ -11,6 +11,7 @@ import { DARK_COLORS, LIGHT_COLORS } from '@/constants/theme'
 import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getCurrentUser } from '@/lib/auth/session'
 import { getUserSettings } from '@/lib/db/userSettings'
+import { getMessagePlace } from '@/lib/theme/getMessagePlace'
 import { getTextSize } from '@/lib/theme/getTextSize'
 import AppProviders from '@/providers/AppProviders'
 import type { ChildrenProps } from '@/types/components'
@@ -72,6 +73,7 @@ const RootLayout = async ({ children }: ChildrenProps) => {
             <AppProviders
               key={user?.id ?? 'visitor'}
               initialAppearance={{ themeMode, primaryColor, font, corners }}
+              initialMessagePlace={await getMessagePlace()}
             >
               {children}
             </AppProviders>

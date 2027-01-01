@@ -9,4 +9,7 @@ export const EXTENSION_URL =
 export const MESSAGE_MIN_VISIBLE_MS = 4000
 export const MESSAGE_VISIBLE_MS_PER_CHARACTER = 90
 
+/** For what belongs to the device and not to the account. */
+export const DEVICE_COOKIE_MAX_AGE_S = 400 * 24 * 60 * 60
+
 export const UNREAD_ICON = '/icons/icon-unread.svg'
