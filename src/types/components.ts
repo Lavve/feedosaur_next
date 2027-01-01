@@ -619,7 +619,7 @@ export type SwipeSettings = { left: SwipeAction; right: SwipeAction }
 
 export type SwitchSettingProps = {
   label: string
-  help: string
+  help?: string
   isOn: boolean
   isDisabled?: boolean
   onChange: (isOn: boolean) => void

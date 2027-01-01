@@ -77,7 +77,6 @@ const TargetForm = (props: TargetFormProps) => {
           {props.id !== null && (
             <SwitchSetting
               label={t('useTarget')}
-              help={t('useTargetHelp')}
               isOn={isEnabled}
               onChange={setIsEnabled}
             />

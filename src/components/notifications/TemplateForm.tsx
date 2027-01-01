@@ -63,7 +63,6 @@ const TemplateForm = (props: TemplateFormProps) => {
         {props.id !== null && (
           <SwitchSetting
             label={t('useTemplate')}
-            help={t('useTemplateHelp')}
             isOn={isEnabled}
             onChange={setIsEnabled}
           />

@@ -23,16 +23,18 @@ const SwitchSetting = ({
           <Switch
             checked={isOn}
             onChange={({ target }) => onChange(target.checked)}
-            slotProps={{ input: { 'aria-describedby': helpId } }}
+            slotProps={{ input: { 'aria-describedby': help && helpId } }}
           />
         }
         label={label}
         labelPlacement='start'
         sx={{ justifyContent: 'space-between', ml: 0 }}
       />
-      <FormHelperText id={helpId} sx={{ mt: 0, mx: 0 }}>
-        {help}
-      </FormHelperText>
+      {help && (
+        <FormHelperText id={helpId} sx={{ mt: 0, mx: 0 }}>
+          {help}
+        </FormHelperText>
+      )}
     </FormControl>
   )
 }
