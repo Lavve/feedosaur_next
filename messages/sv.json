@@ -1155,7 +1155,7 @@
     "smoothScrollHelp": "Sidan glider till artikeln du öppnar. Av om enheten är inställd på minskad rörelse.",
     "pullToRefresh": "Dra neråt för att ladda om",
     "pullToRefreshHelp": "En öppen artikel stängs när sidan laddas om.",
-    "pullToRefreshAndroid": "Kan bara ändras på Android.",
+    "pullToRefreshMobile": "Kan bara ändras på mobil och surfplatta.",
     "pullToRefreshOff": "Avstängt för alla på denna server.",
     "stepButtons": "Knappar för föregående och nästa",
     "stepButtonsHelp": "Visas medan en artikel är öppen. På en bred skärm ligger de bredvid texten.",
@@ -1242,8 +1242,8 @@
         "off": "Ljudfiler visas som vanliga länkar."
       },
       "pullToRefresh": {
-        "on": "Gäller bara Android. Var och en kan stänga av det under Läsning.",
-        "off": "Sidan laddas inte om på Android när någon drar neråt, och ingen kan slå på det under Läsning."
+        "on": "Gäller mobil och surfplatta. Var och en kan stänga av det under Läsning.",
+        "off": "Sidan laddas inte om när någon drar neråt, och ingen kan slå på det under Läsning."
       },
       "updates": {
         "on": "Frågar GitHub efter nya versioner av appen och installerade tillägg.",

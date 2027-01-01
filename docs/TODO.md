@@ -115,7 +115,7 @@
   - [x] API: every key stops working, with an error of its own that the browser extension can explain
   - [x] Notifications: nothing is queued or sent, and what waits is dropped. Warn that administrators are not told about problems on the server either
   - [x] Podcasts: no player, only a link to the file
-  - [x] Pull to refresh: off for everyone. The setting for it is always shown, and says why when it cannot be used
+  - [x] Pull to refresh: off for everyone, on Android and iPhone. The setting for it is always shown, and says why when it cannot be used
   - [x] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
   - [x] Ask before a part is turned off
 

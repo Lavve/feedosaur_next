@@ -17,7 +17,7 @@ import SwitchSetting from '@/components/settings/SwitchSetting'
 import TimeStyleSetting from '@/components/settings/TimeStyleSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
 import { DEFAULT_READING_SETTINGS } from '@/constants/userSettings'
-import { useIsAndroid } from '@/hooks/settings/useIsAndroid'
+import { useIsPhoneOrTablet } from '@/hooks/settings/useIsPhoneOrTablet'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
 import type { ReadingSettingsProps } from '@/types/components'
@@ -26,7 +26,7 @@ import { hasValues } from '@/utils/hasValues'
 const ReadingSettings = (props: ReadingSettingsProps) => {
   const t = useTranslations('settings')
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
-  const isAndroid = useIsAndroid()
+  const isPhoneOrTablet = useIsPhoneOrTablet()
   const {
     keepsUnreadUntilHeard,
     playsNextEpisode,
@@ -38,9 +38,9 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
     ...(props.hasPodcasts && { keepsUnreadUntilHeard, playsNextEpisode }),
     ...(props.canPullToRefresh && { hasPullToRefresh }),
   }
-  const canPullToRefresh = props.canPullToRefresh && isAndroid
+  const canPullToRefresh = props.canPullToRefresh && isPhoneOrTablet
   const reasonOff = props.canPullToRefresh
-    ? 'pullToRefreshAndroid'
+    ? 'pullToRefreshMobile'
     : 'pullToRefreshOff'
   const pullToRefreshHelp = canPullToRefresh ? 'pullToRefreshHelp' : reasonOff
 
