@@ -23,3 +23,6 @@ export const MAX_READ_IDS = 500
 export const REVEAL_AFTER_PX = 24
 
 export const SMOOTH_SCROLL_MAX_MS = 1000
+
+/** In pixels, where the row of categories goes on outside the edge. */
+export const CATEGORY_FADE = 32

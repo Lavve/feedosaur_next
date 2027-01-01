@@ -44,6 +44,7 @@
   - [x] Add a setting that plays the next episode by itself
 - [x] Remove old articles that nobody has saved
 - [x] Articles are marked with the language of their feed, for screen readers and the translation of the browser
+- [x] The categories fade out at the edge where there are more, and the chosen one is scrolled into view
 
 ## Feeds and categories
 
