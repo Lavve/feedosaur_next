@@ -801,6 +801,8 @@ export type PauseFeedProps = {
 export type FeedButtonProps = {
   id: number
   title: string
+  /** Without a background, as the other buttons among the articles. */
+  isPlain?: boolean
 }
 
 export type EditFeedButtonProps = {

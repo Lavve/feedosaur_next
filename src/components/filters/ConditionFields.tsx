@@ -73,6 +73,7 @@ const ConditionFields = ({
       </Box>
       {onRemove && (
         <IconButton
+          color='tinted'
           onClick={onRemove}
           aria-label={t('removeCondition')}
           sx={{ mt: 1 }}

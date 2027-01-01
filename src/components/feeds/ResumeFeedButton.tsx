@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { usePauseFeed } from '@/hooks/feeds/usePauseFeed'
 import type { FeedButtonProps } from '@/types/components'
 
-const ResumeFeedButton = ({ id, title }: FeedButtonProps) => {
+const ResumeFeedButton = ({ id, title, isPlain }: FeedButtonProps) => {
   const t = useTranslations('feeds')
   const { setPaused, isPending } = usePauseFeed({ id, title })
 
@@ -14,7 +14,7 @@ const ResumeFeedButton = ({ id, title }: FeedButtonProps) => {
     <Tooltip title={t('resume')}>
       <span>
         <IconButton
-          color='primary'
+          color={isPlain ? 'primary' : 'tinted'}
           onClick={() => setPaused(false)}
           loading={isPending}
           aria-label={t('resumeNamed', { title })}

@@ -26,6 +26,7 @@ const FetchFeeds = () => {
       <Tooltip title={t('fetchAll')}>
         <span>
           <IconButton
+            color='tinted'
             onClick={() => setIsAsking(true)}
             loading={isFetching}
             aria-label={t('fetchAll')}

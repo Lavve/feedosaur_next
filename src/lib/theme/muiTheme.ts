@@ -97,6 +97,27 @@ export const createAppTheme = (
             createFilledStyle(theme, color),
         })),
       },
+      MuiIconButton: {
+        variants: [
+          {
+            props: { color: 'tinted' },
+            style: ({ theme }) => {
+              const { primary, action } = theme.vars?.palette ?? {}
+              const getTint = (percent: number) =>
+                `color-mix(in srgb, ${primary?.main} ${percent}%, transparent)`
+              return {
+                color: primary?.main,
+                backgroundColor: getTint(12),
+                borderRadius: radius.button,
+                '&:hover': { backgroundColor: getTint(24) },
+                '&.Mui-disabled': {
+                  backgroundColor: action?.disabledBackground,
+                },
+              }
+            },
+          },
+        ],
+      },
       MuiFab: {
         styleOverrides: {
           root: ({ theme }) => {

@@ -14,7 +14,7 @@ const FeedGroup = ({ group, title, now }: FeedGroupProps) => {
   return (
     <section>
       {title && (
-        <Box data-row sx={{ display: 'flex', alignItems: 'center', pr: 0.5 }}>
+        <Box data-row sx={{ display: 'flex', alignItems: 'center' }}>
           <Typography
             component='h2'
             variant='subtitle1'
@@ -44,6 +44,7 @@ const FeedGroup = ({ group, title, now }: FeedGroupProps) => {
           </Typography>
           {category !== 'none' && (
             <IconButton
+              color='tinted'
               href={ROUTES.editCategory(category)}
               aria-label={t('editNamed', { name: title })}
             >

@@ -57,7 +57,11 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
           >
             {feed && (
               <>
-                <FetchButton id={query.subscriptionId} title={feed.title} />
+                <FetchButton
+                  id={query.subscriptionId}
+                  title={feed.title}
+                  isPlain
+                />
                 <EditFeedButton
                   id={query.subscriptionId}
                   title={feed.title}

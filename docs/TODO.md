@@ -8,7 +8,7 @@
   - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
   - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
-- [ ] Make IconButton move obvious and clear that they're clickable buttons
+- [ ] Add setting for date and number format
 
 # Done
 
@@ -82,6 +82,7 @@
 
 ## Look and navigation
 
+- [x] Buttons with only an icon have a light background under Library, so that they look like buttons
 - [x] Theme mode and primary color
 - [x] Font: 4 or 5 to choose from. Load only the chosen one
 - [x] Text size for the app and for articles, per device

@@ -9,9 +9,10 @@ const EditFeedButton = ({ id, title, from }: EditFeedButtonProps) => {
 
   return (
     <IconButton
+      color={from ? 'default' : 'tinted'}
       href={ROUTES.editFeed(id) + (from ? `?from=${from}` : '')}
       aria-label={t('editNamed', { title })}
-      edge='end'
+      edge={from ? 'end' : false}
     >
       <EditOutlined fontSize='small' />
     </IconButton>

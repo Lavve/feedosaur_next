@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useRefetchFeed } from '@/hooks/feeds/useRefetchFeed'
 import type { FeedButtonProps } from '@/types/components'
 
-const RefetchFeedButton = ({ id, title }: FeedButtonProps) => {
+const RefetchFeedButton = ({ id, title, isPlain }: FeedButtonProps) => {
   const t = useTranslations('feeds')
   const { refetch, isPending } = useRefetchFeed({ id, title })
 
@@ -14,6 +14,7 @@ const RefetchFeedButton = ({ id, title }: FeedButtonProps) => {
     <Tooltip title={t('refetch')}>
       <span>
         <IconButton
+          color={isPlain ? 'default' : 'tinted'}
           onClick={refetch}
           loading={isPending}
           aria-label={t('refetchNamed', { title })}

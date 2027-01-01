@@ -16,7 +16,14 @@ const FeedRow = ({ subscription, now }: FeedRowProps) => {
       divider
       disablePadding
       // MUI only leaves room for one button
-      sx={{ '& > .MuiListItemButton-root': { pr: 11 } }}
+      sx={{
+        '& > .MuiListItemButton-root': { pr: 11 },
+        '& > .MuiListItemSecondaryAction-root': {
+          display: 'flex',
+          gap: 1,
+          right: 0,
+        },
+      }}
       secondaryAction={
         <>
           <FetchButton id={subscription.id} title={subscription.title} />

@@ -11,3 +11,9 @@ declare module '@mui/material/styles' {
     onContainer?: string
   }
 }
+
+declare module '@mui/material/IconButton' {
+  interface IconButtonPropsColorOverrides {
+    tinted: true
+  }
+}
