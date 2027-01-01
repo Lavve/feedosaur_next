@@ -58,6 +58,7 @@ const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
   stepButtonsPosition: describeChoice(STEP_BUTTONS_POSITIONS),
   hasSmoothScroll: BOOLEAN,
   hasPullToRefresh: BOOLEAN,
+  hasVibration: BOOLEAN,
   marksReadOnScroll: BOOLEAN,
   showsUnreadOutside: BOOLEAN,
   playbackSpeed: { type: 'number', enum: PLAYBACK_SPEEDS },

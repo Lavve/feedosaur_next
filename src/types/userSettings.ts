@@ -43,4 +43,5 @@ export type UserSettings = Appearance &
     listDensity: ListDensity
     language: Locale | null
     playbackSpeed: number
+    hasVibration: boolean
   }

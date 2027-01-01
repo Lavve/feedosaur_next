@@ -18,6 +18,7 @@ export const PUBLIC_SETTINGS = [
   'stepButtonsPosition',
   'hasSmoothScroll',
   'hasPullToRefresh',
+  'hasVibration',
   'marksReadOnScroll',
   'showsUnreadOutside',
   'playbackSpeed',

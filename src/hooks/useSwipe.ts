@@ -11,6 +11,7 @@ import {
   SWIPE_MAX_PX,
   SWIPE_START_PX,
 } from '@/constants/swipe'
+import { useVibrate } from '@/providers/VibrationProvider'
 import type { SwipeAreaProps } from '@/types/components'
 
 const isAtEdge = (x: number) =>
@@ -20,9 +21,12 @@ export const useSwipe = ({ left, right }: Omit<SwipeAreaProps, 'children'>) => {
   const [offset, setOffset] = useState(0)
   const start = useRef<{ x: number; y: number } | null>(null)
   const isSwiping = useRef(false)
+  const wasFarEnough = useRef(false)
+  const vibrate = useVibrate()
 
   const handlePointerDown = (event: PointerEvent) => {
     isSwiping.current = false
+    wasFarEnough.current = false
     start.current =
       event.pointerType === 'touch' &&
       event.isPrimary &&
@@ -49,7 +53,13 @@ export const useSwipe = ({ left, right }: Omit<SwipeAreaProps, 'children'>) => {
     }
     const min = left ? -SWIPE_MAX_PX : 0
     const max = right ? SWIPE_MAX_PX : 0
-    setOffset(Math.max(min, Math.min(max, x)))
+    const next = Math.max(min, Math.min(max, x))
+    const isFarEnough = Math.abs(next) >= SWIPE_DONE_PX
+    if (isFarEnough && !wasFarEnough.current) {
+      vibrate()
+    }
+    wasFarEnough.current = isFarEnough
+    setOffset(next)
   }
 
   const reset = () => {

@@ -16,6 +16,7 @@ import PlayerProvider from '@/providers/PlayerProvider'
 import PluginsProvider from '@/providers/PluginsProvider'
 import SearchProvider from '@/providers/SearchProvider'
 import TimeProvider from '@/providers/TimeProvider'
+import VibrationProvider from '@/providers/VibrationProvider'
 import type { Counts } from '@/types/articles'
 import type { ChildrenProps } from '@/types/components'
 
@@ -26,6 +27,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
   const {
     showsUnreadOutside,
     hasPullToRefresh,
+    hasVibration,
     timeStyle,
     playbackSpeed,
     keepsUnreadUntilHeard,
@@ -85,7 +87,9 @@ const AppShell = async ({ children }: ChildrenProps) => {
                 >
                   <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
                     <SearchProvider>
-                      <div data-page>{children}</div>
+                      <VibrationProvider isOn={hasVibration}>
+                        <div data-page>{children}</div>
+                      </VibrationProvider>
                     </SearchProvider>
                   </TimeProvider>
                 </Box>

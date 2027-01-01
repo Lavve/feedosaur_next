@@ -1269,6 +1269,13 @@ export type RelativeTimeProps = {
   isLong?: boolean
 }
 
+export type VibrationSettingProps = {
+  isOn: boolean
+  onChange: (isOn: boolean) => void
+}
+
+export type VibrationProviderProps = ChildrenProps & { isOn: boolean }
+
 export type TimeProviderProps = ChildrenProps & TimeSettings
 
 export type TimeStyleSettingProps = {

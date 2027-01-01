@@ -41,6 +41,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   hasSmoothScroll: isBoolean,
   marksReadOnScroll: isBoolean,
   hasPullToRefresh: isBoolean,
+  hasVibration: isBoolean,
   timeStyle: value => TIME_STYLES.some(style => style === value),
   showsUnreadOutside: isBoolean,
   playbackSpeed: value => PLAYBACK_SPEEDS.some(speed => speed === value),

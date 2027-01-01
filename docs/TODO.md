@@ -6,7 +6,6 @@
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
 - [ ] Read saved articles offline, with the service worker that shows notifications (`public/sw.js`). Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 - [ ] Add setting for what action to show in upper right corner of article (open (default), toggle read, star, none), and what tools to show in articles footer
-- [ ] Add settings for haptic feedback on buttons and other action elements
 
 # Done
 
@@ -92,6 +91,7 @@
 - [x] A setting for the corners of boxes and buttons, 0 - 4, with a preview
 - [x] Choose if the page glides or jumps when going to another article
 - [x] A setting that turns the browser's own pull to refresh on or off
+- [x] A setting for a short vibration when a button is pressed or an article is swiped. Off from the start, and disabled where the browser cannot vibrate
 - [x] Relative times count up while the page is open, and a setting shows date and time instead
 - [x] Show unread outside the app: title, icon of the tab, and icon of the app
 - [x] PWA: installable, share a site to find its feed

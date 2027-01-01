@@ -30,6 +30,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   listDensity: 'cozy',
   language: null,
   playbackSpeed: 1,
+  hasVibration: false,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

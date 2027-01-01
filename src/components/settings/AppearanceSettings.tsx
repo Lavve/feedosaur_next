@@ -12,6 +12,7 @@ import ResetButton from '@/components/settings/ResetButton'
 import SettingGroup from '@/components/settings/SettingGroup'
 import TextSizeSettings from '@/components/settings/TextSizeSettings'
 import ThemeModeSetting from '@/components/settings/ThemeModeSetting'
+import VibrationSetting from '@/components/settings/VibrationSetting'
 import { useResetAppearance } from '@/hooks/settings/useResetAppearance'
 import { useSettings } from '@/hooks/settings/useSettings'
 import { sendSettings } from '@/lib/api/client'
@@ -31,6 +32,13 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
     resetCount,
   } = useResetAppearance(props.textSize)
   const { settings, changeSettings } = useSettings(props.settings, sendSettings)
+
+  const resetAll = async () => {
+    if (settings.hasVibration) {
+      await changeSettings({ hasVibration: false })
+    }
+    await reset()
+  }
 
   return (
     <Stack sx={{ gap: 2 }}>
@@ -59,6 +67,10 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
           value={appearance.corners}
           onSave={corners => changeAppearance({ corners })}
         />
+        <VibrationSetting
+          isOn={settings.hasVibration}
+          onChange={hasVibration => changeSettings({ hasVibration })}
+        />
       </SettingGroup>
       <MessagePlaceSettings place={place} onChange={changePlace} />
       <TextSizeSettings
@@ -69,8 +81,8 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
       <ResetButton
         label={t('resetAppearance')}
         text={t('resetAppearanceText')}
-        isDisabled={isDefault}
-        onReset={reset}
+        isDisabled={isDefault && !settings.hasVibration}
+        onReset={resetAll}
       />
     </Stack>
   )
