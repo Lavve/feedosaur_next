@@ -88,6 +88,7 @@ import type {
   DayCount,
   FailingFeedInStatistics,
   FeedInStatistics,
+  FetchCounts,
   QuietFeedInStatistics,
   StorageUse,
 } from '@/types/statistics'
@@ -845,6 +846,7 @@ export type SettingGroupProps = Partial<PageSectionProps>
 export type StatusTilesProps = {
   isRunning: boolean
   workerSeenAt: number | null
+  fetches: FetchCounts
   feeds: { failing: number; working: number; paused: number }
   databaseSize: number
   freeSpace: number | null

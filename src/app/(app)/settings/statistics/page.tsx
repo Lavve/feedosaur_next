@@ -14,6 +14,7 @@ import { createPageTitle } from '@/i18n/pageTitle'
 import { requireAdmin } from '@/lib/auth/session'
 import { getWorkerSeenAt, isWorkerRunning } from '@/lib/db/appSettings'
 import { getBackups } from '@/lib/db/backups'
+import { getFetchCounts } from '@/lib/db/fetchCounts'
 import {
   countFeeds,
   getArticlesPerDay,
@@ -44,6 +45,7 @@ const StatisticsPage = async () => {
       <StatusTiles
         isRunning={isWorkerRunning()}
         workerSeenAt={getWorkerSeenAt()}
+        fetches={getFetchCounts()}
         feeds={countFeeds()}
         databaseSize={getDatabaseSize()}
         freeSpace={getFreeDiskSpace()}

@@ -7,6 +7,8 @@ export type StorageUse = {
   parts: Record<StoragePart, number>
 }
 
+export type FetchCounts = { fetched: number; withNew: number; failed: number }
+
 export type DayCount = { day: number; count: number }
 
 export type FeedInStatistics = {

@@ -10,6 +10,7 @@ import type { StatusTilesProps } from '@/types/components'
 const StatusTiles = ({
   isRunning,
   workerSeenAt,
+  fetches,
   feeds,
   databaseSize,
   freeSpace,
@@ -42,6 +43,13 @@ const StatusTiles = ({
         {!isRunning && (
           <Box component='span' sx={{ display: 'block' }}>
             {t('stoppedHelp')}
+          </Box>
+        )}
+        {fetches.fetched > 0 && (
+          <Box component='span' sx={{ display: 'block', mt: 1 }}>
+            {t('fetches', { count: fetches.fetched })}
+            <br />
+            {t('fetchResults', fetches)}
           </Box>
         )}
       </StatTile>

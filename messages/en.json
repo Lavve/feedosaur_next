@@ -1365,6 +1365,8 @@
     "running": "Running",
     "stopped": "Stopped",
     "seen": "Last active <time></time>",
+    "fetches": "{count, number} in 24 hours",
+    "fetchResults": "{withNew, number} had news, {failed, number} failed",
     "stoppedHelp": "Nothing new is fetched. Restart {appName} on the server.",
     "feeds": "Feeds",
     "noFeeds": "None yet",

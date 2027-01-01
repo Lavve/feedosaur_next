@@ -2,6 +2,7 @@ import { FEED_NAME_MAX_LENGTH } from '@/constants/feeds'
 import { saveArticles } from '@/lib/db/articles'
 import { transaction } from '@/lib/db/client'
 import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
+import { countFetch } from '@/lib/db/fetchCounts'
 import { requestPluginRun } from '@/lib/db/plugins'
 import { toFeedError } from '@/lib/feeds/errors'
 import { fetchFeed } from '@/lib/feeds/fetchFeed'
@@ -37,13 +38,16 @@ const fetchAndSave = async (feed: FeedToFetch): Promise<RefreshResult> => {
 
 export const refreshFeed = async (feed: FeedToFetch) => {
   try {
-    return await fetchAndSave(feed)
+    const result = await fetchAndSave(feed)
+    countFetch(result.newArticles > 0 ? 'new' : 'nothingNew')
+    return result
   } catch (cause) {
     const error = toFeedError(cause)
     if (error.code === 'unknown') {
       console.error(`Unexpected error for ${feed.url}`, cause)
     }
     saveFeedError(feed.id, feed.errorCount + 1, error)
+    countFetch('failed')
     throw error
   }
 }
