@@ -144,6 +144,10 @@ In development, copy `.env.example` to `.env.local` and change it there. On a se
 | `ALLOWED_PRIVATE_HOSTS` | Hosts on your own network that feeds may be fetched from and notifications sent to, separated by commas, such as `rss-bridge.lan,192.0.2.10`. All other private addresses are blocked. |
 | `TZ` | Time zone that decides when a new day starts in the statistics, such as `Europe/Stockholm`. The one of the server if it is not set, which is UTC with Docker. |
 
+## Filters
+
+A filter can hide articles, mark them as read, save them or send a notification, as soon as they come in. [How filters work](docs/filters.md) describes the conditions, with examples.
+
 ## Notifications
 
 You can get a notification about new articles, either all of them or those that match a filter, and when a feed stops working. You can also be told about new sign-ins to your account. Administrators can be told about new versions, updates of plugins, people who join, the clean-up and problems on the server. Add where they go under **Settings → Notifications**: ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
