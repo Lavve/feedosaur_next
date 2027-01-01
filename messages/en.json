@@ -1230,11 +1230,11 @@
     },
     "descriptions": {
       "api": {
-        "on": "Lets other programs and the browser extension use the server with a key.",
+        "on": "Users can create keys, so that other programs and the browser extension can use the server.",
         "off": "No keys work, and the page API is hidden."
       },
       "notifications": {
-        "on": "Are sent to a phone or a chat.",
+        "on": "Users can get notifications on a phone, a computer or in a chat.",
         "off": "Nothing is sent, not even about problems on the server, and the page Notifications is hidden."
       },
       "podcasts": {
@@ -1242,7 +1242,7 @@
         "off": "Sound files are shown as ordinary links."
       },
       "pullToRefresh": {
-        "on": "Applies to phones and tablets. Everyone can turn it off for themselves under Reading.",
+        "on": "Users can turn it on or off for themselves under Reading. Applies to phones and tablets.",
         "off": "The page does not reload when someone pulls down, and nobody can turn it on under Reading."
       },
       "updates": {

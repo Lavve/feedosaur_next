@@ -1230,11 +1230,11 @@
     },
     "descriptions": {
       "api": {
-        "on": "Låter andra program och webbläsartillägget använda servern med en nyckel.",
+        "on": "Användarna kan skapa nycklar, så att andra program och webbläsartillägget kan använda servern.",
         "off": "Inga nycklar fungerar, och sidan API är dold."
       },
       "notifications": {
-        "on": "Skickas till mobilen eller en chatt.",
+        "on": "Användarna kan få aviseringar till mobilen, datorn eller en chatt.",
         "off": "Inget skickas, inte ens om problem på servern, och sidan Aviseringar är dold."
       },
       "podcasts": {
@@ -1242,7 +1242,7 @@
         "off": "Ljudfiler visas som vanliga länkar."
       },
       "pullToRefresh": {
-        "on": "Gäller mobil och surfplatta. Var och en kan stänga av det under Läsning.",
+        "on": "Användarna kan själva slå på eller av det under Läsning. Gäller mobil och surfplatta.",
         "off": "Sidan laddas inte om när någon drar neråt, och ingen kan slå på det under Läsning."
       },
       "updates": {
