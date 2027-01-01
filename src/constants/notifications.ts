@@ -106,7 +106,8 @@ export const TARGET_LINKS = {
   iphone: 'https://apps.apple.com/us/app/ntfy/id1625396347',
   botfather: 'https://t.me/BotFather',
   slack: 'https://api.slack.com/apps',
-  fields: 'https://github.com/Lavve/feedosaur_next#notifications',
+  fields:
+    'https://github.com/Lavve/feedosaur_next/blob/main/docs/notifications.md#webhook',
 } as const
 
 export const HOME_ASSISTANT_ACTION = `action: notify.persistent_notification

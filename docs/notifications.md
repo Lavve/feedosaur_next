@@ -1,0 +1,66 @@
+# Notifications
+
+Add where the notifications go under **Settings → Notifications**: ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
+
+If the service is on your own network, such as Home Assistant, add its host to `ALLOWED_PRIVATE_HOSTS`, which is described under [Configuration](../README.md#configuration).
+
+## Templates
+
+A **template** decides when a notification is sent, to which services and with what text. One about new articles can be for all feeds, or for the feeds or categories you choose, and is sent right away, at most once an hour or at most once a day. One about the clean-up can be sent every time, or only when something was deleted. Make as many as you like, and choose templates in each filter.
+
+## Webhook
+
+A webhook of your own gets a `POST` with JSON:
+
+```json
+{
+  "event": "filter",
+  "title": "New in Meteorites (1)",
+  "text": "• Large rock heading this way\nhttps://example.com/1",
+  "filter": "Meteorites",
+  "count": 1,
+  "articles": [
+    {
+      "title": "Large rock heading this way",
+      "url": "https://example.com/1",
+      "feed": "The Cretaceous Times",
+      "category": "Space",
+      "date": "2026-12-28T09:30:00.000Z"
+    }
+  ],
+  "unread": 12,
+  "time": "2026-12-28T09:31:00.000Z",
+  "app": {
+    "name": "Feedosaur",
+    "version": "2026.12.18",
+    "url": "https://rss.example.com"
+  }
+}
+```
+
+When feeds stop working, `event` is `feed` and there is a `feeds` list with `title`, `url` and `error`. For a new version, `event` is `update`, with `version`, `changes` and `url`. The others are:
+
+| `event` | Fields |
+| --- | --- |
+| `article` | `count` and `articles`, as for a filter |
+| `signin` | `device` |
+| `plugin` | `count` and `plugins`, a list with `name` and `version` |
+| `member` | `member` |
+| `cleanup` | `removedArticles`, `removedBackups`, `databaseBytes` and `freeBytes` |
+| `problem` | `problem`, with `code` (`cleanup`, `disk` or `plugin`) and what is known about it |
+
+**Send a test** sends an example with `event` set to `filter`, and `"test": true` so that you can tell it apart.
+
+## Home Assistant
+
+The fields are in `trigger.json`:
+
+- `trigger.json.event` tells what it is about. With the condition below, only problems on the server get through:
+
+  ```yaml
+  condition: template
+  value_template: "{{ trigger.json.event == 'problem' }}"
+  ```
+
+- `trigger.json.unread` is the number of unread articles.
+- `trigger.json.articles` is the list of new articles, each with `title`, `url`, `feed`, `category` (`null` if the feed has none) and `date`.
