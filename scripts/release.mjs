@@ -117,12 +117,14 @@ const showNotes = messages => {
   ]
   let isEmpty = true
   for (const [title, pattern] of sections) {
-    const lines = messages.flatMap(line => line.match(pattern)?.[1] ?? [])
+    const lines = messages
+      .flatMap(line => line.match(pattern)?.[1] ?? [])
+      .map(line => `${line[0]?.toUpperCase()}${line.slice(1)}`)
     if (lines.length > 0) {
       isEmpty = false
       console.log(`  ${bold(title)}`)
-      for (const line of lines) {
-        console.log(`  - ${line[0]?.toUpperCase()}${line.slice(1)}`)
+      for (const line of new Set(lines)) {
+        console.log(`  - ${line}`)
       }
       console.log()
     }

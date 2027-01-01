@@ -13,8 +13,8 @@ print_section() {
   lines="$(sed -nE "s/^$2(\([^)]*\))?!?: *(.*)/\2/p" <<< "$messages")"
   if [ -n "$lines" ]; then
     printf '## %s\n\n' "$1"
-    # With a capital letter first, as in a sentence
-    sed -E 's/^(.)/- \U\1/' <<< "$lines"
+    # With a capital letter first, as in a sentence, and each line only once
+    sed -E 's/^(.)/- \U\1/' <<< "$lines" | awk '!seen[$0]++'
     echo
   fi
 }

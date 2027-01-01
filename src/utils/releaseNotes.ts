@@ -4,12 +4,12 @@ const MAX_ITEMS = 20
 
 const getItems = (text: string, heading: string) => {
   const [, section = ''] = text.split(`## ${heading}\n`)
-  return section
+  const items = section
     .split('\n## ')[0]
     .split('\n')
     .filter(line => line.startsWith('- '))
     .map(line => line.slice(2).trim())
-    .slice(0, MAX_ITEMS)
+  return [...new Set(items)].slice(0, MAX_ITEMS)
 }
 
 /** Written by .github/release-notes.sh. */

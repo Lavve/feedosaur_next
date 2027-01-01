@@ -9,3 +9,9 @@ it('reads the lists, and leaves out everything else', () => {
   ).toEqual({ news: ['Eggs - in color', 'Nests'], fixes: ['Tails'] })
   expect(parseReleaseNotes('Hello')).toEqual({ news: [], fixes: [] })
 })
+
+it('shows a note once, also when two commits have the same message', () => {
+  expect(parseReleaseNotes('## New\n\n- Eggs\n- Nests\n- Eggs\n').news).toEqual(
+    ['Eggs', 'Nests']
+  )
+})
