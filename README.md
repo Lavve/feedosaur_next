@@ -31,7 +31,7 @@ A self-hosted RSS reader with powerful features.
 
 ## Installation
 
-Open the address when Feedosaur has started and create your account before you make it reachable from the internet: the first visitor becomes the administrator.
+Open the address when Feedosaur has started and create your account before you make it reachable from the internet: the first visitor becomes the administrator. Search engines are asked not to show any of its pages, so you do not need a `robots.txt`.
 
 ### Docker
 
