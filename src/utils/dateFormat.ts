@@ -1,16 +1,34 @@
-const OPTIONS = {
-  date: { day: 'numeric', month: 'short', year: 'numeric' },
-  dayAndMonth: { day: 'numeric', month: 'short' },
-  year: { year: 'numeric' },
-  time: { hour: '2-digit', minute: '2-digit' },
-  dateAndTime: {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  },
-} as const satisfies Record<string, Intl.DateTimeFormatOptions>
+import type { DateStyle } from '@/types/userSettings'
+
+const NUMERIC = { day: '2-digit', month: '2-digit', year: 'numeric' } as const
+const NUMERIC_LOCALES = {
+  iso: 'sv-SE',
+  dayFirst: 'en-GB',
+  monthFirst: 'en-US',
+  dots: 'de-DE',
+} as const
+
+type FormatArguments = [locale: string, options: Intl.DateTimeFormatOptions]
+
+// "en" alone means American dates, which the rest of the world misreads
+const toDateLocale = (locale: string) => (locale === 'en' ? 'en-GB' : locale)
+
+/** For `Intl`. Also sent to the offline page, which cannot import this. */
+export const getDateArguments = (
+  locale: string,
+  { dateFormat }: Pick<DateStyle, 'dateFormat'>
+): FormatArguments =>
+  dateFormat === 'text'
+    ? [
+        toDateLocale(locale),
+        { day: 'numeric', month: 'short', year: 'numeric' },
+      ]
+    : [NUMERIC_LOCALES[dateFormat], NUMERIC]
+
+const getClockArguments = ({ clockFormat }: DateStyle): FormatArguments =>
+  clockFormat === '12'
+    ? ['en-US', { hour: 'numeric', minute: '2-digit' }]
+    : ['en-GB', { hour: '2-digit', minute: '2-digit' }]
 
 const formats = new Map<string, Intl.DateTimeFormat>()
 
@@ -18,33 +36,53 @@ const formats = new Map<string, Intl.DateTimeFormat>()
  * Kept, since they are slow to create and used once for every article. Without
  * a time zone it is the one of the device.
  */
-export const getDateFormat = (
-  locale: string,
-  kind: keyof typeof OPTIONS,
+const format = (
+  time: number,
+  [locale, options]: FormatArguments,
   timeZone?: string
 ) => {
-  const key = `${locale} ${kind} ${timeZone}`
+  const key = JSON.stringify([locale, options, timeZone])
   const existing = formats.get(key)
-  if (existing) {
-    return existing
+  const used =
+    existing ?? new Intl.DateTimeFormat(locale, { ...options, timeZone })
+  if (!existing) {
+    formats.set(key, used)
   }
-  // "en" alone means American dates, which the rest of the world misreads
-  const format = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
-    ...OPTIONS[kind],
-    timeZone,
-  })
-  formats.set(key, format)
-  return format
+  // Node and browsers do not agree on the space before AM and PM
+  return used.format(time).replace(/\u202f/g, ' ')
 }
 
-/** The year is only there when it is another one. */
+export const formatDate = (
+  locale: string,
+  style: DateStyle,
+  time: number,
+  timeZone?: string
+) => format(time, getDateArguments(locale, style), timeZone)
+
+export const formatClock = (
+  style: DateStyle,
+  time: number,
+  timeZone?: string
+) => format(time, getClockArguments(style), timeZone)
+
+/**
+ * The year is left out when it is this one, but not among only numbers, where
+ * 12/11 could be misread.
+ */
 export const formatDay = (
   locale: string,
+  style: DateStyle,
   time: number,
   now: number,
   timeZone?: string
 ) => {
-  const year = getDateFormat(locale, 'year', timeZone)
-  const kind = year.format(time) === year.format(now) ? 'dayAndMonth' : 'date'
-  return getDateFormat(locale, kind, timeZone).format(time)
+  const getYear = (date: number) =>
+    format(date, ['en-GB', { year: 'numeric' }], timeZone)
+  return style.dateFormat === 'text' && getYear(time) === getYear(now)
+    ? format(
+        time,
+        [toDateLocale(locale), { day: 'numeric', month: 'short' }],
+        timeZone
+      )
+    : formatDate(locale, style, time, timeZone)
 }

@@ -6,10 +6,12 @@ import {
 } from '@/lib/notifications/createSample'
 import { getPresetText, getSentTexts } from '@/lib/notifications/texts'
 import type { NotificationMessage, TargetKind } from '@/types/notifications'
+import type { DateStyle } from '@/types/userSettings'
 
 export const createTestMessage = (
   kind: TargetKind,
   locale: Locale,
+  dateStyle: DateStyle,
   appUrl: string
 ): NotificationMessage => {
   const { title, body } = getSentTexts(locale).test
@@ -17,7 +19,7 @@ export const createTestMessage = (
   const message = createMessage(
     createSample('filter', locale),
     createSampleContext(appUrl),
-    { kind, locale },
+    { kind, locale, dateStyle },
     { title, body: `${body}\n\n${example.title}\n${example.body}` }
   )
   return { ...message, data: { test: true, ...message.data } }

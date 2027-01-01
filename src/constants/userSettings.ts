@@ -34,11 +34,24 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   articleOrder: 'newest',
   listDensity: 'cozy',
   language: null,
+  dateFormat: 'text',
+  clockFormat: '24',
   playbackSpeed: 1,
   hasVibration: false,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]
+
+/** As `31 Dec 2026`, `2026-12-31`, `31/12/2026`, `12/31/2026` and `31.12.2026`. */
+export const DATE_FORMATS = [
+  'text',
+  'iso',
+  'dayFirst',
+  'monthFirst',
+  'dots',
+] as const
+
+export const CLOCK_FORMATS = ['24', '12'] as const
 
 export const TIME_STYLES = ['relative', 'absolute'] as const
 

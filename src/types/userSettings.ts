@@ -1,5 +1,7 @@
 import type { SWIPE_ACTIONS } from '@/constants/swipe'
 import type {
+  CLOCK_FORMATS,
+  DATE_FORMATS,
   LIST_DENSITIES,
   STEP_BUTTONS,
   STEP_BUTTONS_POSITIONS,
@@ -26,7 +28,16 @@ export type StepButtonsPosition = (typeof STEP_BUTTONS_POSITIONS)[number]
 
 export type TimeStyle = (typeof TIME_STYLES)[number]
 
-export type TimeSettings = { timeStyle: TimeStyle; loadedAt: number }
+export type DateFormat = (typeof DATE_FORMATS)[number]
+
+export type ClockFormat = (typeof CLOCK_FORMATS)[number]
+
+export type DateStyle = { dateFormat: DateFormat; clockFormat: ClockFormat }
+
+export type TimeSettings = DateStyle & {
+  timeStyle: TimeStyle
+  loadedAt: number
+}
 
 /** What is on the page Settings → Articles. */
 export type ReadingSettings = {
@@ -50,7 +61,8 @@ export type ReadingSettings = {
 }
 
 export type UserSettings = Appearance &
-  ReadingSettings & {
+  ReadingSettings &
+  DateStyle & {
     articleOrder: ArticleOrder
     listDensity: ListDensity
     language: Locale | null

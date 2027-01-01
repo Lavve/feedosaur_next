@@ -31,6 +31,8 @@ const AppShell = async ({ children }: ChildrenProps) => {
     hasPullToRefresh,
     hasVibration,
     timeStyle,
+    dateFormat,
+    clockFormat,
     playbackSpeed,
     keepsUnreadUntilHeard,
     playsNextEpisode,
@@ -91,7 +93,12 @@ const AppShell = async ({ children }: ChildrenProps) => {
                     overscrollBehaviorY: canPull ? undefined : 'contain',
                   }}
                 >
-                  <TimeProvider timeStyle={timeStyle} loadedAt={Date.now()}>
+                  <TimeProvider
+                    timeStyle={timeStyle}
+                    dateFormat={dateFormat}
+                    clockFormat={clockFormat}
+                    loadedAt={Date.now()}
+                  >
                     <SearchProvider>
                       <VibrationProvider isOn={hasVibration}>
                         <div data-page>{children}</div>

@@ -113,6 +113,7 @@ import type {
 import type {
   ArticleAction,
   ArticleButtons,
+  DateStyle,
   ListDensity,
   StepButtons,
   StepButtonsPosition,
@@ -982,6 +983,11 @@ export type ReadingSettingsProps = {
   settings: UserSettings
   hasPodcasts: boolean
   canPullToRefresh: boolean
+}
+
+export type DateFormatSettingsProps = {
+  value: DateStyle
+  onChange: (changes: Partial<DateStyle>) => void
 }
 
 export type LanguageSettingProps = {

@@ -4,6 +4,8 @@ import type { UserSettings } from '@/types/userSettings'
 /** Chosen by hand: a setting is not a part of the API until it is here. */
 export const PUBLIC_SETTINGS = [
   'language',
+  'dateFormat',
+  'clockFormat',
   'themeMode',
   'primaryColor',
   'font',

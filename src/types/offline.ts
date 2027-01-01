@@ -1,5 +1,6 @@
 import type { Article } from '@/types/articles'
 import type { ThemeMode } from '@/types/theme'
+import type { getDateArguments } from '@/utils/dateFormat'
 
 export type OfflineArticle = Pick<
   Article,
@@ -24,6 +25,8 @@ export type OfflineChanges = {
   /** Only those that are new or changed. */
   articles: OfflineArticle[]
   language: string
+  /** How dates are written, for `Intl`. */
+  dateArguments: ReturnType<typeof getDateArguments>
   look: OfflineLook
   texts: Record<string, string>
 }

@@ -5,6 +5,7 @@ import { Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PageColumns from '@/components/layout/PageColumns'
 import CornersSetting from '@/components/settings/CornersSetting'
+import DateFormatSettings from '@/components/settings/DateFormatSettings'
 import FontSetting from '@/components/settings/FontSetting'
 import LanguageSetting from '@/components/settings/LanguageSetting'
 import MessagePlaceSettings from '@/components/settings/MessagePlaceSettings'
@@ -50,6 +51,7 @@ const AppearanceSettings = (props: AppearanceSettingsProps) => {
               value={settings.language}
               onChange={language => changeSettings({ language })}
             />
+            <DateFormatSettings value={settings} onChange={changeSettings} />
             <ThemeModeSetting
               value={appearance.themeMode}
               onChange={themeMode => changeAppearance({ themeMode })}

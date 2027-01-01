@@ -11,6 +11,7 @@ import type {
   Template,
   TemplateValues,
 } from '@/types/notifications'
+import type { DateStyle } from '@/types/userSettings'
 
 const SAMPLE_APP_URL = 'https://rss.example.com'
 
@@ -21,7 +22,8 @@ const forEachEvent = <T>(getValue: (event: NotificationEvent) => T) =>
 
 /** What the form needs, since the user can change the event there. */
 export const getTemplateTexts = (
-  locale: Locale
+  locale: Locale,
+  dateStyle: DateStyle
 ): {
   startNames: Record<NotificationEvent, string>
   startTexts: Record<NotificationEvent, Template>
@@ -33,7 +35,7 @@ export const getTemplateTexts = (
     createValues(
       createSample(event, locale),
       createSampleContext(SAMPLE_APP_URL),
-      { kind: 'webhook', locale }
+      { kind: 'webhook', locale, dateStyle }
     )
   ),
 })

@@ -7,6 +7,7 @@ import type {
   TEMPLATE_VARIABLES,
 } from '@/constants/notifications'
 import type { Locale } from '@/i18n/locales'
+import type { DateStyle } from '@/types/userSettings'
 
 export type TargetKind = (typeof TARGET_KINDS)[number]
 export type NotificationEvent = (typeof NOTIFICATION_EVENTS)[number]
@@ -182,7 +183,11 @@ export type Notice = {
 
 export type MessageContext = { unread: number; appUrl: string; time: number }
 
-export type Receiver = { kind: TargetKind; locale: Locale }
+export type Receiver = {
+  kind: TargetKind
+  locale: Locale
+  dateStyle: DateStyle
+}
 
 export type Description = {
   /** How many the list can show, since it gets shorter if the text is long. */

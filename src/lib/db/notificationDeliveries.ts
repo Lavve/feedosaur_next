@@ -63,7 +63,7 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
   }
   const time = Date.now()
   const unread = countUnread(userId)
-  const { language } = getUserSettings(userId)
+  const settings = getUserSettings(userId)
   for (const { details, templateIds } of notices) {
     const isEmpty =
       details.event === 'cleanup' && details.articles + details.backups === 0
@@ -78,11 +78,11 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
         if (targetIds && !targetIds.includes(id)) {
           continue
         }
-        const locale = language ?? target.locale
+        const locale = settings.language ?? target.locale
         const message = createMessage(
           details,
           { unread, appUrl, time },
-          { kind, locale },
+          { kind, locale, dateStyle: settings },
           text ?? getPresetText(preset, locale)
         )
         addDelivery(id, templateId, message, time)

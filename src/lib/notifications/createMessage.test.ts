@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MESSAGE_MAX_BYTES } from '@/constants/notifications'
+import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { createMessage } from '@/lib/notifications/createMessage'
 import { createRequest } from '@/lib/notifications/createRequest'
 import type { FilterDetails, TargetKind } from '@/types/notifications'
@@ -24,7 +25,12 @@ const createFacts = (
 const CONTEXT = { unread: 3, appUrl: 'https://rss.example.com', time: 0 }
 
 const create = (kind: TargetKind, facts: FilterDetails, template = TEMPLATE) =>
-  createMessage(facts, CONTEXT, { kind, locale: 'en' }, template)
+  createMessage(
+    facts,
+    CONTEXT,
+    { kind, locale: 'en', dateStyle: DEFAULT_USER_SETTINGS },
+    template
+  )
 
 describe('createMessage', () => {
   it('does not let a title become a link or a mention', () => {

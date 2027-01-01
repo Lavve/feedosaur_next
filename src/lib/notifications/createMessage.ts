@@ -23,6 +23,7 @@ import type {
   Template,
   TemplateValues,
 } from '@/types/notifications'
+import { formatClock, formatDate } from '@/utils/dateFormat'
 import { fillTemplate } from '@/utils/template'
 import { truncate } from '@/utils/text'
 
@@ -51,19 +52,15 @@ const describe = (details: EventDetails, receiver: Receiver): Description => {
 
 const getSharedValues = (
   { unread, appUrl, time }: MessageContext,
-  { locale }: Receiver
-) => {
-  const format = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, options).format(time)
-  return {
-    unread: String(unread),
-    date: format({ dateStyle: 'medium' }),
-    time: format({ timeStyle: 'short' }),
-    appname: APP_NAME,
-    appversion: APP_VERSION,
-    appurl: appUrl,
-  }
-}
+  { locale, dateStyle }: Receiver
+) => ({
+  unread: String(unread),
+  date: formatDate(locale, dateStyle, time),
+  time: formatClock(dateStyle, time),
+  appname: APP_NAME,
+  appversion: APP_VERSION,
+  appurl: appUrl,
+})
 
 export const createValues = (
   details: EventDetails,

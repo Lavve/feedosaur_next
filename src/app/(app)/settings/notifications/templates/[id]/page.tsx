@@ -9,6 +9,7 @@ import { requireUser } from '@/lib/auth/session'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getTemplate } from '@/lib/db/notificationTemplates'
+import { getUserSettings } from '@/lib/db/userSettings'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getPresetName, getPresetText } from '@/lib/notifications/texts'
 import type { IdPageProps } from '@/types/components'
@@ -25,7 +26,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
     redirect(ROUTES.notifications)
   }
   const { id, event, preset, name, text, targetIds, filterCount } = template
-  const texts = getTemplateTexts(locale)
+  const texts = getTemplateTexts(locale, getUserSettings(user.id))
   const presetName = getPresetName(preset, locale)
   const presetText = getPresetText(preset, locale)
 

@@ -3,15 +3,18 @@
 import { Box, Tooltip, Typography } from '@mui/material'
 import { useLocale, useTranslations } from 'next-intl'
 import { SMALL_RADIUS } from '@/constants/theme'
+import { useTimeSettings } from '@/providers/TimeProvider'
 import type { ArticleChartProps } from '@/types/components'
 import { formatDay } from '@/utils/dateFormat'
 
 const ArticleChart = ({ days }: ArticleChartProps) => {
   const t = useTranslations('statistics')
   const locale = useLocale()
+  const settings = useTimeSettings()
   const today = days[days.length - 1].day
   const highest = Math.max(...days.map(({ count }) => count))
-  const getDayText = (day: number) => formatDay(locale, day, today, 'UTC')
+  const getDayText = (day: number) =>
+    formatDay(locale, settings, day, today, 'UTC')
 
   return (
     <Box sx={{ mt: 2 }}>

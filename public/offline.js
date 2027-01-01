@@ -34,7 +34,10 @@ const setLook = ({ themeMode, colors }) => {
 const getDetails = ({ feedTitle, sortAt }) =>
   [
     feedTitle,
-    new Date(sortAt).toLocaleDateString(data.language, { dateStyle: 'medium' }),
+    // Missing in what was saved by an older version
+    new Date(sortAt).toLocaleDateString(
+      ...(data.dateArguments ?? [data.language, { dateStyle: 'medium' }])
+    ),
   ].join(' · ')
 
 const createRow = article => {

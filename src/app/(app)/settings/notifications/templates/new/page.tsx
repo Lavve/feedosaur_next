@@ -7,6 +7,7 @@ import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
+import { getUserSettings } from '@/lib/db/userSettings'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getEvents } from '@/utils/notificationEvents'
 import { ALL_FEEDS, DEFAULT_FREQUENCY } from '@/utils/templateDraft'
@@ -16,7 +17,7 @@ export const generateMetadata = createPageTitle('notifications.newTemplate')
 const NewTemplatePage = async () => {
   const user = await requireUser()
   const t = await getTranslations('notifications')
-  const texts = getTemplateTexts(await getLocale())
+  const texts = getTemplateTexts(await getLocale(), getUserSettings(user.id))
 
   return (
     <PageContent hasColumns>

@@ -33,6 +33,7 @@ import {
   getTemplate,
   setTemplateEnabled,
 } from '@/lib/db/notificationTemplates'
+import { getUserSettings } from '@/lib/db/userSettings'
 import { toFeedError } from '@/lib/feeds/errors'
 import { createTestMessage } from '@/lib/notifications/createTestMessage'
 import { findTelegramChat } from '@/lib/notifications/findTelegramChat'
@@ -125,7 +126,12 @@ export const testTarget = async (
   // A test of another address says nothing about the saved one
   const targetId = saved?.url === draft.url ? saved.id : null
   const { appUrl, locale } = await getContext(origin)
-  const message = createTestMessage(draft.kind, locale, appUrl)
+  const message = createTestMessage(
+    draft.kind,
+    locale,
+    getUserSettings(user.id),
+    appUrl
+  )
   try {
     await sendMessage(draft, message)
     if (targetId !== null) {

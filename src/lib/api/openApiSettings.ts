@@ -2,6 +2,8 @@ import { PLAYBACK_SPEEDS } from '@/constants/player'
 import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { CORNERS, FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
+  CLOCK_FORMATS,
+  DATE_FORMATS,
   LIST_DENSITIES,
   NEW_FEED_UNREAD_DAYS,
   STEP_BUTTONS,
@@ -32,6 +34,11 @@ const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
     enum: [...LOCALES, null],
     description: 'Null is the language of the browser',
   },
+  dateFormat: describeChoice(
+    DATE_FORMATS,
+    'As `31 Dec 2026`, `2026-12-31`, `31/12/2026`, `12/31/2026` and `31.12.2026`'
+  ),
+  clockFormat: describeChoice(CLOCK_FORMATS, 'Hours of a day, 24 or 12'),
   themeMode: describeChoice(
     ['system', ...THEME_MODES],
     '`system` follows the device'

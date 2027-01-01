@@ -1148,7 +1148,7 @@
     "messagesShownHere": "Messages are shown here",
     "reset": "Reset",
     "resetAppearance": "Reset appearance",
-    "resetAppearanceText": "Please confirm that theme, color, font, corners, text sizes, the place of the messages and vibration should be as they were from the start. The theme then follows the device. The language is not changed. The text sizes and the place of the messages are only changed on this device.",
+    "resetAppearanceText": "Please confirm that theme, color, font, corners, text sizes, the place of the messages and vibration should be as they were from the start. The theme then follows the device. The language, date and clock are not changed. The text sizes and the place of the messages are only changed on this device.",
     "resetReading": "Reset settings",
     "resetReadingText": "Please confirm that all settings on this page should be as they were from the start. Reading offline is turned off on this device. Feeds and saved articles are not changed.",
     "reading": "Articles",
@@ -1174,7 +1174,7 @@
     },
     "timeStyles": {
       "relative": "Relative time, such as 5 min",
-      "absolute": "Date and time, such as 14:32"
+      "absolute": "Date and time"
     },
     "readOnScroll": "Mark articles as read when scrolling past them",
     "readOnScrollHelp": "The article stays in the list. Does not apply to saved articles or the search.",
@@ -1226,6 +1226,8 @@
       "open": "Open the original",
       "nothing": "Nothing"
     },
+    "dateFormat": "Date",
+    "clockFormat": "Clock",
     "language": "Language",
     "cleanup": "Clean-up",
     "cleanupTime": "Cleaned up once a day. Last time: <time></time>",

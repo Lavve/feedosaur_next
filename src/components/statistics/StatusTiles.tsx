@@ -1,3 +1,5 @@
+'use client'
+
 import { Newspaper, StorageOutlined, Sync } from '@mui/icons-material'
 import { Box, Stack } from '@mui/material'
 import { useTranslations } from 'next-intl'

@@ -1148,7 +1148,7 @@
     "messagesShownHere": "Här visas meddelanden",
     "reset": "Återställ",
     "resetAppearance": "Återställ utseende",
-    "resetAppearanceText": "Bekräfta att tema, färg, typsnitt, hörn, textstorlekar, meddelandenas plats och vibration ska bli som från början. Temat följer då enheten. Språket ändras inte. Textstorlekarna och meddelandenas plats ändras bara på denna enhet.",
+    "resetAppearanceText": "Bekräfta att tema, färg, typsnitt, hörn, textstorlekar, meddelandenas plats och vibration ska bli som från början. Temat följer då enheten. Språk, datum och klocka ändras inte. Textstorlekarna och meddelandenas plats ändras bara på denna enhet.",
     "resetReading": "Återställ inställningar",
     "resetReadingText": "Bekräfta att alla inställningar på den här sidan ska bli som från början. Läsning offline stängs av på denna enhet. Flöden och sparade artiklar ändras inte.",
     "reading": "Artiklar",
@@ -1174,7 +1174,7 @@
     },
     "timeStyles": {
       "relative": "Relativ tid, till exempel 5 min",
-      "absolute": "Datum och klockslag, till exempel 14:32"
+      "absolute": "Datum och klockslag"
     },
     "readOnScroll": "Markera artiklar som lästa när du skrollar förbi",
     "readOnScrollHelp": "Artikeln ligger kvar i listan. Gäller inte sparade artiklar eller sökningen.",
@@ -1226,6 +1226,8 @@
       "open": "Öppna originalartikeln",
       "nothing": "Inget"
     },
+    "dateFormat": "Datum",
+    "clockFormat": "Klocka",
     "language": "Språk",
     "cleanup": "Städning",
     "cleanupTime": "Städas en gång per dag. Senast: <time></time>",
