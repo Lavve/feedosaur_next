@@ -7,6 +7,7 @@ import RefreshWhileWaiting from '@/components/feeds/RefreshWhileWaiting'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
 import { isWorkerRunning } from '@/lib/db/appSettings'
+import { getCategories } from '@/lib/db/categories'
 import { getSubscriptionGroups } from '@/lib/db/subscriptions'
 
 export const generateMetadata = createPageTitle('feeds.title')
@@ -35,7 +36,13 @@ const FeedsPage = async () => {
           isAdmin={user.role === 'admin'}
         />
       )}
-      {all.length > 0 && <FeedList groups={groups} now={Date.now()} />}
+      {all.length > 0 && (
+        <FeedList
+          groups={groups}
+          categories={getCategories(user.id)}
+          now={Date.now()}
+        />
+      )}
     </>
   )
 }

@@ -58,6 +58,4 @@ export type FilterPlaces = {
   categories: { id: number; name: string }[]
 }
 
-export type ChangeFiltersResult = { error: string } | { count: number }
-
 export type SaveFilterResult = { error: string } | { count: number }

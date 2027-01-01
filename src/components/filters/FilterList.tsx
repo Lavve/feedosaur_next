@@ -20,6 +20,7 @@ const FilterList = ({ filters }: FilterListProps) => {
     start,
     stop,
     isAsking,
+    askedCount,
     isPending,
     canTurnOn,
     canTurnOff,
@@ -89,8 +90,8 @@ const FilterList = ({ filters }: FilterListProps) => {
       )}
       <ConfirmDialog
         isOpen={isAsking}
-        title={t('deleteChosenTitle', { count })}
-        text={t('deleteChosenText', { count })}
+        title={t('deleteChosenTitle', { count: askedCount })}
+        text={t('deleteChosenText', { count: askedCount })}
         confirmLabel={t('deleteChosen')}
         isPending={isPending}
         onCancel={cancel}

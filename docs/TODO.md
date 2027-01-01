@@ -7,8 +7,6 @@
 - [ ] Push notifications straight from the app, as a service of its own under Notifications ("This device"). Needs a service worker (`sw.ts`), HTTPS, and on iPhone that the app is installed. Signing out removes it from the device
 - [ ] Read saved articles offline, with the same service worker. Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 - [ ] Show all articles that a filter matches, not only the latest five, and open them from there. Then it is possible to see what a filter has hidden
-- [ ] Choose several rows in a list and change them at once. A button shows a checkbox on each row and one for all rows, which is indeterminate when only some are chosen. The buttons for what can be done are there all the time, and disabled until something is chosen, so that the layout does not jump. Ask before anything is deleted or removed
-  - [ ] Feeds: move to a category, pause, start again, unsubscribe
 - [ ] Mark articles as read automatically after a number of days, chosen for each feed. Empty means never, and saved articles stay saved
 - [ ] Setting for toast placement, per device
 
@@ -52,6 +50,7 @@
 - [x] Persistent toast when force-fetching feed(s) from /feeds view
 - [x] Create a category while adding or editing a feed
   - [x] A tidier way to choose its icon and color
+- [x] Choose several feeds in the list and move them to a category, pause them, start them again or unsubscribe from them at once
 - [x] Ask before two categories are merged, and before the address of a feed is changed
 - [x] Ask before all feeds are fetched
 

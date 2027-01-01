@@ -7,19 +7,23 @@ import { FETCH_INTERVALS_MINUTES, OPML_MAX_FEEDS } from '@/constants/feeds'
 import { ROUTES } from '@/constants/routes'
 import { getFailureText } from '@/i18n/getFailureText'
 import { getCurrentUser } from '@/lib/auth/session'
+import { getCategoryFeeds } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import {
+  getSubscriptionSource,
   removeSubscription,
   setSubscriptionPaused,
 } from '@/lib/db/subscriptions'
 import * as manage from '@/lib/feeds/manageFeeds'
 import { readOpml } from '@/lib/feeds/readOpml'
+import type { CategoryChoice } from '@/types/categories'
 import type {
   AddFeedState,
   EditFeedState,
   FindFeedState,
   ImportState,
 } from '@/types/feeds'
+import type { ChangeManyResult } from '@/types/selection'
 import { getFeedArticlesPath } from '@/utils/articleQuery'
 import { parseCategoryLook } from '@/utils/categoryDraft'
 import { parseSite } from '@/utils/feedSite'
@@ -188,3 +192,47 @@ export const pauseFeed = async (
   revalidateAll()
   return {}
 }
+
+const changeChosen = async (
+  ids: number[],
+  change: (userId: number, id: number) => void
+): Promise<ChangeManyResult> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { error: await getSignedOutText() }
+  }
+  const chosen = Array.isArray(ids)
+    ? getCategoryFeeds(user.id).filter(({ id }) => ids.includes(id))
+    : []
+  transaction(() => {
+    for (const { id } of chosen) {
+      change(user.id, id)
+    }
+  })
+  revalidateAll()
+  return { count: chosen.length }
+}
+
+export const pauseFeeds = async (ids: number[], isPaused: boolean) =>
+  changeChosen(ids, (userId, id) => {
+    // One that was running already would be fetched again
+    if (getSubscriptionSource(userId, id)?.isPaused !== isPaused) {
+      setSubscriptionPaused(userId, id, isPaused === true)
+    }
+  })
+
+export const moveFeeds = async (
+  ids: number[],
+  { name, color, icon }: CategoryChoice
+) =>
+  changeChosen(ids, (userId, id) =>
+    manage.moveFeed(
+      userId,
+      id,
+      String(name),
+      parseCategoryLook({ color, icon })
+    )
+  )
+
+export const removeFeeds = async (ids: number[]) =>
+  changeChosen(ids, removeSubscription)

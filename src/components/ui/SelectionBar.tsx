@@ -18,7 +18,7 @@ const SelectionBar = ({
         <FormControlLabel
           control={
             <Checkbox
-              checked={count === total}
+              checked={count > 0 && count === total}
               indeterminate={count > 0 && count < total}
               onChange={onToggleAll}
               slotProps={{ input: { 'aria-label': t('all') } }}
@@ -31,7 +31,7 @@ const SelectionBar = ({
       )}
       <Button
         variant={isSelecting ? 'contained' : 'outlined'}
-        disabled={total === 0}
+        disabled={total === 0 && !isSelecting}
         onClick={isSelecting ? onStop : onStart}
         sx={{ ml: 'auto' }}
       >

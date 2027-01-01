@@ -1,6 +1,10 @@
 import { CATEGORY_NAME_MAX_LENGTH } from '@/constants/categories'
 import { FEED_NAME_MAX_LENGTH } from '@/constants/feeds'
-import { getCategoryNames } from '@/lib/db/categories'
+import {
+  getCategoryNames,
+  getOrCreateCategory,
+  setSubscriptionCategory,
+} from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import { isPluginEnabled } from '@/lib/db/plugins'
 import {
@@ -153,4 +157,19 @@ export const changeFeed = async (
     await refreshQuietly(movedFeed)
   }
   return 'saved'
+}
+
+/** Must run in a transaction. An empty name means no category. */
+export const moveFeed = (
+  userId: number,
+  subscriptionId: number,
+  name: string,
+  look: CategoryLook
+) => {
+  const category = cleanCategory(userId, name)
+  setSubscriptionCategory(
+    userId,
+    subscriptionId,
+    category ? getOrCreateCategory(userId, category, look) : null
+  )
 }

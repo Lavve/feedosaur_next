@@ -5,7 +5,6 @@ export const useSelection = (ids: number[]) => {
   const [isSelecting, setIsSelecting] = useState(false)
   const [marked, setMarked] = useState<number[]>([])
   const chosen = ids.filter(id => marked.includes(id))
-  const isAll = ids.length > 0 && chosen.length === ids.length
 
   const toggle = useCallback(
     (id: number) =>
@@ -16,14 +15,21 @@ export const useSelection = (ids: number[]) => {
       ),
     []
   )
+  const toggleMany = (many: number[]) =>
+    setMarked(current => {
+      const others = current.filter(id => !many.includes(id))
+      return many.every(id => current.includes(id))
+        ? others
+        : [...others, ...many]
+    })
   const clear = () => setMarked([])
 
   return {
-    isSelecting: isSelecting && ids.length > 0,
+    isSelecting,
     chosen,
-    isAll,
     toggle,
-    toggleAll: () => setMarked(isAll ? [] : ids),
+    toggleMany,
+    toggleAll: () => toggleMany(ids),
     clear,
     start: () => {
       clear()

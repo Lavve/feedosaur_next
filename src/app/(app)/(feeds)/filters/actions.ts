@@ -16,12 +16,8 @@ import {
   setFilterEnabled,
 } from '@/lib/db/filters'
 import { getTemplates } from '@/lib/db/notificationTemplates'
-import type {
-  ChangeFiltersResult,
-  Filter,
-  FilterDraft,
-  SaveFilterResult,
-} from '@/types/filters'
+import type { Filter, FilterDraft, SaveFilterResult } from '@/types/filters'
+import type { ChangeManyResult } from '@/types/selection'
 import { parseFilterDraft } from '@/utils/filterDraft'
 
 const getSignedOutText = async () =>
@@ -83,7 +79,7 @@ export const removeFilter = async (
 const changeChosen = async (
   ids: number[],
   change: (userId: number, filter: Filter) => void
-): Promise<ChangeFiltersResult> => {
+): Promise<ChangeManyResult> => {
   const user = await getCurrentUser()
   if (!user) {
     return { error: await getSignedOutText() }

@@ -383,6 +383,7 @@ export type PageHeaderProps = {
 
 export type FeedListProps = {
   groups: SubscriptionGroup[]
+  categories: Category[]
   now: number
 }
 
@@ -442,6 +443,25 @@ export type FeedRowProps = {
 }
 
 export type FeedStatusChipProps = FeedRowProps
+
+export type FeedSelectRowProps = FeedRowProps &
+  Pick<SelectRowProps, 'isChosen' | 'onToggle'>
+
+export type FeedSelectGroupProps = FeedGroupProps &
+  Pick<SelectRowProps, 'onToggle'> & {
+    chosen: number[]
+    onToggleMany: (ids: number[]) => void
+  }
+
+export type FeedSelectionActionsProps = {
+  hasChosen: boolean
+  canPause: boolean
+  canResume: boolean
+  onRemove: () => void
+  onMove: () => void
+  onPause: () => void
+  onResume: () => void
+}
 
 export type FeedIconProps = {
   src: string | null
@@ -699,6 +719,15 @@ export type CategoryFieldProps = {
   categories: Category[]
   value: CategoryChoice
   onChange: (value: CategoryChoice) => void
+}
+
+export type MoveFeedsDialogProps = CategoryFieldProps & {
+  isOpen: boolean
+  count: number
+  canMove: boolean
+  isPending: boolean
+  onCancel: () => void
+  onConfirm: () => void
 }
 
 export type NewCategoryFieldsProps = CategoryFieldProps & {
@@ -965,9 +994,12 @@ export type FilterSelectRowProps = FilterRowProps &
 export type SelectRowProps = {
   id: number
   title: string
-  text: string
+  text?: string
+  icon?: ReactNode
+  end?: ReactNode
   isChosen: boolean
   isDimmed: boolean
+  isOneLine?: boolean
   onToggle: (id: number) => void
 }
 
