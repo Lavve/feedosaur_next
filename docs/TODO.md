@@ -8,7 +8,6 @@
 - [ ] Read saved articles offline, with the same service worker. Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 - [ ] Show all articles that a filter matches, not only the latest five, and open them from there. Then it is possible to see what a filter has hidden
 - [ ] A shorter README, which keeps installation, updates and links to the rest
-  - [ ] Move forgotten password and two-step sign-in to `docs/accounts.md`
   - [ ] Describe how filters work in a short `docs/filters.md`
 
 # Done
@@ -153,3 +152,4 @@
 - [x] Check the history for private data
 - [x] Screenshots of the app in the README, in light and dark
 - [x] The details about notifications in `docs/notifications.md` instead of the README
+- [x] Forgotten password and two-step sign-in in `docs/accounts.md` instead of the README
