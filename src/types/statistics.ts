@@ -9,6 +9,8 @@ export type StorageUse = {
 
 export type FetchCounts = { fetched: number; withNew: number; failed: number }
 
+export type FeedQueue = { count: number; longestMs: number }
+
 export type DayCount = { day: number; count: number }
 
 export type FeedInStatistics = {

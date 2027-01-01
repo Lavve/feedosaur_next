@@ -4,19 +4,23 @@ import { useTranslations } from 'next-intl'
 import StatTile from '@/components/statistics/StatTile'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { LOW_DISK_BYTES } from '@/constants/statistics'
+import { DAY_MS } from '@/constants/time'
 import { useSizeText } from '@/hooks/useSizeText'
+import { useTimeText } from '@/hooks/useTimeText'
 import type { StatusTilesProps } from '@/types/components'
 
 const StatusTiles = ({
   isRunning,
   workerSeenAt,
   fetches,
+  queue,
   feeds,
   databaseSize,
   freeSpace,
 }: StatusTilesProps) => {
   const t = useTranslations('statistics')
   const formatSize = useSizeText()
+  const { formatAge, formatDuration } = useTimeText()
   const isDiskLow = freeSpace !== null && freeSpace < LOW_DISK_BYTES
   const getFeedsText = () => {
     if (feeds.failing > 0) {
@@ -43,6 +47,17 @@ const StatusTiles = ({
         {!isRunning && (
           <Box component='span' sx={{ display: 'block' }}>
             {t('stoppedHelp')}
+          </Box>
+        )}
+        {queue.count > 0 && (
+          <Box component='span' sx={{ display: 'block' }}>
+            {t('queue', {
+              count: queue.count,
+              duration:
+                queue.longestMs < DAY_MS
+                  ? formatAge(0, queue.longestMs)
+                  : formatDuration(queue.longestMs),
+            })}
           </Box>
         )}
         {fetches.fetched > 0 && (

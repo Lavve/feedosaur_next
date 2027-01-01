@@ -88,6 +88,7 @@ import type {
   DayCount,
   FailingFeedInStatistics,
   FeedInStatistics,
+  FeedQueue,
   FetchCounts,
   QuietFeedInStatistics,
   StorageUse,
@@ -847,6 +848,7 @@ export type StatusTilesProps = {
   isRunning: boolean
   workerSeenAt: number | null
   fetches: FetchCounts
+  queue: FeedQueue
   feeds: { failing: number; working: number; paused: number }
   databaseSize: number
   freeSpace: number | null

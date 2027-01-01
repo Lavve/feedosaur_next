@@ -1365,6 +1365,7 @@
     "running": "Igång",
     "stopped": "Står still",
     "seen": "Senast aktiv <time></time>",
+    "queue": "{count, number} i kö, längst {duration}",
     "fetches": "{count, number} senaste dygnet",
     "fetchResults": "{withNew, number} gav nytt, {failed, number} misslyckades",
     "stoppedHelp": "Inget nytt hämtas. Starta om {appName} på servern.",

@@ -1,8 +1,12 @@
 import { expect, it } from 'vitest'
-import { DAY_MS } from '@/constants/time'
-import { transaction } from '@/lib/db/client'
+import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/constants/time'
+import { getDb, transaction } from '@/lib/db/client'
 import { saveFeedError, saveFeedSuccess } from '@/lib/db/feeds'
-import { getArticlesPerDay, getFailingFeeds } from '@/lib/db/statistics'
+import {
+  getArticlesPerDay,
+  getFailingFeeds,
+  getFeedQueue,
+} from '@/lib/db/statistics'
 import { FeedError } from '@/lib/feeds/errors'
 import {
   createTestFeed,
@@ -31,6 +35,34 @@ it('counts new articles by day, but not those of the first fetch', () => {
   expect(getArticlesPerDay().at(-1)?.count).toBe(2)
   const tomorrow = getArticlesPerDay(Date.now() + DAY_MS)
   expect(tomorrow.slice(-2).map(({ count }) => count)).toEqual([2, 0])
+})
+
+it('counts the feeds that should have been fetched a while ago', () => {
+  const userId = createTestUser()
+  const now = Date.now()
+  const dueAt = {
+    hourAgo: now - HOUR_MS,
+    justNow: now - MINUTE_MS,
+    later: now + HOUR_MS,
+    paused: now - DAY_MS,
+  }
+  for (const [name, time] of Object.entries(dueAt)) {
+    const { feedId, subscriptionId } = createTestFeed(
+      userId,
+      `https://example.com/${name}`
+    )
+    getDb()
+      .prepare('UPDATE feeds SET next_fetch_at = ? WHERE id = ?')
+      .run(time, feedId)
+    if (name === 'paused') {
+      getDb()
+        .prepare('UPDATE subscriptions SET paused_at = ? WHERE id = ?')
+        .run(now, subscriptionId)
+    }
+  }
+
+  expect(getFeedQueue(now)).toEqual({ count: 1, longestMs: HOUR_MS })
+  expect(getFeedQueue(now - 2 * HOUR_MS)).toEqual({ count: 0, longestMs: 0 })
 })
 
 it('shows no address or link of a feed that only others follow', () => {

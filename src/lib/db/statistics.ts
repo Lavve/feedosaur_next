@@ -1,6 +1,10 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { QUIET_AFTER_MS } from '@/constants/feeds'
-import { BUSIEST_FEEDS, STATISTICS_DAYS } from '@/constants/statistics'
+import {
+  BUSIEST_FEEDS,
+  QUEUE_SHOWN_AFTER_MS,
+  STATISTICS_DAYS,
+} from '@/constants/statistics'
 import { DAY_MS } from '@/constants/time'
 import { getDb } from '@/lib/db/client'
 import { getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
@@ -10,6 +14,7 @@ import type {
   DayCount,
   FailingFeedInStatistics,
   FeedInStatistics,
+  FeedQueue,
   QuietFeedInStatistics,
 } from '@/types/statistics'
 import { getServerDay } from '@/utils/getServerDay'
@@ -71,6 +76,21 @@ export const countFeeds = () => {
     failing: Number(row?.failing),
     working: Number(row?.working),
     paused: Number(row?.paused),
+  }
+}
+
+/** Zero means as soon as possible, and does not tell since when. */
+export const getFeedQueue = (now = Date.now()): FeedQueue => {
+  const row = getDb()
+    .prepare(
+      `SELECT COUNT(*) AS count, MIN(next_fetch_at) AS oldest
+       FROM feeds f
+       WHERE next_fetch_at > 0 AND next_fetch_at <= ? AND ${IS_RUNNING}`
+    )
+    .get(now - QUEUE_SHOWN_AFTER_MS)
+  return {
+    count: Number(row?.count),
+    longestMs: now - Number(row?.oldest ?? now),
   }
 }
 

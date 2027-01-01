@@ -20,6 +20,7 @@ import {
   getArticlesPerDay,
   getBusiestFeeds,
   getFailingFeeds,
+  getFeedQueue,
   getQuietFeeds,
 } from '@/lib/db/statistics'
 import {
@@ -46,6 +47,7 @@ const StatisticsPage = async () => {
         isRunning={isWorkerRunning()}
         workerSeenAt={getWorkerSeenAt()}
         fetches={getFetchCounts()}
+        queue={getFeedQueue()}
         feeds={countFeeds()}
         databaseSize={getDatabaseSize()}
         freeSpace={getFreeDiskSpace()}
