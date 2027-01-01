@@ -8,6 +8,7 @@ import { getTranslations } from 'next-intl/server'
 import { cache } from 'react'
 import { ROUTES } from '@/constants/routes'
 import { getCategories } from '@/lib/db/categories'
+import { getNewSuggestions } from '@/lib/db/feedSuggestions'
 import { countFilters } from '@/lib/db/filters'
 import { countFailingFeeds, countSubscriptions } from '@/lib/db/subscriptions'
 import type { User } from '@/types/auth'
@@ -18,6 +19,8 @@ export const getLibraryNav = cache(
   async (user: User): Promise<SideNavContent> => {
     const t = await getTranslations()
     const failingCount = countFailingFeeds(user.id)
+    const newCount = getNewSuggestions(user.id).length
+    const feedCount = t('feeds.count', { count: countSubscriptions(user.id) })
     const items = [
       {
         href: ROUTES.feeds,
@@ -25,9 +28,15 @@ export const getLibraryNav = cache(
         text:
           failingCount > 0
             ? t('feeds.failingCount', { count: failingCount })
-            : t('feeds.count', { count: countSubscriptions(user.id) }),
+            : newCount > 0
+              ? t('feeds.suggestions.withNew', {
+                  feeds: feedCount,
+                  count: newCount,
+                })
+              : feedCount,
         icon: <Newspaper />,
         errorCount: failingCount,
+        hasDot: failingCount === 0 && newCount > 0,
       },
       {
         href: ROUTES.categories,

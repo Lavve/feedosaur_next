@@ -19,7 +19,7 @@ const AppNavItem = ({
   count,
   countText,
   isError,
-  hasDot,
+  dotText,
   isCurrent,
   menu,
   ...props
@@ -31,8 +31,8 @@ const AppNavItem = ({
   const isPhone = useMediaQuery<Theme>(theme => theme.breakpoints.down('md'))
   const opensMenu = isPhone && menu !== undefined
   const getLabel = () => {
-    if (hasDot) {
-      return t('withUpdate', { label })
+    if (dotText) {
+      return t(dotText, { label })
     }
     return countText && count > 0 ? t(countText, { label, count }) : undefined
   }
@@ -51,7 +51,7 @@ const AppNavItem = ({
           : { component: MenuLink, href })}
         label={label}
         icon={
-          <NavIcon count={count} isError={isError} hasDot={hasDot}>
+          <NavIcon count={count} isError={isError} hasDot={Boolean(dotText)}>
             {icon}
           </NavIcon>
         }

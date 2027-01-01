@@ -15,7 +15,7 @@ import { useCounts } from '@/providers/CountsProvider'
 import type { AppNavProps } from '@/types/components'
 import { getUnreadTotal } from '@/utils/counts'
 
-const AppNav = ({ hasUpdate, menus }: AppNavProps) => {
+const AppNav = ({ hasUpdate, hasNewSuggestions, menus }: AppNavProps) => {
   const t = useTranslations('nav')
   const pathname = usePathname()
   const { counts } = useCounts()
@@ -41,6 +41,10 @@ const AppNav = ({ hasUpdate, menus }: AppNavProps) => {
       count: counts.failingFeeds,
       countText: 'withFailing' as const,
       isError: true,
+      dotText:
+        hasNewSuggestions &&
+        counts.failingFeeds === 0 &&
+        ('withSuggestions' as const),
       menu: menus?.library,
     },
     {
@@ -48,7 +52,7 @@ const AppNav = ({ hasUpdate, menus }: AppNavProps) => {
       href: ROUTES.settings,
       icon: <SettingsOutlined />,
       count: 0,
-      hasDot: hasUpdate,
+      dotText: hasUpdate && ('withUpdate' as const),
       menu: menus?.settings,
     },
   ]

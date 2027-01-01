@@ -3,6 +3,7 @@ import { checkForAppUpdateIfDue } from '@/worker/appUpdates'
 import { checkFeed } from '@/worker/checkFeed'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { checkFreeDiskSpace } from '@/worker/diskSpace'
+import { findSuggestionsIfDue } from '@/worker/feedSuggestions'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { createNotifications, sendNotifications } from '@/worker/notifications'
@@ -47,6 +48,7 @@ const main = async () => {
       await runPlugins(controller.signal)
       await updateSearchIndex(controller.signal)
       await refreshIcons(controller.signal)
+      await findSuggestionsIfDue(controller.signal)
       await cleanUpIfDue(controller.signal)
       await checkForUpdates(controller.signal)
       await checkForAppUpdateIfDue()

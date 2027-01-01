@@ -7,10 +7,17 @@ export const FEATURES = [
   'notifications',
   'podcasts',
   'pullToRefresh',
+  'feedSuggestions',
   'updates',
 ] as const
 
 export const FEATURE_GROUPS = {
-  users: ['api', 'notifications', 'podcasts', 'pullToRefresh'],
+  users: [
+    'api',
+    'notifications',
+    'podcasts',
+    'pullToRefresh',
+    'feedSuggestions',
+  ],
   server: ['updates'],
 } as const satisfies Record<string, (typeof FEATURES)[number][]>

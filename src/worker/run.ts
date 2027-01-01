@@ -15,6 +15,7 @@ import { hideCredentials } from '@/utils/urls'
 import { checkForAppUpdateIfDue } from '@/worker/appUpdates'
 import { cleanUpIfDue } from '@/worker/cleanUp'
 import { checkFreeDiskSpace } from '@/worker/diskSpace'
+import { findSuggestionsIfDue } from '@/worker/feedSuggestions'
 import { refreshIcons } from '@/worker/icons'
 import { checkForUpdates } from '@/worker/installedPlugins'
 import { createNotifications, sendNotifications } from '@/worker/notifications'
@@ -62,6 +63,7 @@ export const runForever = async (signal: AbortSignal) => {
   let plugins: Promise<void> | null = null
   let tasks: Promise<void> | null = null
   let notifications: Promise<void> | null = null
+  let suggestions: Promise<void> | null = null
   while (!signal.aborted) {
     let pause = WORKER_POLL_MS
     try {
@@ -92,6 +94,11 @@ export const runForever = async (signal: AbortSignal) => {
         .finally(() => {
           icons = null
         })
+      suggestions ??= findSuggestionsIfDue(signal)
+        .catch(error => console.error('No feeds could be suggested', error))
+        .finally(() => {
+          suggestions = null
+        })
       if (Date.now() >= nextUpdateCheck) {
         nextUpdateCheck = Date.now() + UPDATE_RETRY_MS
         await checkForAppUpdateIfDue()
@@ -110,6 +117,6 @@ export const runForever = async (signal: AbortSignal) => {
     }
     await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
-  await Promise.all([icons, plugins, tasks, notifications])
+  await Promise.all([icons, plugins, tasks, notifications, suggestions])
   console.log('The worker has stopped')
 }

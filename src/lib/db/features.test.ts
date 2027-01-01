@@ -20,6 +20,7 @@ it('has everything on until it is turned off', () => {
     notifications: true,
     podcasts: true,
     pullToRefresh: true,
+    feedSuggestions: true,
     updates: true,
   }
   expect(getFeatures()).toEqual(allOn)

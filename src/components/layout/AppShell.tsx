@@ -7,6 +7,7 @@ import { getCurrentUser } from '@/lib/auth/session'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCounts } from '@/lib/db/counts'
 import { isFeatureOn } from '@/lib/db/features'
+import { getNewSuggestions } from '@/lib/db/feedSuggestions'
 import { getActivePlugins } from '@/lib/db/plugins'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { getLibraryNav } from '@/lib/nav/getLibraryNav'
@@ -64,6 +65,9 @@ const AppShell = async ({ children }: ChildrenProps) => {
                     library: await getLibraryNav(user),
                     settings: await getSettingsNav(user),
                   }
+                }
+                hasNewSuggestions={
+                  user !== null && getNewSuggestions(user.id).length > 0
                 }
                 hasUpdate={
                   user?.role === 'admin' && getAvailableUpdate() !== null

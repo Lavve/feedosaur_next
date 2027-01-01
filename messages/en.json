@@ -32,6 +32,7 @@
     "withCount": "{label}, {count, number}",
     "withUnread": "{label}, {count, number} unread",
     "withFailing": "{label}, {count, number} failing",
+    "withSuggestions": "{label}, new feed suggestions",
     "withUpdate": "{label}, an update is available"
   },
   "auth": {
@@ -171,6 +172,29 @@
     "help": "Show this list"
   },
   "feeds": {
+    "suggestions": {
+      "title": "Feed suggestions",
+      "listTitle": "From your articles",
+      "count": "{count, plural, =0 {Hidden feed suggestions} one {# feed suggestion} other {# feed suggestions}}",
+      "newTitle": "New feeds for you",
+      "newText": "{count, plural, offset:2 =1 {{first}} =2 {{first} and {second}} other {{first}, {second} and # more}}, from sites that your articles often link to",
+      "open": "Show suggestions",
+      "withNew": "{feeds}, {count, plural, one {# new suggestion} other {# new suggestions}}",
+      "help": "Sites that your articles often link to",
+      "nothing": "No suggestions right now",
+      "off": "Feed suggestions are turned off on this server",
+      "fromFeeds": "{count, number} of your feeds link here",
+      "fromArticles": "{count, number} of your articles link here",
+      "show": "Show",
+      "showNamed": "Show {title}",
+      "hide": "Hide",
+      "hideNamed": "Hide {title}",
+      "hidden": "{title} is not suggested again",
+      "failed": "It could not be saved. Try again.",
+      "showHidden": "Show hidden",
+      "showHiddenText": "Please confirm that the {count, plural, one {suggestion} other {# suggestions}} you have hidden may be shown again.",
+      "showHiddenConfirm": "Show again"
+    },
     "title": "Feeds",
     "count": "{count, plural, =0 {No feeds} one {# feed} other {# feeds}}",
     "importExportSummary": "Your feeds as an OPML file",
@@ -1247,6 +1271,7 @@
       "notifications": "Notifications",
       "podcasts": "Podcasts",
       "pullToRefresh": "Pull down to reload",
+      "feedSuggestions": "Feed suggestions",
       "updates": "Look for new versions"
     },
     "descriptions": {
@@ -1265,6 +1290,10 @@
       "pullToRefresh": {
         "on": "Users can turn it on or off for themselves under Settings → Articles. Applies to phones and tablets.",
         "off": "The page does not reload when someone pulls down, and nobody can turn it on under Settings → Articles."
+      },
+      "feedSuggestions": {
+        "on": "Suggests sites that the articles of the users often link to. The server visits them to find feeds.",
+        "off": "No suggestions are shown, and the server does not look for feeds."
       },
       "updates": {
         "on": "Asks GitHub about new versions of the app and of installed plugins.",
@@ -1287,6 +1316,10 @@
       "pullToRefresh": {
         "title": "Turn off Pull down to reload",
         "text": "Please confirm that it should be turned off for everyone on this server. Nobody can turn it on under Settings → Articles, but what each user has chosen is still there if you turn it on again."
+      },
+      "feedSuggestions": {
+        "title": "Turn off feed suggestions",
+        "text": "Please confirm that the suggestions should be turned off for everyone on this server. What someone has hidden stays hidden if you turn them on again."
       },
       "updates": {
         "title": "Stop looking for new versions",

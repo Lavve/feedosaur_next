@@ -31,6 +31,9 @@ export const ROUTES = {
   invite: (token: string) => `/invite/${token}`,
   feeds: '/feeds',
   addFeed: '/feeds/add',
+  suggestions: '/feeds/suggestions',
+  suggestedFeed: (feedUrl: string) =>
+    `/feeds/add?${new URLSearchParams({ url: feedUrl, from: 'suggestions' })}`,
   share: '/share',
   importFeeds: '/feeds/import',
   editFeed: (id: number) => `/feeds/${id}`,

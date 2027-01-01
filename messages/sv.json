@@ -32,6 +32,7 @@
     "withCount": "{label}, {count, number}",
     "withUnread": "{label}, {count, number} olästa",
     "withFailing": "{label}, {count, number} flöden med problem",
+    "withSuggestions": "{label}, nya förslag på flöden",
     "withUpdate": "{label}, en uppdatering finns"
   },
   "auth": {
@@ -171,6 +172,29 @@
     "help": "Visa denna lista"
   },
   "feeds": {
+    "suggestions": {
+      "title": "Förslag på flöden",
+      "listTitle": "Från dina artiklar",
+      "count": "{count, plural, =0 {Dolda förslag på flöden} other {# förslag på flöden}}",
+      "newTitle": "Nya flöden till dig",
+      "newText": "{count, plural, offset:2 =1 {{first}} =2 {{first} och {second}} other {{first}, {second} och # till}}, från webbplatser som dina artiklar ofta länkar till",
+      "open": "Visa förslag",
+      "withNew": "{feeds}, {count, plural, one {# nytt} other {# nya}} förslag",
+      "help": "Webbplatser som dina artiklar ofta länkar till",
+      "nothing": "Inga förslag just nu",
+      "off": "Förslag på flöden är avstängda på denna server",
+      "fromFeeds": "{count, number} av dina flöden länkar hit",
+      "fromArticles": "{count, number} av dina artiklar länkar hit",
+      "show": "Visa",
+      "showNamed": "Visa {title}",
+      "hide": "Dölj",
+      "hideNamed": "Dölj {title}",
+      "hidden": "{title} föreslås inte igen",
+      "failed": "Det gick inte att spara. Försök igen.",
+      "showHidden": "Visa dolda",
+      "showHiddenText": "Bekräfta att {count, plural, one {förslaget} other {de # förslagen}} du har dolt får visas igen.",
+      "showHiddenConfirm": "Visa igen"
+    },
     "title": "Flöden",
     "count": "{count, plural, =0 {Inga flöden} one {# flöde} other {# flöden}}",
     "importExportSummary": "Dina flöden som en OPML-fil",
@@ -1247,6 +1271,7 @@
       "notifications": "Aviseringar",
       "podcasts": "Poddar",
       "pullToRefresh": "Dra neråt för att ladda om",
+      "feedSuggestions": "Förslag på flöden",
       "updates": "Sök efter nya versioner"
     },
     "descriptions": {
@@ -1265,6 +1290,10 @@
       "pullToRefresh": {
         "on": "Användarna kan själva slå på eller av det under Inställningar → Artiklar. Gäller mobil och surfplatta.",
         "off": "Sidan laddas inte om när någon drar neråt, och ingen kan slå på det under Inställningar → Artiklar."
+      },
+      "feedSuggestions": {
+        "on": "Föreslår webbplatser som användarnas artiklar ofta länkar till. Servern besöker dem för att hitta flöden.",
+        "off": "Inga förslag visas, och servern letar inte efter flöden."
       },
       "updates": {
         "on": "Frågar GitHub efter nya versioner av appen och installerade tillägg.",
@@ -1287,6 +1316,10 @@
       "pullToRefresh": {
         "title": "Stäng av Dra neråt för att ladda om",
         "text": "Bekräfta att det ska stängas av för alla på denna server. Ingen kan slå på det under Inställningar → Artiklar, men vars och ens val finns kvar om du slår på det igen."
+      },
+      "feedSuggestions": {
+        "title": "Stäng av förslag på flöden",
+        "text": "Bekräfta att förslagen ska stängas av för alla på denna server. Det som någon har dolt förblir dolt om du slår på dem igen."
       },
       "updates": {
         "title": "Sluta söka efter nya versioner",

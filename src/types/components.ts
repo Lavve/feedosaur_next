@@ -93,6 +93,7 @@ import type {
   QuietFeedInStatistics,
   StorageUse,
 } from '@/types/statistics'
+import type { FeedSuggestion } from '@/types/suggestions'
 import type {
   Appearance,
   Corners,
@@ -406,6 +407,19 @@ export type FeedListProps = {
   now: number
 }
 
+export type FeedSuggestionsProps = {
+  suggestions: FeedSuggestion[]
+  hiddenCount: number
+}
+
+export type SuggestionsBoxProps = { title: string; text?: string }
+
+export type FeedSuggestionRowProps = {
+  suggestion: FeedSuggestion
+  isDisabled: boolean
+  onHide: (suggestion: FeedSuggestion) => void
+}
+
 export type ExportFeedsProps = {
   hasFeeds: boolean
 }
@@ -539,6 +553,7 @@ export type NavIconProps = ChildrenProps & {
 
 export type AppNavProps = {
   hasUpdate: boolean
+  hasNewSuggestions: boolean
   /** Null for those who are not signed in. */
   menus: { library: SideNavContent; settings: SideNavContent } | null
 }
@@ -554,7 +569,8 @@ export type AppNavItemProps = Omit<
   count: number
   countText?: 'withUnread' | 'withCount' | 'withFailing'
   isError?: boolean
-  hasDot?: boolean
+  /** Shows a dot instead of the number. */
+  dotText?: 'withUpdate' | 'withSuggestions' | false
   isCurrent: boolean
   menu?: SideNavContent
 }
