@@ -19,7 +19,7 @@ const NewTemplatePage = async () => {
   const texts = getTemplateTexts(await getLocale())
 
   return (
-    <PageContent>
+    <PageContent hasColumns>
       <PageHeader title={t('newTemplate')} backHref={ROUTES.notifications} />
       <TemplateForm
         {...texts}

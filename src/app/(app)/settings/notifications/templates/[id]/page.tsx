@@ -30,7 +30,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
   const presetText = getPresetText(preset, locale)
 
   return (
-    <PageContent>
+    <PageContent hasColumns>
       <PageHeader title={t('editTemplate')} backHref={ROUTES.notifications} />
       <TemplateForm
         {...texts}

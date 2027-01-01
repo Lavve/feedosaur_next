@@ -66,6 +66,7 @@
 - [x] Bug: a filter that was turned off in the list looked like it was on after going back to the list
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
 - [x] Push notifications straight from the app, to each device that is added
+- [x] The page of a template shows the message and its preview beside the rest on wide screens
 - [x] A template or a service can be turned off on its own page
 - [x] Notifications about feeds that fail, and about new versions for administrators
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
