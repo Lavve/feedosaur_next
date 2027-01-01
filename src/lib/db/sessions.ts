@@ -6,11 +6,16 @@ import { createToken, hashToken } from '@/lib/auth/token'
 import { getDb } from '@/lib/db/client'
 import type { Device, User, UserRole } from '@/types/auth'
 
+/** Also stops the notifications to those browsers. */
+export const removeExpiredSessions = () => {
+  getDb().prepare('DELETE FROM sessions WHERE expires_at <= ?').run(Date.now())
+}
+
 export const createSession = (userId: number, deviceName: string | null) => {
   const db = getDb()
   const now = Date.now()
   const token = createToken()
-  db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(now)
+  removeExpiredSessions()
   db.prepare(
     `INSERT INTO sessions
        (token_hash, user_id, device_name, created_at, last_seen_at, expires_at)

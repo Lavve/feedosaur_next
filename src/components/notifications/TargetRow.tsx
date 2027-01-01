@@ -10,7 +10,7 @@ import { useRowSwitch } from '@/hooks/notifications/useRowSwitch'
 import { getSendErrorText } from '@/i18n/sendErrorText'
 import type { TargetRowProps } from '@/types/components'
 
-const TargetRow = ({ target, isAdmin }: TargetRowProps) => {
+const TargetRow = ({ target, isThisDevice, isAdmin }: TargetRowProps) => {
   const t = useTranslations('notifications')
   const tErrors = useTranslations('notifications.sendErrors')
   const tFeedErrors = useTranslations('feedErrors')
@@ -18,7 +18,8 @@ const TargetRow = ({ target, isAdmin }: TargetRowProps) => {
   const { isOn: isEnabled, toggle } = useRowSwitch(target.isEnabled, isOn =>
     switchTarget(id, isOn)
   )
-  const kindName = t(`kinds.${kind}`)
+  const kindName =
+    kind === 'device' && !isThisDevice ? t('otherDevice') : t(`kinds.${kind}`)
   const status = t(hasWorked ? 'works' : 'notTried')
 
   return (

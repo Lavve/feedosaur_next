@@ -88,9 +88,10 @@ const assertAllowedRedirect = (url: URL) => {
  * Sends to an address that a user has entered. Never returns what the site
  * answers, and never follows a redirect.
  */
-export const sendJson = async (
+export const sendBody = async (
   address: string,
-  body: unknown,
+  body: string | Uint8Array,
+  headers: Record<string, string>,
   timeoutMs: number
 ) => {
   if (!URL.canParse(address)) {
@@ -104,10 +105,10 @@ export const sendJson = async (
     redirect: 'manual',
     headers: {
       'user-agent': USER_AGENT,
-      'content-type': 'application/json',
       ...(authorization && { authorization }),
+      ...headers,
     },
-    body: JSON.stringify(body),
+    body,
     signal: AbortSignal.timeout(timeoutMs),
   })
   await response.body?.cancel()
@@ -115,6 +116,14 @@ export const sendJson = async (
     throw createHttpError(response.status, getRetryAfter(response))
   }
 }
+
+export const sendJson = (address: string, body: unknown, timeoutMs: number) =>
+  sendBody(
+    address,
+    JSON.stringify(body),
+    { 'content-type': 'application/json' },
+    timeoutMs
+  )
 
 /**
  * Everything that is fetched from other sites goes through here, so that the

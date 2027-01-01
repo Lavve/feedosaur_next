@@ -15,6 +15,8 @@ const escapeSlack = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 export const FORMATS: Record<TargetKind, Format> = {
+  // Links cannot be opened in the text
+  device: { ...PLAIN, link: title => `• ${title}` },
   ntfy: PLAIN,
   telegram: PLAIN,
   webhook: PLAIN,

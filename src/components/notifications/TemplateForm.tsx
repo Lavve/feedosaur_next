@@ -17,6 +17,7 @@ import TemplatePreview from '@/components/notifications/TemplatePreview'
 import TemplateTargets from '@/components/notifications/TemplateTargets'
 import VariableButtons from '@/components/notifications/VariableButtons'
 import SettingGroup from '@/components/settings/SettingGroup'
+import SwitchSetting from '@/components/settings/SwitchSetting'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import {
@@ -32,6 +33,8 @@ const TemplateForm = (props: TemplateFormProps) => {
   const t = useTranslations('notifications')
   const tCommon = useTranslations('common')
   const {
+    isEnabled,
+    setIsEnabled,
     values,
     unknown,
     preview,
@@ -57,6 +60,14 @@ const TemplateForm = (props: TemplateFormProps) => {
   return (
     <Stack component='form' action={save} spacing={2}>
       <SettingGroup icon={<NotificationsOutlined />} title={tCommon('general')}>
+        {props.id !== null && (
+          <SwitchSetting
+            label={t('useTemplate')}
+            help={t('useTemplateHelp')}
+            isOn={isEnabled}
+            onChange={setIsEnabled}
+          />
+        )}
         <EventField
           events={props.events}
           value={values.event}

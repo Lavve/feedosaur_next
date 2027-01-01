@@ -18,6 +18,7 @@ import { useTargetForm } from '@/hooks/notifications/useTargetForm'
 import type { TargetFormProps } from '@/types/components'
 
 const FIELDS = {
+  device: null,
   ntfy: NtfyFields,
   telegram: TelegramFields,
   discord: AddressField,
@@ -37,36 +38,52 @@ const TargetForm = (props: TargetFormProps) => {
     canSave,
     canTest,
     isSaved,
+    pushSupport,
     changeKind,
     changeName,
     changeFields,
     save,
     test,
   } = useTargetForm(props)
-  const Fields = FIELDS[kind]
-  const isAlone = props.id !== null && props.isWorking
+  const Fields = kind && FIELDS[kind]
+  // A browser can only be added from itself
+  const hasSteps = !props.isWorking && (props.id === null || kind !== 'device')
+  const isAlone = props.id !== null && !hasSteps
 
   return (
     <Stack component='form' action={save} spacing={2}>
       {props.id === null && (
         <SettingGroup icon={<SendOutlined />} title={t('kind')}>
-          <KindPicker value={kind} onChange={changeKind} />
+          <KindPicker
+            value={kind}
+            pushSupport={pushSupport}
+            onChange={changeKind}
+          />
         </SettingGroup>
       )}
-      {!props.isWorking && <TargetSteps kind={kind} />}
-      <SettingGroup
-        icon={<TuneOutlined />}
-        title={isAlone ? undefined : t('details')}
-      >
-        <Fields fields={fields} isSaved={isSaved} onChange={changeFields} />
-        <LimitedTextField
-          label={t('name')}
-          autoComplete='off'
-          value={name}
-          maxLength={TARGET_NAME_MAX_LENGTH}
-          onChange={({ target }) => changeName(target.value)}
-        />
-      </SettingGroup>
+      {kind && hasSteps && <TargetSteps kind={kind} />}
+      {kind && (
+        <SettingGroup
+          icon={<TuneOutlined />}
+          title={
+            isAlone
+              ? undefined
+              : t(kind === 'device' ? 'deviceName' : 'details')
+          }
+        >
+          {Fields && (
+            <Fields fields={fields} isSaved={isSaved} onChange={changeFields} />
+          )}
+          <LimitedTextField
+            label={t('name')}
+            helperText={t('nameHelp')}
+            autoComplete='off'
+            value={name}
+            maxLength={TARGET_NAME_MAX_LENGTH}
+            onChange={({ target }) => changeName(target.value)}
+          />
+        </SettingGroup>
+      )}
       <FormActions
         error={error}
         start={props.id !== null && <RemoveTarget id={props.id} />}

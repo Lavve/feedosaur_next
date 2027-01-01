@@ -1,8 +1,19 @@
 # Notifications
 
-Add where the notifications go under **Settings → Notifications**: ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
+Add where the notifications go under **Settings → Notifications**: the device you are using, ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
 
 If the service is on your own network, such as Home Assistant, add its host to `ALLOWED_PRIVATE_HOSTS`, which is described under [Configuration](../README.md#configuration).
+
+## This device
+
+**This device** sends notifications straight to the browser or the installed app, without another app or an account. Add it on every device that should get them.
+
+- Feedosaur must be opened with HTTPS. Without it, use ntfy.
+- On iPhone and iPad, first add Feedosaur to the home screen and open it from there.
+- The device is removed when it is signed out, also from another device, and after 90 days without being used.
+- The notifications go through the service of the browser, such as the one of Google, Apple or Mozilla. They are encrypted, so the service cannot read them, but it sees that something is sent. The server must be able to reach the internet.
+
+If a device stops getting notifications, the list of services says so. Add it again from the device, and the templates that use it are kept.
 
 ## Templates
 

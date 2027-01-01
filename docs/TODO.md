@@ -4,8 +4,7 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Summarize an article with your own AI key (BYOK), as an included plugin. Can also use a model on your own server
-- [ ] Push notifications straight from the app, as a service of its own under Notifications ("This device"). Needs a service worker (`sw.ts`), HTTPS, and on iPhone that the app is installed. Signing out removes it from the device
-- [ ] Read saved articles offline, with the same service worker. Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
+- [ ] Read saved articles offline, with the service worker that shows notifications (`public/sw.js`). Only reading to begin with. Signing out removes them from the device, and the pages of the app are not cached, so that an update never shows old ones
 - [ ] Show all articles that a filter matches, not only the latest five, and open them from there. Then it is possible to see what a filter has hidden
 
 # Done
@@ -62,6 +61,8 @@
 - [x] Choose several filters in the list and turn them on, turn them off or delete them at once
 - [x] Bug: a filter that was turned off in the list looked like it was on after going back to the list
 - [x] Notifications about new articles that match a filter: ntfy, Telegram, Discord, Slack and webhooks, with templates
+- [x] Push notifications straight from the app, to each device that is added
+- [x] A template can be turned off on its own page
 - [x] Notifications about feeds that fail, and about new versions for administrators
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
 - [x] Clean-up notifications: choose to always send, or only when something was deleted

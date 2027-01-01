@@ -11,7 +11,7 @@ import {
 } from '@/constants/notifications'
 import { ROUTES } from '@/constants/routes'
 import { getSendErrorText } from '@/i18n/sendErrorText'
-import { getCurrentUser } from '@/lib/auth/session'
+import { getCurrentUser, getSessionHash } from '@/lib/auth/session'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { transaction } from '@/lib/db/client'
 import { isFeatureOn } from '@/lib/db/features'
@@ -19,6 +19,7 @@ import {
   addTarget,
   changeTarget,
   deleteTarget,
+  getDeviceTargetId,
   getTarget,
   getTargets,
   saveTargetError,
@@ -77,15 +78,21 @@ export const submitTarget = async (
     return { error: t(draft) }
   }
   const context = await getContext(origin)
-  if (id === null) {
+  const sessionHash = draft.kind === 'device' ? await getSessionHash() : null
+  // A browser that is added again takes the place of the old one
+  const changedId =
+    id ?? (sessionHash && getDeviceTargetId(user.id, sessionHash))
+  if (changedId === null) {
     if (
-      !transaction(() => addTarget(user.id, draft, context, isTested === true))
+      !transaction(() =>
+        addTarget(user.id, draft, context, isTested === true, sessionHash)
+      )
     ) {
       return { error: t('tooMany', { max: MAX_TARGETS }) }
     }
     return showNotifications()
   }
-  const target = getTarget(user.id, Number(id))
+  const target = getTarget(user.id, Number(changedId))
   if (!target) {
     return { error: t('notFound') }
   }
@@ -202,7 +209,8 @@ export const removeTarget = async (id: number): Promise<{ error: string }> => {
 
 export const submitTemplate = async (
   id: number | null,
-  input: TemplateDraft
+  input: TemplateDraft,
+  isEnabled: boolean
 ): Promise<ActionResult> => {
   const user = await getCurrentUser()
   if (!user) {
@@ -248,7 +256,10 @@ export const submitTemplate = async (
   }
   const locale = await getLocale()
   if (template) {
-    transaction(() => changeTemplate(template, checked, locale))
+    transaction(() => {
+      changeTemplate(template, checked, locale)
+      setTemplateEnabled(template.id, isEnabled === true)
+    })
   } else if (!transaction(() => addTemplate(user.id, checked, locale))) {
     return { error: t('tooManyTemplates', { max: MAX_TEMPLATES }) }
   }

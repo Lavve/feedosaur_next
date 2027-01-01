@@ -483,12 +483,13 @@
     "help": "Your notifications are sent here.",
     "targets": "Services",
     "add": "Add service",
-    "empty": "Add a service to get notifications on your phone or in a chat. The easiest is ntfy.",
+    "empty": "Add a service to get notifications on your phone or in a chat. The easiest is this device, or ntfy if your server has no HTTPS.",
     "newTitle": "New service",
     "editTitle": "Edit service",
     "isOn": "Send to {name}",
     "kind": "Choose a service",
     "kinds": {
+      "device": "This device",
       "ntfy": "ntfy",
       "telegram": "Telegram",
       "discord": "Discord",
@@ -496,14 +497,26 @@
       "webhook": "Your own webhook"
     },
     "kindHelp": {
-      "ntfy": "On your phone. The easiest, and needs no account.",
+      "device": "Straight from {appName}, without another app.",
+      "ntfy": "On your phone, with an app of its own. Needs neither an account nor HTTPS.",
       "telegram": "If you already use Telegram.",
       "discord": "In a channel, also for several people.",
       "slack": "In a channel, such as one at work.",
       "webhook": "For something of your own, such as Home Assistant."
     },
+    "deviceMissing": {
+      "needsHttps": "Only works when {appName} is opened with HTTPS.",
+      "needsInstall": "First add {appName} to the home screen, and open the app from there.",
+      "no": "This browser cannot receive notifications."
+    },
+    "otherDevice": "Another device",
     "steps": {
       "title": "How to do it",
+      "device": {
+        "1": "Press Send a test, and answer Allow when the browser asks.",
+        "2": "Did the notification arrive? Press Save.",
+        "3": "Do you want notifications on more devices? Open {appName} on each of them and do the same there. On iPhone and iPad, {appName} must first be added to the home screen and opened from there."
+      },
       "ntfy": {
         "1": "Install the ntfy app on your <android>Android</android> or <iphone>iPhone</iphone>.",
         "2": "Subscribe in the app to the topic below.",
@@ -549,7 +562,9 @@
     "chatChosen": "Connected to a chat",
     "chatMissing": "No chat is chosen yet",
     "details": "Details",
+    "deviceName": "Name of the device",
     "name": "Name",
+    "nameHelp": "Shown in the list of your services. Change it if you like.",
     "url": "Address",
     "urlSecret": "Do not share the address. Anyone who has it can send to it.",
     "homeAssistant": "Example for Home Assistant",
@@ -647,13 +662,16 @@
       "noTarget": "Choose at least one service",
       "tooManyTemplates": "You can have at most {max, number} templates",
       "noFeed": "Choose at least one feed",
-      "noCategory": "Choose at least one category"
+      "noCategory": "Choose at least one category",
+      "device": "The browser could not turn on notifications. Try again.",
+      "deviceBlocked": "The browser does not allow notifications from {appName}. Change it in the browser’s settings for the site, and try again."
     },
     "sendErrors": {
       "unknown": "The notification could not be sent",
       "http_400": "The service did not understand the notification (400). Check that the address belongs to the right service.",
       "http_404": "The service does not have this address (404)",
-      "http_410": "The service has removed this address (410)"
+      "http_410": "The service has removed this address (410)",
+      "device_gone": "The device no longer takes notifications. Add it again from the device."
     },
     "sent": {
       "presets": {
@@ -779,6 +797,8 @@
     "sendTo": "Send to",
     "chooseTarget": "Choose at least one service",
     "nothingToChoose": "You have no service to choose yet",
+    "useTemplate": "Use the template",
+    "useTemplateHelp": "Turn it off to pause the notifications from it.",
     "templateOn": "On: {name}",
     "sources": {
       "article": "All feeds",

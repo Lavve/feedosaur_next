@@ -8,6 +8,7 @@ import {
   SESSION_COOKIE_MAX_AGE_S,
 } from '@/constants/auth'
 import { ROUTES } from '@/constants/routes'
+import { hashToken } from '@/lib/auth/token'
 import {
   createLoginChallenge,
   deleteLoginChallenges,
@@ -96,6 +97,8 @@ export const endSession = async () => {
 
 export const getDevices = async (userId: number) =>
   getUserDevices(userId, (await getToken()) ?? '')
+
+export const getSessionHash = async () => hashToken((await getToken()) ?? '')
 
 export const endOtherSessions = async (userId: number) =>
   deleteOtherSessions(userId, (await getToken()) ?? '')

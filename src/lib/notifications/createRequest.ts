@@ -38,7 +38,7 @@ const createTelegramRequest = (
 }
 
 export const createRequest = (
-  kind: TargetKind,
+  kind: Exclude<TargetKind, 'device'>,
   url: string,
   message: NotificationMessage
 ): { url: string; body: unknown } => {

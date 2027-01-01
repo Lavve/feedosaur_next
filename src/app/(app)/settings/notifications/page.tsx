@@ -8,8 +8,8 @@ import TemplateRow from '@/components/notifications/TemplateRow'
 import PageSection from '@/components/ui/PageSection'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
-import { requireUser } from '@/lib/auth/session'
-import { getTargets } from '@/lib/db/notificationTargets'
+import { getSessionHash, requireUser } from '@/lib/auth/session'
+import { getDeviceTargetId, getTargets } from '@/lib/db/notificationTargets'
 import { getTemplateSummaries } from '@/lib/db/notificationTemplates'
 
 export const generateMetadata = createPageTitle('notifications.title')
@@ -18,6 +18,7 @@ const NotificationsPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('notifications')
   const targets = getTargets(user.id)
+  const thisDeviceId = getDeviceTargetId(user.id, await getSessionHash())
   const templates = getTemplateSummaries(user.id, user.role, await getLocale())
   const isSending = targets.some(({ isEnabled }) => isEnabled)
 
@@ -40,6 +41,7 @@ const NotificationsPage = async () => {
               <TargetRow
                 key={target.id}
                 target={target}
+                isThisDevice={target.id === thisDeviceId}
                 isAdmin={user.role === 'admin'}
               />
             ))}

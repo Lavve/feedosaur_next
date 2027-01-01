@@ -81,6 +81,7 @@ import type {
   PluginPreview,
   PluginSlotName,
 } from '@/types/plugins'
+import type { PushSupport } from '@/types/push'
 import type { SideNavContent, SideNavItem } from '@/types/sideNav'
 import type {
   DayCount,
@@ -1056,17 +1057,23 @@ export type NotifyFieldsProps = {
 
 export type TargetRowProps = {
   target: NotificationTarget
+  /** The browser that shows the page. */
+  isThisDevice: boolean
   isAdmin: boolean
 }
 
 export type TargetFormProps = {
   id: number | null
-  draft: TargetDraft
+  /** A new one has no kind until the user has chosen. Its address is for ntfy. */
+  draft: Omit<TargetDraft, 'kind'> & { kind: TargetKind | null }
   isWorking: boolean
+  /** Only needed for a new one. */
+  device?: { name: string; publicKey: string }
 }
 
 export type KindPickerProps = {
-  value: TargetKind
+  value: TargetKind | null
+  pushSupport: PushSupport | null
   onChange: (value: TargetKind) => void
 }
 
@@ -1088,6 +1095,7 @@ export type RemoveTargetProps = {
 export type TemplateFormProps = {
   id: number | null
   draft: TemplateDraft
+  isEnabled: boolean
   /** How many filters use it now. */
   filterCount: number
   events: NotificationEvent[]

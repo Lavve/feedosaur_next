@@ -6,6 +6,7 @@ import {
   TELEGRAM_TOKEN,
 } from '@/constants/notifications'
 import type { TargetDraft, TargetKind } from '@/types/notifications'
+import { splitPushAddress } from '@/utils/pushAddress'
 import { splitTargetUrl } from '@/utils/targetUrl'
 import { resolveUrl } from '@/utils/urls'
 
@@ -14,12 +15,15 @@ const parseUrl = (value: unknown) => {
   return url.length <= TARGET_URL_MAX_LENGTH ? resolveUrl(url, url) : null
 }
 
-type Problem = 'invalid' | 'url' | 'topic' | 'telegram'
+type Problem = 'invalid' | 'url' | 'topic' | 'telegram' | 'device'
 
 export const getTargetProblem = (
   kind: TargetKind,
   url: string
 ): Problem | null => {
+  if (kind === 'device') {
+    return splitPushAddress(url) ? null : 'device'
+  }
   const { topic, token, chatId } = splitTargetUrl(kind, url)
   if (kind === 'ntfy' && !NTFY_TOPIC.test(topic)) {
     return 'topic'

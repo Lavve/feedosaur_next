@@ -42,6 +42,16 @@ export const getTarget = (userId: number, id: number) => {
   return row ? toTarget(row) : null
 }
 
+export const getDeviceTargetId = (userId: number, sessionHash: string) => {
+  const row = getDb()
+    .prepare(
+      `SELECT id FROM notification_targets
+       WHERE user_id = ? AND session_hash = ?`
+    )
+    .get(userId, sessionHash)
+  return row ? Number(row.id) : null
+}
+
 export const countActiveTargets = (userId: number) =>
   getTargets(userId).filter(({ isEnabled }) => isEnabled).length
 
@@ -56,7 +66,9 @@ export const addTarget = (
   userId: number,
   { name, kind, url }: TargetDraft,
   { appUrl, locale }: TargetContext,
-  isTested = false
+  isTested = false,
+  /** Only for a browser, which goes away when it is signed out. */
+  sessionHash: string | null = null
 ) => {
   if (getTargets(userId).length >= MAX_TARGETS) {
     return false
@@ -64,8 +76,9 @@ export const addTarget = (
   getDb()
     .prepare(
       `INSERT INTO notification_targets
-         (user_id, name, kind, url, app_url, locale, created_at, sent_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+         (user_id, name, kind, url, app_url, locale, created_at, sent_at,
+          session_hash)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       userId,
@@ -75,7 +88,8 @@ export const addTarget = (
       appUrl,
       locale,
       Date.now(),
-      isTested ? Date.now() : null
+      isTested ? Date.now() : null,
+      sessionHash
     )
   return true
 }

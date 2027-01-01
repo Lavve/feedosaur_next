@@ -12,8 +12,12 @@ import { SELECTED_BACKGROUND } from '@/constants/theme'
 import type { KindPickerProps } from '@/types/components'
 import type { TargetKind } from '@/types/notifications'
 
-const KindPicker = ({ value, onChange }: KindPickerProps) => {
+const KindPicker = ({ value, pushSupport, onChange }: KindPickerProps) => {
   const t = useTranslations('notifications')
+  const getHelp = (kind: TargetKind) =>
+    kind === 'device' && pushSupport && pushSupport !== 'yes'
+      ? t(`deviceMissing.${pushSupport}`)
+      : t(`kindHelp.${kind}`)
 
   return (
     <RadioGroup
@@ -31,6 +35,7 @@ const KindPicker = ({ value, onChange }: KindPickerProps) => {
           key={kind}
           value={kind}
           control={<Radio />}
+          disabled={kind === 'device' && pushSupport !== 'yes'}
           labelPlacement='start'
           label={
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -40,7 +45,7 @@ const KindPicker = ({ value, onChange }: KindPickerProps) => {
                   {t(`kinds.${kind}`)}
                 </Typography>
                 <Typography variant='body2' color='secondary'>
-                  {t(`kindHelp.${kind}`)}
+                  {getHelp(kind)}
                 </Typography>
               </div>
             </Box>

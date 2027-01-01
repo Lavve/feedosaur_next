@@ -31,12 +31,14 @@ const toKey = (ids: number[] | null) =>
 export const useTemplateForm = ({
   id,
   draft,
+  isEnabled: wasEnabled,
   startNames,
   startTexts,
   sampleValues,
 }: TemplateFormProps) => {
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
+  const [isEnabled, setIsEnabled] = useState(wasEnabled)
   const [values, setValues] = useState(draft)
   const titleRef = useRef<HTMLInputElement>(null)
   const bodyRef = useRef<HTMLInputElement>(null)
@@ -50,6 +52,7 @@ export const useTemplateForm = ({
   }
 
   const hasChanges =
+    isEnabled !== wasEnabled ||
     event !== draft.event ||
     values.name !== draft.name ||
     !isSameTemplate(values, draft) ||
@@ -96,11 +99,13 @@ export const useTemplateForm = ({
 
   const save = () =>
     startTransition(async () => {
-      const result = await submitTemplate(id, values)
+      const result = await submitTemplate(id, values, isEnabled)
       setError(result?.error ?? null)
     })
 
   return {
+    isEnabled,
+    setIsEnabled,
     values,
     unknown,
     preview: {

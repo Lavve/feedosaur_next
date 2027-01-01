@@ -150,9 +150,9 @@ A filter can hide articles, mark them as read, save them or send a notification,
 
 ## Notifications
 
-You can get a notification about new articles, either all of them or those that match a filter, and when a feed stops working. You can also be told about new sign-ins to your account. Administrators can be told about new versions, updates of plugins, people who join, the clean-up and problems on the server. Add where they go under **Settings → Notifications**: ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
+You can get a notification about new articles, either all of them or those that match a filter, and when a feed stops working. You can also be told about new sign-ins to your account. Administrators can be told about new versions, updates of plugins, people who join, the clean-up and problems on the server. Add where they go under **Settings → Notifications**: the device you are using, ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
 
-[More about notifications](docs/notifications.md): templates, what a webhook gets and Home Assistant.
+[More about notifications](docs/notifications.md): devices, templates, what a webhook gets and Home Assistant.
 
 ## Accounts
 

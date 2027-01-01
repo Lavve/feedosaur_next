@@ -1,4 +1,5 @@
 import {
+  DevicesOutlined,
   ForumOutlined,
   SmartphoneOutlined,
   Tag,
@@ -8,6 +9,7 @@ import {
 import type { TargetKindProps } from '@/types/components'
 
 const ICONS = {
+  device: DevicesOutlined,
   ntfy: SmartphoneOutlined,
   telegram: Telegram,
   discord: ForumOutlined,

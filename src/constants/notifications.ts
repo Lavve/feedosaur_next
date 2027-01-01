@@ -2,6 +2,7 @@ import { DAY_MS, HOUR_MS, MINUTE_MS } from '@/constants/time'
 
 /** Saved in the database. */
 export const TARGET_KINDS = [
+  'device',
   'ntfy',
   'telegram',
   'discord',
@@ -115,6 +116,9 @@ data:
   title: "{{ trigger.json.title }}"
   message: "{{ trigger.json.text }}"`
 
+/** Saved in the database, as the reason why nothing reaches a browser. */
+export const DEVICE_GONE = 'device_gone'
+
 export const TARGET_NAME_MAX_LENGTH = 60
 export const TARGET_URL_MAX_LENGTH = 2000
 export const MAX_TARGETS = 10
@@ -128,6 +132,7 @@ export const MESSAGE_TITLE_MAX_LENGTH = 200
 
 /** In bytes, below what each service takes: a longer text is refused or cut. */
 export const MESSAGE_MAX_BYTES = {
+  device: 1000,
   ntfy: 3500,
   telegram: 3500,
   discord: 1700,

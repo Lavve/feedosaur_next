@@ -1,6 +1,7 @@
 import {
   DELIVERY_MAX_WAIT_MS,
   DELIVERY_RETRY_MS,
+  DEVICE_GONE,
 } from '@/constants/notifications'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
@@ -129,7 +130,8 @@ export const saveNotSent = (
   { code, retryAfterMs }: { code: string; retryAfterMs: number | null }
 ) => {
   saveTargetError(targetId, code)
-  const waitMs = DELIVERY_RETRY_MS.at(attempts)
+  const waitMs =
+    code === DEVICE_GONE ? undefined : DELIVERY_RETRY_MS.at(attempts)
   if (waitMs === undefined) {
     deleteDelivery(id)
     return

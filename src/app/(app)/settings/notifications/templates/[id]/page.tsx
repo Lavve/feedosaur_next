@@ -35,6 +35,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
       <TemplateForm
         {...texts}
         id={id}
+        isEnabled={template.isEnabled}
         draft={{
           event,
           name: name ?? presetName,

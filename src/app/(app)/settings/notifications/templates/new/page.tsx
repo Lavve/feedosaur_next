@@ -24,6 +24,7 @@ const NewTemplatePage = async () => {
       <TemplateForm
         {...texts}
         id={null}
+        isEnabled
         filterCount={0}
         draft={{
           event: 'filter',
