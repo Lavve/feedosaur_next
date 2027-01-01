@@ -29,7 +29,7 @@ const ArticleBody = ({
   const isEmpty = content && !html && !youTubeId && attachments.length === 0
 
   return (
-    <Box sx={{ px: 2, pb: shown.length > 0 ? 0 : 2 }}>
+    <Box sx={{ px: 2, pb: shown.length > 0 ? 0 : 2, bgcolor: 'inherit' }}>
       {youTubeId && <YouTubePlayer videoId={youTubeId} title={article.title} />}
       {imageUrl && needsImage && <ArticleLeadImage src={imageUrl} />}
       {!content && <Skeleton variant='rounded' height={120} />}
@@ -56,7 +56,7 @@ const ArticleBody = ({
             gap: 2,
             position: 'sticky',
             bottom: 0,
-            bgcolor: 'background.paper',
+            bgcolor: 'inherit',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'var(--article-actions-side, flex-start)',

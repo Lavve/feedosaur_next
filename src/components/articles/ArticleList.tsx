@@ -99,7 +99,8 @@ const ArticleList = ({
     endCursor,
     hasMore,
     contents,
-    openId,
+    // In an expanded list there is always one, also at the top
+    openId: density === 'expanded' ? null : openId,
     loadedAt,
     pageLoadedAt,
   })

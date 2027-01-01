@@ -71,10 +71,15 @@ export const useOpenArticle = ({
       const index = articles.findIndex(({ id }) => id === from)
       const article = index === -1 ? articles[0] : articles[index + step]
       if (article) {
+        // One that was opened before and is unread is so by the user's choice
+        const left = articles[index]
+        if (isExpanded && step === 1 && left && left.id !== lastId.current) {
+          markRead(left)
+        }
         open(article)
       }
     },
-    [articles, openId, open]
+    [articles, openId, isExpanded, open, markRead]
   )
 
   const switchDensity = (next: ListDensity) => {

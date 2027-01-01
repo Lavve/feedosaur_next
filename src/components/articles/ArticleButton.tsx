@@ -17,7 +17,6 @@ const ArticleButton = ({
   iconSize,
   onToggleRead,
   onToggleSaved,
-  onOpen,
 }: ArticleButtonProps) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
@@ -71,7 +70,6 @@ const ArticleButton = ({
             href={url}
             target='_blank'
             rel='noopener noreferrer'
-            onClick={onOpen}
             aria-label={t('open')}
           >
             <OpenInNew sx={icon} />

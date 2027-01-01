@@ -65,7 +65,7 @@ const ArticleRow = ({
       disablePadding
       sx={{
         display: 'block',
-        backgroundColor: isOpen ? 'background.paper' : undefined,
+        backgroundColor: isOpen ? 'background.paper' : 'background.default',
         pb: isOpen ? 0 : undefined,
         transition: theme => theme.transitions.create('background-color'),
         '@media (hover: hover)': {
@@ -204,7 +204,6 @@ const ArticleRow = ({
                 iconSize='inherit'
                 onToggleRead={onToggleRead}
                 onToggleSaved={onToggleSaved}
-                onOpen={() => onToggle(article)}
               />
             </Box>
           )}

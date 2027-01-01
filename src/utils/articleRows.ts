@@ -10,13 +10,13 @@ export const countPassedRows = (list: HTMLElement, page: HTMLElement) =>
     getEdge(page)
   )
 
-/** The last row that starts at or above the edge. */
+/** The last row that starts at or above the edge, or the first one. */
 export const getCurrentRowId = (list: HTMLElement, page: HTMLElement) => {
   const started = countPassed(
     list.children.length,
     index => list.children[index].getBoundingClientRect().top,
     getEdge(page)
   )
-  const row = list.children[started - 1]
+  const row = list.children[Math.max(started - 1, 0)]
   return row instanceof HTMLElement ? Number(row.dataset.articleId) : null
 }

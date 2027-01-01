@@ -662,7 +662,6 @@ export type ArticleButtonProps = {
   iconSize: string
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
-  onOpen?: () => void
 }
 
 export type ArticleBodyProps = {
