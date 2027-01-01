@@ -8,6 +8,8 @@
   - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
   - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
 - [ ] More languages, one at a time: German first, then French, Spanish and Brazilian Portuguese. Each one should be read by someone who speaks it. Check that long words fit on a phone
+- [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
+- [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
 
