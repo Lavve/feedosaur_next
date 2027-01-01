@@ -63,7 +63,8 @@ const RootLayout = async ({ children }: ChildrenProps) => {
       }}
       suppressHydrationWarning
     >
-      <body>
+      {/* Safari on iPhone does not look at overscroll-behavior */}
+      <body style={{ overflow: canPull ? undefined : 'hidden' }}>
         <InitColorSchemeScript
           attribute='data'
           defaultMode={themeMode}

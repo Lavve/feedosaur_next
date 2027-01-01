@@ -6,6 +6,8 @@ const subscribe = () => () => {}
 export const useIsAndroid = () =>
   useSyncExternalStore(
     subscribe,
-    () => /Android/i.test(navigator.userAgent),
+    () =>
+      /Android|iPhone|iPad/i.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1),
     () => false
   )
