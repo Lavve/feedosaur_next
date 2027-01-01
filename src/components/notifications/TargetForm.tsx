@@ -11,6 +11,7 @@ import TargetSteps from '@/components/notifications/TargetSteps'
 import TelegramFields from '@/components/notifications/TelegramFields'
 import WebhookFields from '@/components/notifications/WebhookFields'
 import SettingGroup from '@/components/settings/SettingGroup'
+import SwitchSetting from '@/components/settings/SwitchSetting'
 import FormActions from '@/components/ui/FormActions'
 import LimitedTextField from '@/components/ui/LimitedTextField'
 import { TARGET_NAME_MAX_LENGTH } from '@/constants/notifications'
@@ -29,6 +30,8 @@ const FIELDS = {
 const TargetForm = (props: TargetFormProps) => {
   const t = useTranslations('notifications')
   const {
+    isEnabled,
+    setIsEnabled,
     kind,
     name,
     fields,
@@ -71,6 +74,14 @@ const TargetForm = (props: TargetFormProps) => {
               : t(kind === 'device' ? 'deviceName' : 'details')
           }
         >
+          {props.id !== null && (
+            <SwitchSetting
+              label={t('useTarget')}
+              help={t('useTargetHelp')}
+              isOn={isEnabled}
+              onChange={setIsEnabled}
+            />
+          )}
           {Fields && (
             <Fields fields={fields} isSaved={isSaved} onChange={changeFields} />
           )}

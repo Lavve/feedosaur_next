@@ -66,7 +66,8 @@ export const submitTarget = async (
   id: number | null,
   input: TargetDraft,
   origin: string,
-  isTested: boolean
+  isTested: boolean,
+  isEnabled: boolean
 ): Promise<ActionResult> => {
   const user = await getCurrentUser()
   if (!user) {
@@ -96,7 +97,10 @@ export const submitTarget = async (
   if (!target) {
     return { error: t('notFound') }
   }
-  transaction(() => changeTarget(target.id, draft, context, isTested === true))
+  transaction(() => {
+    changeTarget(target.id, draft, context, isTested === true)
+    setTargetEnabled(target.id, isEnabled === true)
+  })
   return showNotifications()
 }
 

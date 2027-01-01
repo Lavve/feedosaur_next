@@ -1066,6 +1066,7 @@ export type TargetFormProps = {
   id: number | null
   /** A new one has no kind until the user has chosen. Its address is for ntfy. */
   draft: Omit<TargetDraft, 'kind'> & { kind: TargetKind | null }
+  isEnabled: boolean
   isWorking: boolean
   /** Only needed for a new one. */
   device?: { name: string; publicKey: string }

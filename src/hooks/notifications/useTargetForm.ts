@@ -12,7 +12,12 @@ import { getDeviceAddress } from '@/utils/devicePush'
 import { getTargetProblem } from '@/utils/targetDraft'
 import { joinTargetUrl, splitTargetUrl } from '@/utils/targetUrl'
 
-export const useTargetForm = ({ id, draft, device }: TargetFormProps) => {
+export const useTargetForm = ({
+  id,
+  draft,
+  isEnabled: wasEnabled,
+  device,
+}: TargetFormProps) => {
   const t = useTranslations('notifications')
   const { showSuccess } = useNotify()
   const pushSupport = usePushSupport()
@@ -20,6 +25,7 @@ export const useTargetForm = ({ id, draft, device }: TargetFormProps) => {
   const [isTesting, startTesting] = useTransition()
   const [error, setError] = useState<string | null>(null)
   const [testedUrl, setTestedUrl] = useState<string | null>(null)
+  const [isEnabled, setIsEnabled] = useState(wasEnabled)
   const [kind, setKind] = useState(draft.kind)
   const [name, setName] = useState(draft.name)
   const [fields, setFields] = useState(() =>
@@ -33,7 +39,8 @@ export const useTargetForm = ({ id, draft, device }: TargetFormProps) => {
   const isComplete =
     (kind !== null && url !== '' && getTargetProblem(kind, url) === null) ||
     (kind === 'device' && device !== undefined)
-  const hasChanges = name !== draft.name || url !== draft.url
+  const hasChanges =
+    isEnabled !== wasEnabled || name !== draft.name || url !== draft.url
 
   const changeKind = (newKind: TargetKind) => {
     // A name that the user has written is kept
@@ -80,7 +87,8 @@ export const useTargetForm = ({ id, draft, device }: TargetFormProps) => {
         id,
         { name, kind, url: foundUrl },
         window.location.origin,
-        testedUrl === foundUrl
+        testedUrl === foundUrl,
+        isEnabled
       )
       // Nothing comes back when it is saved, since the page changes
       setError(result?.error ?? null)
@@ -105,6 +113,8 @@ export const useTargetForm = ({ id, draft, device }: TargetFormProps) => {
     })
 
   return {
+    isEnabled,
+    setIsEnabled,
     kind,
     name,
     fields,

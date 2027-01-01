@@ -28,6 +28,7 @@ const NewTargetPage = async () => {
       <PageHeader title={t('newTitle')} backHref={ROUTES.notifications} />
       <TargetForm
         id={null}
+        isEnabled
         isWorking={false}
         device={{
           name:

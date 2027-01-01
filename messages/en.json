@@ -561,6 +561,8 @@
     "chatFound": "Sent to {name}",
     "chatChosen": "Connected to a chat",
     "chatMissing": "No chat is chosen yet",
+    "useTarget": "Use the service",
+    "useTargetHelp": "Turn it off to pause the notifications to it.",
     "details": "Details",
     "deviceName": "Name of the device",
     "name": "Name",

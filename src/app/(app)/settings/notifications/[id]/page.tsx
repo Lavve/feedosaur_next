@@ -25,6 +25,7 @@ const EditTargetPage = async ({ params }: IdPageProps) => {
       <PageHeader title={t('editTitle')} backHref={ROUTES.notifications} />
       <TargetForm
         id={id}
+        isEnabled={target.isEnabled}
         draft={{ name, kind, url }}
         isWorking={hasWorked && errorCode === null}
       />

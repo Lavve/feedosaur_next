@@ -561,6 +561,8 @@
     "chatFound": "Skickas till {name}",
     "chatChosen": "Kopplad till en chatt",
     "chatMissing": "Ingen chatt är vald ännu",
+    "useTarget": "Använd tjänsten",
+    "useTargetHelp": "Stäng av den för att pausa aviseringarna till den.",
     "details": "Uppgifter",
     "deviceName": "Enhetens namn",
     "name": "Namn",
