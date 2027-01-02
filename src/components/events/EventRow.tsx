@@ -1,7 +1,4 @@
-import {
-  MarkEmailReadOutlined,
-  MarkEmailUnreadOutlined,
-} from '@mui/icons-material'
+import { DraftsOutlined, MarkEmailUnread } from '@mui/icons-material'
 import {
   Box,
   Chip,
@@ -67,7 +64,7 @@ const EventRow = ({ event, isAdmin, onMark }: EventRowProps) => {
         title={t(isRead ? 'markUnread' : 'markRead', { title })}
         sx={{ width: 44, height: 44 }}
       >
-        {isRead ? <MarkEmailUnreadOutlined /> : <MarkEmailReadOutlined />}
+        {isRead ? <DraftsOutlined /> : <MarkEmailUnread />}
       </TitledIconButton>
     </ListItem>
   )

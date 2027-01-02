@@ -209,6 +209,7 @@ const ArticleRow = ({
                 summary={summary}
                 noSummary={content?.noSummary ?? null}
                 iconSize='inherit'
+                isOpen={isOpen}
                 onToggleRead={onToggleRead}
                 onToggleSaved={onToggleSaved}
                 onToggleSummary={onToggleSummary}
@@ -220,6 +221,7 @@ const ArticleRow = ({
       {isFull && (
         <ArticleBody
           article={article}
+          isOpen={isOpen}
           content={content}
           summary={summary}
           buttons={buttons.below}

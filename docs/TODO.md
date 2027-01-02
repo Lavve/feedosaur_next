@@ -21,7 +21,8 @@
 - [x] Order of articles: newest or oldest first
 - [x] Full text as a plugin: fetch the whole article from the site
 - [x] Choose the button in the corner of an article, and which ones are shown below it. A button is only shown in one of the places
-- [x] A button that summarizes an article with AI, below the article or in the corner. It asks first, unless the user has turned that off, and the summary is saved so that it is only paid for once. The button has a filled icon and a tint when there is one. Only shown to those who have connected an AI service
+- [x] A button that summarizes an article with AI, below the article or in the corner. It asks first, unless the user has turned that off, and the summary is saved so that it is only paid for once. Only shown to those who have connected an AI service
+- [x] The buttons of an article show what is on with a filled icon and a tint: unread, saved and summarized
 - [x] Read saved articles offline, as a choice for each device. Only the text of the last 200, and only reading. Signing out removes them from the device, and the pages of the app are not kept, so that an update never shows old ones
 - [x] Article search
   - [x] A dialog that shows matches while typing, also with Ctrl+K
@@ -29,7 +30,7 @@
 - [x] Swipe an article to mark it as read or save it
 - [x] Choose if the buttons for previous and next are to the left, in the center or to the right
 - [x] A setting that marks articles as read when scrolling past them
-- [x] Decide where "Show read articles" and "Mark all as read" belong
+- [x] Decide where "Show all articles" and "Mark all as read" belong
 - [x] Ask before all articles are marked as read
 - [x] An empty list tells when new articles are waiting, with the button below the heading
 - [x] Attachments: video, sound, images and other files

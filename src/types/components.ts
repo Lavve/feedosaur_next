@@ -761,6 +761,7 @@ export type SummaryDialogProps = {
 
 export type ArticleButtonProps = Omit<SummaryButtonProps, 'onToggle'> & {
   action: ArticleAction
+  isOpen: boolean
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
   onToggleSummary: SummaryButtonProps['onToggle']
@@ -768,6 +769,7 @@ export type ArticleButtonProps = Omit<SummaryButtonProps, 'onToggle'> & {
 
 export type ArticleBodyProps = {
   article: Article
+  isOpen: boolean
   content: ArticleContent | undefined
   summary: ShownSummary
   buttons: ArticleAction[]
@@ -1483,6 +1485,8 @@ export type LimitedTextFieldProps = Omit<
 
 export type TitledIconButtonProps = Omit<IconButtonProps, 'title'> & {
   title: string
+  /** Shows that it is on, together with a filled icon. */
+  isMarked?: boolean
   placement?: TooltipProps['placement']
   component?: ElementType
   href?: string

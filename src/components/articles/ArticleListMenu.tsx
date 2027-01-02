@@ -100,7 +100,7 @@ const ArticleListMenu = ({
             <ListItemIcon>
               {isAll ? <VisibilityOffOutlined /> : <VisibilityOutlined />}
             </ListItemIcon>
-            <ListItemText>{t(isAll ? 'hideRead' : 'showRead')}</ListItemText>
+            <ListItemText>{t(isAll ? 'showUnread' : 'showAll')}</ListItemText>
           </MenuItem>
         )}
         {isFeedList && (

@@ -1,7 +1,7 @@
 import {
+  DraftsOutlined,
   FilterAltOutlined,
-  MarkEmailReadOutlined,
-  MarkEmailUnreadOutlined,
+  MarkEmailUnread,
   OpenInNew,
   Star,
   StarBorder,
@@ -18,6 +18,7 @@ const ArticleButton = ({
   summary,
   noSummary,
   iconSize,
+  isOpen,
   onToggleRead,
   onToggleSaved,
   onToggleSummary,
@@ -35,13 +36,14 @@ const ArticleButton = ({
         <TitledIconButton
           {...look}
           onClick={() => onToggleRead(article)}
-          aria-pressed={isRead}
+          // In a closed list nearly every row would be marked
+          isMarked={isOpen && !isRead}
           title={isRead ? t('markUnread') : t('markRead')}
         >
           {isRead ? (
-            <MarkEmailUnreadOutlined sx={icon} />
+            <DraftsOutlined sx={icon} />
           ) : (
-            <MarkEmailReadOutlined sx={icon} />
+            <MarkEmailUnread sx={icon} />
           )}
         </TitledIconButton>
       )
@@ -50,7 +52,7 @@ const ArticleButton = ({
         <TitledIconButton
           {...look}
           onClick={() => onToggleSaved(article)}
-          aria-pressed={isSaved}
+          isMarked={isSaved}
           title={isSaved ? t('unsave') : tCommon('save')}
         >
           {isSaved ? <Star sx={icon} /> : <StarBorder sx={icon} />}

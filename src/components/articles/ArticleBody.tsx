@@ -11,6 +11,7 @@ const HAS_MEDIA = /<(?:iframe|img|video)\b/
 
 const ArticleBody = ({
   article,
+  isOpen,
   content,
   summary,
   buttons,
@@ -82,6 +83,7 @@ const ArticleBody = ({
               summary={summary}
               noSummary={noSummary}
               iconSize='1.25rem'
+              isOpen={isOpen}
               onToggleRead={onToggleRead}
               onToggleSaved={onToggleSaved}
               onToggleSummary={onToggleSummary}

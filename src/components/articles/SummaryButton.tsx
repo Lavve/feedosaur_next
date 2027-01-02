@@ -3,9 +3,6 @@ import { useTranslations } from 'next-intl'
 import TitledIconButton from '@/components/ui/TitledIconButton'
 import type { SummaryButtonProps } from '@/types/components'
 
-const MARKED =
-  'color-mix(in srgb, var(--mui-palette-primary-main) 20%, transparent)'
-
 const SummaryButton = ({
   article,
   summary,
@@ -28,14 +25,8 @@ const SummaryButton = ({
       aria-disabled={noSummary !== null}
       aria-pressed={summary !== null}
       title={t(summary ? 'hideSummary' : label)}
-      sx={{
-        color: noSummary ? 'action.disabled' : undefined,
-        ...(hasSummary && {
-          bgcolor: MARKED,
-          // A touch counts as hover afterwards, which takes the color away
-          '&:hover': { '@media (hover: none)': { bgcolor: MARKED } },
-        }),
-      }}
+      isMarked={hasSummary}
+      sx={{ color: noSummary ? 'action.disabled' : undefined }}
     >
       <Icon sx={{ fontSize: iconSize }} />
     </TitledIconButton>
