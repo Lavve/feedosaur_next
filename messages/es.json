@@ -33,7 +33,8 @@
     "withUnread": "{label}, {count, number} sin leer",
     "withFailing": "{label}, {count, number} con errores",
     "withSuggestions": "{label}, nuevas sugerencias de feeds",
-    "withUpdate": "{label}, hay una actualización disponible"
+    "withUpdate": "{label}, hay una actualización disponible",
+    "withEvents": "{label}, eventos sin leer"
   },
   "auth": {
     "signInTitle": "Iniciar sesión en {appName}",
@@ -874,6 +875,29 @@
     "chosenFeeds": "{count, number} feeds",
     "chosenCategories": "{count, number} categorías"
   },
+  "events": {
+    "title": "Eventos",
+    "unread": "{count, plural, =0 {Nada sin leer} other {# sin leer}}",
+    "readAll": "Marcar todo como leído",
+    "markRead": "Marcar como leído: {title}",
+    "markUnread": "Marcar como no leído: {title}",
+    "solved": "Resuelto",
+    "saveFailed": "No se pudo cambiar el evento",
+    "emptyTitle": "Todo está tranquilo en el valle",
+    "emptyText": "Aquí aparece lo que ocurre mientras no estás",
+    "feed": "{title} no funciona",
+    "signin": "Nuevo inicio de sesión",
+    "update": "{appName} {version} está disponible",
+    "updateText": "Mira las novedades",
+    "plugin": "{name} {version} está disponible",
+    "pluginText": "Nueva versión de un plugin",
+    "pluginOff": "{name} se ha desactivado",
+    "member": "{name} se ha unido",
+    "memberText": "La cuenta está lista para usarse",
+    "cleanup": "La limpieza ha fallado",
+    "disk": "El disco está casi lleno",
+    "diskText": "Espacio libre: {size}"
+  },
   "player": {
     "title": "Reproductor",
     "play": "Reproducir {title}",
@@ -1323,7 +1347,7 @@
       },
       "notifications": {
         "title": "Desactivar las notificaciones",
-        "text": "Confirma que quieres desactivar las notificaciones para todos los usuarios de este servidor. {notifiedUsers, plural, =0 {Ahora mismo nadie recibe notificaciones.} one {Un usuario deja de recibir notificaciones, y las pendientes se pierden.} other {# usuarios dejan de recibir notificaciones, y las pendientes se pierden.}} Tampoco se te avisará de problemas en el servidor. La página Notificaciones se oculta en los ajustes de todos."
+        "text": "Confirma que quieres desactivar las notificaciones para todos los usuarios de este servidor. {notifiedUsers, plural, =0 {Ahora mismo nadie recibe notificaciones.} one {Un usuario deja de recibir notificaciones, y las pendientes se pierden.} other {# usuarios dejan de recibir notificaciones, y las pendientes se pierden.}} Los problemas del servidor solo aparecen en Eventos. La página Notificaciones se oculta en los ajustes de todos."
       },
       "podcasts": {
         "title": "Desactivar los pódcasts",

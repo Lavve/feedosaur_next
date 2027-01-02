@@ -33,7 +33,8 @@
     "withUnread": "{label}, {count, number} unread",
     "withFailing": "{label}, {count, number} failing",
     "withSuggestions": "{label}, new feed suggestions",
-    "withUpdate": "{label}, an update is available"
+    "withUpdate": "{label}, an update is available",
+    "withEvents": "{label}, unread events"
   },
   "auth": {
     "signInTitle": "Sign in to {appName}",
@@ -874,6 +875,29 @@
     "chosenFeeds": "{count, number} feeds",
     "chosenCategories": "{count, number} categories"
   },
+  "events": {
+    "title": "Events",
+    "unread": "{count, plural, =0 {Nothing unread} other {# unread}}",
+    "readAll": "Mark all as read",
+    "markRead": "Mark as read: {title}",
+    "markUnread": "Mark as unread: {title}",
+    "solved": "Solved",
+    "saveFailed": "The event could not be changed",
+    "emptyTitle": "All is quiet in the valley",
+    "emptyText": "What happens while you are away is shown here",
+    "feed": "{title} does not work",
+    "signin": "New sign-in",
+    "update": "{appName} {version} is available",
+    "updateText": "See what is new",
+    "plugin": "{name} {version} is available",
+    "pluginText": "A new version of a plugin",
+    "pluginOff": "{name} was turned off",
+    "member": "{name} has joined",
+    "memberText": "The account is ready to use",
+    "cleanup": "The clean-up failed",
+    "disk": "The disk is almost full",
+    "diskText": "Free space: {size}"
+  },
   "player": {
     "title": "Player",
     "play": "Play {title}",
@@ -1323,7 +1347,7 @@
       },
       "notifications": {
         "title": "Turn off notifications",
-        "text": "Please confirm that notifications should be turned off for everyone on this server. {notifiedUsers, plural, =0 {Nobody gets notifications right now.} one {One user gets no more notifications, and those that wait are lost.} other {# users get no more notifications, and those that wait are lost.}} You are not told about problems on the server either. The page Notifications is hidden in everyone’s settings."
+        "text": "Please confirm that notifications should be turned off for everyone on this server. {notifiedUsers, plural, =0 {Nobody gets notifications right now.} one {One user gets no more notifications, and those that wait are lost.} other {# users get no more notifications, and those that wait are lost.}} Problems on the server are only shown under Events. The page Notifications is hidden in everyone’s settings."
       },
       "podcasts": {
         "title": "Turn off podcasts",

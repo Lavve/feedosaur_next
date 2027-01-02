@@ -154,6 +154,8 @@ A filter can hide articles, mark them as read, save them or send a notification,
 
 You can get a notification about new articles, either all of them or those that match a filter, and when a feed stops working. You can also be told about new sign-ins to your account. Administrators can be told about new versions, updates of plugins, people who join, the clean-up and problems on the server. Add where they go under **Settings → Notifications**: the device you are using, ntfy, Telegram, Discord, Slack or a webhook of your own. The page shows the steps for each.
 
+What has happened is also listed under **Events**, without any service: feeds that stop working, sign-ins and, for administrators, what is about the server. What has been solved is marked as read by itself.
+
 [More about notifications](docs/notifications.md): devices, templates, what a webhook gets and Home Assistant.
 
 ## Accounts

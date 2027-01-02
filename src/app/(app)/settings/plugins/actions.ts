@@ -19,6 +19,7 @@ import {
   removeUnknownPluginData,
   savePluginState,
 } from '@/lib/db/plugins'
+import { syncPluginEvents } from '@/lib/db/serverNotifications'
 import {
   fetchManifest,
   fetchPlugin,
@@ -162,7 +163,10 @@ export const updatePlugin = async (
       revalidate()
       return { version: manifest.version, isUpdated: false }
     }
-    transaction(() => updateInstalledPlugin(plugin.id, manifest, code))
+    transaction(() => {
+      updateInstalledPlugin(plugin.id, manifest, code)
+      syncPluginEvents()
+    })
     revalidate()
     return { version: manifest.version, isUpdated: true }
   } catch (cause) {
@@ -179,6 +183,7 @@ export const removePlugin = async (id: number): Promise<Failure> => {
     deleteInstalledPlugin(plugin.id)
     removePluginState(getInstalledKey(plugin.id))
     removeUnknownPluginData()
+    syncPluginEvents()
   })
   revalidate()
   redirect(ROUTES.plugins, RedirectType.replace)

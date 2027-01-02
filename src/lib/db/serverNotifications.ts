@@ -2,8 +2,17 @@ import { LOW_DISK_BYTES } from '@/constants/statistics'
 import { getAppSetting, setAppSetting } from '@/lib/db/appSettings'
 import { getAvailableUpdate, getLatestVersion } from '@/lib/db/appUpdates'
 import { getDb } from '@/lib/db/client'
+import {
+  addAdminEvent,
+  addSignInEvent,
+  solveEvents,
+  syncAdminEvents,
+} from '@/lib/db/events'
 import { isFeatureOn } from '@/lib/db/features'
-import { getInstalledPlugins } from '@/lib/db/installedPlugins'
+import {
+  getInstalledPlugins,
+  getPluginSubject,
+} from '@/lib/db/installedPlugins'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
 import type { EventDetails, ServerProblem } from '@/types/notifications'
 
@@ -28,10 +37,14 @@ const notifyAdmins = (details: EventDetails) => {
 
 /** Must run in a transaction. Once for each version. */
 export const notifyAboutUpdate = () => {
+  const version = getAvailableUpdate()
+  syncAdminEvents(
+    'update',
+    version ? [{ subject: version, record: { kind: 'update', version } }] : []
+  )
   if (!isFeatureOn('notifications')) {
     return
   }
-  const version = getAvailableUpdate()
   if (!version || getAppSetting<string>(NOTIFIED_VERSION_KEY) === version) {
     return
   }
@@ -40,14 +53,28 @@ export const notifyAboutUpdate = () => {
   notifyAdmins({ event: 'update', version, changes: [...news, ...fixes] })
 }
 
+const getWaitingPlugins = () =>
+  getInstalledPlugins().filter(
+    ({ manifest, latestVersion }) => latestVersion !== manifest.version
+  )
+
+/** Must run in a transaction. */
+export const syncPluginEvents = () =>
+  syncAdminEvents(
+    'plugin',
+    getWaitingPlugins().map(({ id, manifest, latestVersion }) => ({
+      subject: `${id}@${latestVersion}`,
+      record: { kind: 'plugin', name: manifest.name, version: latestVersion },
+    }))
+  )
+
 /** Must run in a transaction. Once for each version of a plugin. */
 export const notifyAboutPluginUpdates = () => {
+  syncPluginEvents()
   if (!isFeatureOn('notifications')) {
     return
   }
-  const waiting = getInstalledPlugins().filter(
-    ({ manifest, latestVersion }) => latestVersion !== manifest.version
-  )
+  const waiting = getWaitingPlugins()
   const notified =
     getAppSetting<Record<string, string>>(NOTIFIED_PLUGINS_KEY) ?? {}
   const news = waiting.filter(
@@ -72,22 +99,34 @@ export const notifyAboutPluginUpdates = () => {
 }
 
 /** Must run in a transaction. */
-export const notifyAboutMember = (name: string) =>
+export const notifyAboutMember = (userId: number, name: string) => {
+  addAdminEvent(userId, { kind: 'member', name }, userId)
   notifyAdmins({ event: 'member', name })
+}
 
 /** Must run in a transaction. */
-export const notifyAboutSignIn = (userId: number, device: string | null) =>
+export const notifyAboutSignIn = (
+  userId: number,
+  device: string | null,
+  sessionHash: string
+) => {
+  addSignInEvent(userId, device, sessionHash)
   notifyUser(userId, [
     { details: { event: 'signin', device }, templateIds: null },
   ])
+}
 
 const getKnownProblems = () => getAppSetting<string[]>(KNOWN_PROBLEMS_KEY) ?? []
 
 /**
- * Must run in a transaction. Told once, until it has been solved. What happens
- * while notifications are off is not remembered, so that it is told later.
+ * Must run in a transaction. Told once, until it has been solved. What is not
+ * sent while notifications are off is not remembered, so that it is sent later.
  */
 export const reportProblem = (problem: ServerProblem) => {
+  addAdminEvent(
+    problem.code === 'plugin' ? getPluginSubject(problem.id) : problem.code,
+    { kind: 'problem', problem }
+  )
   if (!isFeatureOn('notifications')) {
     return
   }
@@ -103,7 +142,8 @@ export const reportProblem = (problem: ServerProblem) => {
 }
 
 /** Must run in a transaction. */
-const forgetProblem = (code: ServerProblem['code']) => {
+const forgetProblem = (code: 'cleanup' | 'disk') => {
+  solveEvents('problem', code)
   const known = getKnownProblems()
   if (known.includes(code)) {
     setAppSetting(

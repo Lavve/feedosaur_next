@@ -4,6 +4,7 @@ import {
 } from '@/constants/feeds'
 import { NOTIFY_AFTER_ERRORS } from '@/constants/notifications'
 import { getDb } from '@/lib/db/client'
+import { addFeedEvents, solveEvents } from '@/lib/db/events'
 import { queueFailure } from '@/lib/db/notificationQueue'
 import type { FeedError } from '@/lib/feeds/errors'
 import { getErrorInterval, getNextInterval } from '@/lib/feeds/schedule'
@@ -110,6 +111,7 @@ export const saveFeedSuccess = (
        failing_since = NULL
      WHERE id = ?`
   ).run(now, now + getInterval(feedId, now), feedId)
+  solveEvents('feed', feedId)
   if (!details) {
     return
   }
@@ -160,6 +162,7 @@ export const saveFeedError = (
       feedId
     )
   if (errorCount === NOTIFY_AFTER_ERRORS) {
+    addFeedEvents(feedId, error.code)
     queueFailure(feedId)
   }
 }

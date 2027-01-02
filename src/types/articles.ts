@@ -93,4 +93,5 @@ export type Counts = {
   categories: CategoryFilter[]
   saved: number
   failingFeeds: number
+  unreadEvents: number
 }

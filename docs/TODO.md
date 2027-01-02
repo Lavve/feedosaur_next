@@ -2,11 +2,7 @@
 
 ## Planned
 
-- [ ] A list of events, for what happens when nobody is looking. It works without any service for notifications
-  - [ ] Everyone: a feed that stops working, a new sign-in, and errors that were shown as a message. Other messages are not kept
-  - [ ] Administrators also: a new version of the app or a plugin, someone who has joined, and problems on the server. Not that the clean-up went well, since it does so every day
-  - [ ] Each event is marked as read by hand, and there is a button for all of them. It links to where it can be solved, such as the feed. A feed that works again is marked by itself
-  - [ ] A bell with a dot in the side menu. On a phone it is a row under Settings, since the menu is full
+- [ ] More for the list of events
   - [ ] Each user chooses how long events are kept. Only those that are read are removed
   - [ ] Pressing a notification marks its event as read, and those without a service see a link to add one
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
@@ -92,6 +88,11 @@
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
 - [x] Clean-up notifications: choose to always send, or only when something was deleted
 - [x] Bug: notifications does not work
+- [x] A list of events, for what happens when nobody is looking. It works without any service for notifications
+  - [x] Everyone: a feed that stops working, and a new sign-in. A device that is known is marked as read from the start
+  - [x] Administrators also: a new version of the app or a plugin, someone who has joined, and problems on the server
+  - [x] Each event is marked as read by hand, or all at once. What has been solved is marked by itself
+  - [x] It is at the top of Settings, which has a dot when something is unread
 
 ## Look and navigation
 

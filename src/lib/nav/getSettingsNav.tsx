@@ -4,15 +4,17 @@ import {
   ExtensionOutlined,
   InsightsOutlined,
   MenuBookOutlined,
-  NotificationsOutlined,
   PaletteOutlined,
   PeopleOutlined,
   PersonOutlined,
+  SendOutlined,
   SystemUpdateAlt,
   ToggleOnOutlined,
 } from '@mui/icons-material'
 import { getTranslations } from 'next-intl/server'
 import { cache } from 'react'
+import EventsNavIcon from '@/components/events/EventsNavIcon'
+import EventsNavText from '@/components/events/EventsNavText'
 import { RELEASES_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { FONTS } from '@/constants/theme'
@@ -35,6 +37,7 @@ export const getSettingsNav = cache(
   async (user: User): Promise<SideNavContent> => {
     const t = await getTranslations('settings')
     const tApiKeys = await getTranslations('apiKeys')
+    const tEvents = await getTranslations('events')
     const tFeatures = await getTranslations('features')
     const tNotifications = await getTranslations('notifications')
     const tUsers = await getTranslations('users')
@@ -52,6 +55,12 @@ export const getSettingsNav = cache(
     const personal: SideNavGroup = {
       title: null,
       items: [
+        {
+          href: ROUTES.events,
+          label: tEvents('title'),
+          text: <EventsNavText />,
+          icon: <EventsNavIcon />,
+        },
         {
           href: ROUTES.appearance,
           label: t('appearance'),
@@ -75,7 +84,7 @@ export const getSettingsNav = cache(
             targets: countActiveTargets(user.id),
             templates: countActiveTemplates(user.id, user.role),
           }),
-          icon: <NotificationsOutlined />,
+          icon: <SendOutlined />,
         },
         features.api && {
           href: ROUTES.apiKeys,

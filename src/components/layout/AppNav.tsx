@@ -52,7 +52,10 @@ const AppNav = ({ hasUpdate, hasNewSuggestions, menus }: AppNavProps) => {
       href: ROUTES.settings,
       icon: <SettingsOutlined />,
       count: 0,
-      dotText: hasUpdate && ('withUpdate' as const),
+      dotText:
+        counts.unreadEvents > 0
+          ? ('withEvents' as const)
+          : hasUpdate && ('withUpdate' as const),
       menu: menus?.settings,
     },
   ]

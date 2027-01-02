@@ -160,7 +160,7 @@ export type CleanupDetails = {
 export type ServerProblem =
   | { code: 'cleanup'; reason: string }
   | { code: 'disk'; freeBytes: number }
-  | { code: 'plugin'; name: string; reason: string }
+  | { code: 'plugin'; id: number; name: string; reason: string }
 
 export type ProblemDetails = { event: 'problem'; problem: ServerProblem }
 

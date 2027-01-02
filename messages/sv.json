@@ -33,7 +33,8 @@
     "withUnread": "{label}, {count, number} olästa",
     "withFailing": "{label}, {count, number} flöden med problem",
     "withSuggestions": "{label}, nya förslag på flöden",
-    "withUpdate": "{label}, en uppdatering finns"
+    "withUpdate": "{label}, en uppdatering finns",
+    "withEvents": "{label}, olästa händelser"
   },
   "auth": {
     "signInTitle": "Logga in på {appName}",
@@ -874,6 +875,29 @@
     "chosenFeeds": "{count, number} flöden",
     "chosenCategories": "{count, number} kategorier"
   },
+  "events": {
+    "title": "Händelser",
+    "unread": "{count, plural, =0 {Inga olästa} one {# oläst} other {# olästa}}",
+    "readAll": "Markera alla som lästa",
+    "markRead": "Markera som läst: {title}",
+    "markUnread": "Markera som oläst: {title}",
+    "solved": "Löst",
+    "saveFailed": "Det gick inte att ändra händelsen",
+    "emptyTitle": "Allt är lugnt i dalen",
+    "emptyText": "Här visas det som händer när du är borta",
+    "feed": "{title} fungerar inte",
+    "signin": "Ny inloggning",
+    "update": "{appName} {version} finns att hämta",
+    "updateText": "Se vad som är nytt",
+    "plugin": "{name} {version} finns att hämta",
+    "pluginText": "Ny version av ett tillägg",
+    "pluginOff": "{name} har stängts av",
+    "member": "{name} har gått med",
+    "memberText": "Kontot är klart att använda",
+    "cleanup": "Städningen misslyckades",
+    "disk": "Disken är nästan full",
+    "diskText": "Ledigt utrymme: {size}"
+  },
   "player": {
     "title": "Spelare",
     "play": "Spela {title}",
@@ -1323,7 +1347,7 @@
       },
       "notifications": {
         "title": "Stäng av aviseringar",
-        "text": "Bekräfta att aviseringar ska stängas av för alla på denna server. {notifiedUsers, plural, =0 {Ingen får aviseringar just nu.} one {En användare får inga fler aviseringar, och de som väntar försvinner.} other {# användare får inga fler aviseringar, och de som väntar försvinner.}} Du får inte heller veta om problem på servern. Sidan Aviseringar döljs i allas inställningar."
+        "text": "Bekräfta att aviseringar ska stängas av för alla på denna server. {notifiedUsers, plural, =0 {Ingen får aviseringar just nu.} one {En användare får inga fler aviseringar, och de som väntar försvinner.} other {# användare får inga fler aviseringar, och de som väntar försvinner.}} Problem på servern visas bara under Händelser. Sidan Aviseringar döljs i allas inställningar."
       },
       "podcasts": {
         "title": "Stäng av poddar",

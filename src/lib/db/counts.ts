@@ -1,5 +1,6 @@
 import { getCategoryFilters } from '@/lib/db/articleLists'
 import { getDb } from '@/lib/db/client'
+import { countUnreadEvents } from '@/lib/db/events'
 import { countFailingFeeds } from '@/lib/db/subscriptions'
 import type { Counts } from '@/types/articles'
 
@@ -17,4 +18,5 @@ export const getCounts = (userId: number): Counts => ({
   categories: getCategoryFilters(userId),
   saved: countSaved(userId),
   failingFeeds: countFailingFeeds(userId),
+  unreadEvents: countUnreadEvents(userId),
 })

@@ -44,6 +44,7 @@ import type {
   CategoryLook,
 } from '@/types/categories'
 import type { CleanupSettings } from '@/types/cleanup'
+import type { AppEvent, EventKind } from '@/types/events'
 import type { FeatureStates, FeatureUse } from '@/types/features'
 import type {
   FeedCandidate,
@@ -218,6 +219,19 @@ export type DoneButtonProps = ChildrenProps & {
 export type NewApiKeyProps = {
   apiKey: string
 }
+
+export type EventListProps = {
+  events: AppEvent[]
+  isAdmin: boolean
+}
+
+export type EventRowProps = {
+  event: AppEvent
+  isAdmin: boolean
+  onMark: (id: number, isRead: boolean) => void
+}
+
+export type EventIconProps = Pick<AppEvent, 'isRead'> & { kind: EventKind }
 
 export type ApiKeyListProps = {
   apiKeys: ApiKey[]
@@ -591,7 +605,7 @@ export type AppNavItemProps = Omit<
   countText?: 'withUnread' | 'withCount' | 'withFailing'
   isError?: boolean
   /** Shows a dot instead of the number. */
-  dotText?: 'withUpdate' | 'withSuggestions' | false
+  dotText?: 'withUpdate' | 'withSuggestions' | 'withEvents' | false
   isCurrent: boolean
   menu?: SideNavContent
 }

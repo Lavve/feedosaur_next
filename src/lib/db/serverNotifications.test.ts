@@ -149,8 +149,8 @@ it('tells about the clean-up and sign-ins only those who want it', () => {
       freeBytes: 2 * 1000 ** 3,
     })
   )
-  transaction(() => notifyAboutSignIn(adminId, 'Firefox, Android'))
-  transaction(() => notifyAboutSignIn(userId, null))
+  transaction(() => notifyAboutSignIn(adminId, 'Firefox, Android', 'hash'))
+  transaction(() => notifyAboutSignIn(userId, null, 'hash'))
   const sent = getSent()
   expect(sent.map(item => item.userId)).toEqual([adminId, userId])
   expect(sent[0].body).toContain('Deleted articles: 12')

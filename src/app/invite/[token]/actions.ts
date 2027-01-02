@@ -40,7 +40,7 @@ export const choosePassword = async (
     if (taken) {
       // The link can also be for someone who has forgotten the password
       if (!getManagedUser(taken.id)?.hasPassword) {
-        notifyAboutMember(taken.name)
+        notifyAboutMember(taken.id, taken.name)
       }
       changePasswordHash(taken.id, passwordHash)
       deleteAllSessions(taken.id)

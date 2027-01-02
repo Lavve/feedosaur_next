@@ -11,6 +11,7 @@ export const ROUTES = {
   profile: '/settings/profile',
   twoStep: '/settings/profile/two-step',
   appearance: '/settings/appearance',
+  events: '/settings/events',
   reading: '/settings/reading',
   cleanup: '/settings/cleanup',
   updates: '/settings/updates',

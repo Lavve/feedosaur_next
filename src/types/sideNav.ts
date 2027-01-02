@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 export type SideNavItem = {
   href: string
   label: string
-  text: string
+  text: ReactNode
   icon: ReactNode
   hasDot?: boolean
   errorCount?: number

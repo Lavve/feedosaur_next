@@ -9,6 +9,7 @@ import {
   toCategoryLook,
 } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
+import { solveEvents } from '@/lib/db/events'
 import { forgetFeedIcon, getIconAddress, JOIN_ICON } from '@/lib/db/feedIcons'
 import { filterFeedForUser } from '@/lib/db/filterMatches'
 import { forgetFullArticles, getFullArticleError } from '@/lib/db/fullArticles'
@@ -337,7 +338,9 @@ export const setSubscriptionPaused = (
        RETURNING feed_id`
     )
     .get(isPaused ? 1 : 0, Date.now(), userId, subscriptionId)
-  if (row && !isPaused) {
+  if (row && isPaused) {
+    solveEvents('feed', Number(row.feed_id), userId)
+  } else if (row) {
     fetchSoon(Number(row.feed_id))
   }
   return row !== undefined
@@ -426,6 +429,7 @@ export const moveSubscription = (
     `UPDATE subscriptions SET feed_id = ?, unread_from = ?
      WHERE user_id = ? AND id = ?`
   ).run(newFeedId, getUnreadFrom(userId), userId, subscriptionId)
+  solveEvents('feed', feedId, userId)
   filterFeedForUser(newFeedId, userId)
   fetchSoon(newFeedId)
   removeAbandonedFeeds()
@@ -434,8 +438,14 @@ export const moveSubscription = (
 
 /** Must run in a transaction. */
 export const removeSubscription = (userId: number, subscriptionId: number) => {
-  getDb()
-    .prepare('DELETE FROM subscriptions WHERE user_id = ? AND id = ?')
-    .run(userId, subscriptionId)
+  const row = getDb()
+    .prepare(
+      `DELETE FROM subscriptions WHERE user_id = ? AND id = ?
+       RETURNING feed_id`
+    )
+    .get(userId, subscriptionId)
+  if (row) {
+    solveEvents('feed', Number(row.feed_id), userId)
+  }
   removeAbandonedFeeds()
 }

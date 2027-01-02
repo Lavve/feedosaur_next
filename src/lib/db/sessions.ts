@@ -4,6 +4,7 @@ import {
 } from '@/constants/auth'
 import { createToken, hashToken } from '@/lib/auth/token'
 import { getDb } from '@/lib/db/client'
+import { solveEvents, solveOtherSignIns } from '@/lib/db/events'
 import type { Device, User, UserRole } from '@/types/auth'
 
 /** Also stops the notifications to those browsers. */
@@ -88,15 +89,18 @@ export const getUserDevices = (
 }
 
 export const deleteUserSession = (userId: number, id: string) => {
+  solveEvents('signin', id, userId)
   getDb()
     .prepare('DELETE FROM sessions WHERE token_hash = ? AND user_id = ?')
     .run(id, userId)
 }
 
 export const deleteOtherSessions = (userId: number, currentToken: string) => {
+  const currentHash = hashToken(currentToken)
+  solveOtherSignIns(userId, currentHash)
   getDb()
     .prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?')
-    .run(userId, hashToken(currentToken))
+    .run(userId, currentHash)
 }
 
 export const deleteAllSessions = (userId: number) => {

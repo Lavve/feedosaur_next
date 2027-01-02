@@ -33,7 +33,7 @@ const turnOff = (plugin: PluginInfo, id: number, reason: string) => {
     savePluginState(plugin, { isEnabled: false })
     saveInstalledError(id, reason)
     const name = getInstalledPlugin(id)?.manifest.name ?? plugin.id
-    reportProblem({ code: 'plugin', name, reason })
+    reportProblem({ code: 'plugin', id, name, reason })
   })
 }
 

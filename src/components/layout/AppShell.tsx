@@ -22,7 +22,12 @@ import VibrationProvider from '@/providers/VibrationProvider'
 import type { Counts } from '@/types/articles'
 import type { ChildrenProps } from '@/types/components'
 
-const NO_COUNTS: Counts = { categories: [], saved: 0, failingFeeds: 0 }
+const NO_COUNTS: Counts = {
+  categories: [],
+  saved: 0,
+  failingFeeds: 0,
+  unreadEvents: 0,
+}
 
 const AppShell = async ({ children }: ChildrenProps) => {
   const user = await getCurrentUser()

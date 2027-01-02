@@ -60,12 +60,11 @@ const setCookie = async (name: string, value: string, maxAge: number) => {
   })
 }
 
-/** Returns the name of the device. */
 export const startSession = async (userId: number) => {
   const deviceName = getDeviceName((await headers()).get('user-agent') ?? '')
   const token = createSession(userId, deviceName)
   await setCookie(SESSION_COOKIE, token, SESSION_COOKIE_MAX_AGE_S)
-  return deviceName
+  return { deviceName, sessionHash: hashToken(token) }
 }
 
 /** Remembers that the password was right, until the user has given the code. */

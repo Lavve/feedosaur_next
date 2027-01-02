@@ -20,7 +20,7 @@ const NavIcon = ({
       color={hasDot ? 'info' : color}
       aria-hidden
       sx={{
-        '& .MuiBadge-badge': {
+        '& > .MuiBadge-badge': {
           top: { xs: 5, md: 0 },
           ...(!hasDot && {
             color: `${color}.onContainer`,

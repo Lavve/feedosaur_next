@@ -36,8 +36,8 @@ const finishSignIn = async (
   sharedAddress: string
 ): Promise<never> => {
   clearLoginAttempts(email, await getClientAddress())
-  const device = await startSession(id)
-  transaction(() => notifyAboutSignIn(id, device))
+  const { deviceName, sessionHash } = await startSession(id)
+  transaction(() => notifyAboutSignIn(id, deviceName, sessionHash))
   redirect(
     sharedAddress ? getAddFeedPath(sharedAddress) : ROUTES.home,
     RedirectType.replace

@@ -4,6 +4,7 @@ import { APP_NAME } from '@/constants/app'
 
 type TitleKey =
   | 'apiKeys.title'
+  | 'events.title'
   | 'apiKeys.newTitle'
   | 'apiKeys.docs.title'
   | 'auth.signInTitle'
@@ -52,6 +53,7 @@ const SECTIONS: Partial<Record<string, 'nav.library' | 'nav.settings'>> = {
   filters: 'nav.library',
   settings: 'nav.settings',
   apiKeys: 'nav.settings',
+  events: 'nav.settings',
   features: 'nav.settings',
   notifications: 'nav.settings',
   plugins: 'nav.settings',

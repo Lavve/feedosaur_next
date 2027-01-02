@@ -33,7 +33,8 @@
     "withUnread": "{label}, {count, number} ungelesen",
     "withFailing": "{label}, {count, number} mit Fehlern",
     "withSuggestions": "{label}, neue Feed-Vorschläge",
-    "withUpdate": "{label}, ein Update ist verfügbar"
+    "withUpdate": "{label}, ein Update ist verfügbar",
+    "withEvents": "{label}, ungelesene Ereignisse"
   },
   "auth": {
     "signInTitle": "Bei {appName} anmelden",
@@ -874,6 +875,29 @@
     "chosenFeeds": "{count, number} Feeds",
     "chosenCategories": "{count, number} Kategorien"
   },
+  "events": {
+    "title": "Ereignisse",
+    "unread": "{count, plural, =0 {Nichts ungelesen} other {# ungelesen}}",
+    "readAll": "Alle als gelesen markieren",
+    "markRead": "Als gelesen markieren: {title}",
+    "markUnread": "Als ungelesen markieren: {title}",
+    "solved": "Gelöst",
+    "saveFailed": "Das Ereignis konnte nicht geändert werden",
+    "emptyTitle": "Im Tal ist alles ruhig",
+    "emptyText": "Hier steht, was passiert, während du weg bist",
+    "feed": "{title} funktioniert nicht",
+    "signin": "Neue Anmeldung",
+    "update": "{appName} {version} ist verfügbar",
+    "updateText": "Sieh dir an, was neu ist",
+    "plugin": "{name} {version} ist verfügbar",
+    "pluginText": "Neue Version eines Plugins",
+    "pluginOff": "{name} wurde ausgeschaltet",
+    "member": "{name} ist jetzt dabei",
+    "memberText": "Das Konto kann benutzt werden",
+    "cleanup": "Die Bereinigung ist fehlgeschlagen",
+    "disk": "Der Speicherplatz ist fast voll",
+    "diskText": "Freier Speicherplatz: {size}"
+  },
   "player": {
     "title": "Player",
     "play": "{title} abspielen",
@@ -1323,7 +1347,7 @@
       },
       "notifications": {
         "title": "Benachrichtigungen ausschalten",
-        "text": "Bitte bestätige, dass die Benachrichtigungen für alle auf diesem Server ausgeschaltet werden sollen. {notifiedUsers, plural, =0 {Zurzeit bekommt niemand Benachrichtigungen.} one {Ein Benutzer bekommt keine Benachrichtigungen mehr, und die noch wartenden gehen verloren.} other {# Benutzer bekommen keine Benachrichtigungen mehr, und die noch wartenden gehen verloren.}} Auch du erfährst nichts mehr über Probleme auf dem Server. Die Seite Benachrichtigungen wird in den Einstellungen aller ausgeblendet."
+        "text": "Bitte bestätige, dass die Benachrichtigungen für alle auf diesem Server ausgeschaltet werden sollen. {notifiedUsers, plural, =0 {Zurzeit bekommt niemand Benachrichtigungen.} one {Ein Benutzer bekommt keine Benachrichtigungen mehr, und die noch wartenden gehen verloren.} other {# Benutzer bekommen keine Benachrichtigungen mehr, und die noch wartenden gehen verloren.}} Probleme auf dem Server stehen nur noch unter Ereignisse. Die Seite Benachrichtigungen wird in den Einstellungen aller ausgeblendet."
       },
       "podcasts": {
         "title": "Podcasts ausschalten",

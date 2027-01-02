@@ -33,7 +33,8 @@
     "withUnread": "{label}, {count, plural, one {# non lu} other {# non lus}}",
     "withFailing": "{label}, {count, number} en échec",
     "withSuggestions": "{label}, nouvelles suggestions de flux",
-    "withUpdate": "{label}, une mise à jour est disponible"
+    "withUpdate": "{label}, une mise à jour est disponible",
+    "withEvents": "{label}, événements non lus"
   },
   "auth": {
     "signInTitle": "Se connecter à {appName}",
@@ -874,6 +875,29 @@
     "chosenFeeds": "{count, number} flux",
     "chosenCategories": "{count, number} catégories"
   },
+  "events": {
+    "title": "Événements",
+    "unread": "{count, plural, =0 {Aucun non lu} one {# non lu} other {# non lus}}",
+    "readAll": "Tout marquer comme lu",
+    "markRead": "Marquer comme lu : {title}",
+    "markUnread": "Marquer comme non lu : {title}",
+    "solved": "Résolu",
+    "saveFailed": "Impossible de modifier l’événement",
+    "emptyTitle": "Tout est calme dans la vallée",
+    "emptyText": "Ce qui se passe en votre absence s’affiche ici",
+    "feed": "{title} ne fonctionne pas",
+    "signin": "Nouvelle connexion",
+    "update": "{appName} {version} est disponible",
+    "updateText": "Découvrez les nouveautés",
+    "plugin": "{name} {version} est disponible",
+    "pluginText": "Nouvelle version d’un plugin",
+    "pluginOff": "{name} a été désactivé",
+    "member": "{name} a rejoint le serveur",
+    "memberText": "Le compte est prêt à être utilisé",
+    "cleanup": "Le nettoyage a échoué",
+    "disk": "Le disque est presque plein",
+    "diskText": "Espace libre : {size}"
+  },
   "player": {
     "title": "Lecteur",
     "play": "Lire {title}",
@@ -1323,7 +1347,7 @@
       },
       "notifications": {
         "title": "Désactiver les notifications",
-        "text": "Veuillez confirmer la désactivation des notifications pour tous les utilisateurs de ce serveur. {notifiedUsers, plural, =0 {Personne ne reçoit de notifications pour le moment.} one {Un utilisateur ne reçoit plus de notifications, et celles en attente sont perdues.} other {# utilisateurs ne reçoivent plus de notifications, et celles en attente sont perdues.}} Vous n’êtes plus averti non plus des problèmes sur le serveur. La page Notifications est masquée dans les paramètres de tous."
+        "text": "Veuillez confirmer la désactivation des notifications pour tous les utilisateurs de ce serveur. {notifiedUsers, plural, =0 {Personne ne reçoit de notifications pour le moment.} one {Un utilisateur ne reçoit plus de notifications, et celles en attente sont perdues.} other {# utilisateurs ne reçoivent plus de notifications, et celles en attente sont perdues.}} Les problèmes du serveur ne sont plus affichés que dans Événements. La page Notifications est masquée dans les paramètres de tous."
       },
       "podcasts": {
         "title": "Désactiver les podcasts",

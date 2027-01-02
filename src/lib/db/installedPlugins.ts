@@ -1,6 +1,7 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { PLUGIN_CHECK_INTERVAL_MS } from '@/constants/plugins'
 import { getDb } from '@/lib/db/client'
+import { solveEvents } from '@/lib/db/events'
 import type { InstalledPlugin, PluginManifest } from '@/types/plugins'
 
 const COLUMNS = 'id, repository, manifest, revision, latest_version, error'
@@ -15,6 +16,8 @@ const toInstalledPlugin = (
   latestVersion: String(row.latest_version),
   error: row.error === null ? null : String(row.error),
 })
+
+export const getPluginSubject = (id: number) => `plugin:${id}`
 
 export const getInstalledPlugins = () =>
   getDb()
@@ -75,10 +78,12 @@ export const updateInstalledPlugin = (
        WHERE id = ?`
     )
     .run(JSON.stringify(manifest), code, manifest.version, Date.now(), id)
+  solveEvents('problem', getPluginSubject(id))
 }
 
 export const deleteInstalledPlugin = (id: number) => {
   getDb().prepare('DELETE FROM installed_plugins WHERE id = ?').run(id)
+  solveEvents('problem', getPluginSubject(id))
 }
 
 export const requestNewRevision = (id: number) => {
@@ -93,6 +98,9 @@ export const saveInstalledError = (id: number, error: string | null) => {
   getDb()
     .prepare('UPDATE installed_plugins SET error = ? WHERE id = ?')
     .run(error, id)
+  if (error === null) {
+    solveEvents('problem', getPluginSubject(id))
+  }
 }
 
 export const getPluginsToCheck = () =>
