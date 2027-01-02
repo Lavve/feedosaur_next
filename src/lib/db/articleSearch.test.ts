@@ -46,6 +46,20 @@ it('finds short words, but only whole ones', () => {
   expect(find('tv')).toEqual(['On (tv)', 'TV: a guide'])
 })
 
+it.each([
+  ['東京都に住んでいます', ['東京', '京', '住んで', '"東京都"'], '京東'],
+  ['我喜欢在东京吃寿司', ['东京', '吃', '寿司 东京'], '京东'],
+  ['서울에서 삽니다', ['서울', '에서'], '울서'],
+  ['ฉันรักประเทศไทย', ['ไทย', 'รัก', 'ประเทศ'], 'ยท'],
+  ['新しいiPhone15が発売', ['iphone', 'phone15が', '発売'], '売発'],
+])('finds words of any length in %s', (title, searches, wrong) => {
+  saveTestArticles(feed.feedId, [title, 'Egg'])
+  for (const search of searches) {
+    expect(find(search)).toEqual([title])
+  }
+  expect(find(wrong)).toEqual([])
+})
+
 it('needs all words in any order, or side by side within quotes', () => {
   saveTestArticles(feed.feedId, ['Good, old news', 'Good news!', 'News'])
   expect(find('news good')).toEqual(['Good news!', 'Good, old news'])

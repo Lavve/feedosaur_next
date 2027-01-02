@@ -15,6 +15,14 @@ it('leaves out addresses, and reads letters the way they are shown', () => {
   ).toBe(' Räv dino å ')
 })
 
+it('splits writing without spaces into characters, with their marks', () => {
+  expect(htmlToSearchText('<p>iPhoneを買う、東京で</p>')).toBe(
+    ' iPhone を 買 う 東 京 で '
+  )
+  expect(htmlToSearchText('ที่นี่')).toBe(' ที่ นี่ ')
+  expect(htmlToSearchText('コーヒー пʼять')).toBe(' コ ー ヒ ー пʼять ')
+})
+
 it('has nothing to ask for when there are no words', () => {
   expect(toSearchMatch(' "" - * ')).toBeNull()
 })

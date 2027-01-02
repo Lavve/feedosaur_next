@@ -1,21 +1,27 @@
 import { decodeHTML } from 'entities'
 import { SHORTEST_PART } from '@/constants/articles'
+import { UNSPACED_LETTER } from '@/constants/writing'
 
 const INLINE_TAG =
   /<\/?(?:a|abbr|b|code|em|font|i|mark|s|small|span|strong|sub|sup|u|wbr)\b[^>]*>/gi
 
 const SOFT_HYPHEN = /\u00AD/g
 
+const UNSPACED_CHARACTER = new RegExp(`${UNSPACED_LETTER.source}\\p{M}*`, 'gu')
+
 const SEARCH_TERM = /"([^"]*)"?|[^\s"]+/g
 
 /**
- * Only words, with one space around each. The same is done with an article and
- * with what is searched for, so that they can be compared.
+ * Only words, with one space around each. Where words are written without
+ * spaces, every character is a word, since the index needs three characters in
+ * a row. The same is done with an article and with what is searched for, so
+ * that they can be compared. Index all articles again if this changes.
  */
 export const toSearchText = (value: string) => {
   const words = value
     .replace(SOFT_HYPHEN, '')
     .normalize('NFC')
+    .replace(UNSPACED_CHARACTER, ' $& ')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim()
   return words && ` ${words} `
