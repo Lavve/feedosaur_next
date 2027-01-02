@@ -1,0 +1,199 @@
+{
+  "description": {
+    "message": "閲覧中のサイトのフィードを登録し、Feedosaurの未読記事の件数を確認できます。"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "intro": {
+    "message": "拡張機能を自分のFeedosaurに接続します。キーは、Feedosaurの「設定」→「API」で作成できます。"
+  },
+  "server": {
+    "message": "アドレス"
+  },
+  "serverHelp": {
+    "message": "Feedosaurを開くときに使うアドレス"
+  },
+  "key": {
+    "message": "APIキー"
+  },
+  "keyHelp": {
+    "message": "フィードを追加するには「読み取りと変更」のキーが必要です。未読の件数を見るだけなら「読み取り」のキーで十分です。キーは暗号化されずに、このブラウザーに保存されます。"
+  },
+  "sentData": {
+    "message": "アイコンをクリックすると、閲覧中のページのアドレスがあなたのFeedosaurに送信され、フィードが検索されます。それ以外の相手には何も送信されません。"
+  },
+  "connect": {
+    "message": "接続"
+  },
+  "connectedTo": {
+    "message": "接続先"
+  },
+  "account": {
+    "message": "アカウント"
+  },
+  "disconnect": {
+    "message": "接続を解除"
+  },
+  "notConnected": {
+    "message": "Feedosaur：クリックして接続"
+  },
+  "unread": {
+    "message": "Feedosaur、未読：$COUNT$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidServer": {
+    "message": "https://rss.example.com のようなアドレスを入力してください"
+  },
+  "notAllowed": {
+    "message": "サーバーに接続するには、拡張機能への許可が必要です。"
+  },
+  "unauthorized": {
+    "message": "APIキーが使えません。すべて入力されているか、削除されていないかを確認してください。"
+  },
+  "apiDisabled": {
+    "message": "サーバーのAPIがオフになっています。管理者がFeedosaurの「設定」→「機能」でオンにできます。"
+  },
+  "unreachable": {
+    "message": "Feedosaurが応答しません。アドレスと、サーバーが動作しているかを確認してください。"
+  },
+  "notFeedosaur": {
+    "message": "このアドレスにFeedosaurはありません。"
+  },
+  "moved": {
+    "message": "サーバーが別のアドレスに転送しています。Feedosaurを開いているときに表示されるアドレスを使ってください。"
+  },
+  "unreadCount": {
+    "message": "未読$COUNT$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "searching": {
+    "message": "フィードを探しています…"
+  },
+  "chooseFeed": {
+    "message": "フィード"
+  },
+  "latest": {
+    "message": "最新：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "isAdded": {
+    "message": "登録済み"
+  },
+  "category": {
+    "message": "カテゴリー"
+  },
+  "noCategory": {
+    "message": "なし"
+  },
+  "newCategory": {
+    "message": "新しいカテゴリー…"
+  },
+  "categoryName": {
+    "message": "カテゴリーの名前"
+  },
+  "categoryFailed": {
+    "message": "カテゴリーを作成できませんでした。別の名前をお試しください。"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "adding": {
+    "message": "追加しています（$DONE$／$COUNT$）…",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "added": {
+    "message": "$TITLE$を追加しました。",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAPage": {
+    "message": "登録したいサイトを開いてから、もう一度アイコンをクリックしてください。"
+  },
+  "alreadyAdded": {
+    "message": "このサイトのフィードはすべて登録済みです。"
+  },
+  "noFeed": {
+    "message": "フィードが見つかりませんでした。サイトにフィードがないか、Feedosaurからのアクセスが拒否されている可能性があります。"
+  },
+  "readOnly": {
+    "message": "このAPIキーは読み取り専用です。フィードを追加するには、「読み取りと変更」のキーで接続してください。"
+  },
+  "selectAll": {
+    "message": "すべて選択"
+  },
+  "oneFeed": {
+    "message": "フィード1件"
+  },
+  "feedCount": {
+    "message": "フィード$COUNT$件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "alreadyCount": {
+    "message": "$COUNT$件は登録済み",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addCount": {
+    "message": "$COUNT$件を追加",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "addedCount": {
+    "message": "$COUNT$件のフィードを追加しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notAdded": {
+    "message": "追加できませんでした：$TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooMany": {
+    "message": "短時間に操作が集中しています。1分ほど待ってからもう一度お試しください。"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "browserLanguage": {
+    "message": "ブラウザーと同じ"
+  }
+}

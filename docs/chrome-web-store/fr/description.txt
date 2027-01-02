@@ -5,7 +5,7 @@ Feedosaur est un lecteur RSS gratuit que vous hébergez sur votre propre serveur
 • Cliquez sur l’icône pour voir les flux du site et leurs derniers articles
 • Ajoutez-en un, plusieurs ou tous, et choisissez une catégorie
 • Voyez le nombre d’articles non lus sans ouvrir de nouvel onglet
-• Clair et sombre, en français, allemand, anglais, espagnol, portugais (Brésil) et suédois
+• Clair et sombre, en français, allemand, anglais, espagnol, japonais, portugais (Brésil) et suédois
 
 POUR COMMENCER
 1. Créez une clé API dans votre lecteur RSS, sous Paramètres → API. Choisissez l’accès « Lecture et modification ».

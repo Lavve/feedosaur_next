@@ -120,9 +120,9 @@ pnpm install
 pnpm dev
 ```
 
-Open http://localhost:3200. The database is created in `data/` on the first start, and you are asked to create the administrator account.
+Open http://localhost:3200 and create your account in Feedosaur. Do it before you make the app reachable from the internet: the first visitor becomes the administrator.
 
-Create that account before you make the app reachable from the internet: the first visitor becomes the administrator.
+The database is a file in `data/`. It is created by itself on the first start.
 
 The worker fetches the feeds and runs beside the app, in its own terminal:
 

@@ -4,9 +4,10 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
-- [ ] Maybe: translate the app to languages with other writing systems. Check the fonts, line breaks and the direction of the text
+- [ ] Maybe: translate the app to more languages with other writing systems. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
+- [ ] Maybe: choose the time zone of notifications, instead of only taking it from the device that a template is saved from. For those who travel, or use devices in different zones. The app itself keeps following the clock of the device
 - [ ] Quick navigate with keyborad shortcut (Ctrl/Cmd+Q?), type/search for page/description and hit enter to navigate to that page
 
 # Done
@@ -134,7 +135,7 @@
   - [x] French
   - [x] Spanish
   - [x] Brazilian Portuguese
-  - [x] Japanese
+  - [x] Japanese, also in the browser extension
   - [x] The settings say when a language was translated by AI, with a link to a form for correcting a text
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
