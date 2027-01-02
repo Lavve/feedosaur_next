@@ -1,0 +1,8 @@
+{
+  "name": "読了時間",
+  "description": "記事を読むのにかかる時間を表示します。短い記事は冒頭だけのことが多いため、表示しません。",
+  "minutes": "約{minutes, number}分で読めます",
+  "settings": {
+    "wordsPerMinute": "1分あたりの単語数"
+  }
+}

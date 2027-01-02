@@ -29,7 +29,7 @@ Have you read all the texts of a language that was translated by AI? Say so, or 
 3. Add the code to the list in [`src/i18n/locales.ts`](src/i18n/locales.ts):
 
    ```ts
-   export const LOCALES = ['en', 'sv', 'de', 'fr', 'es', 'pt-BR'] as const
+   export const LOCALES = ['en', 'sv', 'de', 'fr', 'es', 'pt-BR', 'ja'] as const
    ```
 
 That is all. The language shows up in the settings, and is chosen by itself for everyone whose browser uses it.

@@ -62,6 +62,9 @@ export const useSearchArticles = () => {
     inputRef.current?.focus()
   }
   const onKeyDown = (event: ReactKeyboardEvent) => {
+    if (event.nativeEvent.isComposing) {
+      return
+    }
     if (event.key === 'Escape') {
       onClear()
     }

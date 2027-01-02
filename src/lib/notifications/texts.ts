@@ -8,6 +8,7 @@ import de from '../../../messages/de.json'
 import en from '../../../messages/en.json'
 import es from '../../../messages/es.json'
 import fr from '../../../messages/fr.json'
+import ja from '../../../messages/ja.json'
 import ptBR from '../../../messages/pt-BR.json'
 import sv from '../../../messages/sv.json'
 
@@ -19,6 +20,7 @@ const TEXTS = {
   fr: fr.notifications.sent,
   es: es.notifications.sent,
   'pt-BR': ptBR.notifications.sent,
+  ja: ja.notifications.sent,
 } satisfies Record<Locale, unknown>
 
 const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
@@ -28,6 +30,7 @@ const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
   fr: { ...en.feedErrors, ...fr.feedErrors },
   es: { ...en.feedErrors, ...es.feedErrors },
   'pt-BR': { ...en.feedErrors, ...ptBR.feedErrors },
+  ja: { ...en.feedErrors, ...ja.feedErrors },
 }
 
 export const getSentTexts = (locale: Locale) => TEXTS[locale]

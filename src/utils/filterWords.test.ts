@@ -5,6 +5,7 @@ it('finishes a word with a comma', () => {
   expect(splitWords('maco', 'macos')).toBe(null)
   expect(splitWords('macos', 'macos,')).toEqual(['macos'])
   expect(splitWords('', 'macos, ios')).toEqual(['macos', ' ios'])
+  expect(splitWords('東京', '東京、')).toEqual(['東京'])
 })
 
 it('keeps the commas of a title', () => {

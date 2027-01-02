@@ -1,4 +1,5 @@
 import { MINUTE_MS } from '@/constants/time'
+import type { Locale } from '@/i18n/locales'
 
 /** The keys are saved in the database. */
 export const AI_COMPANIES = {
@@ -95,6 +96,10 @@ export const AI_TEST_ANSWER_MAX_LENGTH = 200
 /** Of the text it is made from, but never shorter than the minimum. */
 export const AI_SUMMARY_SHARE = 0.3
 export const AI_SUMMARY_MIN_LENGTH = 200
+/** Where the same summary needs fewer characters than in English. */
+export const AI_SUMMARY_LENGTH_RATIOS: Partial<Record<Locale, number>> = {
+  ja: 0.5,
+}
 
 export const AI_SUMMARY_MAX_ARTICLES = 10
 export const AI_SUMMARY_TEXT_MAX_LENGTH = 1500

@@ -6,7 +6,10 @@ export const cleanWords = (words: string[]) =>
     FILTER_MAX_WORDS
   )
 
-const countCommas = (text: string) => text.split(',').length
+/** Also the ones of Chinese and Japanese. */
+const COMMA = /[,、，]/
+
+const countCommas = (text: string) => text.split(COMMA).length
 
 /**
  * The words that are finished when a text has changed, or null if none is. A
@@ -16,5 +19,7 @@ export const splitWords = (before: string, after: string) => {
   if (countCommas(after) <= countCommas(before)) {
     return null
   }
-  return after === `${before},` ? [before] : after.split(',')
+  const isLast =
+    after.startsWith(before) && /^[,、，]$/.test(after.slice(before.length))
+  return isLast ? [before] : after.split(COMMA)
 }

@@ -134,6 +134,7 @@
   - [x] French
   - [x] Spanish
   - [x] Brazilian Portuguese
+  - [x] Japanese
   - [x] The settings say when a language was translated by AI, with a link to a form for correcting a text
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
