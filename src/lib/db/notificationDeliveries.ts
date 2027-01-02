@@ -16,6 +16,7 @@ import {
   saveTemplateNotified,
   saveTemplateSent,
 } from '@/lib/db/notificationTemplates'
+import { getTimeZone } from '@/lib/db/timeZone'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { createMessage } from '@/lib/notifications/createMessage'
 import { getPresetText } from '@/lib/notifications/texts'
@@ -64,6 +65,7 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
   const time = Date.now()
   const unread = countUnread(userId)
   const settings = getUserSettings(userId)
+  const timeZone = getTimeZone(userId)
   for (const { details, templateIds, eventIds } of notices) {
     const isEmpty =
       details.event === 'cleanup' && details.articles + details.backups === 0
@@ -82,7 +84,7 @@ export const notifyUser = (userId: number, notices: Notice[]) => {
         const message = createMessage(
           details,
           { unread, appUrl, time, eventIds },
-          { kind, locale, dateStyle: settings },
+          { kind, locale, dateStyle: settings, timeZone },
           text ?? getPresetText(preset, locale)
         )
         addDelivery(id, templateId, message, time)

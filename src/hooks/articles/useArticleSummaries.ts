@@ -6,7 +6,8 @@ import type { Article, ArticleContent, ShownSummary } from '@/types/articles'
 
 export const useArticleSummaries = (
   asksFirst: boolean,
-  onShow: (article: Article) => void
+  onShow: (article: Article) => void,
+  changeArticle: (id: number, change: Partial<Article>) => void
 ) => {
   const t = useTranslations('articles')
   const { showInfo, showError } = useNotify()
@@ -35,6 +36,7 @@ export const useArticleSummaries = (
           return
         }
         change(id, result.summary)
+        changeArticle(id, { hasSummary: result.summary !== null })
         if (isConfirmed) {
           return
         }
@@ -48,7 +50,7 @@ export const useArticleSummaries = (
         showError(t('errors.summary'))
       }
     },
-    [change, onShow, showError, t]
+    [change, changeArticle, onShow, showError, t]
   )
 
   const toggleSummary = useCallback(

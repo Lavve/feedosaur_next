@@ -149,6 +149,7 @@
       "summarySetting": "Det gick inte att spara att du inte vill få frågan"
     },
     "summarize": "Sammanfatta med AI",
+    "showSummary": "Visa AI-sammanfattningen",
     "hideSummary": "Dölj sammanfattningen",
     "summary": "Sammanfattning av AI",
     "summarizing": "Sammanfattar…",
@@ -850,13 +851,18 @@
     "frequencies": {
       "now": "Direkt",
       "hour": "Högst en gång i timmen",
-      "day": "Högst en gång per dygn"
+      "day": "Högst en gång per dygn",
+      "time": "Varje dag klockan …"
     },
     "frequencyHelp": {
       "now": "Någon minut efter att artiklarna har hämtats",
       "hour": "Den första skickas direkt. Det som kommer inom en timme efter det samlas till nästa.",
-      "day": "Den första skickas direkt. Det som kommer inom ett dygn efter det samlas till nästa."
+      "day": "Den första skickas direkt. Det som kommer inom ett dygn efter det samlas till nästa.",
+      "time": "Det som är nytt och oläst sedan förra gången skickas vid den valda tiden. Finns inget nytt skickas inget."
     },
+    "sendTime": "Tid",
+    "timeZone": "Tidszon: {zone}",
+    "newTimeZone": "Tidszon när du sparar: {zone}. Nu används {current}.",
     "cleanupSends": "Skicka",
     "cleanupChoices": {
       "deleted": "Bara när något har raderats",
@@ -962,7 +968,11 @@
     "model": "Modell",
     "modelHelp": "En liten modell räcker ofta, och kostar mindre.",
     "modelsFound": "{count, plural, =0 {Tjänsten har inga modeller} one {# modell att välja på} other {# modeller att välja på}}",
+    "modelsFetched": "Hämtade <time></time>",
     "findModels": "Hämta modeller",
+    "updateModels": "Uppdatera listan",
+    "smallModel": "Passar för sammanfattningar",
+    "compareModels": "Jämför modeller och priser",
     "test": "Testa",
     "testWorked": "Det fungerar. Svaret blev: {answer}",
     "saved": "AI-tjänsten är sparad",

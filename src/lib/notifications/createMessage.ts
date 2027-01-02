@@ -53,11 +53,11 @@ const describe = (details: EventDetails, receiver: Receiver): Description => {
 
 const getSharedValues = (
   { unread, appUrl, time }: MessageContext,
-  { locale, dateStyle }: Receiver
+  { locale, dateStyle, timeZone }: Receiver
 ) => ({
   unread: String(unread),
-  date: formatDate(locale, dateStyle, time),
-  time: formatClock(dateStyle, time),
+  date: formatDate(locale, dateStyle, time, timeZone ?? undefined),
+  time: formatClock(dateStyle, time, timeZone ?? undefined),
   appname: APP_NAME,
   appversion: APP_VERSION,
   appurl: appUrl,

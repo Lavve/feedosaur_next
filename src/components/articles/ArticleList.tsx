@@ -93,7 +93,7 @@ const ArticleList = ({
     density,
     changeDensity,
   })
-  const summary = useArticleSummaries(asksBeforeSummary, show)
+  const summary = useArticleSummaries(asksBeforeSummary, show, changeArticle)
   // In an expanded list, texts that load later would push the article away
   const isSteady =
     density !== 'expanded' || articles.every(({ id }) => contents[id])

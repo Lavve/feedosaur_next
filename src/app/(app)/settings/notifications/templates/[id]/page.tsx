@@ -10,6 +10,7 @@ import { getAiState } from '@/lib/db/aiSettings'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getTemplate } from '@/lib/db/notificationTemplates'
+import { getTimeZone } from '@/lib/db/timeZone'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getPresetName, getPresetText } from '@/lib/notifications/texts'
@@ -28,7 +29,8 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
     redirect(ROUTES.notifications)
   }
   const { id, event, preset, name, text, targetIds, filterCount } = template
-  const texts = getTemplateTexts(locale, getUserSettings(user.id))
+  const timeZone = getTimeZone(user.id)
+  const texts = getTemplateTexts(locale, getUserSettings(user.id), timeZone)
   const presetName = getPresetName(preset, locale)
   const presetText = getPresetText(preset, locale)
 
@@ -38,6 +40,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
       <TemplateForm
         {...texts}
         aiState={getAiState(user.id)}
+        timeZone={timeZone}
         id={id}
         isEnabled={template.isEnabled}
         draft={{
@@ -45,6 +48,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
           name: name ?? presetName,
           targetIds,
           frequency: template.frequency,
+          sendMinute: template.sendMinute,
           skipsEmpty: template.skipsEmpty,
           source: template.source,
           subscriptionIds: template.subscriptionIds,

@@ -17,6 +17,7 @@ const createArticle = (id: number, change: Partial<Article> = {}): Article => ({
   sortAt: id,
   isRead: false,
   isSaved: false,
+  hasSummary: false,
   pluginData: {},
   ...change,
 })

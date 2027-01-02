@@ -149,6 +149,7 @@
       "summarySetting": "Could not save that you do not want to be asked"
     },
     "summarize": "Summarize with AI",
+    "showSummary": "Show the AI summary",
     "hideSummary": "Hide the summary",
     "summary": "Summary by AI",
     "summarizing": "Summarizing…",
@@ -850,13 +851,18 @@
     "frequencies": {
       "now": "Right away",
       "hour": "At most once an hour",
-      "day": "At most once a day"
+      "day": "At most once a day",
+      "time": "Every day at …"
     },
     "frequencyHelp": {
       "now": "About a minute after the articles have been fetched",
       "hour": "The first is sent right away. What comes within an hour after that waits for the next.",
-      "day": "The first is sent right away. What comes within a day after that waits for the next."
+      "day": "The first is sent right away. What comes within a day after that waits for the next.",
+      "time": "What is new and unread since the last time is sent at the chosen time. Nothing is sent when there is nothing new."
     },
+    "sendTime": "Time",
+    "timeZone": "Time zone: {zone}",
+    "newTimeZone": "Time zone when you save: {zone}. It is {current} now.",
     "cleanupSends": "Send",
     "cleanupChoices": {
       "deleted": "Only when something was deleted",
@@ -962,7 +968,11 @@
     "model": "Model",
     "modelHelp": "A small model is often enough, and costs less.",
     "modelsFound": "{count, plural, =0 {The service has no models} one {# model to choose from} other {# models to choose from}}",
+    "modelsFetched": "Fetched <time></time>",
     "findModels": "Get models",
+    "updateModels": "Update the list",
+    "smallModel": "Good for summaries",
+    "compareModels": "Compare models and prices",
     "test": "Test",
     "testWorked": "It works. The answer was: {answer}",
     "saved": "The AI service is saved",

@@ -50,6 +50,7 @@ const addTestTemplate = (
         name: event,
         targetIds: null,
         frequency: DEFAULT_FREQUENCY,
+        sendMinute: null,
         skipsEmpty,
         ...ALL_FEEDS,
         ...getPresetText(event, 'en'),

@@ -149,6 +149,7 @@
       "summarySetting": "Impossible d’enregistrer que vous ne voulez plus la question"
     },
     "summarize": "Résumer avec l’IA",
+    "showSummary": "Afficher le résumé de l’IA",
     "hideSummary": "Masquer le résumé",
     "summary": "Résumé par l’IA",
     "summarizing": "Résumé en cours…",
@@ -850,13 +851,18 @@
     "frequencies": {
       "now": "Tout de suite",
       "hour": "Une fois par heure au plus",
-      "day": "Une fois par jour au plus"
+      "day": "Une fois par jour au plus",
+      "time": "Chaque jour à …"
     },
     "frequencyHelp": {
       "now": "Environ une minute après la récupération des articles",
       "hour": "La première est envoyée tout de suite. Ce qui arrive dans l’heure qui suit attend la prochaine.",
-      "day": "La première est envoyée tout de suite. Ce qui arrive dans les 24 heures qui suivent attend la prochaine."
+      "day": "La première est envoyée tout de suite. Ce qui arrive dans les 24 heures qui suivent attend la prochaine.",
+      "time": "Ce qui est nouveau et non lu depuis la dernière fois est envoyé à l’heure choisie. S’il n’y a rien de nouveau, rien n’est envoyé."
     },
+    "sendTime": "Heure",
+    "timeZone": "Fuseau horaire : {zone}",
+    "newTimeZone": "Fuseau horaire après l’enregistrement : {zone}. Actuellement : {current}.",
     "cleanupSends": "Envoyer",
     "cleanupChoices": {
       "deleted": "Seulement en cas de suppression",
@@ -962,7 +968,11 @@
     "model": "Modèle",
     "modelHelp": "Un petit modèle suffit souvent et coûte moins cher.",
     "modelsFound": "{count, plural, =0 {Le service n’a aucun modèle} one {# modèle au choix} other {# modèles au choix}}",
+    "modelsFetched": "Récupérés <time></time>",
     "findModels": "Obtenir les modèles",
+    "updateModels": "Actualiser la liste",
+    "smallModel": "Convient aux résumés",
+    "compareModels": "Comparer les modèles et les prix",
     "test": "Tester",
     "testWorked": "Cela fonctionne. Réponse : {answer}",
     "saved": "Le service d’IA est enregistré",

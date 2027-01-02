@@ -25,6 +25,7 @@ import { DEFAULT_FREQUENCY, hasSource } from '@/utils/templateDraft'
 
 const SELECT_TEMPLATES = `SELECT t.id, t.event, t.preset, t.name, t.title, t.body,
   t.enabled, t.all_targets, t.source, t.frequency,
+  t.send_minute,
   t.skips_empty, t.sent_at,
   (SELECT json_group_array(subscription_id) FROM notification_template_feeds tf
    WHERE tf.template_id = t.id) AS subscription_ids,
@@ -55,6 +56,7 @@ const toTemplate = (
   filterCount: Number(row.filter_count),
   source: row.source as ArticleSource,
   frequency: row.frequency as ArticleFrequency,
+  sendMinute: row.send_minute === null ? null : Number(row.send_minute),
   skipsEmpty: row.skips_empty === 1,
   sentAt: row.sent_at === null ? null : Number(row.sent_at),
   subscriptionIds: JSON.parse(String(row.subscription_ids)),
@@ -184,6 +186,7 @@ const toColumns = (
     targetIds,
     source,
     frequency,
+    sendMinute,
     skipsEmpty,
   }: TemplateDraft,
   preset: TemplatePreset,
@@ -200,6 +203,7 @@ const toColumns = (
     allTargets: targetIds === null ? 1 : 0,
     source,
     frequency,
+    sendMinute,
     skipsEmpty: skipsEmpty ? 1 : 0,
   }
 }
@@ -239,9 +243,9 @@ export const addTemplate = (
     .prepare(
       `INSERT INTO notification_templates
          (user_id, event, preset, name, title, body, all_targets, source,
-          frequency, skips_empty)
+          frequency, send_minute, skips_empty)
        VALUES (:userId, :event, :event, :name, :title, :body, :allTargets,
-         :source, :frequency, :skipsEmpty)`
+         :source, :frequency, :sendMinute, :skipsEmpty)`
     )
     .run({ userId, event, ...toColumns(draft, event, locale) })
   saveChosen(Number(lastInsertRowid), draft)
@@ -272,7 +276,8 @@ export const changeTemplate = (
   db.prepare(
     `UPDATE notification_templates SET event = :event, preset = :preset, name = :name, title = :title,
          body = :body, all_targets = :allTargets, source = :source,
-         frequency = :frequency, skips_empty = :skipsEmpty
+         frequency = :frequency, send_minute = :sendMinute,
+         skips_empty = :skipsEmpty
        WHERE id = :id`
   ).run({ id, event: draft.event, preset, ...toColumns(draft, preset, locale) })
   if (draft.event !== 'filter') {
@@ -280,6 +285,10 @@ export const changeTemplate = (
   }
   if (draft.event !== 'article') {
     dropArticles(id)
+  }
+  // Otherwise a time that has already passed today would send right away
+  if (draft.sendMinute !== null) {
+    saveTemplateNotified(id, Date.now())
   }
   saveChosen(id, draft)
 }

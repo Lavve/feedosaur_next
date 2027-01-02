@@ -6,43 +6,67 @@ export const AI_COMPANIES = {
     name: 'Anthropic (Claude)',
     url: 'https://api.anthropic.com/v1',
     keyPage: 'https://platform.claude.com/settings/keys',
+    modelPage:
+      'https://platform.claude.com/docs/en/about-claude/models/overview',
   },
   deepseek: {
     name: 'DeepSeek',
     url: 'https://api.deepseek.com/v1',
     keyPage: 'https://platform.deepseek.com/api_keys',
+    modelPage: 'https://api-docs.deepseek.com/quick_start/pricing',
   },
   gemini: {
     name: 'Gemini (Google)',
     url: 'https://generativelanguage.googleapis.com/v1beta/openai',
     keyPage: 'https://aistudio.google.com/apikey',
+    modelPage: 'https://aistudio.google.com/docs/pricing',
   },
   groq: {
     name: 'Groq',
     url: 'https://api.groq.com/openai/v1',
     keyPage: 'https://console.groq.com/keys',
+    modelPage: 'https://console.groq.com/docs/models',
   },
   mistral: {
     name: 'Mistral',
     url: 'https://api.mistral.ai/v1',
     keyPage: 'https://console.mistral.ai/api-keys',
+    modelPage: 'https://docs.mistral.ai/inference/pricing',
   },
   openai: {
     name: 'OpenAI (ChatGPT)',
     url: 'https://api.openai.com/v1',
     keyPage: 'https://platform.openai.com/api-keys',
+    modelPage: 'https://developers.openai.com/api/docs/pricing',
   },
   openrouter: {
     name: 'OpenRouter',
     url: 'https://openrouter.ai/api/v1',
     keyPage: 'https://openrouter.ai/settings/keys',
+    modelPage: 'https://openrouter.ai/models',
   },
   xai: {
     name: 'xAI (Grok)',
     url: 'https://api.grok.com/v1',
     keyPage: 'https://console.x.ai',
+    modelPage: 'https://docs.grok.com/docs/models',
   },
 } as const
+
+/**
+ * Small models that are enough for a summary. The services do not tell which
+ * ones are, and a service without any is left out.
+ */
+export const AI_SMALL_MODELS: Partial<
+  Record<keyof typeof AI_COMPANIES, RegExp>
+> = {
+  claude: /^claude-haiku-[\d-]+$/,
+  deepseek: /^deepseek-flash$/,
+  gemini: /^(models\/)?gemini-[\d.]+-flash-lite$/,
+  groq: /^openai\/gpt-oss-20b$/,
+  mistral: /^mistral-small-latest$/,
+  openai: /^gpt-[\d.]+-(nano|luna)$/,
+}
 
 /** The user fills in the address. Saved in the database. */
 export const AI_OWN_SERVICES = ['ollama', 'other'] as const

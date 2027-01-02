@@ -33,6 +33,8 @@ export type Article = {
   sortAt: number
   isRead: boolean
   isSaved: boolean
+  /** AI has summarized it for the user before. */
+  hasSummary: boolean
   pluginData: Record<string, JsonValue>
 }
 

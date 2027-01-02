@@ -27,6 +27,7 @@ import type {
   NotifiedArticle,
 } from '@/types/notifications'
 import { getFilterName } from '@/utils/filterName'
+import { getLastTimeOfDay } from '@/utils/lastTimeOfDay'
 import { usesVariable } from '@/utils/template'
 import { hasCredentials, hideCredentials } from '@/utils/urls'
 
@@ -140,26 +141,35 @@ const isSummary = ({ text, preset }: NotificationTemplate) =>
   isFeatureOn('ai') &&
   usesVariable(text ?? getPresetText(preset, DEFAULT_LOCALE), 'summary')
 
+const isDue = (row: Record<string, SQLOutputValue>, now: number) => {
+  const queuedAt = Number(row.queued_at)
+  const notifiedAt = Number(row.notified_at)
+  if (row.send_minute === null) {
+    const wait = ARTICLE_FREQUENCIES[row.frequency as ArticleFrequency]
+    return queuedAt <= now - ARTICLES_WAIT_MS && notifiedAt + wait <= now
+  }
+  const sendAt = getLastTimeOfDay(
+    now,
+    Number(row.send_minute),
+    row.time_zone === null ? undefined : String(row.time_zone)
+  )
+  return queuedAt <= sendAt && notifiedAt < sendAt
+}
+
 const getDueTemplates = (): DueTemplate[] => {
   const now = Date.now()
   return getDb()
     .prepare(
-      `SELECT t.id, t.user_id, t.frequency, t.notified_at
+      `SELECT t.id, t.user_id, t.frequency, t.send_minute, t.notified_at,
+         u.time_zone, MIN(ta.created_at) AS queued_at
        FROM notification_templates t
        JOIN users u ON u.id = t.user_id
+       JOIN notification_template_articles ta ON ta.template_id = t.id
        WHERE t.event = 'article' AND t.enabled = 1 AND u.disabled_at IS NULL
-         AND EXISTS (
-           SELECT 1 FROM notification_template_articles ta
-           WHERE ta.template_id = t.id AND ta.created_at <= ?
-         )`
+       GROUP BY t.id`
     )
-    .all(now - ARTICLES_WAIT_MS)
-    .filter(
-      ({ frequency, notified_at }) =>
-        Number(notified_at) +
-          ARTICLE_FREQUENCIES[frequency as ArticleFrequency] <=
-        now
-    )
+    .all()
+    .filter(row => isDue(row, now))
     .flatMap(row => {
       const userId = Number(row.user_id)
       const template = getTemplate(userId, Number(row.id))

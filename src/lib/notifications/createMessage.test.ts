@@ -28,7 +28,7 @@ const create = (kind: TargetKind, facts: FilterDetails, template = TEMPLATE) =>
   createMessage(
     facts,
     CONTEXT,
-    { kind, locale: 'en', dateStyle: DEFAULT_USER_SETTINGS },
+    { kind, locale: 'en', dateStyle: DEFAULT_USER_SETTINGS, timeZone: null },
     template
   )
 

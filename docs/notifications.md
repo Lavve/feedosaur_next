@@ -17,7 +17,9 @@ If a device stops getting notifications, the list of services says so. Add it ag
 
 ## Templates
 
-A **template** decides when a notification is sent, to which services and with what text. One about new articles can be for all feeds, or for the feeds or categories you choose, and is sent right away, at most once an hour or at most once a day. One about the clean-up can be sent every time, or only when something was deleted. Make as many as you like, and choose templates in each filter.
+A **template** decides when a notification is sent, to which services and with what text. One about new articles can be for all feeds, or for the feeds or categories you choose, and is sent right away, at most once an hour, at most once a day, or every day at a time you choose. One about the clean-up can be sent every time, or only when something was deleted. Make as many as you like, and choose templates in each filter.
+
+A chosen time follows the time zone of the device you save the template from, which is shown below the time. It stays the same when you travel, until you save the template again. What is new and unread is sent at that time, and nothing when there is nothing new. If the server was turned off then, it is sent when the server starts again.
 
 ## Summary by AI
 

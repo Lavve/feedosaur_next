@@ -8,6 +8,7 @@ import { requireUser } from '@/lib/auth/session'
 import { getAiState } from '@/lib/db/aiSettings'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
+import { getTimeZone } from '@/lib/db/timeZone'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getEvents } from '@/utils/notificationEvents'
@@ -20,7 +21,8 @@ const NewTemplatePage = async () => {
   const user = await requireUser()
   const locale = await getLocale()
   const t = await getTranslations('notifications')
-  const texts = getTemplateTexts(locale, getUserSettings(user.id))
+  const timeZone = getTimeZone(user.id)
+  const texts = getTemplateTexts(locale, getUserSettings(user.id), timeZone)
 
   return (
     <PageContent hasColumns>
@@ -28,6 +30,7 @@ const NewTemplatePage = async () => {
       <TemplateForm
         {...texts}
         aiState={getAiState(user.id)}
+        timeZone={timeZone}
         id={null}
         isEnabled
         filterCount={0}
@@ -36,6 +39,7 @@ const NewTemplatePage = async () => {
           name: texts.startNames.filter,
           targetIds: null,
           frequency: DEFAULT_FREQUENCY,
+          sendMinute: null,
           skipsEmpty: true,
           ...ALL_FEEDS,
           ...texts.startTexts.filter,

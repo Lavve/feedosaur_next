@@ -23,7 +23,8 @@ const forEachEvent = <T>(getValue: (event: NotificationEvent) => T) =>
 /** What the form needs, since the user can change the event there. */
 export const getTemplateTexts = (
   locale: Locale,
-  dateStyle: DateStyle
+  dateStyle: DateStyle,
+  timeZone: string | null
 ): {
   startNames: Record<NotificationEvent, string>
   startTexts: Record<NotificationEvent, Template>
@@ -35,7 +36,7 @@ export const getTemplateTexts = (
     createValues(
       createSample(event, locale),
       createSampleContext(SAMPLE_APP_URL),
-      { kind: 'webhook', locale, dateStyle }
+      { kind: 'webhook', locale, dateStyle, timeZone }
     )
   ),
 })

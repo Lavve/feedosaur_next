@@ -33,6 +33,7 @@ import {
   getTemplate,
   setTemplateEnabled,
 } from '@/lib/db/notificationTemplates'
+import { getTimeZone, saveTimeZone } from '@/lib/db/timeZone'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { toFeedError } from '@/lib/feeds/errors'
 import { createTestMessage } from '@/lib/notifications/createTestMessage'
@@ -68,7 +69,8 @@ export const submitTarget = async (
   input: TargetDraft,
   origin: string,
   isTested: boolean,
-  isEnabled: boolean
+  isEnabled: boolean,
+  timeZone: string
 ): Promise<ActionResult> => {
   const user = await getCurrentUser()
   if (!user) {
@@ -80,6 +82,7 @@ export const submitTarget = async (
     return { error: t(draft) }
   }
   const context = await getContext(origin)
+  saveTimeZone(user.id, String(timeZone))
   const sessionHash = draft.kind === 'device' ? await getSessionHash() : null
   // A browser that is added again takes the place of the old one
   const changedId =
@@ -130,6 +133,7 @@ export const testTarget = async (
     draft.kind,
     locale,
     getUserSettings(user.id),
+    getTimeZone(user.id),
     appUrl
   )
   try {
@@ -220,7 +224,8 @@ export const removeTarget = async (id: number): Promise<{ error: string }> => {
 export const submitTemplate = async (
   id: number | null,
   input: TemplateDraft,
-  isEnabled: boolean
+  isEnabled: boolean,
+  timeZone: string
 ): Promise<ActionResult> => {
   const user = await getCurrentUser()
   if (!user) {
@@ -273,6 +278,7 @@ export const submitTemplate = async (
   } else if (!transaction(() => addTemplate(user.id, checked, locale))) {
     return { error: t('tooManyTemplates', { max: MAX_TEMPLATES }) }
   }
+  saveTimeZone(user.id, String(timeZone), checked.sendMinute !== null)
   return showNotifications()
 }
 

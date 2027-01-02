@@ -3,7 +3,6 @@
 ## Planned
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
-- [ ] Send a notification about new articles at a chosen time of the day. Once a day is counted from the last one, so the time can slip
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
 - [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
 - [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
@@ -22,7 +21,7 @@
 - [x] Order of articles: newest or oldest first
 - [x] Full text as a plugin: fetch the whole article from the site
 - [x] Choose the button in the corner of an article, and which ones are shown below it. A button is only shown in one of the places
-- [x] A button that summarizes an article with AI, below the article or in the corner. It asks first, unless the user has turned that off, and the summary is saved so that it is only paid for once. Only shown to those who have connected an AI service
+- [x] A button that summarizes an article with AI, below the article or in the corner. It asks first, unless the user has turned that off, and the summary is saved so that it is only paid for once. The button has a filled icon and a tint when there is one. Only shown to those who have connected an AI service
 - [x] Read saved articles offline, as a choice for each device. Only the text of the last 200, and only reading. Signing out removes them from the device, and the pages of the app are not kept, so that an update never shows old ones
 - [x] Article search
   - [x] A dialog that shows matches while typing, also with Ctrl+K
@@ -82,6 +81,7 @@
 - [x] A template or a service can be turned off on its own page
 - [x] Notifications about feeds that fail, and about new versions for administrators
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
+- [x] Send a notification about new articles at a chosen time of the day, in the time zone of the user, which the browser tells. The date and time in notifications follow it too, instead of the clock of the server
 - [x] Clean-up notifications: choose to always send, or only when something was deleted
 - [x] Bug: notifications does not work
 - [x] A summary of the newest unread articles in a notification, at most 10, made by the AI service of the user: `%summary%` in the templates, and a template for it that is turned off from the start. The form explains how it works. If the AI does not answer, the usual list of titles is sent, and Events says why
@@ -151,6 +151,7 @@
   - [x] Ask before a part is turned off
 - [x] The list of users is in a box, with the button that adds one at the top
 - [x] A page where each user connects an AI service with a key of their own: one of the well-known ones, Ollama, or the address of another one. An administrator can turn it off for everyone
+  - [x] The list of models is saved, with a mark on one that is good for summaries and a link to the models and prices of each service
 
 ## Plugins, API and browser extension
 

@@ -149,6 +149,7 @@
       "summarySetting": "Es konnte nicht gespeichert werden, dass du nicht gefragt werden möchtest"
     },
     "summarize": "Mit KI zusammenfassen",
+    "showSummary": "KI-Zusammenfassung anzeigen",
     "hideSummary": "Zusammenfassung ausblenden",
     "summary": "Zusammenfassung durch KI",
     "summarizing": "Wird zusammengefasst …",
@@ -850,13 +851,18 @@
     "frequencies": {
       "now": "Sofort",
       "hour": "Höchstens einmal pro Stunde",
-      "day": "Höchstens einmal am Tag"
+      "day": "Höchstens einmal am Tag",
+      "time": "Jeden Tag um …"
     },
     "frequencyHelp": {
       "now": "Etwa eine Minute nach dem Abruf der Artikel",
       "hour": "Die erste wird sofort gesendet. Was in der Stunde danach kommt, wartet auf die nächste.",
-      "day": "Die erste wird sofort gesendet. Was in den 24 Stunden danach kommt, wartet auf die nächste."
+      "day": "Die erste wird sofort gesendet. Was in den 24 Stunden danach kommt, wartet auf die nächste.",
+      "time": "Was seit dem letzten Mal neu und ungelesen ist, wird zur gewählten Zeit gesendet. Gibt es nichts Neues, wird nichts gesendet."
     },
+    "sendTime": "Uhrzeit",
+    "timeZone": "Zeitzone: {zone}",
+    "newTimeZone": "Zeitzone nach dem Speichern: {zone}. Derzeit gilt {current}.",
     "cleanupSends": "Senden",
     "cleanupChoices": {
       "deleted": "Nur wenn etwas gelöscht wurde",
@@ -962,7 +968,11 @@
     "model": "Modell",
     "modelHelp": "Ein kleines Modell reicht oft und kostet weniger.",
     "modelsFound": "{count, plural, =0 {Der Dienst hat keine Modelle} one {# Modell zur Auswahl} other {# Modelle zur Auswahl}}",
+    "modelsFetched": "Abgerufen <time></time>",
     "findModels": "Modelle abrufen",
+    "updateModels": "Liste aktualisieren",
+    "smallModel": "Gut für Zusammenfassungen",
+    "compareModels": "Modelle und Preise vergleichen",
     "test": "Testen",
     "testWorked": "Es funktioniert. Die Antwort war: {answer}",
     "saved": "Der KI-Dienst ist gespeichert",

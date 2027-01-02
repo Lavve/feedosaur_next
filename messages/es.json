@@ -149,6 +149,7 @@
       "summarySetting": "No se pudo guardar que no quieres la pregunta"
     },
     "summarize": "Resumir con IA",
+    "showSummary": "Mostrar el resumen de la IA",
     "hideSummary": "Ocultar el resumen",
     "summary": "Resumen de la IA",
     "summarizing": "Resumiendo…",
@@ -850,13 +851,18 @@
     "frequencies": {
       "now": "Al momento",
       "hour": "Como máximo una vez por hora",
-      "day": "Como máximo una vez al día"
+      "day": "Como máximo una vez al día",
+      "time": "Cada día a las …"
     },
     "frequencyHelp": {
       "now": "Alrededor de un minuto después de obtener los artículos",
       "hour": "La primera se envía al momento. Lo que llegue en la hora siguiente espera a la próxima.",
-      "day": "La primera se envía al momento. Lo que llegue en las 24 horas siguientes espera a la próxima."
+      "day": "La primera se envía al momento. Lo que llegue en las 24 horas siguientes espera a la próxima.",
+      "time": "Lo nuevo y no leído desde la última vez se envía a la hora elegida. Si no hay nada nuevo, no se envía nada."
     },
+    "sendTime": "Hora",
+    "timeZone": "Zona horaria: {zone}",
+    "newTimeZone": "Zona horaria al guardar: {zone}. Ahora se usa {current}.",
     "cleanupSends": "Enviar",
     "cleanupChoices": {
       "deleted": "Solo cuando se elimina algo",
@@ -962,7 +968,11 @@
     "model": "Modelo",
     "modelHelp": "Un modelo pequeño suele bastar y cuesta menos.",
     "modelsFound": "{count, plural, =0 {El servicio no tiene modelos} one {# modelo para elegir} other {# modelos para elegir}}",
+    "modelsFetched": "Obtenidos <time></time>",
     "findModels": "Obtener modelos",
+    "updateModels": "Actualizar la lista",
+    "smallModel": "Adecuado para resúmenes",
+    "compareModels": "Comparar modelos y precios",
     "test": "Probar",
     "testWorked": "Funciona. La respuesta fue: {answer}",
     "saved": "El servicio de IA está guardado",

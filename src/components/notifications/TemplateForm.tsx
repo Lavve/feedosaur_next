@@ -106,8 +106,10 @@ const TemplateForm = (props: TemplateFormProps) => {
               {values.event === 'article' && (
                 <>
                   <FrequencyField
-                    value={values.frequency}
-                    onChange={frequency => change({ frequency })}
+                    frequency={values.frequency}
+                    sendMinute={values.sendMinute}
+                    timeZone={props.timeZone}
+                    onChange={change}
                   />
                   <SourceFields
                     feeds={props.feeds}

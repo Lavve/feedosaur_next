@@ -45,7 +45,11 @@ const COLUMNS = `a.id, a.title, a.url, a.author, a.image_url, a.sort_at,
   COALESCE(s.title, f.title) AS feed_title, f.language,
   f.id AS feed_id, fic.changed_at AS icon_version,
   s.id AS subscription_id, s.category_id,
-  st.saved_at, ${IS_UNREAD} AS is_unread`
+  st.saved_at, ${IS_UNREAD} AS is_unread,
+  EXISTS (
+    SELECT 1 FROM article_summaries su
+    WHERE su.user_id = :userId AND su.article_id = a.id
+  ) AS has_summary`
 
 const toText = (value: SQLOutputValue) =>
   value === null ? null : String(value)
@@ -76,6 +80,7 @@ const toArticle = (
   sortAt: Number(row.sort_at),
   isRead: row.is_unread !== 1,
   isSaved: row.saved_at !== null,
+  hasSummary: row.has_summary === 1,
   pluginData,
 })
 

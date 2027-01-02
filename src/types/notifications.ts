@@ -68,12 +68,17 @@ export type TemplateDraft = Template &
     targetIds: number[] | null
     /** Only used for new articles. */
     frequency: ArticleFrequency
+    /** Minutes after midnight, or null when only the frequency decides. */
+    sendMinute: number | null
     /** Only used for the clean-up: not sent when nothing was deleted. */
     skipsEmpty: boolean
   }
 
 export type NotificationTemplate = TemplateSource &
-  Pick<TemplateDraft, 'event' | 'targetIds' | 'frequency' | 'skipsEmpty'> & {
+  Pick<
+    TemplateDraft,
+    'event' | 'targetIds' | 'frequency' | 'sendMinute' | 'skipsEmpty'
+  > & {
     id: number
     preset: TemplatePreset
     /** Null = as in the preset, in the language of the user. */
@@ -206,6 +211,8 @@ export type Receiver = {
   kind: TargetKind
   locale: Locale
   dateStyle: DateStyle
+  /** Null = the one of the server. */
+  timeZone: string | null
 }
 
 export type Description = {

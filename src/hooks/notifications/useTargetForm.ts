@@ -9,6 +9,7 @@ import { useNotify } from '@/hooks/useNotify'
 import type { TargetFormProps } from '@/types/components'
 import type { TargetFields, TargetKind } from '@/types/notifications'
 import { getDeviceAddress } from '@/utils/devicePush'
+import { getDeviceTimeZone } from '@/utils/deviceTimeZone'
 import { getTargetProblem } from '@/utils/targetDraft'
 import { joinTargetUrl, splitTargetUrl } from '@/utils/targetUrl'
 
@@ -88,7 +89,8 @@ export const useTargetForm = ({
         { name, kind, url: foundUrl },
         window.location.origin,
         testedUrl === foundUrl,
-        isEnabled
+        isEnabled,
+        getDeviceTimeZone()
       )
       // Nothing comes back when it is saved, since the page changes
       setError(result?.error ?? null)

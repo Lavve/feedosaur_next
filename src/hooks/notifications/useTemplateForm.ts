@@ -6,6 +6,7 @@ import {
   TEMPLATE_TITLE_MAX_LENGTH,
   TEMPLATE_VARIABLES,
 } from '@/constants/notifications'
+import { useDeviceTimeZone } from '@/hooks/notifications/useDeviceTimeZone'
 import type { TemplateFormProps } from '@/types/components'
 import type {
   NotificationEvent,
@@ -13,6 +14,7 @@ import type {
   TemplateDraft,
   TemplateVariable,
 } from '@/types/notifications'
+import { getDeviceTimeZone } from '@/utils/deviceTimeZone'
 import {
   fillTemplate,
   findUnknownVariable,
@@ -35,6 +37,7 @@ export const useTemplateForm = ({
   startNames,
   startTexts,
   sampleValues,
+  timeZone,
 }: TemplateFormProps) => {
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
@@ -43,6 +46,8 @@ export const useTemplateForm = ({
   const titleRef = useRef<HTMLInputElement>(null)
   const bodyRef = useRef<HTMLInputElement>(null)
   const chosenField = useRef<keyof Template | null>(null)
+
+  const deviceZone = useDeviceTimeZone()
 
   const { event, targetIds } = values
   const names = TEMPLATE_VARIABLES[event]
@@ -58,6 +63,10 @@ export const useTemplateForm = ({
     !isSameTemplate(values, draft) ||
     toKey(targetIds) !== toKey(draft.targetIds) ||
     values.frequency !== draft.frequency ||
+    values.sendMinute !== draft.sendMinute ||
+    (values.sendMinute !== null &&
+      deviceZone !== null &&
+      deviceZone !== timeZone) ||
     values.skipsEmpty !== draft.skipsEmpty ||
     values.source !== draft.source ||
     toKey(values.subscriptionIds) !== toKey(draft.subscriptionIds) ||
@@ -99,7 +108,12 @@ export const useTemplateForm = ({
 
   const save = () =>
     startTransition(async () => {
-      const result = await submitTemplate(id, values, isEnabled)
+      const result = await submitTemplate(
+        id,
+        values,
+        isEnabled,
+        getDeviceTimeZone()
+      )
       setError(result?.error ?? null)
     })
 

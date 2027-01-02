@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   DELIVERY_RETRY_MS,
   NOTIFY_AFTER_ERRORS,
@@ -32,6 +32,7 @@ import {
   getTemplates,
   setTemplateEnabled,
 } from '@/lib/db/notificationTemplates'
+import { getTimeZone, saveTimeZone } from '@/lib/db/timeZone'
 import { FeedError } from '@/lib/feeds/errors'
 import {
   createTestFeed,
@@ -65,6 +66,7 @@ const SHORT_TEMPLATE: TemplateDraft = {
   body: '%url%',
   targetIds: null,
   frequency: DEFAULT_FREQUENCY,
+  sendMinute: null,
   skipsEmpty: true,
   ...ALL_FEEDS,
 }
@@ -103,6 +105,10 @@ beforeEach(() => {
   userId = createTestUser()
   feedId = createTestFeed(userId).feedId
   addTestTarget()
+})
+
+afterEach(() => {
+  vi.useRealTimers()
 })
 
 describe('a filter that notifies', () => {
@@ -244,6 +250,7 @@ describe('all new articles', () => {
           body: '%articles%',
           targetIds: null,
           frequency: DEFAULT_FREQUENCY,
+          sendMinute: null,
           skipsEmpty: true,
           ...ALL_FEEDS,
           ...changes,
@@ -356,6 +363,55 @@ describe('all new articles', () => {
       'Hour 1',
       'Day 3',
     ])
+  })
+
+  it('are sent at the chosen time of the user', () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2027-01-02T12:00Z') })
+    saveTimeZone(userId, 'Asia/Tokyo')
+    addArticleTemplate({ frequency: 'day', sendMinute: 7 * 60 })
+    saveFirstArticles(['Old'])
+    const getTitlesAt = (time: string, articles: string[] = []) => {
+      vi.setSystemTime(Date.parse(time))
+      getDb().exec('DELETE FROM notification_deliveries')
+      if (hasDueArticles()) {
+        transaction(notifyAboutArticles)
+      }
+      saveTestArticles(feedId, articles)
+      return getDueDeliveries(10).map(({ message }) => message.title)
+    }
+    getTitlesAt('2027-01-02T12:00Z', ['Egg 1', 'Egg 2'])
+    expect(getTitlesAt('2027-01-02T21:59Z')).toEqual([])
+    expect(getTitlesAt('2027-01-02T22:00Z')).toEqual(['New: 2'])
+    // Nothing was new at the time, so this waits for the next day
+    expect(getTitlesAt('2027-01-03T22:30Z', ['Egg 3'])).toEqual([])
+    expect(getTitlesAt('2027-01-04T10:00Z')).toEqual([])
+    // The server was turned off at the time
+    expect(getTitlesAt('2027-01-05T02:00Z', ['Egg 4'])).toEqual(['New: 1'])
+    const template = getTemplates(userId).at(-1)
+    if (template) {
+      const draft = {
+        ...SHORT_TEMPLATE,
+        event: 'article',
+        name: 'All',
+      } as const
+      transaction(() =>
+        changeTemplate(template, { ...draft, sendMinute: 9 * 60 }, 'en')
+      )
+    }
+    expect(getTitlesAt('2027-01-05T02:30Z')).toEqual([])
+    expect(getTitlesAt('2027-01-06T00:00Z')).toEqual(['Short: Egg 4'])
+  })
+
+  it('do not move to another time zone unless it is shown', () => {
+    saveTimeZone(userId, 'Europe/Stockholm')
+    saveTimeZone(userId, 'Asia/Tokyo')
+    expect(getTimeZone(userId)).toBe('Asia/Tokyo')
+    addArticleTemplate({ sendMinute: 0 })
+    saveTimeZone(userId, 'Europe/Stockholm')
+    saveTimeZone(userId, 'Egg/Nest', true)
+    expect(getTimeZone(userId)).toBe('Asia/Tokyo')
+    saveTimeZone(userId, 'Europe/Stockholm', true)
+    expect(getTimeZone(userId)).toBe('Europe/Stockholm')
   })
 
   it('that waited are forgotten when the template is turned off', () => {

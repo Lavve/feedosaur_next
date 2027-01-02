@@ -12,6 +12,7 @@ export const createTestMessage = (
   kind: TargetKind,
   locale: Locale,
   dateStyle: DateStyle,
+  timeZone: string | null,
   appUrl: string
 ): NotificationMessage => {
   const { title, body } = getSentTexts(locale).test
@@ -19,7 +20,7 @@ export const createTestMessage = (
   const message = createMessage(
     createSample('filter', locale),
     createSampleContext(appUrl),
-    { kind, locale, dateStyle },
+    { kind, locale, dateStyle, timeZone },
     { title, body: `${body}\n\n${example.title}\n${example.body}` }
   )
   return { ...message, data: { test: true, ...message.data } }

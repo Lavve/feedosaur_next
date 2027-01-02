@@ -2,10 +2,12 @@ import {
   ARTICLE_FREQUENCIES,
   ARTICLE_SOURCES,
   NOTIFICATION_EVENTS,
+  SEND_TIME_STEP,
   TEMPLATE_BODY_MAX_LENGTH,
   TEMPLATE_NAME_MAX_LENGTH,
   TEMPLATE_TITLE_MAX_LENGTH,
 } from '@/constants/notifications'
+import { DAY_MS, MINUTE_MS } from '@/constants/time'
 import type {
   ArticleFrequency,
   TemplateDraft,
@@ -45,6 +47,14 @@ const parseFrequency = (value: string): ArticleFrequency =>
     ? (value as ArticleFrequency)
     : DEFAULT_FREQUENCY
 
+const parseSendMinute = (value: unknown) =>
+  typeof value === 'number' &&
+  value >= 0 &&
+  value < DAY_MS / MINUTE_MS &&
+  value % SEND_TIME_STEP === 0
+    ? value
+    : null
+
 /** Null when something is missing or too long. */
 export const parseTemplateDraft = (
   input: TemplateDraft
@@ -73,6 +83,8 @@ export const parseTemplateDraft = (
           event === 'article'
             ? parseFrequency(String(input.frequency))
             : DEFAULT_FREQUENCY,
+        sendMinute:
+          event === 'article' ? parseSendMinute(input.sendMinute) : null,
         skipsEmpty: event !== 'cleanup' || input.skipsEmpty !== false,
         ...(event === 'article' ? parseSource(input) : ALL_FEEDS),
       }

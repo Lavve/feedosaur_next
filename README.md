@@ -144,7 +144,7 @@ In development, copy `.env.example` to `.env.local` and change it there. On a se
 | --- | --- |
 | `DATA_DIR` | Folder for the database and its backups. Required in production, `./data` in development. |
 | `ALLOWED_PRIVATE_HOSTS` | Hosts on your own network that feeds may be fetched from, notifications sent to and an AI service asked on, separated by commas, such as `rss-bridge.lan,192.0.2.10`. All other private addresses are blocked. |
-| `TZ` | Time zone that decides when a new day starts in the statistics, such as `Europe/Stockholm`. The one of the server if it is not set, which is UTC with Docker. |
+| `TZ` | Time zone that decides when a new day starts in the statistics, such as `Europe/Stockholm`. Notifications use it only until the app knows the time zone of the user. The one of the server if it is not set, which is UTC with Docker. |
 
 ## Filters
 

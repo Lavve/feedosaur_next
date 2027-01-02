@@ -3,10 +3,13 @@ import { useState, useTransition } from 'react'
 import { submitAi } from '@/app/(app)/settings/ai/actions'
 import { useNotify } from '@/hooks/useNotify'
 import { fetchAiModels, testAi } from '@/lib/api/client'
-import type { AiService, SavedAi } from '@/types/ai'
+import type { AiModels, AiService, SavedAi } from '@/types/ai'
 import { isOwnService } from '@/utils/aiServices'
 
-export const useAiForm = (saved: SavedAi | null) => {
+export const useAiForm = (
+  saved: SavedAi | null,
+  savedModels: AiModels | null
+) => {
   const t = useTranslations('ai')
   const { showSuccess } = useNotify()
   const [isSaving, startSaving] = useTransition()
@@ -17,8 +20,10 @@ export const useAiForm = (saved: SavedAi | null) => {
   const [url, setUrl] = useState(saved?.url ?? '')
   const [key, setKey] = useState('')
   const [model, setModel] = useState(saved?.model ?? '')
-  const [models, setModels] = useState<string[] | null>(null)
+  const [found, setFound] = useState(savedModels)
 
+  const models =
+    found?.service === service && found.url === url.trim() ? found : null
   const isSameAddress = service === saved?.service && url.trim() === saved?.url
   const hasSavedKey = isSameAddress && saved.hasKey
   const isOwn = service !== null && isOwnService(service)
@@ -35,13 +40,7 @@ export const useAiForm = (saved: SavedAi | null) => {
     setUrl(isSaved ? saved.url : '')
     setModel(isSaved ? saved.model : '')
     setKey('')
-    setModels(null)
     setError(null)
-  }
-
-  const changeUrl = (newUrl: string) => {
-    setUrl(newUrl)
-    setModels(null)
   }
 
   const getDraft = () => service && { service, url, key, model }
@@ -70,7 +69,12 @@ export const useAiForm = (saved: SavedAi | null) => {
       }))
       setError(result.error)
       if ('models' in result) {
-        setModels(result.models)
+        setFound({
+          service: draft.service,
+          url: draft.url.trim(),
+          names: result.models,
+          fetchedAt: Date.now(),
+        })
       }
     })
 
@@ -104,7 +108,7 @@ export const useAiForm = (saved: SavedAi | null) => {
     canTest,
     canSave: canTest && hasChanges,
     changeService,
-    changeUrl,
+    changeUrl: setUrl,
     changeKey: setKey,
     changeModel: setModel,
     save,

@@ -20,6 +20,12 @@ export type SavedAi = Omit<AiSettings, 'key'> & {
   savedAt: number
 }
 
+/** What a service had when the user last asked. */
+export type AiModels = Pick<AiSettings, 'service' | 'url'> & {
+  names: string[]
+  fetchedAt: number
+}
+
 export type AiQuestion = {
   instructions: string
   text: string

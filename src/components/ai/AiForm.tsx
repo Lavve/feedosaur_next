@@ -20,7 +20,7 @@ import type { AiService } from '@/types/ai'
 import type { AiFormProps } from '@/types/components'
 import { AI_SERVICES, isOwnService } from '@/utils/aiServices'
 
-const AiForm = ({ saved }: AiFormProps) => {
+const AiForm = ({ saved, savedModels }: AiFormProps) => {
   const t = useTranslations('ai')
   const tCommon = useTranslations('common')
   const {
@@ -44,7 +44,7 @@ const AiForm = ({ saved }: AiFormProps) => {
     save,
     find,
     test,
-  } = useAiForm(saved)
+  } = useAiForm(saved, savedModels)
 
   return (
     <Stack component='form' action={save} spacing={2}>
@@ -85,6 +85,7 @@ const AiForm = ({ saved }: AiFormProps) => {
               onChange={changeKey}
             />
             <AiModelField
+              service={service}
               value={model}
               models={models}
               isFinding={isFinding}

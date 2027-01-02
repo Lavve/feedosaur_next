@@ -14,7 +14,7 @@ import type {
   Ref,
 } from 'react'
 import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
-import type { AiService, AiState, SavedAi } from '@/types/ai'
+import type { AiModels, AiService, AiState, SavedAi } from '@/types/ai'
 import type {
   ApiDocsField,
   ApiDocsGroup,
@@ -64,7 +64,6 @@ import type {
   FilterPlaces,
 } from '@/types/filters'
 import type {
-  ArticleFrequency,
   NotificationEvent,
   NotificationTarget,
   TargetDraft,
@@ -1210,6 +1209,7 @@ export type FactGroupProps = Pick<PageSectionProps, 'title' | 'action'> & {
 
 export type AiFormProps = {
   saved: SavedAi | null
+  savedModels: AiModels | null
 }
 
 export type AiKeyFieldProps = {
@@ -1220,9 +1220,10 @@ export type AiKeyFieldProps = {
 }
 
 export type AiModelFieldProps = {
+  service: AiService
   value: string
-  /** What the service has, when the user has asked. */
-  models: string[] | null
+  /** Null until the user has asked what the service has. */
+  models: AiModels | null
   isFinding: boolean
   canFind: boolean
   onChange: (value: string) => void
@@ -1276,6 +1277,8 @@ export type TemplateFormProps = {
   startTexts: Record<NotificationEvent, Template>
   sampleValues: Record<NotificationEvent, TemplateValues>
   aiState: AiState
+  /** The saved one, which the chosen time follows until the next save. */
+  timeZone: string | null
 }
 
 export type EventFieldProps = {
@@ -1290,9 +1293,17 @@ export type SourceFieldsProps = TemplateSource & {
   onChange: (changes: Partial<TemplateSource>) => void
 }
 
-export type FrequencyFieldProps = {
-  value: ArticleFrequency
-  onChange: (frequency: ArticleFrequency) => void
+export type FrequencyFieldProps = Pick<
+  TemplateDraft,
+  'frequency' | 'sendMinute'
+> &
+  Pick<TemplateFormProps, 'timeZone'> & {
+    onChange: (changes: Pick<TemplateDraft, 'frequency' | 'sendMinute'>) => void
+  }
+
+export type SendTimeFieldProps = Pick<TemplateFormProps, 'timeZone'> & {
+  value: number
+  onChange: (sendMinute: number) => void
 }
 
 export type CleanupFieldProps = {

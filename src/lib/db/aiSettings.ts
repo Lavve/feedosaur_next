@@ -65,5 +65,6 @@ export const saveAiSettings = (
 /** Must run in a transaction. */
 export const deleteAiSettings = (userId: number) => {
   getDb().prepare('DELETE FROM ai_settings WHERE user_id = ?').run(userId)
+  getDb().prepare('DELETE FROM ai_models WHERE user_id = ?').run(userId)
   solveEvents('ai', AI_SUMMARY_EVENT, userId)
 }

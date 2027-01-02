@@ -36,6 +36,10 @@ export const ARTICLE_SOURCES = ['all', 'feeds', 'categories'] as const
 /** Saved in the database. The shortest time between two about new articles. */
 export const ARTICLE_FREQUENCIES = { now: 0, hour: HOUR_MS, day: DAY_MS }
 
+/** In minutes. Saved in the database as minutes after midnight. */
+export const SEND_TIME_STEP = 30
+export const DEFAULT_SEND_MINUTE = 7 * 60
+
 /** What every user starts with. The texts are in notifications.sent.presets. */
 export const TEMPLATE_PRESETS = {
   filter: { event: 'filter', isEnabled: true },
