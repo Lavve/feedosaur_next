@@ -14,7 +14,6 @@
   - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
   - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
   - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
-- [ ] Make the list of users look like the one with API keys: in a box with an icon and a title, and the button that adds one at the top
 - [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
 - [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
 - [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
@@ -114,7 +113,7 @@
 - [x] Replace the tabs of the pages with feeds with a menu like the one in settings, so that they look the same. Each menu remembers on its own if it is collapsed
 - [x] Collapse the menu in settings on wide screens
 - [x] Make subpages of /feeds and /settings easier to access on sm devices
-- [x] A floating button for adding something, on the pages with feeds, categories, filters, users and plugins
+- [x] A floating button for adding something, on the pages with feeds, categories, filters and plugins
 - [x] A setting for the corners of boxes and buttons, 0 - 4, with a preview
 - [x] Choose if the page glides or jumps when going to another article
 - [x] A setting that turns the browser's own pull to refresh on or off
@@ -150,6 +149,7 @@
   - [x] Pull to refresh: off for everyone, on Android and iPhone. The setting for it is always shown, and says why when it cannot be used
   - [x] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
   - [x] Ask before a part is turned off
+- [x] The list of users is in a box, with the button that adds one at the top
 
 ## Plugins, API and browser extension
 

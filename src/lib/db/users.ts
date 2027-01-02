@@ -79,10 +79,7 @@ const SELECT_MANAGED = `SELECT u.*, l.expires_at AS link_expires_at
   FROM users u LEFT JOIN password_links l ON l.user_id = u.id`
 
 export const getManagedUsers = () =>
-  getDb()
-    .prepare(`${SELECT_MANAGED} ORDER BY u.name COLLATE NOCASE, u.id`)
-    .all()
-    .map(toManagedUser)
+  getDb().prepare(`${SELECT_MANAGED} ORDER BY u.id`).all().map(toManagedUser)
 
 export const countUsers = () =>
   Number(getDb().prepare('SELECT COUNT(*) AS count FROM users').get()?.count)

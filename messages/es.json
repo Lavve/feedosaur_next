@@ -1051,6 +1051,7 @@
   "users": {
     "title": "Usuarios",
     "count": "{count, plural, one {# usuario} other {# usuarios}}",
+    "accounts": "Cuentas",
     "help": "Cada usuario tiene sus propios feeds, categorías, filtros y artículos guardados.",
     "access": "Acceso",
     "newTitle": "Añadir usuario",

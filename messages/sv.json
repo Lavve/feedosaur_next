@@ -1051,6 +1051,7 @@
   "users": {
     "title": "Användare",
     "count": "{count, plural, one {# användare} other {# användare}}",
+    "accounts": "Konton",
     "help": "Varje användare har sina egna flöden, kategorier, filter och sparade artiklar.",
     "access": "Tillgång",
     "newTitle": "Lägg till användare",
