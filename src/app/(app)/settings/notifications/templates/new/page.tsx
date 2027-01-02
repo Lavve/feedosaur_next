@@ -10,14 +10,16 @@ import { getTargets } from '@/lib/db/notificationTargets'
 import { getUserSettings } from '@/lib/db/userSettings'
 import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getEvents } from '@/utils/notificationEvents'
+import { sortByName } from '@/utils/sortByName'
 import { ALL_FEEDS, DEFAULT_FREQUENCY } from '@/utils/templateDraft'
 
 export const generateMetadata = createPageTitle('notifications.newTemplate')
 
 const NewTemplatePage = async () => {
   const user = await requireUser()
+  const locale = await getLocale()
   const t = await getTranslations('notifications')
-  const texts = getTemplateTexts(await getLocale(), getUserSettings(user.id))
+  const texts = getTemplateTexts(locale, getUserSettings(user.id))
 
   return (
     <PageContent hasColumns>
@@ -42,7 +44,9 @@ const NewTemplatePage = async () => {
           id: category.id,
           name: category.name,
         }))}
-        targets={getTargets(user.id).map(({ id, name }) => ({ id, name }))}
+        targets={sortByName(getTargets(user.id), locale).map(
+          ({ id, name }) => ({ id, name })
+        )}
       />
     </PageContent>
   )

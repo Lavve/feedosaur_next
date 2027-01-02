@@ -1169,6 +1169,8 @@ export type KindPickerProps = {
 
 export type TargetKindProps = {
   kind: TargetKind
+  /** Of a device, to tell a phone from a computer. */
+  name?: string
 }
 
 export type TargetFieldsProps = {

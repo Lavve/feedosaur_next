@@ -549,7 +549,7 @@
       "needsInstall": "Ajoutez d’abord {appName} à l’écran d’accueil, puis ouvrez l’application depuis celui-ci.",
       "no": "Ce navigateur ne peut pas recevoir de notifications."
     },
-    "otherDevice": "Un autre appareil",
+    "otherDevice": "Appareil",
     "steps": {
       "title": "Marche à suivre",
       "device": {

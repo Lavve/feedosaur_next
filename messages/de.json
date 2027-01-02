@@ -549,7 +549,7 @@
       "needsInstall": "Füge {appName} zuerst zum Home-Bildschirm hinzu und öffne die App von dort.",
       "no": "Dieser Browser kann keine Benachrichtigungen empfangen."
     },
-    "otherDevice": "Ein anderes Gerät",
+    "otherDevice": "Gerät",
     "steps": {
       "title": "So geht es",
       "device": {

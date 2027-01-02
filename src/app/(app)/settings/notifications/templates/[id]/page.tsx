@@ -14,6 +14,7 @@ import { getTemplateTexts } from '@/lib/notifications/getTemplateTexts'
 import { getPresetName, getPresetText } from '@/lib/notifications/texts'
 import type { IdPageProps } from '@/types/components'
 import { getEvents } from '@/utils/notificationEvents'
+import { sortByName } from '@/utils/sortByName'
 
 export const generateMetadata = createPageTitle('notifications.editTemplate')
 
@@ -55,7 +56,7 @@ const EditTemplatePage = async ({ params }: IdPageProps) => {
           id: category.id,
           name: category.name,
         }))}
-        targets={getTargets(user.id).map(target => ({
+        targets={sortByName(getTargets(user.id), locale).map(target => ({
           id: target.id,
           name: target.name,
         }))}

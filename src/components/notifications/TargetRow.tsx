@@ -34,7 +34,7 @@ const TargetRow = ({ target, isThisDevice, isAdmin }: TargetRowProps) => {
           opacity: isEnabled ? 1 : 0.6,
         }}
       >
-        <TargetKindIcon kind={kind} />
+        <TargetKindIcon kind={kind} name={name} />
         <ListItemText
           primary={name}
           secondary={

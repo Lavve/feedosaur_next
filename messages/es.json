@@ -549,7 +549,7 @@
       "needsInstall": "Primero añade {appName} a la pantalla de inicio y abre la aplicación desde ahí.",
       "no": "Este navegador no puede recibir notificaciones."
     },
-    "otherDevice": "Otro dispositivo",
+    "otherDevice": "Dispositivo",
     "steps": {
       "title": "Cómo se hace",
       "device": {

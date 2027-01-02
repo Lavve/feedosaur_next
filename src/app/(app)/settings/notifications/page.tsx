@@ -11,15 +11,17 @@ import { createPageTitle } from '@/i18n/pageTitle'
 import { getSessionHash, requireUser } from '@/lib/auth/session'
 import { getDeviceTargetId, getTargets } from '@/lib/db/notificationTargets'
 import { getTemplateSummaries } from '@/lib/db/notificationTemplates'
+import { sortByName } from '@/utils/sortByName'
 
 export const generateMetadata = createPageTitle('notifications.title')
 
 const NotificationsPage = async () => {
   const user = await requireUser()
   const t = await getTranslations('notifications')
-  const targets = getTargets(user.id)
+  const locale = await getLocale()
+  const targets = sortByName(getTargets(user.id), locale)
   const thisDeviceId = getDeviceTargetId(user.id, await getSessionHash())
-  const templates = getTemplateSummaries(user.id, user.role, await getLocale())
+  const templates = getTemplateSummaries(user.id, user.role, locale)
   const isSending = targets.some(({ isEnabled }) => isEnabled)
 
   return (

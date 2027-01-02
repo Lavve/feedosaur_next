@@ -25,3 +25,9 @@ export const getDeviceName = (userAgent: string) => {
   const names = [find(BROWSERS, userAgent), find(SYSTEMS, userAgent)]
   return names.filter(Boolean).join(', ') || null
 }
+
+/** From the name, which may have been changed by the user. */
+export const isPhoneName = (name: string) => /\b(?:Android|iOS)\b/i.test(name)
+
+export const isComputerName = (name: string) =>
+  /\b(?:Windows|ChromeOS|macOS|Linux)\b/i.test(name)

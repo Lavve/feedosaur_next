@@ -549,7 +549,7 @@
       "needsInstall": "Lägg först till {appName} på hemskärmen och öppna appen därifrån.",
       "no": "Den här webbläsaren kan inte ta emot aviseringar."
     },
-    "otherDevice": "En annan enhet",
+    "otherDevice": "Enhet",
     "steps": {
       "title": "Så gör du",
       "device": {

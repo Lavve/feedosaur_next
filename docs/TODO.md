@@ -13,6 +13,13 @@
 - [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
+- [ ] Maybe: a list of events, for what happens when nobody is looking. It works without any service for notifications
+  - [ ] Everyone: a feed that stops working, a new sign-in, and errors that were shown as a message. Other messages are not kept
+  - [ ] Administrators also: a new version of the app or a plugin, someone who has joined, and problems on the server. Not that the clean-up went well, since it does so every day
+  - [ ] Each event is marked as read by hand, and there is a button for all of them. It links to where it can be solved, such as the feed. A feed that works again is marked by itself
+  - [ ] A bell with a dot in the side menu. On a phone it is a row under Settings, since the menu is full
+  - [ ] Each user chooses how long events are kept. Only those that are read are removed
+  - [ ] Pressing a notification marks its event as read, and those without a service see a link to add one
 
 # Done
 

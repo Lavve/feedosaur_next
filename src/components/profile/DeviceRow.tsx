@@ -8,8 +8,7 @@ import RelativeTime from '@/components/ui/RelativeTime'
 import { SESSION_TOUCH_INTERVAL_MS } from '@/constants/auth'
 import { useLocalDate } from '@/hooks/useLocalDate'
 import type { DeviceRowProps } from '@/types/components'
-
-const PHONE = /Android|iOS/
+import { isPhoneName } from '@/utils/deviceName'
 
 const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
   const t = useTranslations('profile')
@@ -30,7 +29,7 @@ const DeviceRow = ({ device, now, isPending, onSignOut }: DeviceRowProps) => {
 
   return (
     <DetailRow
-      icon={PHONE.test(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
+      icon={isPhoneName(name) ? <SmartphoneOutlined /> : <ComputerOutlined />}
       title={name}
       text={getActivity()}
     >

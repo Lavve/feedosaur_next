@@ -1,4 +1,5 @@
 import {
+  ComputerOutlined,
   DevicesOutlined,
   ForumOutlined,
   SmartphoneOutlined,
@@ -7,6 +8,8 @@ import {
   WebhookOutlined,
 } from '@mui/icons-material'
 import type { TargetKindProps } from '@/types/components'
+import type { TargetKind } from '@/types/notifications'
+import { isComputerName, isPhoneName } from '@/utils/deviceName'
 
 const ICONS = {
   device: DevicesOutlined,
@@ -17,8 +20,17 @@ const ICONS = {
   webhook: WebhookOutlined,
 }
 
-const TargetKindIcon = ({ kind }: TargetKindProps) => {
-  const Icon = ICONS[kind]
+const getIcon = (kind: TargetKind, name = '') => {
+  if (kind === 'device' && isPhoneName(name)) {
+    return SmartphoneOutlined
+  }
+  return kind === 'device' && isComputerName(name)
+    ? ComputerOutlined
+    : ICONS[kind]
+}
+
+const TargetKindIcon = ({ kind, name }: TargetKindProps) => {
+  const Icon = getIcon(kind, name)
 
   return <Icon color='primary' />
 }

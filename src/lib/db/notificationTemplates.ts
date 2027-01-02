@@ -1,9 +1,5 @@
 import type { SQLOutputValue } from 'node:sqlite'
-import {
-  MAX_TEMPLATES,
-  NOTIFICATION_EVENTS,
-  TEMPLATE_PRESETS,
-} from '@/constants/notifications'
+import { MAX_TEMPLATES, TEMPLATE_PRESETS } from '@/constants/notifications'
 import type { Locale } from '@/i18n/locales'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getDb } from '@/lib/db/client'
@@ -23,6 +19,7 @@ import type {
   TemplateSummary,
 } from '@/types/notifications'
 import { getEvents } from '@/utils/notificationEvents'
+import { sortByName } from '@/utils/sortByName'
 import { isSameTemplate } from '@/utils/template'
 import { hasSource } from '@/utils/templateDraft'
 
@@ -126,13 +123,8 @@ export const getTemplateSummaries = (
   locale: Locale
 ): TemplateSummary[] => {
   const targets = getTargets(userId)
-  return getTemplates(userId)
+  const summaries = getTemplates(userId)
     .filter(({ event }) => getEvents(role).includes(event))
-    .sort(
-      (a, b) =>
-        NOTIFICATION_EVENTS.indexOf(a.event) -
-        NOTIFICATION_EVENTS.indexOf(b.event)
-    )
     .map(template => {
       const { id, event, preset, name, isEnabled, targetIds, filterCount } =
         template
@@ -152,6 +144,7 @@ export const getTemplateSummaries = (
         problem: getProblem(template, targets),
       }
     })
+  return sortByName(summaries, locale)
 }
 
 /** What a filter can choose from. */

@@ -549,7 +549,7 @@
       "needsInstall": "First add {appName} to the home screen, and open the app from there.",
       "no": "This browser cannot receive notifications."
     },
-    "otherDevice": "Another device",
+    "otherDevice": "Device",
     "steps": {
       "title": "How to do it",
       "device": {
