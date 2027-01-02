@@ -13,6 +13,7 @@ import { cleanSummary } from '@/utils/cleanSummary'
 import { getEnglishLanguage } from '@/utils/englishLanguage'
 import { describeSummaryLength } from '@/utils/summaryLength'
 import { truncate } from '@/utils/text'
+import { getTextLength } from '@/utils/textLength'
 
 const getInstructions = (locale: Locale, textLength: number) =>
   `Summarize the article in ${getEnglishLanguage(locale)}, in ${describeSummaryLength(textLength, AI_ARTICLE_SUMMARY_ASKED_LENGTH)}. Begin with what is most important.
@@ -26,7 +27,7 @@ export const summarizeArticle = async (
 ) => {
   const sentText = truncate(text, AI_ARTICLE_TEXT_MAX_LENGTH)
   const answer = await askAi(settings, {
-    instructions: getInstructions(locale, sentText.length),
+    instructions: getInstructions(locale, getTextLength(sentText)),
     text: JSON.stringify({ title, text: sentText }),
     maxTokens: AI_SUMMARY_MAX_TOKENS,
     signal: AbortSignal.timeout(AI_SUMMARY_TIMEOUT_MS),

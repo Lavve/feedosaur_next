@@ -4,7 +4,7 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
-- [ ] Support articles in writing systems without spaces between words, also when the app is in another language: count the length of a text for the reading time, for full articles and for summaries by AI, and match whole words in filters
+- [ ] Support articles in writing systems without spaces between words, also when the app is in another language: match whole words in filters
 - [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
@@ -27,6 +27,7 @@
 - [x] Article search
   - [x] A dialog that shows matches while typing, also with Ctrl+K
   - [x] Words of one or two characters in writing systems without spaces between words
+- [x] The reading time, full articles and summaries by AI count the words in writing systems without spaces between them
 - [x] Fetch new articles now, with a button or R
 - [x] Swipe an article to mark it as read or save it
 - [x] Choose if the buttons for previous and next are to the left, in the center or to the right

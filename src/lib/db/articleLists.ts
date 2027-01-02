@@ -32,6 +32,7 @@ import { toArticleText } from '@/utils/articleText'
 import { createExcerpt } from '@/utils/createExcerpt'
 import { removeEmptyBlocks } from '@/utils/removeEmptyBlocks'
 import { toSearchMatch } from '@/utils/searchText'
+import { getTextLength } from '@/utils/textLength'
 import { hasCredentials, hideCredentials } from '@/utils/urls'
 import { getYouTubeId } from '@/utils/youTube'
 
@@ -343,7 +344,7 @@ const getNoSummary = (
   if (hasCredentials(feedUrl)) {
     return 'private'
   }
-  return toArticleText(html ?? '').length < AI_ARTICLE_TEXT_MIN_LENGTH
+  return getTextLength(toArticleText(html ?? '')) < AI_ARTICLE_TEXT_MIN_LENGTH
     ? 'short'
     : null
 }

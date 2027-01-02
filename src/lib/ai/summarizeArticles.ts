@@ -14,6 +14,7 @@ import { cleanSummary } from '@/utils/cleanSummary'
 import { getEnglishLanguage } from '@/utils/englishLanguage'
 import { describeSummaryLength } from '@/utils/summaryLength'
 import { truncate } from '@/utils/text'
+import { getTextLength } from '@/utils/textLength'
 
 const getInstructions = (locale: Locale, textLength: number) =>
   `You write a notification about new articles in a news reader.
@@ -32,7 +33,10 @@ export const summarizeArticles = async (
     feed,
     text: truncate(toArticleText(html), AI_SUMMARY_TEXT_MAX_LENGTH),
   }))
-  const textLength = texts.reduce((sum, { text }) => sum + text.length, 0)
+  const textLength = texts.reduce(
+    (sum, { text }) => sum + getTextLength(text),
+    0
+  )
   const answer = await askAi(settings, {
     instructions: getInstructions(locale, textLength),
     text: JSON.stringify(texts),

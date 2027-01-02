@@ -16,7 +16,7 @@ export const readingTime = {
     wordsPerMinute: { type: 'number', default: 230, min: 50, max: 1000 },
   },
   articleData: {
-    version: 1,
+    version: 2,
     // The words and not the minutes, so that the speed can be changed later
     create: ({ html }) => {
       const words = countWords(html ?? '')
