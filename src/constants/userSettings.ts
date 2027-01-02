@@ -38,6 +38,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   clockFormat: '24',
   playbackSpeed: 1,
   hasVibration: false,
+  eventDays: 30,
 }
 
 export const NEW_FEED_UNREAD_DAYS = [0, 1, 3, 7, 14, 30]

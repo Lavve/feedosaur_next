@@ -5,6 +5,7 @@ import { getDb } from '@/lib/db/client'
 import {
   addAdminEvent,
   addSignInEvent,
+  findUnreadEvents,
   solveEvents,
   syncAdminEvents,
 } from '@/lib/db/events'
@@ -14,7 +15,9 @@ import {
   getPluginSubject,
 } from '@/lib/db/installedPlugins'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
+import type { EventKind } from '@/types/events'
 import type { EventDetails, ServerProblem } from '@/types/notifications'
+import type { InstalledPlugin } from '@/types/plugins'
 
 const NOTIFIED_VERSION_KEY = 'app.notifiedVersion'
 const NOTIFIED_PLUGINS_KEY = 'plugins.notifiedVersions'
@@ -24,14 +27,19 @@ const KNOWN_PROBLEMS_KEY = 'app.knownProblems'
 const ENOUGH_DISK_BYTES = LOW_DISK_BYTES * 1.2
 
 /** Must run in a transaction. */
-const notifyAdmins = (details: EventDetails) => {
+const notifyAdmins = (
+  details: EventDetails,
+  kind: EventKind | null,
+  subjects: (string | number)[] = []
+) => {
   const admins = getDb()
     .prepare(
       `SELECT id FROM users WHERE role = 'admin' AND disabled_at IS NULL`
     )
     .all()
   for (const { id } of admins) {
-    notifyUser(Number(id), [{ details, templateIds: null }])
+    const eventIds = kind ? findUnreadEvents(Number(id), kind, subjects) : []
+    notifyUser(Number(id), [{ details, templateIds: null, eventIds }])
   }
 }
 
@@ -50,8 +58,17 @@ export const notifyAboutUpdate = () => {
   }
   setAppSetting(NOTIFIED_VERSION_KEY, version)
   const { news = [], fixes = [] } = getLatestVersion()?.notes ?? {}
-  notifyAdmins({ event: 'update', version, changes: [...news, ...fixes] })
+  notifyAdmins(
+    { event: 'update', version, changes: [...news, ...fixes] },
+    'update',
+    [version]
+  )
 }
+
+const getUpdateSubject = ({
+  id,
+  latestVersion,
+}: Pick<InstalledPlugin, 'id' | 'latestVersion'>) => `${id}@${latestVersion}`
 
 const getWaitingPlugins = () =>
   getInstalledPlugins().filter(
@@ -63,7 +80,7 @@ export const syncPluginEvents = () =>
   syncAdminEvents(
     'plugin',
     getWaitingPlugins().map(({ id, manifest, latestVersion }) => ({
-      subject: `${id}@${latestVersion}`,
+      subject: getUpdateSubject({ id, latestVersion }),
       record: { kind: 'plugin', name: manifest.name, version: latestVersion },
     }))
   )
@@ -89,19 +106,23 @@ export const notifyAboutPluginUpdates = () => {
       waiting.map(({ id, latestVersion }) => [id, latestVersion])
     )
   )
-  notifyAdmins({
-    event: 'plugin',
-    plugins: news.map(({ manifest, latestVersion }) => ({
-      name: manifest.name,
-      version: latestVersion,
-    })),
-  })
+  notifyAdmins(
+    {
+      event: 'plugin',
+      plugins: news.map(({ manifest, latestVersion }) => ({
+        name: manifest.name,
+        version: latestVersion,
+      })),
+    },
+    'plugin',
+    news.map(getUpdateSubject)
+  )
 }
 
 /** Must run in a transaction. */
 export const notifyAboutMember = (userId: number, name: string) => {
   addAdminEvent(userId, { kind: 'member', name }, userId)
-  notifyAdmins({ event: 'member', name })
+  notifyAdmins({ event: 'member', name }, 'member', [userId])
 }
 
 /** Must run in a transaction. */
@@ -112,7 +133,11 @@ export const notifyAboutSignIn = (
 ) => {
   addSignInEvent(userId, device, sessionHash)
   notifyUser(userId, [
-    { details: { event: 'signin', device }, templateIds: null },
+    {
+      details: { event: 'signin', device },
+      templateIds: null,
+      eventIds: findUnreadEvents(userId, 'signin', [sessionHash]),
+    },
   ])
 }
 
@@ -123,10 +148,9 @@ const getKnownProblems = () => getAppSetting<string[]>(KNOWN_PROBLEMS_KEY) ?? []
  * sent while notifications are off is not remembered, so that it is sent later.
  */
 export const reportProblem = (problem: ServerProblem) => {
-  addAdminEvent(
-    problem.code === 'plugin' ? getPluginSubject(problem.id) : problem.code,
-    { kind: 'problem', problem }
-  )
+  const subject =
+    problem.code === 'plugin' ? getPluginSubject(problem.id) : problem.code
+  addAdminEvent(subject, { kind: 'problem', problem })
   if (!isFeatureOn('notifications')) {
     return
   }
@@ -138,7 +162,7 @@ export const reportProblem = (problem: ServerProblem) => {
   if (problem.code !== 'plugin') {
     setAppSetting(KNOWN_PROBLEMS_KEY, [...known, problem.code])
   }
-  notifyAdmins({ event: 'problem', problem })
+  notifyAdmins({ event: 'problem', problem }, 'problem', [subject])
 }
 
 /** Must run in a transaction. */
@@ -161,7 +185,7 @@ export const notifyAboutCleanup = (result: {
   freeBytes: number | null
 }) => {
   forgetProblem('cleanup')
-  notifyAdmins({ event: 'cleanup', ...result })
+  notifyAdmins({ event: 'cleanup', ...result }, null)
 }
 
 /** Must run in a transaction. Null when the system does not tell. */

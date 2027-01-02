@@ -1,3 +1,4 @@
+import { EVENT_DAYS } from '@/constants/events'
 import { PLAYBACK_SPEEDS } from '@/constants/player'
 import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { CORNERS, FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
@@ -56,6 +57,7 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   playbackSpeed: value => PLAYBACK_SPEEDS.some(speed => speed === value),
   keepsUnreadUntilHeard: isBoolean,
   playsNextEpisode: isBoolean,
+  eventDays: value => EVENT_DAYS.some(days => days === value),
 }
 
 export const parseUserSettings = (

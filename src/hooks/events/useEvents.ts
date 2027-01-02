@@ -23,7 +23,7 @@ export const useEvents = (saved: AppEvent[]) => {
       startTransition(async () => {
         change({ id, isRead })
         try {
-          const { error } = await markEvents(id, isRead)
+          const { error } = await markEvents(id === null ? null : [id], isRead)
           if (error) {
             showError(error)
           }

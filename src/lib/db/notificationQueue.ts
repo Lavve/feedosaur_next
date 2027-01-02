@@ -6,6 +6,7 @@ import {
 } from '@/constants/notifications'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
+import { findUnreadEvents } from '@/lib/db/events'
 import { isFeatureOn } from '@/lib/db/features'
 import { readConditions } from '@/lib/db/filterConditions'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
@@ -210,7 +211,7 @@ export const notifyAboutFailures = () => {
   const db = getDb()
   const rows = db
     .prepare(
-      `SELECT s.user_id, COALESCE(s.title, f.title) AS title, f.url,
+      `SELECT s.user_id, f.id, COALESCE(s.title, f.title) AS title, f.url,
          f.error_code
        FROM notification_failures nf
        JOIN feeds f ON f.id = nf.feed_id
@@ -230,7 +231,12 @@ export const notifyAboutFailures = () => {
         errorCode: error_code === null ? null : String(error_code),
       })),
     }
-    notifyUser(userId, [{ details, templateIds: null }])
+    const eventIds = findUnreadEvents(
+      userId,
+      'feed',
+      feeds.map(({ id }) => Number(id))
+    )
+    notifyUser(userId, [{ details, templateIds: null, eventIds }])
   }
   db.exec('DELETE FROM notification_failures')
 }

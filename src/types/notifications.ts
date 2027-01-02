@@ -179,9 +179,16 @@ export type Notice = {
   details: EventDetails
   /** Null = all that are for the event. */
   templateIds: number[] | null
+  /** Marked as read when the notification is opened. */
+  eventIds?: number[]
 }
 
-export type MessageContext = { unread: number; appUrl: string; time: number }
+export type MessageContext = {
+  unread: number
+  appUrl: string
+  time: number
+  eventIds?: number[]
+}
 
 export type Receiver = {
   kind: TargetKind

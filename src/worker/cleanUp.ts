@@ -8,6 +8,7 @@ import {
   saveCleanupTime,
 } from '@/lib/db/cleanup'
 import { transaction } from '@/lib/db/client'
+import { removeOldEvents } from '@/lib/db/events'
 import { notifyAboutCleanup, reportProblem } from '@/lib/db/serverNotifications'
 import { removeExpiredSessions } from '@/lib/db/sessions'
 import { getDatabaseSize, getFreeDiskSpace } from '@/lib/db/storage'
@@ -26,6 +27,7 @@ const cleanUp = async (signal: AbortSignal) => {
   }
   transaction(removeAbandonedFeeds)
   removeExpiredSessions()
+  removeOldEvents()
   saveCleanupTime()
   if (articles > 0) {
     console.log(`Clean-up: removed ${articles} old articles`)

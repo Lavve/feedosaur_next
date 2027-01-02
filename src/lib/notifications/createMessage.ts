@@ -24,6 +24,7 @@ import type {
   TemplateValues,
 } from '@/types/notifications'
 import { formatClock, formatDate } from '@/utils/dateFormat'
+import { addEventIds } from '@/utils/eventLink'
 import { fillTemplate } from '@/utils/template'
 import { truncate } from '@/utils/text'
 
@@ -91,11 +92,13 @@ export const createMessage = (
     body = fill(template.body, shownCount)
   }
   const title = fill(template.title, shownCount).replace(/\s+/g, ' ').trim()
-  const { unread, appUrl, time } = context
+  const { unread, appUrl, time, eventIds = [] } = context
   return {
     title: truncate(title, MESSAGE_TITLE_MAX_LENGTH),
     body: truncate(body.trim(), maxBytes),
-    link: link?.startsWith('/') ? appUrl + link : (link ?? appUrl),
+    link: link?.startsWith('/')
+      ? addEventIds(appUrl + link, eventIds)
+      : (link ?? appUrl),
     data: {
       event: details.event,
       ...data,

@@ -1,6 +1,8 @@
 import type { SQLOutputValue } from 'node:sqlite'
 import { MAX_EVENTS, PERSONAL_EVENTS } from '@/constants/events'
 import { ROUTES } from '@/constants/routes'
+import { DAY_MS } from '@/constants/time'
+import { DEFAULT_USER_SETTINGS } from '@/constants/userSettings'
 import { getDb } from '@/lib/db/client'
 import type { AppEvent, EventKind, EventRecord } from '@/types/events'
 
@@ -223,16 +225,58 @@ export const countUnreadEvents = (userId: number) =>
       .get({ userId })?.count
   )
 
-/** All of them when there is no id. */
+/** All of them when there are no ids. */
 export const setEventsRead = (
   userId: number,
-  id: number | null,
+  ids: number[] | null,
   isRead: boolean
 ) => {
   getDb()
     .prepare(
       `UPDATE events SET read_at = CASE WHEN :isRead THEN COALESCE(read_at, :now) END
-       WHERE user_id = :userId AND id = COALESCE(:id, id)`
+       WHERE user_id = :userId
+         AND (:ids IS NULL OR id IN (SELECT value FROM json_each(:ids)))`
     )
-    .run({ userId, id, isRead: Number(isRead), now: Date.now() })
+    .run({
+      userId,
+      ids: ids && JSON.stringify(ids),
+      isRead: Number(isRead),
+      now: Date.now(),
+    })
+}
+
+/** Those that a notification is about. */
+export const findUnreadEvents = (
+  userId: number,
+  kind: EventKind,
+  subjects: (string | number)[]
+) =>
+  getDb()
+    .prepare(
+      `SELECT id FROM events
+       WHERE user_id = ? AND kind = ? AND read_at IS NULL
+         AND subject IN (SELECT value FROM json_each(?))`
+    )
+    .all(userId, kind, JSON.stringify(subjects.map(String)))
+    .map(({ id }) => Number(id))
+
+/** What is not solved stays, or it would be added again as new. */
+export const removeOldEvents = () => {
+  getDb()
+    .prepare(
+      `WITH kept AS (
+         SELECT id, COALESCE(json_extract(settings, '$.eventDays'), :days)
+           AS days
+         FROM users)
+       DELETE FROM events
+       WHERE (solved_at IS NOT NULL OR kind IN ('signin', 'member'))
+         AND EXISTS (
+           SELECT 1 FROM kept WHERE kept.id = events.user_id AND days > 0
+             AND events.read_at < :now - days * :dayMs)`
+    )
+    .run({
+      days: DEFAULT_USER_SETTINGS.eventDays,
+      now: Date.now(),
+      dayMs: DAY_MS,
+    })
 }

@@ -1,4 +1,5 @@
 import { Box } from '@mui/material'
+import EventLink from '@/components/events/EventLink'
 import AppNav from '@/components/layout/AppNav'
 import OfflineSync from '@/components/offline/OfflineSync'
 import PlayerBar from '@/components/player/PlayerBar'
@@ -52,6 +53,7 @@ const AppShell = async ({ children }: ChildrenProps) => {
         showsUnreadOutside={user !== null && showsUnreadOutside}
       >
         {user && <OfflineSync />}
+        {user && <EventLink />}
         <FetchProvider>
           <PlayerProvider
             initialSpeed={playbackSpeed}

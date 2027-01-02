@@ -896,7 +896,10 @@
     "memberText": "Das Konto kann benutzt werden",
     "cleanup": "Die Bereinigung ist fehlgeschlagen",
     "disk": "Der Speicherplatz ist fast voll",
-    "diskText": "Freier Speicherplatz: {size}"
+    "diskText": "Freier Speicherplatz: {size}",
+    "removeAfter": "Gelesene Ereignisse entfernen nach",
+    "removeAfterHelp": "Was ungelesen oder nicht gelöst ist, bleibt.",
+    "addTarget": "Ereignisse können dir auch gesendet werden. <link>Dienst hinzufügen</link>"
   },
   "player": {
     "title": "Player",

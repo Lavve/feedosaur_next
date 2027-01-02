@@ -896,7 +896,10 @@
     "memberText": "A conta está pronta para uso",
     "cleanup": "A limpeza falhou",
     "disk": "O disco está quase cheio",
-    "diskText": "Espaço livre: {size}"
+    "diskText": "Espaço livre: {size}",
+    "removeAfter": "Excluir eventos lidos após",
+    "removeAfterHelp": "O que não foi lido ou resolvido é mantido.",
+    "addTarget": "Os eventos também podem ser enviados para você. <link>Adicionar um serviço</link>"
   },
   "player": {
     "title": "Player",

@@ -2,9 +2,6 @@
 
 ## Planned
 
-- [ ] More for the list of events
-  - [ ] Each user chooses how long events are kept. Only those that are read are removed
-  - [ ] Pressing a notification marks its event as read, and those without a service see a link to add one
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] A summary of the latest unread articles in a notification, at most 10, made by AI. It is a part of the app that an administrator can turn off, and not a plugin, since those have no settings for each user
   - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
@@ -92,6 +89,8 @@
   - [x] Everyone: a feed that stops working, and a new sign-in. A device that is known is marked as read from the start
   - [x] Administrators also: a new version of the app or a plugin, someone who has joined, and problems on the server
   - [x] Each event is marked as read by hand, or all at once. What has been solved is marked by itself
+  - [x] Each user chooses how long events are kept after they were read. What is not solved stays
+  - [x] Opening a notification marks its events as read, and those without a service see a link to add one
   - [x] It is at the top of Settings, which has a dot when something is unread
 
 ## Look and navigation

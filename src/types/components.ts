@@ -225,6 +225,10 @@ export type EventListProps = {
   isAdmin: boolean
 }
 
+export type EventSettingsProps = Pick<UserSettings, 'eventDays'> & {
+  canAddTarget: boolean
+}
+
 export type EventRowProps = {
   event: AppEvent
   isAdmin: boolean

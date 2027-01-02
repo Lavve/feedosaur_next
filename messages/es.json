@@ -896,7 +896,10 @@
     "memberText": "La cuenta está lista para usarse",
     "cleanup": "La limpieza ha fallado",
     "disk": "El disco está casi lleno",
-    "diskText": "Espacio libre: {size}"
+    "diskText": "Espacio libre: {size}",
+    "removeAfter": "Eliminar los eventos leídos después de",
+    "removeAfterHelp": "Lo que no está leído o resuelto se conserva.",
+    "addTarget": "También puedes recibir los eventos. <link>Añadir un servicio</link>"
   },
   "player": {
     "title": "Reproductor",

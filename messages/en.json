@@ -896,7 +896,10 @@
     "memberText": "The account is ready to use",
     "cleanup": "The clean-up failed",
     "disk": "The disk is almost full",
-    "diskText": "Free space: {size}"
+    "diskText": "Free space: {size}",
+    "removeAfter": "Remove read events after",
+    "removeAfterHelp": "What is unread or not solved is kept.",
+    "addTarget": "Events can also be sent to you. <link>Add a service</link>"
   },
   "player": {
     "title": "Player",

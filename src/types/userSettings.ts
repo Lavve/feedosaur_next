@@ -68,4 +68,6 @@ export type UserSettings = Appearance &
     language: Locale | null
     playbackSpeed: number
     hasVibration: boolean
+    /** How long events are kept after they were read. */
+    eventDays: number
   }

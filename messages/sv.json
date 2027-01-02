@@ -896,7 +896,10 @@
     "memberText": "Kontot är klart att använda",
     "cleanup": "Städningen misslyckades",
     "disk": "Disken är nästan full",
-    "diskText": "Ledigt utrymme: {size}"
+    "diskText": "Ledigt utrymme: {size}",
+    "removeAfter": "Ta bort lästa händelser efter",
+    "removeAfterHelp": "Olästa och olösta finns kvar.",
+    "addTarget": "Händelser kan också skickas till dig. <link>Lägg till en tjänst</link>"
   },
   "player": {
     "title": "Spelare",
