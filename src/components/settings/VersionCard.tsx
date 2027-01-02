@@ -1,3 +1,4 @@
+import { GitHub } from '@mui/icons-material'
 import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ReleaseNotesList from '@/components/settings/ReleaseNotesList'
@@ -62,12 +63,13 @@ const VersionCard = ({
           </>
         )}
         <Button
-          variant='outlined'
+          variant='text'
           href={RELEASES_URL}
           target='_blank'
           rel='noopener noreferrer'
           sx={{ alignSelf: 'flex-end' }}
         >
+          <GitHub sx={{ mr: 1, fontSize: '1.25rem' }} />
           {t('allVersions')}
         </Button>
       </Stack>

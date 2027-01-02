@@ -163,6 +163,10 @@ What has happened is also listed under **Events**, without any service: feeds th
 - [Forgotten password](docs/accounts.md#forgotten-password): an administrator can create a link for a new one under **Settings → Users**. There is also a command for the server, if the administrator is the one who has forgotten it.
 - [Two-step sign-in](docs/accounts.md#two-step-sign-in): everyone can turn it on for their own account under **Settings → your name**.
 
+## Languages
+
+Feedosaur is in English, Swedish, German, French, Spanish and Brazilian Portuguese. The German, French, Spanish and Portuguese texts were translated by AI, and nobody who speaks the language has read them yet. If something sounds odd, please [correct it](CONTRIBUTING.md#correct-a-text). Even a single word helps.
+
 ## Contributing
 
 Bug reports, ideas and code are welcome, and so are translations, which need no coding. See [CONTRIBUTING.md](CONTRIBUTING.md).
