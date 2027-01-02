@@ -130,7 +130,7 @@ type Question = {
   /** Without it, it is a GET. */
   body?: unknown
   maxBytes: number
-  timeoutMs: number
+  signal: AbortSignal
 }
 
 /**
@@ -140,7 +140,7 @@ type Question = {
  */
 export const askService = async (
   address: string,
-  { headers, body, maxBytes, timeoutMs }: Question
+  { headers, body, maxBytes, signal }: Question
 ) => {
   const url = new URL(address)
   assertAllowedUrl(url)
@@ -154,7 +154,7 @@ export const askService = async (
       ...headers,
     },
     body: body === undefined ? null : JSON.stringify(body),
-    signal: AbortSignal.timeout(timeoutMs),
+    signal,
   })
   const answer = await readBody(response, maxBytes)
   return { status: response.status, text: answer.toString('utf8') }

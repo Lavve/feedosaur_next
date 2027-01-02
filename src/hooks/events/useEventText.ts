@@ -1,11 +1,13 @@
 import { useTranslations } from 'next-intl'
 import { useSizeText } from '@/hooks/useSizeText'
+import { getAiReasonText } from '@/i18n/aiReasonText'
 import { getFeedErrorText } from '@/i18n/feedErrorText'
 import type { EventRecord } from '@/types/events'
 import type { ServerProblem } from '@/types/notifications'
 
 export const useEventText = (isAdmin: boolean) => {
   const t = useTranslations('events')
+  const tAi = useTranslations('ai')
   const tFeedErrors = useTranslations('feedErrors')
   const tProfile = useTranslations('profile')
   const formatSize = useSizeText()
@@ -38,6 +40,11 @@ export const useEventText = (isAdmin: boolean) => {
         return {
           title: t('signin'),
           text: record.device ?? tProfile('unknownDevice'),
+        }
+      case 'ai':
+        return {
+          title: t('ai'),
+          text: getAiReasonText(tAi, tFeedErrors, record, isAdmin),
         }
       case 'update':
         return {

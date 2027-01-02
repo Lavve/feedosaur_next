@@ -14,7 +14,7 @@ import type {
   Ref,
 } from 'react'
 import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
-import type { AiService, SavedAi } from '@/types/ai'
+import type { AiService, AiState, SavedAi } from '@/types/ai'
 import type {
   ApiDocsField,
   ApiDocsGroup,
@@ -1172,6 +1172,11 @@ export type TargetRowProps = {
   isAdmin: boolean
 }
 
+export type FactGroupProps = Pick<PageSectionProps, 'title' | 'action'> & {
+  facts: string[]
+  children?: ReactNode
+}
+
 export type AiFormProps = {
   saved: SavedAi | null
 }
@@ -1239,6 +1244,7 @@ export type TemplateFormProps = {
   startNames: Record<NotificationEvent, string>
   startTexts: Record<NotificationEvent, Template>
   sampleValues: Record<NotificationEvent, TemplateValues>
+  aiState: AiState
 }
 
 export type EventFieldProps = {
@@ -1306,6 +1312,8 @@ export type VariableButtonsProps = {
   event: NotificationEvent
   onInsert: (variable: TemplateVariable) => void
 }
+
+export type SummaryFactsProps = { aiState: AiState }
 
 export type TemplatePreviewProps = {
   template: Template

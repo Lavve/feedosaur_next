@@ -23,6 +23,7 @@ import { runPlugins } from '@/worker/plugins'
 import { runPluginTasks } from '@/worker/pluginTasks'
 import { updateSearchIndex } from '@/worker/searchIndex'
 import { measureStorageIfDue } from '@/worker/storage'
+import { createSummaries } from '@/worker/summaries'
 
 const BATCH_SIZE = 1000
 
@@ -64,6 +65,7 @@ export const runForever = async (signal: AbortSignal) => {
   let tasks: Promise<void> | null = null
   let notifications: Promise<void> | null = null
   let suggestions: Promise<void> | null = null
+  let summaries: Promise<void> | null = null
   while (!signal.aborted) {
     let pause = WORKER_POLL_MS
     try {
@@ -73,6 +75,11 @@ export const runForever = async (signal: AbortSignal) => {
       }
       await runDueFeeds(signal)
       createNotifications()
+      summaries ??= createSummaries(signal)
+        .catch(error => console.error('A summary could not be made', error))
+        .finally(() => {
+          summaries = null
+        })
       notifications ??= sendNotifications(signal)
         .catch(error => console.error('Notifications were not sent', error))
         .finally(() => {
@@ -117,6 +124,13 @@ export const runForever = async (signal: AbortSignal) => {
     }
     await sleep(pause, undefined, { signal }).catch(() => undefined)
   }
-  await Promise.all([icons, plugins, tasks, notifications, suggestions])
+  await Promise.all([
+    icons,
+    plugins,
+    tasks,
+    notifications,
+    suggestions,
+    summaries,
+  ])
   console.log('The worker has stopped')
 }

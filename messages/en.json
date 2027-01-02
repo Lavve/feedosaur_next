@@ -659,6 +659,7 @@
       "filter": "Name of the filter",
       "count": "Number of items",
       "articles": "List of titles and links",
+      "summary": "Summary by AI, or the list of titles",
       "title": "Title of the latest article",
       "feed": "Name of the feed",
       "category": "Category of the latest article",
@@ -687,6 +688,20 @@
       "problem": "What is wrong"
     },
     "preview": "Preview",
+    "summaryHelp": {
+      "title": "How it works",
+      "settings": "AI settings",
+      "connect": "Connect",
+      "missing": "No AI service is connected. Until then, the list of titles is sent instead.",
+      "off": "AI is turned off on this server. The list of titles is sent instead.",
+      "facts": {
+        "how": "Your AI service reads the newest articles that you have not read, at most 10, and sums them up in a few sentences.",
+        "fallback": "If the service does not answer, the list of titles is sent instead. The reason is shown under Events.",
+        "limits": "Only the beginning of long articles is read, and AI can be wrong. Open the article when it is important.",
+        "cost": "The service is asked once for each notification. If it charges you, sending less often costs less.",
+        "private": "Articles from feeds with a password in the address are never sent to the service."
+      }
+    },
     "reset": "Reset the text",
     "errors": {
       "off": "An administrator has turned off notifications",
@@ -721,6 +736,11 @@
           "name": "New articles",
           "title": "New articles (%count%)",
           "body": "%articles%"
+        },
+        "summary": {
+          "name": "Summary by AI",
+          "title": "New articles (%count%)",
+          "body": "%summary%"
         },
         "filter": {
           "name": "Articles that match a filter",
@@ -782,6 +802,7 @@
           "first": "Large rock heading this way",
           "second": "Experts: it will probably miss"
         },
+        "summary": "A large rock is heading this way, but the experts think that it will miss. Meanwhile, the nests are warmer than usual this spring.",
         "otherFeed": "The Jurassic Post",
         "changes": {
           "first": "Eggs hatch faster",
@@ -887,6 +908,7 @@
     "emptyText": "What happens while you are away is shown here",
     "feed": "{title} does not work",
     "signin": "New sign-in",
+    "ai": "The summary could not be made",
     "update": "{appName} {version} is available",
     "updateText": "See what is new",
     "plugin": "{name} {version} is available",
@@ -946,6 +968,7 @@
     },
     "requestErrors": {
       "unknown": "The AI service could not be reached",
+      "no_service": "No AI service is connected",
       "not_ai": "The address does not answer like an AI service",
       "no_answer": "The model gave no answer. Try another one",
       "too_large": "The answer was too long",

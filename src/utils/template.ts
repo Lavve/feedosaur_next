@@ -19,5 +19,10 @@ export const findUnknownVariable = (
     ([, name]) => !names.includes(name.toLowerCase())
   )?.[0] ?? null
 
+export const usesVariable = ({ title, body }: Template, variable: string) =>
+  [...`${title}\n${body}`.matchAll(VARIABLE)].some(
+    ([, name]) => name.toLowerCase() === variable
+  )
+
 export const isSameTemplate = (a: Template, b: Template) =>
   a.title === b.title && a.body === b.body

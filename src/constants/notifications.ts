@@ -40,6 +40,7 @@ export const ARTICLE_FREQUENCIES = { now: 0, hour: HOUR_MS, day: DAY_MS }
 export const TEMPLATE_PRESETS = {
   filter: { event: 'filter', isEnabled: true },
   article: { event: 'article', isEnabled: false },
+  summary: { event: 'article', isEnabled: false, frequency: 'day' },
   feed: { event: 'feed', isEnabled: true },
   update: { event: 'update', isEnabled: true },
   problem: { event: 'problem', isEnabled: true },
@@ -47,7 +48,11 @@ export const TEMPLATE_PRESETS = {
   short: { event: 'filter', isEnabled: false },
 } as const satisfies Record<
   string,
-  { event: (typeof NOTIFICATION_EVENTS)[number]; isEnabled: boolean }
+  {
+    event: (typeof NOTIFICATION_EVENTS)[number]
+    isEnabled: boolean
+    frequency?: keyof typeof ARTICLE_FREQUENCIES
+  }
 >
 
 /** Fit in every template, and are less often needed. */
@@ -64,6 +69,7 @@ export const TEMPLATE_VARIABLES = {
   article: [
     'count',
     'articles',
+    'summary',
     'title',
     'feed',
     'category',

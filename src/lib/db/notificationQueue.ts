@@ -1,26 +1,34 @@
 import type { SQLOutputValue } from 'node:sqlite'
+import { AI_SUMMARY_MAX_ARTICLES } from '@/constants/ai'
 import {
   ARTICLE_FREQUENCIES,
   ARTICLES_WAIT_MS,
   FAILURES_WAIT_MS,
 } from '@/constants/notifications'
+import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales'
 import { FROM_SUBSCRIBED, IS_UNREAD, IS_VISIBLE } from '@/lib/db/articleSql'
 import { getDb } from '@/lib/db/client'
 import { findUnreadEvents } from '@/lib/db/events'
 import { isFeatureOn } from '@/lib/db/features'
 import { readConditions } from '@/lib/db/filterConditions'
 import { notifyUser } from '@/lib/db/notificationDeliveries'
+import { getTargets } from '@/lib/db/notificationTargets'
 import { dropArticles, getTemplate } from '@/lib/db/notificationTemplates'
+import { getUserSettings } from '@/lib/db/userSettings'
+import { getPresetText } from '@/lib/notifications/texts'
+import type { ArticleToSummarize } from '@/types/ai'
 import type { FilterMatch } from '@/types/filters'
 import type {
   ArticleFrequency,
+  DueTemplate,
   EventDetails,
   FilterDetails,
   NotificationTemplate,
   NotifiedArticle,
 } from '@/types/notifications'
 import { getFilterName } from '@/utils/filterName'
-import { hideCredentials } from '@/utils/urls'
+import { usesVariable } from '@/utils/template'
+import { hasCredentials, hideCredentials } from '@/utils/urls'
 
 type FoundArticles = { details: FilterDetails; templateIds: number[] }
 
@@ -128,7 +136,11 @@ export const queueArticles = (articleIds: Iterable<number>) => {
   }
 }
 
-const getDueTemplates = () => {
+const isSummary = ({ text, preset }: NotificationTemplate) =>
+  isFeatureOn('ai') &&
+  usesVariable(text ?? getPresetText(preset, DEFAULT_LOCALE), 'summary')
+
+const getDueTemplates = (): DueTemplate[] => {
   const now = Date.now()
   return getDb()
     .prepare(
@@ -148,10 +160,23 @@ const getDueTemplates = () => {
           ARTICLE_FREQUENCIES[frequency as ArticleFrequency] <=
         now
     )
-    .map(row => ({ id: Number(row.id), userId: Number(row.user_id) }))
+    .flatMap(row => {
+      const userId = Number(row.user_id)
+      const template = getTemplate(userId, Number(row.id))
+      const notifiedAt =
+        row.notified_at === null ? null : Number(row.notified_at)
+      return template ? [{ userId, template, notifiedAt }] : []
+    })
 }
 
-export const hasDueArticles = () => getDueTemplates().length > 0
+const getDueLists = () =>
+  getDueTemplates().filter(({ template }) => !isSummary(template))
+
+/** These are for createSummaries(), since AI must be asked first. */
+export const getDueSummaries = () =>
+  getDueTemplates().filter(({ template }) => isSummary(template))
+
+export const hasDueArticles = () => getDueLists().length > 0
 
 const isFrom = (
   { source, subscriptionIds, categoryIds }: NotificationTemplate,
@@ -162,30 +187,75 @@ const isFrom = (
     ? subscriptionIds.includes(Number(row.subscription_id))
     : row.category_id !== null && categoryIds.includes(Number(row.category_id)))
 
-/** Must run in a transaction. What has been read while it waited is left out. */
+/** What has been read while it waited is left out. */
+const findQueued = ({ userId, template }: DueTemplate, time: number) =>
+  getDb()
+    .prepare(
+      `SELECT a.id, a.title, a.url, a.sort_at, f.url AS feed_url,
+         COALESCE(s.title, f.title) AS feed_title,
+         s.id AS subscription_id, s.category_id, c.name AS category
+       ${FROM_SUBSCRIBED}
+       JOIN notification_template_articles ta
+         ON ta.article_id = a.id AND ta.template_id = :templateId
+       LEFT JOIN categories c ON c.id = s.category_id
+       WHERE ta.created_at <= :time AND a.sort_at >= s.unread_from
+         AND ${IS_VISIBLE} AND ${IS_UNREAD}
+       ORDER BY a.sort_at DESC, a.id DESC`
+    )
+    .all({ userId, templateId: template.id, time })
+    .filter(row => isFrom(template, row))
+
+const notifyAboutQueued = (
+  due: DueTemplate,
+  time: number,
+  summary: string | null
+) => {
+  const { id } = due.template
+  const articles = findQueued(due, time).map(toArticle)
+  if (articles.length > 0) {
+    notifyUser(due.userId, [
+      { details: { event: 'article', articles, summary }, templateIds: [id] },
+    ])
+  }
+  dropArticles(id, time)
+}
+
+/** Must run in a transaction. */
 export const notifyAboutArticles = () => {
-  const findArticles = getDb().prepare(
-    `SELECT a.title, a.url, a.sort_at, COALESCE(s.title, f.title) AS feed_title,
-       s.id AS subscription_id, s.category_id, c.name AS category
-     ${FROM_SUBSCRIBED}
-     JOIN notification_template_articles ta
-       ON ta.article_id = a.id AND ta.template_id = :templateId
-     LEFT JOIN categories c ON c.id = s.category_id
-     WHERE a.sort_at >= s.unread_from AND ${IS_VISIBLE} AND ${IS_UNREAD}
-     ORDER BY a.sort_at DESC, a.id DESC`
+  const now = Date.now()
+  for (const due of getDueLists()) {
+    notifyAboutQueued(due, now, null)
+  }
+}
+
+/** Must run in a transaction. What came after AI was asked is for the next. */
+export const notifyAboutSummary = notifyAboutQueued
+
+/**
+ * The newest, for AI to read. Never from a feed with a password. The language
+ * is null when there is nowhere to send the summary.
+ */
+export const getArticlesToSummarize = (
+  due: DueTemplate
+): { articles: ArticleToSummarize[]; locale: Locale | null } => {
+  const { userId, template } = due
+  const { targetIds } = template
+  const target = getTargets(userId).find(
+    ({ id, isEnabled }) => isEnabled && (targetIds?.includes(id) ?? true)
   )
-  for (const { id, userId } of getDueTemplates()) {
-    const template = getTemplate(userId, id)
-    const articles = findArticles
-      .all({ userId, templateId: id })
-      .filter(row => template && isFrom(template, row))
-      .map(toArticle)
-    if (articles.length > 0) {
-      notifyUser(userId, [
-        { details: { event: 'article', articles }, templateIds: [id] },
-      ])
-    }
-    dropArticles(id)
+  const getHtml = getDb().prepare(
+    'SELECT COALESCE(full_html, content_html) AS html FROM articles WHERE id = ?'
+  )
+  return {
+    locale: target ? (getUserSettings(userId).language ?? target.locale) : null,
+    articles: findQueued(due, Date.now())
+      .filter(({ feed_url }) => !hasCredentials(String(feed_url)))
+      .slice(0, AI_SUMMARY_MAX_ARTICLES)
+      .map(({ id, title, feed_title }) => ({
+        title: String(title),
+        feed: String(feed_title),
+        html: String(getHtml.get(id)?.html ?? ''),
+      })),
   }
 }
 

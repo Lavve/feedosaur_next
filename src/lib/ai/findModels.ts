@@ -5,7 +5,11 @@ import type { AiSettings } from '@/types/ai'
 
 export const findModels = async (settings: AiSettings) => {
   const path = settings.service === 'claude' ? '/models?limit=1000' : '/models'
-  const answer = await requestAi(settings, path, AI_MODELS_TIMEOUT_MS)
+  const answer = await requestAi(
+    settings,
+    path,
+    AbortSignal.timeout(AI_MODELS_TIMEOUT_MS)
+  )
   const models = Array.isArray(answer)
     ? answer
     : (answer as { data?: unknown }).data

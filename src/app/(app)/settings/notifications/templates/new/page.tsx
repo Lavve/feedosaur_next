@@ -5,6 +5,7 @@ import TemplateForm from '@/components/notifications/TemplateForm'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getAiState } from '@/lib/db/aiSettings'
 import { getCategories, getCategoryFeeds } from '@/lib/db/categories'
 import { getTargets } from '@/lib/db/notificationTargets'
 import { getUserSettings } from '@/lib/db/userSettings'
@@ -26,6 +27,7 @@ const NewTemplatePage = async () => {
       <PageHeader title={t('newTemplate')} backHref={ROUTES.notifications} />
       <TemplateForm
         {...texts}
+        aiState={getAiState(user.id)}
         id={null}
         isEnabled
         filterCount={0}

@@ -659,6 +659,7 @@
       "filter": "Name des Filters",
       "count": "Anzahl der Einträge",
       "articles": "Liste mit Titeln und Links",
+      "summary": "Zusammenfassung durch KI oder die Liste der Titel",
       "title": "Titel des neuesten Artikels",
       "feed": "Name des Feeds",
       "category": "Kategorie des neuesten Artikels",
@@ -687,6 +688,20 @@
       "problem": "Was nicht stimmt"
     },
     "preview": "Vorschau",
+    "summaryHelp": {
+      "title": "So funktioniert es",
+      "settings": "KI-Einstellungen",
+      "connect": "Verbinden",
+      "missing": "Kein KI-Dienst ist verbunden. Bis dahin wird stattdessen die Liste der Titel gesendet.",
+      "off": "KI ist auf diesem Server ausgeschaltet. Stattdessen wird die Liste der Titel gesendet.",
+      "facts": {
+        "how": "Dein KI-Dienst liest die neuesten Artikel, die du nicht gelesen hast, höchstens 10, und fasst sie in einigen Sätzen zusammen.",
+        "fallback": "Wenn der Dienst nicht antwortet, wird stattdessen die Liste der Titel gesendet. Der Grund steht unter Ereignisse.",
+        "limits": "Von langen Artikeln wird nur der Anfang gelesen, und KI kann sich irren. Öffne den Artikel, wenn es wichtig ist.",
+        "cost": "Der Dienst wird für jede Benachrichtigung einmal gefragt. Wenn er etwas kostet, ist selteneres Senden günstiger.",
+        "private": "Artikel aus Feeds mit einem Passwort in der Adresse werden nie an den Dienst gesendet."
+      }
+    },
     "reset": "Text zurücksetzen",
     "errors": {
       "off": "Ein Administrator hat die Benachrichtigungen ausgeschaltet",
@@ -721,6 +736,11 @@
           "name": "Neue Artikel",
           "title": "Neue Artikel (%count%)",
           "body": "%articles%"
+        },
+        "summary": {
+          "name": "Zusammenfassung durch KI",
+          "title": "Neue Artikel (%count%)",
+          "body": "%summary%"
         },
         "filter": {
           "name": "Artikel aus einem Filter",
@@ -782,6 +802,7 @@
           "first": "Großer Brocken im Anflug",
           "second": "Experten: Er fliegt wohl vorbei"
         },
+        "summary": "Ein großer Brocken ist im Anflug, aber die Experten glauben, dass er vorbeifliegt. Unterdessen ist es in den Nestern wärmer als sonst im Frühling.",
         "otherFeed": "Jura-Kurier",
         "changes": {
           "first": "Eggs hatch faster",
@@ -887,6 +908,7 @@
     "emptyText": "Hier steht, was passiert, während du weg bist",
     "feed": "{title} funktioniert nicht",
     "signin": "Neue Anmeldung",
+    "ai": "Die Zusammenfassung konnte nicht erstellt werden",
     "update": "{appName} {version} ist verfügbar",
     "updateText": "Sieh dir an, was neu ist",
     "plugin": "{name} {version} ist verfügbar",
@@ -946,6 +968,7 @@
     },
     "requestErrors": {
       "unknown": "Der KI-Dienst war nicht erreichbar",
+      "no_service": "Kein KI-Dienst ist verbunden",
       "not_ai": "Die Adresse antwortet nicht wie ein KI-Dienst",
       "no_answer": "Das Modell hat nicht geantwortet. Versuche ein anderes",
       "too_large": "Die Antwort war zu lang",

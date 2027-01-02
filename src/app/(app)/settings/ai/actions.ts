@@ -10,6 +10,7 @@ import {
   getAiSettings,
   saveAiSettings,
 } from '@/lib/db/aiSettings'
+import { transaction } from '@/lib/db/client'
 import { isFeatureOn } from '@/lib/db/features'
 import type { AiSettings } from '@/types/ai'
 import { parseAiDraft } from '@/utils/aiDraft'
@@ -35,7 +36,7 @@ export const submitAi = async (
   if (!draft.model) {
     return { error: t('model') }
   }
-  saveAiSettings(user.id, draft)
+  transaction(() => saveAiSettings(user.id, draft))
   revalidatePath(ROUTES.home, 'layout')
   return { error: null }
 }
@@ -45,7 +46,7 @@ export const removeAi = async (): Promise<{ error: string }> => {
   if (!user) {
     return { error: await getSignedOutText() }
   }
-  deleteAiSettings(user.id)
+  transaction(() => deleteAiSettings(user.id))
   revalidatePath(ROUTES.home, 'layout')
   redirect(ROUTES.ai, RedirectType.replace)
 }

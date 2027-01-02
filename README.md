@@ -160,7 +160,7 @@ What has happened is also listed under **Events**, without any service: feeds th
 
 ## AI
 
-Everyone can connect an AI service under **Settings → AI**: Anthropic, DeepSeek, Google, Groq, Mistral, OpenAI, OpenRouter, xAI, Ollama on your own server, or the address of another one that follows the standard of OpenAI. Nothing in the app uses it yet: a summary of new articles in a notification comes first.
+Everyone can connect an AI service under **Settings → AI**: Anthropic, DeepSeek, Google, Groq, Mistral, OpenAI, OpenRouter, xAI, Ollama on your own server, or the address of another one that follows the standard of OpenAI. It is used for a [summary of new articles](docs/notifications.md#summary-by-ai) in a notification.
 
 - The text of articles is sent to the service, but only by what uses AI.
 - Most services charge for what is used. A subscription to their app is usually not enough.

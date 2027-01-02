@@ -12,6 +12,7 @@ import { runPluginTasks } from '@/worker/pluginTasks'
 import { runDueFeeds, runForever } from '@/worker/run'
 import { updateSearchIndex } from '@/worker/searchIndex'
 import { measureStorageIfDue } from '@/worker/storage'
+import { createSummaries } from '@/worker/summaries'
 import { tryPlugin } from '@/worker/tryPlugin'
 
 const USAGE = `Usage:
@@ -55,6 +56,7 @@ const main = async () => {
       measureStorageIfDue()
       checkFreeDiskSpace()
       createNotifications()
+      await createSummaries(controller.signal)
       await sendNotifications(controller.signal)
     } else {
       await runForever(controller.signal)

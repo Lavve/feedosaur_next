@@ -24,8 +24,13 @@ export type AiQuestion = {
   instructions: string
   text: string
   maxTokens: number
-  timeoutMs: number
+  signal: AbortSignal
 }
+
+/** Whether a summary can be made: turned off for everyone, or not connected. */
+export type AiState = 'on' | 'missing' | 'off'
+
+export type ArticleToSummarize = { title: string; feed: string; html: string }
 
 export type AiModelsResult =
   { error: string } | { error: null; models: string[] }

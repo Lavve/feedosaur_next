@@ -23,8 +23,16 @@ export const createSample = (
   event: NotificationEvent,
   locale: Locale
 ): EventDetails => {
-  const { filter, feed, category, otherFeed, articles, changes, plugin } =
-    getSentTexts(locale).sample
+  const {
+    filter,
+    feed,
+    category,
+    otherFeed,
+    articles,
+    summary,
+    changes,
+    plugin,
+  } = getSentTexts(locale).sample
   const sampleArticles = Object.values(articles).map((title, index) => ({
     title,
     url: `${SAMPLE_SITE}/${index + 1}`,
@@ -34,7 +42,7 @@ export const createSample = (
   }))
   switch (event) {
     case 'article':
-      return { event, articles: sampleArticles }
+      return { event, articles: sampleArticles, summary }
     case 'filter':
       return { event, filterName: filter, articles: sampleArticles }
     case 'feed':

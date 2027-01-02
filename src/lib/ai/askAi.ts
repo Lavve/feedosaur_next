@@ -13,9 +13,9 @@ const THOUGHTS = /^\s*<think>[\s\S]*?<\/think>/
 
 const askClaude = async (
   settings: AiSettings,
-  { instructions, text, maxTokens, timeoutMs }: AiQuestion
+  { instructions, text, maxTokens, signal }: AiQuestion
 ) => {
-  const { content } = (await requestAi(settings, '/messages', timeoutMs, {
+  const { content } = (await requestAi(settings, '/messages', signal, {
     model: settings.model,
     max_tokens: maxTokens,
     system: instructions,
@@ -31,24 +31,19 @@ const askClaude = async (
 
 const askOpenAi = async (
   settings: AiSettings,
-  { instructions, text, maxTokens, timeoutMs }: AiQuestion
+  { instructions, text, maxTokens, signal }: AiQuestion
 ) => {
   const limit = NEW_LIMIT.includes(settings.service)
     ? 'max_completion_tokens'
     : 'max_tokens'
-  const { choices } = (await requestAi(
-    settings,
-    '/chat/completions',
-    timeoutMs,
-    {
-      model: settings.model,
-      [limit]: maxTokens,
-      messages: [
-        { role: 'system', content: instructions },
-        { role: 'user', content: text },
-      ],
-    }
-  )) as OpenAiAnswer
+  const { choices } = (await requestAi(settings, '/chat/completions', signal, {
+    model: settings.model,
+    [limit]: maxTokens,
+    messages: [
+      { role: 'system', content: instructions },
+      { role: 'user', content: text },
+    ],
+  })) as OpenAiAnswer
   if (!Array.isArray(choices)) {
     return null
   }

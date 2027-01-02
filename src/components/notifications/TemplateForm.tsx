@@ -13,6 +13,7 @@ import EventField from '@/components/notifications/EventField'
 import FrequencyField from '@/components/notifications/FrequencyField'
 import RemoveTemplate from '@/components/notifications/RemoveTemplate'
 import SourceFields from '@/components/notifications/SourceFields'
+import SummaryFacts from '@/components/notifications/SummaryFacts'
 import TemplateField from '@/components/notifications/TemplateField'
 import TemplatePreview from '@/components/notifications/TemplatePreview'
 import TemplateTargets from '@/components/notifications/TemplateTargets'
@@ -29,6 +30,7 @@ import {
 import { ROUTES } from '@/constants/routes'
 import { useTemplateForm } from '@/hooks/notifications/useTemplateForm'
 import type { TemplateFormProps } from '@/types/components'
+import { usesVariable } from '@/utils/template'
 
 const TemplateForm = (props: TemplateFormProps) => {
   const t = useTranslations('notifications')
@@ -172,6 +174,9 @@ const TemplateForm = (props: TemplateFormProps) => {
               />
               <VariableButtons event={values.event} onInsert={insert} />
             </SettingGroup>
+            {values.event === 'article' && usesVariable(values, 'summary') && (
+              <SummaryFacts aiState={props.aiState} />
+            )}
             <TemplatePreview template={preview} />
           </>
         }

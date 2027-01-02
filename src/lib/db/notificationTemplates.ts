@@ -21,7 +21,7 @@ import type {
 import { getEvents } from '@/utils/notificationEvents'
 import { sortByName } from '@/utils/sortByName'
 import { isSameTemplate } from '@/utils/template'
-import { hasSource } from '@/utils/templateDraft'
+import { DEFAULT_FREQUENCY, hasSource } from '@/utils/templateDraft'
 
 const SELECT_TEMPLATES = `SELECT t.id, t.event, t.preset, t.name, t.title, t.body,
   t.enabled, t.all_targets, t.source, t.frequency,
@@ -163,13 +163,15 @@ export const getTemplateOptions = (
 
 export const addPresetTemplates = (userId: number) => {
   const insert = getDb().prepare(
-    `INSERT INTO notification_templates (user_id, event, preset, enabled)
-     VALUES (?, ?, ?, ?)`
+    `INSERT INTO notification_templates
+       (user_id, event, preset, enabled, frequency)
+     VALUES (?, ?, ?, ?, ?)`
   )
-  for (const [preset, { event, isEnabled }] of Object.entries(
+  for (const [preset, { event, isEnabled, ...rest }] of Object.entries(
     TEMPLATE_PRESETS
   )) {
-    insert.run(userId, event, preset, isEnabled ? 1 : 0)
+    const frequency = 'frequency' in rest ? rest.frequency : DEFAULT_FREQUENCY
+    insert.run(userId, event, preset, isEnabled ? 1 : 0, frequency)
   }
 }
 
@@ -246,10 +248,14 @@ export const addTemplate = (
   return true
 }
 
-export const dropArticles = (templateId: number) => {
+/** What came after the time stays. */
+export const dropArticles = (templateId: number, time = Date.now()) => {
   getDb()
-    .prepare('DELETE FROM notification_template_articles WHERE template_id = ?')
-    .run(templateId)
+    .prepare(
+      `DELETE FROM notification_template_articles
+       WHERE template_id = ? AND created_at <= ?`
+    )
+    .run(templateId, time)
 }
 
 /**
@@ -288,7 +294,7 @@ export const setTemplateEnabled = (id: number, isEnabled: boolean) => {
   }
 }
 
-export const saveTemplateNotified = (id: number, time: number) => {
+export const saveTemplateNotified = (id: number, time: number | null) => {
   getDb()
     .prepare('UPDATE notification_templates SET notified_at = ? WHERE id = ?')
     .run(time, id)

@@ -659,6 +659,7 @@
       "filter": "Nome do filtro",
       "count": "Número de itens",
       "articles": "Lista de títulos e links",
+      "summary": "Resumo da IA ou a lista de títulos",
       "title": "Título do último artigo",
       "feed": "Nome do feed",
       "category": "Categoria do último artigo",
@@ -687,6 +688,20 @@
       "problem": "O que há de errado"
     },
     "preview": "Prévia",
+    "summaryHelp": {
+      "title": "Como funciona",
+      "settings": "Ajustes de IA",
+      "connect": "Conectar",
+      "missing": "Nenhum serviço de IA está conectado. Enquanto isso, a lista de títulos é enviada.",
+      "off": "A IA está desativada neste servidor. Em vez do resumo, a lista de títulos é enviada.",
+      "facts": {
+        "how": "Seu serviço de IA lê os últimos artigos que você não leu, no máximo 10, e os resume em algumas frases.",
+        "fallback": "Se o serviço não responder, a lista de títulos é enviada no lugar. O motivo aparece em Eventos.",
+        "limits": "Só o começo de artigos longos é lido, e a IA pode errar. Abra o artigo quando for importante.",
+        "cost": "O serviço é consultado uma vez para cada notificação. Se ele cobrar, enviar com menos frequência custa menos.",
+        "private": "Artigos de feeds com senha no endereço nunca são enviados ao serviço."
+      }
+    },
     "reset": "Redefinir o texto",
     "errors": {
       "off": "Um administrador desativou as notificações",
@@ -721,6 +736,11 @@
           "name": "Artigos novos",
           "title": "Artigos novos (%count%)",
           "body": "%articles%"
+        },
+        "summary": {
+          "name": "Resumo da IA",
+          "title": "Artigos novos (%count%)",
+          "body": "%summary%"
         },
         "filter": {
           "name": "Artigos que correspondem a um filtro",
@@ -782,6 +802,7 @@
           "first": "Pedra enorme vem nesta direção",
           "second": "Especialistas: provavelmente vai errar"
         },
+        "summary": "Uma pedra enorme vem nesta direção, mas os especialistas acham que vai errar. Enquanto isso, os ninhos estão mais quentes que o normal nesta primavera.",
         "otherFeed": "Correio do Jurássico",
         "changes": {
           "first": "Os ovos chocam mais rápido",
@@ -887,6 +908,7 @@
     "emptyText": "O que acontece enquanto você está fora aparece aqui",
     "feed": "{title} não funciona",
     "signin": "Novo login",
+    "ai": "Não foi possível fazer o resumo",
     "update": "{appName} {version} está disponível",
     "updateText": "Veja as novidades",
     "plugin": "{name} {version} está disponível",
@@ -946,6 +968,7 @@
     },
     "requestErrors": {
       "unknown": "Não foi possível acessar o serviço de IA",
+      "no_service": "Nenhum serviço de IA está conectado",
       "not_ai": "O endereço não responde como um serviço de IA",
       "no_answer": "O modelo não deu resposta. Tente outro",
       "too_large": "A resposta era longa demais",

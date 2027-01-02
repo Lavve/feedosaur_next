@@ -19,6 +19,15 @@ If a device stops getting notifications, the list of services says so. Add it ag
 
 A **template** decides when a notification is sent, to which services and with what text. One about new articles can be for all feeds, or for the feeds or categories you choose, and is sent right away, at most once an hour or at most once a day. One about the clean-up can be sent every time, or only when something was deleted. Make as many as you like, and choose templates in each filter.
 
+## Summary by AI
+
+The template **Summary by AI** sends a few sentences about the new articles instead of a list of titles. It is turned off from the start, and is sent at most once a day unless you change it. Connect a service under **Settings → AI** first. In a template of your own about new articles, write `%summary%` where the summary should be.
+
+- The newest unread articles are read, at most 10, and only the beginning of long ones.
+- Articles from feeds with a password in the address are never sent to the AI service. A secret in another part of the address is not noticed.
+- The service is asked once for each notification, which most services charge for.
+- If the service does not answer, the list of titles is sent instead, and **Events** says why.
+
 ## Webhook
 
 A webhook of your own gets a `POST` with JSON:

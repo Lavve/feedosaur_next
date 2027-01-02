@@ -167,6 +167,8 @@ const getHref = (
         : ROUTES.editFeed(Number(subscriptionId))
     case 'signin':
       return ROUTES.profile
+    case 'ai':
+      return ROUTES.ai
     case 'update':
       return ROUTES.updates
     case 'plugin':
@@ -269,7 +271,7 @@ export const removeOldEvents = () => {
            AS days
          FROM users)
        DELETE FROM events
-       WHERE (solved_at IS NOT NULL OR kind IN ('signin', 'member'))
+       WHERE (solved_at IS NOT NULL OR kind IN ('signin', 'member', 'ai'))
          AND EXISTS (
            SELECT 1 FROM kept WHERE kept.id = events.user_id AND days > 0
              AND events.read_at < :now - days * :dayMs)`

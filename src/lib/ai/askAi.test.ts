@@ -9,7 +9,7 @@ const QUESTION = {
   instructions: 'Be short',
   text: 'Hello',
   maxTokens: 10,
-  timeoutMs: 1000,
+  signal: new AbortController().signal,
 }
 
 const OTHER: AiSettings = {

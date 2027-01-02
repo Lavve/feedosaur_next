@@ -659,6 +659,7 @@
       "filter": "Nom du filtre",
       "count": "Nombre d’éléments",
       "articles": "Liste de titres et de liens",
+      "summary": "Résumé par l’IA, ou la liste de titres",
       "title": "Titre du dernier article",
       "feed": "Nom du flux",
       "category": "Catégorie du dernier article",
@@ -687,6 +688,20 @@
       "problem": "Description du problème"
     },
     "preview": "Aperçu",
+    "summaryHelp": {
+      "title": "Comment ça marche",
+      "settings": "Paramètres de l’IA",
+      "connect": "Connecter",
+      "missing": "Aucun service d’IA n’est connecté. En attendant, la liste de titres est envoyée à la place.",
+      "off": "L’IA est désactivée sur ce serveur. La liste de titres est envoyée à la place.",
+      "facts": {
+        "how": "Votre service d’IA lit les derniers articles que vous n’avez pas lus, 10 au plus, et les résume en quelques phrases.",
+        "fallback": "Si le service ne répond pas, la liste de titres est envoyée à la place. La raison est affichée sous Événements.",
+        "limits": "Seul le début des longs articles est lu, et l’IA peut se tromper. Ouvrez l’article quand c’est important.",
+        "cost": "Le service est interrogé une fois par notification. S’il est payant, des envois moins fréquents coûtent moins cher.",
+        "private": "Les articles des flux dont l’adresse contient un mot de passe ne sont jamais envoyés au service."
+      }
+    },
     "reset": "Rétablir le texte",
     "errors": {
       "off": "Un administrateur a désactivé les notifications",
@@ -721,6 +736,11 @@
           "name": "Nouveaux articles",
           "title": "Nouveaux articles (%count%)",
           "body": "%articles%"
+        },
+        "summary": {
+          "name": "Résumé par l’IA",
+          "title": "Nouveaux articles (%count%)",
+          "body": "%summary%"
         },
         "filter": {
           "name": "Articles correspondant à un filtre",
@@ -782,6 +802,7 @@
           "first": "Un gros caillou se dirige vers nous",
           "second": "Experts : il passera sans doute à côté"
         },
+        "summary": "Un gros caillou se dirige vers nous, mais les experts pensent qu’il passera à côté. Pendant ce temps, les nids sont plus chauds que d’habitude ce printemps.",
         "otherFeed": "La Gazette du Jurassique",
         "changes": {
           "first": "Les œufs éclosent plus vite",
@@ -887,6 +908,7 @@
     "emptyText": "Ce qui se passe en votre absence s’affiche ici",
     "feed": "{title} ne fonctionne pas",
     "signin": "Nouvelle connexion",
+    "ai": "Le résumé n’a pas pu être fait",
     "update": "{appName} {version} est disponible",
     "updateText": "Découvrez les nouveautés",
     "plugin": "{name} {version} est disponible",
@@ -946,6 +968,7 @@
     },
     "requestErrors": {
       "unknown": "Le service d’IA est injoignable",
+      "no_service": "Aucun service d’IA n’est connecté",
       "not_ai": "L’adresse ne répond pas comme un service d’IA",
       "no_answer": "Le modèle n’a pas répondu. Essayez-en un autre",
       "too_large": "La réponse était trop longue",

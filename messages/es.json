@@ -659,6 +659,7 @@
       "filter": "Nombre del filtro",
       "count": "Número de elementos",
       "articles": "Lista de títulos y enlaces",
+      "summary": "Resumen de la IA o la lista de títulos",
       "title": "Título del último artículo",
       "feed": "Nombre del feed",
       "category": "Categoría del último artículo",
@@ -687,6 +688,20 @@
       "problem": "Qué ha fallado"
     },
     "preview": "Vista previa",
+    "summaryHelp": {
+      "title": "Cómo funciona",
+      "settings": "Ajustes de IA",
+      "connect": "Conectar",
+      "missing": "No hay ningún servicio de IA conectado. Mientras tanto, se envía la lista de títulos.",
+      "off": "La IA está desactivada en este servidor. En su lugar se envía la lista de títulos.",
+      "facts": {
+        "how": "Tu servicio de IA lee los últimos artículos que no has leído, como máximo 10, y los resume en unas frases.",
+        "fallback": "Si el servicio no responde, se envía la lista de títulos en su lugar. El motivo se muestra en Eventos.",
+        "limits": "Solo se lee el principio de los artículos largos, y la IA puede equivocarse. Abre el artículo cuando sea importante.",
+        "cost": "Se consulta al servicio una vez por cada notificación. Si cobra, enviar con menos frecuencia cuesta menos.",
+        "private": "Los artículos de fuentes con una contraseña en la dirección nunca se envían al servicio."
+      }
+    },
     "reset": "Restablecer el texto",
     "errors": {
       "off": "Un administrador ha desactivado las notificaciones",
@@ -721,6 +736,11 @@
           "name": "Artículos nuevos",
           "title": "Artículos nuevos (%count%)",
           "body": "%articles%"
+        },
+        "summary": {
+          "name": "Resumen de la IA",
+          "title": "Artículos nuevos (%count%)",
+          "body": "%summary%"
         },
         "filter": {
           "name": "Artículos que coinciden con un filtro",
@@ -782,6 +802,7 @@
           "first": "Una roca enorme viene hacia aquí",
           "second": "Expertos: seguramente pasará de largo"
         },
+        "summary": "Una roca enorme viene hacia aquí, pero los expertos creen que pasará de largo. Mientras tanto, los nidos están más calientes de lo normal esta primavera.",
         "otherFeed": "El Correo del Jurásico",
         "changes": {
           "first": "Los huevos eclosionan más rápido",
@@ -887,6 +908,7 @@
     "emptyText": "Aquí aparece lo que ocurre mientras no estás",
     "feed": "{title} no funciona",
     "signin": "Nuevo inicio de sesión",
+    "ai": "No se pudo hacer el resumen",
     "update": "{appName} {version} está disponible",
     "updateText": "Mira las novedades",
     "plugin": "{name} {version} está disponible",
@@ -946,6 +968,7 @@
     },
     "requestErrors": {
       "unknown": "No se pudo contactar con el servicio de IA",
+      "no_service": "No hay ningún servicio de IA conectado",
       "not_ai": "La dirección no responde como un servicio de IA",
       "no_answer": "El modelo no dio ninguna respuesta. Prueba con otro",
       "too_large": "La respuesta era demasiado larga",

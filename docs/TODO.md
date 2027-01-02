@@ -3,10 +3,7 @@
 ## Planned
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
-- [ ] A summary of the latest unread articles in a notification, at most 10, made by the AI service of the user
-  - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default. If the AI does not answer, the notification has the usual list of titles instead, and Events says why
-  - [ ] Explain it to the user where the template is edited: how it works, that it is only a few sentences since a browser shows at most 1000 bytes, and that articles from feeds with a password are never sent
-  - [ ] Send it at a chosen time of the day. Once a day is counted from the last one, so the time can slip
+- [ ] Send a notification about new articles at a chosen time of the day. Once a day is counted from the last one, so the time can slip
 - [ ] A button that summarizes an article with AI. It can be chosen under Settings → Articles → Buttons on articles, like the others
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
 - [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
@@ -87,6 +84,7 @@
 - [x] Notifications: choose how often new articles are sent, a template for them from the start, a warning when no filter uses a template, and when each template last sent something
 - [x] Clean-up notifications: choose to always send, or only when something was deleted
 - [x] Bug: notifications does not work
+- [x] A summary of the newest unread articles in a notification, at most 10, made by the AI service of the user: `%summary%` in the templates, and a template for it that is turned off from the start. The form explains how it works. If the AI does not answer, the usual list of titles is sent, and Events says why
 - [x] A list of events, for what happens when nobody is looking. It works without any service for notifications
   - [x] Everyone: a feed that stops working, and a new sign-in. A device that is known is marked as read from the start
   - [x] Administrators also: a new version of the app or a plugin, someone who has joined, and problems on the server

@@ -659,6 +659,7 @@
       "filter": "Filtrets namn",
       "count": "Antal",
       "articles": "Lista med titlar och länkar",
+      "summary": "Sammanfattning av AI, eller listan med titlar",
       "title": "Senaste artikelns titel",
       "feed": "Flödets namn",
       "category": "Senaste artikelns kategori",
@@ -687,6 +688,20 @@
       "problem": "Vad som är fel"
     },
     "preview": "Förhandsgranskning",
+    "summaryHelp": {
+      "title": "Så fungerar det",
+      "settings": "Inställningar för AI",
+      "connect": "Anslut",
+      "missing": "Ingen AI-tjänst är ansluten. Tills vidare skickas listan med titlar i stället.",
+      "off": "AI är avstängt på denna server. Listan med titlar skickas i stället.",
+      "facts": {
+        "how": "Din AI-tjänst läser de nyaste artiklarna som du inte har läst, högst 10, och sammanfattar dem i några meningar.",
+        "fallback": "Om tjänsten inte svarar skickas listan med titlar i stället. Orsaken visas under Händelser.",
+        "limits": "Bara början av långa artiklar läses, och AI kan ha fel. Öppna artikeln när det är viktigt.",
+        "cost": "Tjänsten får en fråga för varje avisering. Om den tar betalt kostar det mindre att skicka mer sällan.",
+        "private": "Artiklar från flöden med lösenord i adressen skickas aldrig till tjänsten."
+      }
+    },
     "reset": "Återställ texten",
     "errors": {
       "off": "En administratör har stängt av aviseringar",
@@ -721,6 +736,11 @@
           "name": "Nya artiklar",
           "title": "Nya artiklar (%count%)",
           "body": "%articles%"
+        },
+        "summary": {
+          "name": "Sammanfattning av AI",
+          "title": "Nya artiklar (%count%)",
+          "body": "%summary%"
         },
         "filter": {
           "name": "Artiklar som matchar ett filter",
@@ -782,6 +802,7 @@
           "first": "Stor sten på väg hitåt",
           "second": "Experter: den missar nog"
         },
+        "summary": "En stor sten är på väg hitåt, men experterna tror att den missar. Samtidigt är det varmare än vanligt i bona i vår.",
         "otherFeed": "Jurabladet",
         "changes": {
           "first": "Eggs hatch faster",
@@ -887,6 +908,7 @@
     "emptyText": "Här visas det som händer när du är borta",
     "feed": "{title} fungerar inte",
     "signin": "Ny inloggning",
+    "ai": "Sammanfattningen gick inte att göra",
     "update": "{appName} {version} finns att hämta",
     "updateText": "Se vad som är nytt",
     "plugin": "{name} {version} finns att hämta",
@@ -946,6 +968,7 @@
     },
     "requestErrors": {
       "unknown": "AI-tjänsten gick inte att nå",
+      "no_service": "Ingen AI-tjänst är ansluten",
       "not_ai": "Adressen svarar inte som en AI-tjänst",
       "no_answer": "Modellen gav inget svar. Prova en annan",
       "too_large": "Svaret var för långt",
@@ -953,7 +976,7 @@
       "http_401": "Nyckeln godkänns inte (401)",
       "http_403": "Nyckeln får inte göra detta (403)",
       "http_404": "Tjänsten har inte denna adress eller modell (404)",
-      "http_429": "Tjänsten ber oss att vänta, eller så är pengarna på kontot slut (429)"
+      "http_429": "Tjänsten ber oss att vänta. Pengarna på kontot kan också vara slut (429)"
     }
   },
   "player": {

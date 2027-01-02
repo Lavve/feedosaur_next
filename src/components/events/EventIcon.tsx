@@ -1,4 +1,5 @@
 import {
+  AutoAwesomeOutlined,
   ExtensionOutlined,
   Login,
   PersonAddOutlined,
@@ -12,6 +13,7 @@ import type { EventIconProps } from '@/types/components'
 const ICONS = {
   feed: RssFeed,
   signin: Login,
+  ai: AutoAwesomeOutlined,
   update: SystemUpdateAlt,
   plugin: ExtensionOutlined,
   member: PersonAddOutlined,

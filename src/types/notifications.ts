@@ -84,6 +84,13 @@ export type NotificationTemplate = TemplateSource &
     filterCount: number
   }
 
+/** About new articles, and it is time for it to send. */
+export type DueTemplate = {
+  userId: number
+  template: NotificationTemplate
+  notifiedAt: number | null
+}
+
 /** Why a template that is on sends nothing. */
 export type TemplateProblem =
   'noTarget' | 'targetsOff' | 'noFilter' | 'noFeed' | 'noCategory'
@@ -117,7 +124,12 @@ export type NotifiedArticle = {
 }
 
 /** The articles are sorted with the newest first, and there is at least one. */
-export type ArticleDetails = { event: 'article'; articles: NotifiedArticle[] }
+export type ArticleDetails = {
+  event: 'article'
+  articles: NotifiedArticle[]
+  /** Made by AI. The list of titles takes its place when there is none. */
+  summary: string | null
+}
 
 export type FilterDetails = Pick<ArticleDetails, 'articles'> & {
   event: 'filter'

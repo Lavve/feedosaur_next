@@ -1,3 +1,5 @@
+import { MINUTE_MS } from '@/constants/time'
+
 /** The keys are saved in the database. */
 export const AI_COMPANIES = {
   claude: {
@@ -65,3 +67,11 @@ export const AI_TEST_TIMEOUT_MS = 90_000
 /** Some models think before they answer, and that counts too. */
 export const AI_TEST_MAX_TOKENS = 2000
 export const AI_TEST_ANSWER_MAX_LENGTH = 200
+
+export const AI_SUMMARY_MAX_ARTICLES = 10
+export const AI_SUMMARY_TEXT_MAX_LENGTH = 1500
+export const AI_SUMMARY_MAX_TOKENS = 4000
+export const AI_SUMMARY_TIMEOUT_MS = 2 * MINUTE_MS
+/** Together they fit in a browser, see MESSAGE_MAX_BYTES. */
+export const AI_SUMMARY_ASKED_LENGTH = 500
+export const AI_SUMMARY_MAX_LENGTH = 800

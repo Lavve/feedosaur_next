@@ -41,7 +41,7 @@ const getErrorAnswer = (answer: unknown) => {
 export const requestAi = async (
   connection: Connection,
   path: string,
-  timeoutMs: number,
+  signal: AbortSignal,
   body?: unknown
 ): Promise<unknown> => {
   const { service, url } = connection
@@ -50,7 +50,7 @@ export const requestAi = async (
     headers: getHeaders(connection),
     body,
     maxBytes: AI_ANSWER_MAX_BYTES,
-    timeoutMs,
+    signal,
   })
   const answer = parse(text)
   if (status < 200 || status > 299) {

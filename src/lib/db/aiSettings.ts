@@ -1,5 +1,8 @@
+import { AI_SUMMARY_EVENT } from '@/constants/events'
 import { getDb } from '@/lib/db/client'
-import type { AiService, AiSettings, SavedAi } from '@/types/ai'
+import { solveEvents } from '@/lib/db/events'
+import { isFeatureOn } from '@/lib/db/features'
+import type { AiService, AiSettings, AiState, SavedAi } from '@/types/ai'
 
 const getRow = (userId: number) =>
   getDb()
@@ -35,6 +38,14 @@ export const getSavedAi = (userId: number): SavedAi | null => {
     : null
 }
 
+export const getAiState = (userId: number): AiState => {
+  if (!isFeatureOn('ai')) {
+    return 'off'
+  }
+  return getRow(userId) ? 'on' : 'missing'
+}
+
+/** Must run in a transaction. */
 export const saveAiSettings = (
   userId: number,
   { service, url, key, model }: AiSettings
@@ -48,8 +59,11 @@ export const saveAiSettings = (
          model = excluded.model, updated_at = excluded.updated_at`
     )
     .run(userId, service, url, key, model, Date.now())
+  solveEvents('ai', AI_SUMMARY_EVENT, userId)
 }
 
+/** Must run in a transaction. */
 export const deleteAiSettings = (userId: number) => {
   getDb().prepare('DELETE FROM ai_settings WHERE user_id = ?').run(userId)
+  solveEvents('ai', AI_SUMMARY_EVENT, userId)
 }

@@ -47,6 +47,14 @@ export const getComparableUrl = (value: string) => {
   return `${host}${url.pathname.replace(/\/$/, '')}${url.search}`
 }
 
+export const hasCredentials = (value: string) => {
+  if (!URL.canParse(value)) {
+    return false
+  }
+  const { username, password } = new URL(value)
+  return username !== '' || password !== ''
+}
+
 /** For logs: the address of a private feed can hold a password. */
 export const hideCredentials = (value: string) => {
   if (!URL.canParse(value)) {
