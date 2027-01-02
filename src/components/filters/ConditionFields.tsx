@@ -1,7 +1,8 @@
 import { Close } from '@mui/icons-material'
-import { Box, IconButton, MenuItem, TextField } from '@mui/material'
+import { Box, MenuItem, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import WordsField from '@/components/filters/WordsField'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { FILTER_FIELDS, FILTER_OPERATORS } from '@/constants/filters'
 import { TWO_COLUMNS } from '@/constants/layout'
 import type { ConditionFieldsProps } from '@/types/components'
@@ -72,14 +73,14 @@ const ConditionFields = ({
         />
       </Box>
       {onRemove && (
-        <IconButton
+        <TitledIconButton
           color='tinted'
           onClick={onRemove}
-          aria-label={t('removeCondition')}
+          title={t('removeCondition')}
           sx={{ mt: 1 }}
         >
           <Close />
-        </IconButton>
+        </TitledIconButton>
       )}
     </Box>
   )

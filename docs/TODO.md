@@ -96,6 +96,7 @@
 ## Look and navigation
 
 - [x] Buttons with only an icon have a light background under Library, so that they look like buttons
+- [x] Every button with only an icon says what it does when the mouse is over it
 - [x] Theme mode and primary color
 - [x] Choose how dates and the clock are written, apart from the language. Also in notifications and offline
 - [x] Font: 4 or 5 to choose from. Load only the chosen one

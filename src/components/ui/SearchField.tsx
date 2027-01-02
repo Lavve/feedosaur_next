@@ -1,6 +1,7 @@
 import { Close, Search } from '@mui/icons-material'
-import { IconButton, InputAdornment, TextField } from '@mui/material'
+import { InputAdornment, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import type { SearchFieldProps } from '@/types/components'
 
 const SearchField = ({
@@ -42,9 +43,9 @@ const SearchField = ({
           ),
           endAdornment: value && (
             <InputAdornment position='end'>
-              <IconButton onClick={onClear} aria-label={t('clear')} edge='end'>
+              <TitledIconButton onClick={onClear} title={t('clear')} edge='end'>
                 <Close />
-              </IconButton>
+              </TitledIconButton>
             </InputAdornment>
           ),
         },

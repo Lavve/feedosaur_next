@@ -1,8 +1,9 @@
 import { EditOutlined } from '@mui/icons-material'
-import { Box, ButtonBase, IconButton, List, Typography } from '@mui/material'
+import { Box, ButtonBase, List, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import CategoryIcon from '@/components/categories/CategoryIcon'
 import FeedRow from '@/components/feeds/FeedRow'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { ROUTES } from '@/constants/routes'
 import type { FeedGroupProps } from '@/types/components'
 import { toQueryString } from '@/utils/articleQuery'
@@ -43,13 +44,13 @@ const FeedGroup = ({ group, title, now }: FeedGroupProps) => {
             </ButtonBase>
           </Typography>
           {category !== 'none' && (
-            <IconButton
+            <TitledIconButton
               color='tinted'
               href={ROUTES.editCategory(category)}
-              aria-label={t('editNamed', { name: title })}
+              title={t('editNamed', { name: title })}
             >
               <EditOutlined fontSize='small' />
-            </IconButton>
+            </TitledIconButton>
           )}
         </Box>
       )}

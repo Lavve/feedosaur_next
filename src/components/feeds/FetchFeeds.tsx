@@ -1,10 +1,10 @@
 'use client'
 
 import { CloudDownloadOutlined } from '@mui/icons-material'
-import { IconButton, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { useFetch } from '@/providers/FetchProvider'
 
 const FetchFeeds = () => {
@@ -23,18 +23,14 @@ const FetchFeeds = () => {
 
   return (
     <>
-      <Tooltip title={t('fetchAll')}>
-        <span>
-          <IconButton
-            color='tinted'
-            onClick={() => setIsAsking(true)}
-            loading={isFetching}
-            aria-label={t('fetchAll')}
-          >
-            <CloudDownloadOutlined />
-          </IconButton>
-        </span>
-      </Tooltip>
+      <TitledIconButton
+        color='tinted'
+        onClick={() => setIsAsking(true)}
+        loading={isFetching}
+        title={t('fetchAll')}
+      >
+        <CloudDownloadOutlined />
+      </TitledIconButton>
       <ConfirmDialog
         isOpen={isAsking}
         title={t('fetchAllTitle')}

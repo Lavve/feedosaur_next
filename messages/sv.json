@@ -5,6 +5,7 @@
   },
   "common": {
     "back": "Tillbaka",
+    "open": "Öppna",
     "close": "Stäng",
     "clear": "Rensa",
     "undo": "Ångra",
@@ -119,6 +120,7 @@
     "open": "Öppna",
     "markRead": "Markera som läst",
     "markUnread": "Markera som oläst",
+    "unsave": "Ta bort från sparade",
     "empty": {
       "savedTitle": "Inget i nästet",
       "savedText": "Artiklar som du sparar hamnar här.",

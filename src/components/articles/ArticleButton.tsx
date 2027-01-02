@@ -6,9 +6,9 @@ import {
   Star,
   StarBorder,
 } from '@mui/icons-material'
-import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SummaryButton from '@/components/articles/SummaryButton'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleButtonProps } from '@/types/components'
 
@@ -32,39 +32,39 @@ const ArticleButton = ({
   switch (action) {
     case 'read':
       return (
-        <IconButton
+        <TitledIconButton
           {...look}
           onClick={() => onToggleRead(article)}
           aria-pressed={isRead}
-          aria-label={isRead ? t('markUnread') : t('markRead')}
+          title={isRead ? t('markUnread') : t('markRead')}
         >
           {isRead ? (
             <MarkEmailUnreadOutlined sx={icon} />
           ) : (
             <MarkEmailReadOutlined sx={icon} />
           )}
-        </IconButton>
+        </TitledIconButton>
       )
     case 'save':
       return (
-        <IconButton
+        <TitledIconButton
           {...look}
           onClick={() => onToggleSaved(article)}
           aria-pressed={isSaved}
-          aria-label={tCommon(isSaved ? 'saved' : 'save')}
+          title={isSaved ? t('unsave') : tCommon('save')}
         >
           {isSaved ? <Star sx={icon} /> : <StarBorder sx={icon} />}
-        </IconButton>
+        </TitledIconButton>
       )
     case 'filter':
       return (
-        <IconButton
+        <TitledIconButton
           {...look}
           href={`${ROUTES.newFilter}?article=${id}`}
-          aria-label={tFilters('createFrom')}
+          title={tFilters('createFrom')}
         >
           <FilterAltOutlined sx={icon} />
-        </IconButton>
+        </TitledIconButton>
       )
     case 'summarize':
       return (
@@ -79,15 +79,15 @@ const ArticleButton = ({
     case 'open':
       return (
         url && (
-          <IconButton
+          <TitledIconButton
             {...look}
             href={url}
             target='_blank'
             rel='noopener noreferrer'
-            aria-label={t('open')}
+            title={t('open')}
           >
             <OpenInNew sx={icon} />
-          </IconButton>
+          </TitledIconButton>
         )
       )
   }

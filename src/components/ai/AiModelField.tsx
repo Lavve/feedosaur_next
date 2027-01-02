@@ -16,6 +16,7 @@ const AiModelField = ({
   onFind,
 }: AiModelFieldProps) => {
   const t = useTranslations('ai')
+  const tCommon = useTranslations('common')
   const names = models?.names ?? []
   const small = findSmallModel(service, names)
   const options = small
@@ -27,6 +28,9 @@ const AiModelField = ({
       <Autocomplete
         freeSolo
         openOnFocus
+        openText={tCommon('open')}
+        closeText={tCommon('close')}
+        clearText={tCommon('clear')}
         forcePopupIcon={names.length > 0}
         options={options}
         value={value || null}

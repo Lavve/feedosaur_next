@@ -1,13 +1,16 @@
 import type {
   BottomNavigationActionProps,
+  IconButtonProps,
   InputLabelProps,
   OutlinedTextFieldProps,
+  TooltipProps,
 } from '@mui/material'
 import type Link from 'next/link'
 import type {
   AriaAttributes,
   ChangeEvent,
   ComponentProps,
+  ElementType,
   InputHTMLAttributes,
   KeyboardEvent,
   ReactNode,
@@ -1476,4 +1479,13 @@ export type LimitedTextFieldProps = Omit<
     input?: object
     htmlInput?: InputHTMLAttributes<HTMLInputElement>
   }
+}
+
+export type TitledIconButtonProps = Omit<IconButtonProps, 'title'> & {
+  title: string
+  placement?: TooltipProps['placement']
+  component?: ElementType
+  href?: string
+  target?: string
+  rel?: string
 }

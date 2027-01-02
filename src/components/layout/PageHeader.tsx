@@ -1,9 +1,10 @@
 import { ArrowBack } from '@mui/icons-material'
-import { Box, IconButton } from '@mui/material'
+import { Box } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PageTitle from '@/components/layout/PageTitle'
 import BackLink from '@/components/ui/BackLink'
 import SiteLink from '@/components/ui/SiteLink'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import type { PageHeaderProps } from '@/types/components'
 
 const PageHeader = ({
@@ -17,14 +18,14 @@ const PageHeader = ({
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minHeight: 48 }}>
       {backHref && (
-        <IconButton
+        <TitledIconButton
           component={BackLink}
           href={backHref}
-          aria-label={t('back')}
+          title={t('back')}
           edge='start'
         >
           <ArrowBack />
-        </IconButton>
+        </TitledIconButton>
       )}
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <PageTitle title={title} />

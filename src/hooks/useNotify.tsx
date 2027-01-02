@@ -1,8 +1,8 @@
 import { Close } from '@mui/icons-material'
-import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { type OptionsObject, type SnackbarAction, useSnackbar } from 'notistack'
 import { type ReactNode, useMemo } from 'react'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import {
   MESSAGE_MIN_VISIBLE_MS,
   MESSAGE_VISIBLE_MS_PER_CHARACTER,
@@ -29,14 +29,14 @@ export const useNotify = () => {
 
   return useMemo(() => {
     const closeAction: SnackbarAction = key => (
-      <IconButton
+      <TitledIconButton
         color='inherit'
         size='small'
         onClick={() => closeSnackbar(key)}
-        aria-label={t('close')}
+        title={t('close')}
       >
         <Close fontSize='small' />
-      </IconButton>
+      </TitledIconButton>
     )
     const showClosable = (message: ReactNode, options: OptionsObject) => {
       const key = enqueueSnackbar(message, {

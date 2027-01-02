@@ -1,11 +1,12 @@
 'use client'
 
 import { Close, Forward30, Replay10 } from '@mui/icons-material'
-import { Box, IconButton, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import PlayButton from '@/components/player/PlayButton'
 import PlayerPosition from '@/components/player/PlayerPosition'
 import SpeedMenu from '@/components/player/SpeedMenu'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { SKIP_BACK_SECONDS, SKIP_FORWARD_SECONDS } from '@/constants/player'
 import { usePlayer } from '@/providers/PlayerProvider'
 
@@ -42,23 +43,23 @@ const PlayerBar = () => {
         </Typography>
         <PlayerPosition key={track.url} track={track} />
       </Box>
-      <IconButton
+      <TitledIconButton
         onClick={() => seekBy(-SKIP_BACK_SECONDS)}
-        aria-label={t('back', { seconds: SKIP_BACK_SECONDS })}
+        title={t('back', { seconds: SKIP_BACK_SECONDS })}
       >
         <Replay10 />
-      </IconButton>
+      </TitledIconButton>
       <PlayButton track={track} />
-      <IconButton
+      <TitledIconButton
         onClick={() => seekBy(SKIP_FORWARD_SECONDS)}
-        aria-label={t('forward', { seconds: SKIP_FORWARD_SECONDS })}
+        title={t('forward', { seconds: SKIP_FORWARD_SECONDS })}
       >
         <Forward30 />
-      </IconButton>
+      </TitledIconButton>
       <SpeedMenu />
-      <IconButton onClick={close} aria-label={t('close')}>
+      <TitledIconButton onClick={close} title={t('close')}>
         <Close fontSize='small' />
-      </IconButton>
+      </TitledIconButton>
     </Box>
   )
 }

@@ -1,15 +1,9 @@
 import { DeleteOutlined, KeyOutlined } from '@mui/icons-material'
-import {
-  Box,
-  Chip,
-  IconButton,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-} from '@mui/material'
+import { Box, Chip, ListItem, ListItemIcon, ListItemText } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import RelativeTime from '@/components/ui/RelativeTime'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { useLocalDate } from '@/hooks/useLocalDate'
 import type { ApiKeyRowProps } from '@/types/components'
 
@@ -61,11 +55,11 @@ const ApiKeyRow = ({ apiKey, isPending, onRemove }: ApiKeyRowProps) => {
           },
         }}
       />
-      <IconButton
+      <TitledIconButton
         color='tinted'
         onClick={() => onRemove(apiKey)}
         disabled={isPending}
-        aria-label={t('removeNamed', { name })}
+        title={t('removeNamed', { name })}
         sx={{
           width: 44,
           height: 44,
@@ -73,7 +67,7 @@ const ApiKeyRow = ({ apiKey, isPending, onRemove }: ApiKeyRowProps) => {
         }}
       >
         <DeleteOutlined />
-      </IconButton>
+      </TitledIconButton>
     </ListItem>
   )
 }

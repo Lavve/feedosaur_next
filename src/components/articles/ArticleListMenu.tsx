@@ -13,17 +13,16 @@ import {
 } from '@mui/icons-material'
 import {
   Divider,
-  IconButton,
   ListItemIcon,
   ListItemText,
   Menu,
   MenuItem,
-  Tooltip,
 } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { useId } from 'react'
 import MenuChoice from '@/components/ui/MenuChoice'
 import MenuLink from '@/components/ui/MenuLink'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { ROUTES } from '@/constants/routes'
 import { LIST_DENSITIES } from '@/constants/userSettings'
 import { useArticleOrder } from '@/hooks/articles/useArticleOrder'
@@ -61,18 +60,16 @@ const ArticleListMenu = ({
 
   return (
     <>
-      <Tooltip title={t('more')}>
-        <IconButton
-          onClick={open}
-          aria-label={t('more')}
-          aria-haspopup='menu'
-          aria-expanded={isOpen}
-          aria-controls={isOpen ? menuId : undefined}
-          edge='end'
-        >
-          <MoreVert />
-        </IconButton>
-      </Tooltip>
+      <TitledIconButton
+        onClick={open}
+        title={t('more')}
+        aria-haspopup='menu'
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? menuId : undefined}
+        edge='end'
+      >
+        <MoreVert />
+      </TitledIconButton>
       <Menu
         id={menuId}
         anchorEl={anchor}

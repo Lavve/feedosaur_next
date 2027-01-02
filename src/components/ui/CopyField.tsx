@@ -1,5 +1,6 @@
 import { ContentCopy } from '@mui/icons-material'
-import { IconButton, InputAdornment, TextField } from '@mui/material'
+import { InputAdornment, TextField } from '@mui/material'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { useCopy } from '@/hooks/useCopy'
 import type { CopyFieldProps } from '@/types/components'
 
@@ -30,9 +31,9 @@ const CopyField = ({
           readOnly: true,
           endAdornment: (
             <InputAdornment position='end'>
-              <IconButton onClick={copy} edge='end' aria-label={copyLabel}>
+              <TitledIconButton onClick={copy} edge='end' title={copyLabel}>
                 <ContentCopy />
-              </IconButton>
+              </TitledIconButton>
             </InputAdornment>
           ),
         },

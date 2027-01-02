@@ -1,6 +1,6 @@
 import { Pause, PlayArrow } from '@mui/icons-material'
-import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { usePlayer } from '@/providers/PlayerProvider'
 import type { PlayButtonProps } from '@/types/components'
 import { isSameTrack } from '@/utils/audioPosition'
@@ -22,9 +22,9 @@ const PlayButton = ({ track }: PlayButtonProps) => {
   }
 
   return (
-    <IconButton
+    <TitledIconButton
       onClick={handleClick}
-      aria-label={t(isPlaying ? 'pause' : 'play', { title: track.title })}
+      title={t(isPlaying ? 'pause' : 'play', { title: track.title })}
       aria-busy={isPlaying && player.isWaiting}
       sx={{
         width: 44,
@@ -38,7 +38,7 @@ const PlayButton = ({ track }: PlayButtonProps) => {
       }}
     >
       {isPlaying ? <Pause /> : <PlayArrow />}
-    </IconButton>
+    </TitledIconButton>
   )
 }
 

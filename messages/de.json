@@ -5,6 +5,7 @@
   },
   "common": {
     "back": "Zurück",
+    "open": "Öffnen",
     "close": "Schließen",
     "clear": "Leeren",
     "undo": "Rückgängig",
@@ -119,6 +120,7 @@
     "open": "Öffnen",
     "markRead": "Als gelesen markieren",
     "markUnread": "Als ungelesen markieren",
+    "unsave": "Aus Gespeicherten entfernen",
     "empty": {
       "savedTitle": "Das Nest ist leer",
       "savedText": "Artikel, die du dir merkst, landen hier.",

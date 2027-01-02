@@ -5,6 +5,7 @@
   },
   "common": {
     "back": "Back",
+    "open": "Open",
     "close": "Close",
     "clear": "Clear",
     "undo": "Undo",
@@ -119,6 +120,7 @@
     "open": "Open",
     "markRead": "Mark read",
     "markUnread": "Mark unread",
+    "unsave": "Remove from saved",
     "empty": {
       "savedTitle": "Nothing in the nest",
       "savedText": "Articles that you save end up here.",

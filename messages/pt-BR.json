@@ -5,6 +5,7 @@
   },
   "common": {
     "back": "Voltar",
+    "open": "Abrir",
     "close": "Fechar",
     "clear": "Limpar",
     "undo": "Desfazer",
@@ -119,6 +120,7 @@
     "open": "Abrir",
     "markRead": "Marcar como lido",
     "markUnread": "Marcar como não lido",
+    "unsave": "Remover dos salvos",
     "empty": {
       "savedTitle": "Nada no ninho",
       "savedText": "Os artigos que você salvar aparecem aqui.",

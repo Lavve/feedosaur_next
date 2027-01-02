@@ -5,6 +5,7 @@
   },
   "common": {
     "back": "Atrás",
+    "open": "Abrir",
     "close": "Cerrar",
     "clear": "Borrar",
     "undo": "Deshacer",
@@ -119,6 +120,7 @@
     "open": "Abrir",
     "markRead": "Marcar como leído",
     "markUnread": "Marcar como no leído",
+    "unsave": "Quitar de guardados",
     "empty": {
       "savedTitle": "No hay nada en el nido",
       "savedText": "Los artículos que guardes aparecerán aquí.",

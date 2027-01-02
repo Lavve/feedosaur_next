@@ -5,6 +5,7 @@
   },
   "common": {
     "back": "Retour",
+    "open": "Ouvrir",
     "close": "Fermer",
     "clear": "Effacer",
     "undo": "Annuler",
@@ -119,6 +120,7 @@
     "open": "Ouvrir",
     "markRead": "Marquer comme lu",
     "markUnread": "Marquer comme non lu",
+    "unsave": "Retirer des articles enregistrés",
     "empty": {
       "savedTitle": "Rien dans le nid",
       "savedText": "Les articles que vous enregistrez arrivent ici.",

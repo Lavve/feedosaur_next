@@ -1,6 +1,7 @@
 import { ContentCopy } from '@mui/icons-material'
-import { IconButton, InputAdornment, TextField } from '@mui/material'
+import { InputAdornment, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { HOME_ASSISTANT_ACTION } from '@/constants/notifications'
 import { useCopy } from '@/hooks/useCopy'
 
@@ -24,13 +25,13 @@ const HomeAssistantExample = () => {
         input: {
           endAdornment: (
             <InputAdornment position='end'>
-              <IconButton
+              <TitledIconButton
                 onClick={copy}
                 edge='end'
-                aria-label={t('copyExample')}
+                title={t('copyExample')}
               >
                 <ContentCopy />
-              </IconButton>
+              </TitledIconButton>
             </InputAdornment>
           ),
         },

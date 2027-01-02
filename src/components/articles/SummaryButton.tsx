@@ -1,6 +1,6 @@
 import { AutoAwesome, AutoAwesomeOutlined } from '@mui/icons-material'
-import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import type { SummaryButtonProps } from '@/types/components'
 
 const MARKED =
@@ -19,7 +19,7 @@ const SummaryButton = ({
   const label = hasSummary ? 'showSummary' : 'summarize'
 
   return (
-    <IconButton
+    <TitledIconButton
       size='small'
       color='primary'
       loading={summary === 'checking' || summary === 'loading'}
@@ -27,7 +27,7 @@ const SummaryButton = ({
       // It can still be pressed, which tells why it cannot be used
       aria-disabled={noSummary !== null}
       aria-pressed={summary !== null}
-      aria-label={t(summary ? 'hideSummary' : label)}
+      title={t(summary ? 'hideSummary' : label)}
       sx={{
         color: noSummary ? 'action.disabled' : undefined,
         ...(hasSummary && {
@@ -38,7 +38,7 @@ const SummaryButton = ({
       }}
     >
       <Icon sx={{ fontSize: iconSize }} />
-    </IconButton>
+    </TitledIconButton>
   )
 }
 

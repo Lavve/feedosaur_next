@@ -1,7 +1,8 @@
 import { ContentCopy } from '@mui/icons-material'
-import { IconButton, InputAdornment, TextField } from '@mui/material'
+import { InputAdornment, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import NtfyServerFields from '@/components/notifications/NtfyServerFields'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { NTFY_TOPIC } from '@/constants/notifications'
 import { useCopy } from '@/hooks/useCopy'
 import type { TargetFieldsProps } from '@/types/components'
@@ -27,13 +28,13 @@ const NtfyFields = ({ fields, onChange }: TargetFieldsProps) => {
           input: {
             endAdornment: (
               <InputAdornment position='end'>
-                <IconButton
+                <TitledIconButton
                   onClick={copy}
                   edge='end'
-                  aria-label={t('copyTopic')}
+                  title={t('copyTopic')}
                 >
                   <ContentCopy />
-                </IconButton>
+                </TitledIconButton>
               </InputAdornment>
             ),
           },

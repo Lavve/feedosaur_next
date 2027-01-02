@@ -1,8 +1,9 @@
 'use client'
 
 import { Visibility, VisibilityOff } from '@mui/icons-material'
-import { IconButton, InputAdornment, TextField } from '@mui/material'
+import { InputAdornment, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { usePasswordVisibility } from '@/hooks/auth/usePasswordVisibility'
 import type { PasswordFieldProps } from '@/types/components'
 
@@ -37,13 +38,13 @@ const PasswordField = ({
         input: {
           endAdornment: (
             <InputAdornment position='end'>
-              <IconButton
+              <TitledIconButton
                 onClick={toggle}
                 edge='end'
-                aria-label={t(isVisible ? 'hidePassword' : 'showPassword')}
+                title={t(isVisible ? 'hidePassword' : 'showPassword')}
               >
                 {isVisible ? <VisibilityOff /> : <Visibility />}
-              </IconButton>
+              </TitledIconButton>
             </InputAdornment>
           ),
         },

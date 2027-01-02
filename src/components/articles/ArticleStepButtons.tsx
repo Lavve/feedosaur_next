@@ -1,5 +1,5 @@
 import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material'
-import { Box, Fab } from '@mui/material'
+import { Box, Fab, Tooltip } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import type { ArticleStepButtonsProps } from '@/types/components'
 import type { StepButtonsPosition } from '@/types/userSettings'
@@ -47,22 +47,26 @@ const ArticleStepButtons = ({
             ...getPlace(position),
           }}
         >
-          <Fab
-            size='medium'
-            aria-label={t('previous')}
-            disabled={!hasPrevious}
-            onClick={() => onMove(-1)}
-          >
-            <KeyboardArrowUp />
-          </Fab>
-          <Fab
-            size='medium'
-            aria-label={t('next')}
-            disabled={!hasNext}
-            onClick={() => onMove(1)}
-          >
-            <KeyboardArrowDown />
-          </Fab>
+          <Tooltip title={hasPrevious ? t('previous') : ''}>
+            <Fab
+              size='medium'
+              aria-label={t('previous')}
+              disabled={!hasPrevious}
+              onClick={() => onMove(-1)}
+            >
+              <KeyboardArrowUp />
+            </Fab>
+          </Tooltip>
+          <Tooltip title={hasNext ? t('next') : ''}>
+            <Fab
+              size='medium'
+              aria-label={t('next')}
+              disabled={!hasNext}
+              onClick={() => onMove(1)}
+            >
+              <KeyboardArrowDown />
+            </Fab>
+          </Tooltip>
         </Box>
       </Box>
     </Box>

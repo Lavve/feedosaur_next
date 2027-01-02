@@ -1,18 +1,11 @@
 'use client'
 
 import { Menu, MenuOpen } from '@mui/icons-material'
-import {
-  Box,
-  IconButton,
-  Link,
-  List,
-  ListSubheader,
-  Tooltip,
-  Typography,
-} from '@mui/material'
+import { Box, Link, List, ListSubheader, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import SideNavItem from '@/components/layout/SideNavItem'
 import SignOutItem from '@/components/layout/SignOutItem'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { useNarrowNav } from '@/hooks/useNarrowNav'
 import { useSideNav } from '@/providers/SideNavProvider'
 import type { SideNavProps } from '@/types/components'
@@ -59,18 +52,18 @@ const SideNav = ({ cookie, startsNarrow }: SideNavProps) => {
         >
           {title}
         </Typography>
-        <Tooltip title={toggleText} placement='right'>
-          <IconButton
-            onClick={toggle}
-            aria-expanded={!isNarrow}
-            sx={{
-              width: 48,
-              height: 48,
-            }}
-          >
-            {isNarrow ? <Menu /> : <MenuOpen />}
-          </IconButton>
-        </Tooltip>
+        <TitledIconButton
+          placement='right'
+          title={toggleText}
+          onClick={toggle}
+          aria-expanded={!isNarrow}
+          sx={{
+            width: 48,
+            height: 48,
+          }}
+        >
+          {isNarrow ? <Menu /> : <MenuOpen />}
+        </TitledIconButton>
       </Box>
       {groups.map(({ title: groupTitle, items }) => (
         <List

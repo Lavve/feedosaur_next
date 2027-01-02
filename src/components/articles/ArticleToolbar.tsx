@@ -1,7 +1,8 @@
 import { Refresh } from '@mui/icons-material'
-import { Box, IconButton, Tooltip } from '@mui/material'
+import { Box } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleListMenu from '@/components/articles/ArticleListMenu'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { useRevealOnScroll } from '@/hooks/articles/useRevealOnScroll'
 import type { ArticleToolbarProps } from '@/types/components'
 import { getsNewArticles } from '@/utils/articleQuery'
@@ -55,17 +56,13 @@ const ArticleToolbar = ({
         {header}
       </Box>
       {getsNewArticles(query) && (
-        <Tooltip title={t('reload')}>
-          <span>
-            <IconButton
-              onClick={onReload}
-              loading={isReloading}
-              aria-label={t('reload')}
-            >
-              <Refresh />
-            </IconButton>
-          </span>
-        </Tooltip>
+        <TitledIconButton
+          onClick={onReload}
+          loading={isReloading}
+          title={t('reload')}
+        >
+          <Refresh />
+        </TitledIconButton>
       )}
       <ArticleListMenu
         query={query}

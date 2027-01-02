@@ -5,7 +5,6 @@ import {
 import {
   Box,
   Chip,
-  IconButton,
   ListItem,
   ListItemButton,
   ListItemIcon,
@@ -15,6 +14,7 @@ import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import EventIcon from '@/components/events/EventIcon'
 import RelativeTime from '@/components/ui/RelativeTime'
+import TitledIconButton from '@/components/ui/TitledIconButton'
 import { useEventText } from '@/hooks/events/useEventText'
 import type { EventRowProps } from '@/types/components'
 
@@ -61,14 +61,14 @@ const EventRow = ({ event, isAdmin, onMark }: EventRowProps) => {
           sx={{ overflowWrap: 'anywhere' }}
         />
       </ListItemButton>
-      <IconButton
+      <TitledIconButton
         color='tinted'
         onClick={() => onMark(id, !isRead)}
-        aria-label={t(isRead ? 'markUnread' : 'markRead', { title })}
+        title={t(isRead ? 'markUnread' : 'markRead', { title })}
         sx={{ width: 44, height: 44 }}
       >
         {isRead ? <MarkEmailUnreadOutlined /> : <MarkEmailReadOutlined />}
-      </IconButton>
+      </TitledIconButton>
     </ListItem>
   )
 }
