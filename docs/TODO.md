@@ -4,7 +4,6 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
-- [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
 - [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
 - [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari

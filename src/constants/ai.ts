@@ -92,6 +92,10 @@ export const AI_TEST_TIMEOUT_MS = 90_000
 export const AI_TEST_MAX_TOKENS = 2000
 export const AI_TEST_ANSWER_MAX_LENGTH = 200
 
+/** Of the text it is made from, but never shorter than the minimum. */
+export const AI_SUMMARY_SHARE = 0.3
+export const AI_SUMMARY_MIN_LENGTH = 200
+
 export const AI_SUMMARY_MAX_ARTICLES = 10
 export const AI_SUMMARY_TEXT_MAX_LENGTH = 1500
 export const AI_SUMMARY_MAX_TOKENS = 4000
@@ -102,4 +106,5 @@ export const AI_SUMMARY_MAX_LENGTH = 800
 
 export const AI_ARTICLE_TEXT_MIN_LENGTH = 500
 export const AI_ARTICLE_TEXT_MAX_LENGTH = 20_000
+export const AI_ARTICLE_SUMMARY_ASKED_LENGTH = 800
 export const AI_ARTICLE_SUMMARY_MAX_LENGTH = 1500
