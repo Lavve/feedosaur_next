@@ -1004,6 +1004,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {Ninguna clave} one {# clave} other {# claves}}",
+    "keys": "Claves",
     "help": "Con una clave, la <extension>extensión del navegador</extension> y otros programas pueden usar tu cuenta. Lo que pueden hacer se describe en la <link>documentación</link>.",
     "empty": "Aún no tienes ninguna clave.",
     "newTitle": "Crear clave",
@@ -1032,7 +1033,6 @@
     "copyExample": "Copiar el ejemplo",
     "exampleCopied": "Ejemplo copiado",
     "done": "Listo",
-    "details": "{access}. {start}…",
     "neverUsed": "Sin usar. Creación: {date}",
     "lastUsed": "Último uso: <time></time>",
     "remove": "Eliminar",

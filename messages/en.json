@@ -1004,6 +1004,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {No keys} one {# key} other {# keys}}",
+    "keys": "Keys",
     "help": "With a key, the <extension>browser extension</extension> and other programs can use your account. What they can do is described in the <link>documentation</link>.",
     "empty": "You have no keys yet.",
     "newTitle": "Create key",
@@ -1032,7 +1033,6 @@
     "copyExample": "Copy the example",
     "exampleCopied": "Example copied",
     "done": "Done",
-    "details": "{access}. {start}…",
     "neverUsed": "Never used. Created {date}",
     "lastUsed": "Last used <time></time>",
     "remove": "Delete",

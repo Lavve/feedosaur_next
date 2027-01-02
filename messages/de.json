@@ -1004,6 +1004,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {Keine Schlüssel} one {# Schlüssel} other {# Schlüssel}}",
+    "keys": "Schlüssel",
     "help": "Mit einem Schlüssel können die <extension>Browsererweiterung</extension> und andere Programme dein Konto nutzen. Was sie tun können, steht in der <link>Dokumentation</link>.",
     "empty": "Du hast noch keine Schlüssel.",
     "newTitle": "Schlüssel erstellen",
@@ -1032,7 +1033,6 @@
     "copyExample": "Beispiel kopieren",
     "exampleCopied": "Beispiel kopiert",
     "done": "Fertig",
-    "details": "{access}. {start}…",
     "neverUsed": "Nie benutzt. Erstellt am {date}",
     "lastUsed": "Zuletzt benutzt: <time></time>",
     "remove": "Löschen",

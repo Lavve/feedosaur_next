@@ -1004,6 +1004,7 @@
   "apiKeys": {
     "title": "API",
     "count": "{count, plural, =0 {Inga nycklar} one {# nyckel} other {# nycklar}}",
+    "keys": "Nycklar",
     "help": "Med en nyckel kan <extension>webbläsartillägget</extension> och andra program använda ditt konto. Vad de kan göra beskrivs i <link>dokumentationen</link>.",
     "empty": "Du har inga nycklar än.",
     "newTitle": "Skapa nyckel",
@@ -1032,7 +1033,6 @@
     "copyExample": "Kopiera exemplet",
     "exampleCopied": "Exempel kopierat",
     "done": "Klar",
-    "details": "{access}. {start}…",
     "neverUsed": "Aldrig använd. Skapad {date}",
     "lastUsed": "Senast använd <time></time>",
     "remove": "Radera",

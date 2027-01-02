@@ -1,4 +1,12 @@
-import { Button, ListItem, ListItemText } from '@mui/material'
+import { DeleteOutlined, KeyOutlined } from '@mui/icons-material'
+import {
+  Box,
+  Chip,
+  IconButton,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+} from '@mui/material'
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 import RelativeTime from '@/components/ui/RelativeTime'
@@ -11,32 +19,57 @@ const ApiKeyRow = ({ apiKey, isPending, onRemove }: ApiKeyRowProps) => {
   const date = useLocalDate(createdAt)
 
   return (
-    <ListItem disableGutters divider sx={{ gap: 1 }}>
+    <ListItem disableGutters sx={{ gap: 1 }}>
+      <ListItemIcon sx={{ minWidth: 32 }}>
+        <KeyOutlined />
+      </ListItemIcon>
       <ListItemText
-        primary={name}
+        primary={
+          <>
+            {name}
+            <Chip
+              label={t(`accessChoices.${access}`)}
+              color={access === 'write' ? 'primary' : 'default'}
+              size='small'
+            />
+          </>
+        }
         secondary={
           <>
-            {t('details', { access: t(`accessChoices.${access}`), start })}
-            <br />
             {lastUsedAt === null
               ? t('neverUsed', { date })
               : t.rich('lastUsed', {
                   time: () => <RelativeTime time={lastUsedAt} isLong />,
                 })}
+            <Box
+              component='span'
+              sx={{ display: 'block', fontFamily: 'monospace' }}
+            >
+              {start}…
+            </Box>
           </>
         }
-        slotProps={{ primary: { sx: { overflowWrap: 'anywhere' } } }}
+        slotProps={{
+          primary: {
+            sx: {
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              columnGap: 1,
+              overflowWrap: 'anywhere',
+            },
+          },
+        }}
       />
-      <Button
-        color='error'
-        variant='outlined'
+      <IconButton
+        color='tinted'
         onClick={() => onRemove(apiKey)}
         disabled={isPending}
         aria-label={t('removeNamed', { name })}
-        sx={{ flexShrink: 0 }}
+        sx={{ width: 44, height: 44 }}
       >
-        {t('remove')}
-      </Button>
+        <DeleteOutlined />
+      </IconButton>
     </ListItem>
   )
 }

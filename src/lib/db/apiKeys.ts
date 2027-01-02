@@ -70,7 +70,7 @@ export const getApiKeys = (userId: number): ApiKey[] =>
   getDb()
     .prepare(
       `SELECT id, name, access, key_prefix, created_at, last_used_at
-       FROM api_keys WHERE user_id = ? ORDER BY name COLLATE NOCASE, id`
+       FROM api_keys WHERE user_id = ? ORDER BY id`
     )
     .all(userId)
     .map(row => ({
