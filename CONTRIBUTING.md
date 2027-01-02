@@ -23,7 +23,7 @@ You do not need to know how to code. The texts are in [`messages/`](messages), o
 3. Add the code to the list in [`src/i18n/locales.ts`](src/i18n/locales.ts):
 
    ```ts
-   export const LOCALES = ['en', 'sv', 'de', 'fr', 'es'] as const
+   export const LOCALES = ['en', 'sv', 'de', 'fr', 'es', 'pt-BR'] as const
    ```
 
 That is all. The language shows up in the settings, and is chosen by itself for everyone whose browser uses it.
@@ -68,14 +68,14 @@ Translate only what is to the right of `"message"`. Keep words between dollar si
 
 To add a language:
 
-1. Copy the folder `extension/_locales/en` to a new one named after the code of the language, with two letters, such as `extension/_locales/it`.
+1. Copy the folder `extension/_locales/en` to a new one named after the code of the language, such as `extension/_locales/it`. With a country, the browser wants an underscore, as in `pt_BR`.
 2. Translate all the texts. None can be left out here.
 3. Add the language to [`extension/src/getText.ts`](extension/src/getText.ts), in two places:
 
    ```ts
    import it from '../_locales/it/messages.json'
 
-   const LANGUAGES = { en, sv, de, fr, es, it }
+   const LANGUAGES = { en, sv, de, fr, es, 'pt-BR': ptBR, it }
    ```
 
 4. Add it to the list in [`extension/options.html`](extension/options.html), with its own name for itself, in alphabetical order:

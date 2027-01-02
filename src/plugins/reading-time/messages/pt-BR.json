@@ -1,0 +1,8 @@
+{
+  "name": "Tempo de leitura",
+  "description": "Mostra quanto tempo leva para ler um artigo. Não aparece em textos curtos, já que muitas vezes são só uma introdução.",
+  "minutes": "{minutes, number} min de leitura",
+  "settings": {
+    "wordsPerMinute": "Palavras por minuto"
+  }
+}

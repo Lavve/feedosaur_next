@@ -2,24 +2,23 @@
 
 ## Planned
 
-- [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
-- [ ] A summary of the latest unread articles in a notification, at most 10, made by AI. It is a part of the app that an administrator can turn off, and not a plugin, since those have no settings for each user
-  - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
-  - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
-  - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
-- [ ] More languages: Brazilian Portuguese. Check that long words fit on a phone
-  - [ ] Let someone who speaks the language read the texts: German, French and Spanish
-- [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
-- [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
-- [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
-- [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
-- [ ] Maybe: a list of events, for what happens when nobody is looking. It works without any service for notifications
+- [ ] A list of events, for what happens when nobody is looking. It works without any service for notifications
   - [ ] Everyone: a feed that stops working, a new sign-in, and errors that were shown as a message. Other messages are not kept
   - [ ] Administrators also: a new version of the app or a plugin, someone who has joined, and problems on the server. Not that the clean-up went well, since it does so every day
   - [ ] Each event is marked as read by hand, and there is a button for all of them. It links to where it can be solved, such as the feed. A feed that works again is marked by itself
   - [ ] A bell with a dot in the side menu. On a phone it is a row under Settings, since the menu is full
   - [ ] Each user chooses how long events are kept. Only those that are read are removed
   - [ ] Pressing a notification marks its event as read, and those without a service see a link to add one
+- [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
+- [ ] A summary of the latest unread articles in a notification, at most 10, made by AI. It is a part of the app that an administrator can turn off, and not a plugin, since those have no settings for each user
+  - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
+  - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
+  - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
+- [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
+- [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
+- [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
+- [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
+- [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
 
 # Done
 
@@ -128,6 +127,7 @@
   - [x] German
   - [x] French
   - [x] Spanish
+  - [x] Brazilian Portuguese
 - [x] Bug: the toolbar stays hidden after closing an article in a list that is too short to scroll
 - [x] Bug: the background of the confirmation dialogs is too light for the color of the text in the dark theme
 

@@ -8,6 +8,7 @@ import de from '../../../messages/de.json'
 import en from '../../../messages/en.json'
 import es from '../../../messages/es.json'
 import fr from '../../../messages/fr.json'
+import ptBR from '../../../messages/pt-BR.json'
 import sv from '../../../messages/sv.json'
 
 /** The worker has no next-intl, so these texts may only use %variables%. */
@@ -17,6 +18,7 @@ const TEXTS = {
   de: de.notifications.sent,
   fr: fr.notifications.sent,
   es: es.notifications.sent,
+  'pt-BR': ptBR.notifications.sent,
 } satisfies Record<Locale, unknown>
 
 const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
@@ -25,6 +27,7 @@ const FEED_ERRORS: Record<Locale, typeof en.feedErrors> = {
   de: { ...en.feedErrors, ...de.feedErrors },
   fr: { ...en.feedErrors, ...fr.feedErrors },
   es: { ...en.feedErrors, ...es.feedErrors },
+  'pt-BR': { ...en.feedErrors, ...ptBR.feedErrors },
 }
 
 export const getSentTexts = (locale: Locale) => TEXTS[locale]

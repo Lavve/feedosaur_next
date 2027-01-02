@@ -2,6 +2,7 @@ import de from '../_locales/de/messages.json'
 import en from '../_locales/en/messages.json'
 import es from '../_locales/es/messages.json'
 import fr from '../_locales/fr/messages.json'
+import ptBR from '../_locales/pt_BR/messages.json'
 import sv from '../_locales/sv/messages.json'
 
 type Text = {
@@ -12,7 +13,7 @@ type Text = {
 export type TextKey = keyof typeof en
 export type Language = keyof typeof LANGUAGES
 
-const LANGUAGES = { en, sv, de, fr, es }
+const LANGUAGES = { en, sv, de, fr, es, 'pt-BR': ptBR }
 const NAME = 'language'
 
 let language: Language = 'en'
@@ -30,11 +31,20 @@ export const chooseLanguage = (value: string) =>
     ? chrome.storage.local.set({ [NAME]: value })
     : chrome.storage.local.remove(NAME)
 
+const getBrowserLanguage = () => {
+  const wanted = chrome.i18n.getUILanguage()
+  const [base] = wanted.split('-')
+  return (
+    [wanted, base].find(isLanguage) ??
+    Object.keys(LANGUAGES)
+      .filter(isLanguage)
+      .find(name => name.split('-')[0] === base)
+  )
+}
+
 /** Must be called before getText. */
 export const loadLanguage = async () => {
-  const [browser] = chrome.i18n.getUILanguage().split('-')
-  language =
-    (await getChosenLanguage()) ?? (isLanguage(browser) ? browser : 'en')
+  language = (await getChosenLanguage()) ?? getBrowserLanguage() ?? 'en'
   return language
 }
 
