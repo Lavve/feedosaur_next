@@ -104,7 +104,7 @@ export const createAppTheme = (
             style: ({ theme }) => {
               const { primary, action } = theme.vars?.palette ?? {}
               const getTint = (percent: number) =>
-                `color-mix(in srgb, ${primary?.main} ${percent}%, transparent)`
+                `color-mix(in srgb, currentColor ${percent}%, transparent)`
               return {
                 color: primary?.main,
                 backgroundColor: getTint(12),

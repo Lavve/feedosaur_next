@@ -19,8 +19,19 @@ const UserRow = ({ user, isSelf }: UserRowProps) => {
         href={isSelf ? ROUTES.profile : ROUTES.editUser(user.id)}
         sx={{ gap: 1, px: 1, mx: -1, borderRadius: 1 }}
       >
-        <ListItemIcon sx={{ minWidth: 32 }}>
-          <PersonOutlined />
+        <ListItemIcon
+          sx={{
+            minWidth: 24,
+            p: 0.5,
+            borderRadius: '999px',
+            border: '1px solid',
+            borderColor: isSelf ? 'primary.main' : undefined,
+            color: isSelf ? 'primary.main' : undefined,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <PersonOutlined color={isSelf ? 'primary' : 'inherit'} />
         </ListItemIcon>
         <ListItemText
           primary={
