@@ -228,8 +228,8 @@
     "refetchNew": "{title}: {count, plural, =0 {inget nytt} one {# ny artikel} other {# nya artiklar}}",
     "refetchChanged": "{title}: {count, plural, one {# artikel} other {# artiklar}} uppdaterade",
     "refetchFailed": "{title}: {reason}",
-    "stillFetching": "{count, plural, one {# flöde är långsamt, så dess artiklar kommer att visas senare} other {# flöden är långsamma, så deras artiklar kommer att visas senare}}.",
-    "workerStopped": "Worker körs inte, så inget nytt hämtas.",
+    "stillFetching": "{count, plural, one {# flöde är långsamt. Dess artiklar kommer att visas senare} other {# flöden är långsamma. Deras artiklar kommer att visas senare}}.",
+    "workerStopped": "Worker körs inte och inget nytt hämtas.",
     "fetchingFirst": "Hämtar {count, plural, one {# flöde} other {# flöden}} första gången…",
     "failingCount": "{count, plural, one {# flöde misslyckas} other {# flöden misslyckas}}",
     "failingFor": "{reason} ({duration})",
@@ -240,7 +240,7 @@
     "pauseDone": "{title} är pausad",
     "resume": "Starta igen",
     "resumeNamed": "Starta {title} igen",
-    "resumeHelp": "Flödet är pausat, så inget nytt hämtas.",
+    "resumeHelp": "Flödet är pausat och inget nytt hämtas.",
     "resumeDone": "{title} körs igen",
     "failing": "Misslyckas",
     "waiting": "Väntar",
@@ -274,7 +274,7 @@
     "site": "Webbplats",
     "fullArticles": "Hämta hela artikeln",
     "fullArticlesHelp": "För flöden som endast har en introduktion. Nya och olästa artiklar hämtas från webbplatsen.",
-    "fullArticlesFailed": "Den senaste artikeln kunde inte hämtas, så texten från flödet visas. {reason}.",
+    "fullArticlesFailed": "Den senaste artikeln kunde inte hämtas. Texten från flödet visas i stället. {reason}.",
     "siteHelp": "Dit länken under namnet leder. Lämna det tomt för att använda den från flödet.",
     "saveFeed": "Spara",
     "unsubscribe": "Avprenumerera",
@@ -489,7 +489,7 @@
     "notifies": "Avisera mig",
     "notifiesHelp": "Om nya artiklar som matchar, från och med nu.",
     "notifiesHidden": "Kan inte kombineras med Dölj.",
-    "noTargets": "Du har ingen tjänst som är på, så inget skickas ännu.",
+    "noTargets": "Inget skickas ännu, eftersom du inte har någon tjänst som är på.",
     "addTarget": "Lägg till",
     "name": "Namn i aviseringen",
     "nameHelp": "Valfritt. Annars visas det du söker efter.",
@@ -516,7 +516,7 @@
     "showSetting": "Visa",
     "templates": "Mallar för aviseringen",
     "noTemplates": "Du har ingen mall för filter. Skapa en först.",
-    "templatesOff": "Mallen är avstängd eller saknar tjänst, så inget skickas."
+    "templatesOff": "Inget skickas, eftersom mallen är avstängd eller saknar tjänst."
   },
   "notifications": {
     "title": "Aviseringar",
@@ -828,7 +828,7 @@
       "always": "En gång per dygn, även när inget behövde raderas"
     },
     "whenDeleted": "När något har raderats",
-    "nothingSent": "Ingen tjänst är på, så inget skickas ännu.",
+    "nothingSent": "Inget skickas ännu, eftersom ingen tjänst är på.",
     "templatesHelp": "Varje mall är en avisering: när den skickas, vart och med vilken text.",
     "newTemplate": "Ny mall",
     "editTemplate": "Redigera mall",
@@ -853,11 +853,11 @@
       "problem": "Städning, disk och tillägg"
     },
     "problems": {
-      "noTarget": "Ingen tjänst är vald, så inget skickas",
-      "targetsOff": "Den valda tjänsten är avstängd, så inget skickas",
-      "noFilter": "Inget filter använder mallen, så inget skickas",
-      "noFeed": "Inget flöde är valt, så inget skickas",
-      "noCategory": "Ingen kategori är vald, så inget skickas"
+      "noTarget": "Inget skickas, eftersom ingen tjänst är vald",
+      "targetsOff": "Inget skickas, eftersom den valda tjänsten är avstängd",
+      "noFilter": "Inget skickas, eftersom inget filter använder mallen",
+      "noFeed": "Inget skickas, eftersom inget flöde är valt",
+      "noCategory": "Inget skickas, eftersom ingen kategori är vald"
     },
     "deleteTemplate": "Radera mall",
     "deleteTemplateTitle": "Radera mallen",
@@ -900,6 +900,61 @@
     "removeAfter": "Ta bort lästa händelser efter",
     "removeAfterHelp": "Olästa och olösta finns kvar.",
     "addTarget": "Händelser kan också skickas till dig. <link>Lägg till en tjänst</link>"
+  },
+  "ai": {
+    "title": "AI",
+    "notConnected": "Inte ansluten",
+    "service": "Anslut en AI-tjänst",
+    "chooseService": "Tjänst",
+    "services": {
+      "ollama": "Ollama",
+      "other": "Annan eller egen tjänst"
+    },
+    "url": "Adress",
+    "urlHelp": {
+      "ollama": "Adressen till din server. Finns den i ditt eget nätverk måste en administratör först lägga till den i ALLOWED_PRIVATE_HOSTS.",
+      "other": "För en tjänst som inte finns i listan, eller en som du kör själv. Den måste följa OpenAI:s standard. Adressen slutar ofta med /v1."
+    },
+    "key": "Nyckel",
+    "keySaved": "En nyckel är sparad. Fyll i en ny för att byta ut den.",
+    "keyOptional": "Lämna tomt om tjänsten inte behöver någon.",
+    "keyHelp": "Skapa en hos <link>{name}</link>.",
+    "model": "Modell",
+    "modelHelp": "En liten modell räcker ofta, och kostar mindre.",
+    "modelsFound": "{count, plural, =0 {Tjänsten har inga modeller} one {# modell att välja på} other {# modeller att välja på}}",
+    "findModels": "Hämta modeller",
+    "test": "Testa",
+    "testWorked": "Det fungerar. Svaret blev: {answer}",
+    "saved": "AI-tjänsten är sparad",
+    "serviceSays": "{reason}. Tjänsten svarar: {answer}",
+    "delete": "Radera",
+    "deleteTitle": "Radera AI-tjänsten",
+    "deleteText": "Bekräfta att tjänsten och dess nyckel ska raderas. Det som använder AI slutar fungera tills du lägger till en tjänst igen. Det går inte att ångra.",
+    "goodToKnow": "Bra att veta",
+    "facts": {
+      "sent": "Artiklarnas text skickas till tjänsten, men bara när du använder något med AI. Testet skickar inga artiklar.",
+      "cost": "De flesta tjänster tar betalt för det som används. Ett abonnemang på deras app, till exempel ChatGPT Plus, räcker oftast inte.",
+      "key": "Nyckeln visas aldrig igen. Den sparas utan kryptering i databasen och kan läsas av den som sköter servern.",
+      "own": "Med en egen modell, till exempel i Ollama, behöver texten inte lämna ditt nätverk."
+    },
+    "errors": {
+      "off": "AI är avstängt på denna server",
+      "invalid": "Välj en tjänst och en modell",
+      "url": "Adressen är inte giltig",
+      "key": "Kontrollera nyckeln",
+      "model": "Välj en modell"
+    },
+    "requestErrors": {
+      "unknown": "AI-tjänsten gick inte att nå",
+      "not_ai": "Adressen svarar inte som en AI-tjänst",
+      "no_answer": "Modellen gav inget svar. Prova en annan",
+      "too_large": "Svaret var för långt",
+      "http_400": "Tjänsten godtog inte frågan (400)",
+      "http_401": "Nyckeln godkänns inte (401)",
+      "http_403": "Nyckeln får inte göra detta (403)",
+      "http_404": "Tjänsten har inte denna adress eller modell (404)",
+      "http_429": "Tjänsten ber oss att vänta, eller så är pengarna på kontot slut (429)"
+    }
   },
   "player": {
     "title": "Spelare",
@@ -1049,7 +1104,7 @@
     "password": "Nuvarande lösenord",
     "passwordHelp": "Det du loggar in med. Nyckeln får inget eget lösenord.",
     "createdTitle": "Nyckeln är skapad",
-    "created": "Kopiera nyckeln nu. Den visas inte igen. Alla som har den kan använda ditt konto, så behandla den som ett lösenord.",
+    "created": "Kopiera nyckeln nu. Den visas inte igen. Behandla den som ett lösenord, eftersom alla som har den kan använda ditt konto.",
     "key": "Nyckel",
     "copyKey": "Kopiera nyckeln",
     "keyCopied": "Nyckel kopierad",
@@ -1312,6 +1367,7 @@
     "names": {
       "api": "API",
       "notifications": "Aviseringar",
+      "ai": "AI",
       "podcasts": "Poddar",
       "pullToRefresh": "Dra neråt för att ladda om",
       "feedSuggestions": "Förslag på flöden",
@@ -1325,6 +1381,10 @@
       "notifications": {
         "on": "Användarna kan få aviseringar till mobilen, datorn eller en chatt.",
         "off": "Inget skickas, inte ens om problem på servern, och sidan Aviseringar är dold."
+      },
+      "ai": {
+        "on": "Användarna kan ansluta en AI-tjänst med en egen nyckel.",
+        "off": "Inget skickas till AI-tjänster, och sidan AI är dold."
       },
       "podcasts": {
         "on": "Spelar ljud i appen och minns var du var.",
@@ -1351,6 +1411,10 @@
       "notifications": {
         "title": "Stäng av aviseringar",
         "text": "Bekräfta att aviseringar ska stängas av för alla på denna server. {notifiedUsers, plural, =0 {Ingen får aviseringar just nu.} one {En användare får inga fler aviseringar, och de som väntar försvinner.} other {# användare får inga fler aviseringar, och de som väntar försvinner.}} Problem på servern visas bara under Händelser. Sidan Aviseringar döljs i allas inställningar."
+      },
+      "ai": {
+        "title": "Stäng av AI",
+        "text": "Bekräfta att AI ska stängas av för alla på denna server. {aiUsers, plural, =0 {Ingen har anslutit en tjänst just nu.} one {En användare har anslutit en tjänst. Den finns kvar om du slår på det igen.} other {# användare har anslutit en tjänst. De finns kvar om du slår på det igen.}} Sidan AI döljs i allas inställningar."
       },
       "podcasts": {
         "title": "Stäng av poddar",
@@ -1420,9 +1484,9 @@
     "requestFailed": "Det gick inte att starta uppdateringen",
     "noButton": "För att kunna uppdatera med en knapp på den här sidan, kör detta på servern som root och öppna sidan igen:",
     "failure": {
-      "ignored": "Servern började inte uppdatera, så inget har ändrats.",
-      "notBuilt": "Den nya versionen gick inte att installera, så inget har ändrats.",
-      "notStarted": "Den nya versionen startade inte, så {version} är igång igen."
+      "ignored": "Servern började inte uppdatera. Inget har ändrats.",
+      "notBuilt": "Den nya versionen gick inte att installera. Inget har ändrats.",
+      "notStarted": "Den nya versionen startade inte. {version} är igång igen."
     },
     "tryAgain": "Försök igen",
     "seeLog": "Kör det här på servern som root för att se vad som hände:",

@@ -18,6 +18,7 @@ it('has everything on until it is turned off', () => {
   const allOn = {
     api: true,
     notifications: true,
+    ai: true,
     podcasts: true,
     pullToRefresh: true,
     feedSuggestions: true,
@@ -44,7 +45,12 @@ it('counts who uses a feature, but not those who are disabled', () => {
     )
   }
   getDb().prepare('UPDATE users SET disabled_at = 1 WHERE id = ?').run(disabled)
-  expect(getFeatureUse()).toEqual({ keys: 3, keyUsers: 2, notifiedUsers: 1 })
+  expect(getFeatureUse()).toEqual({
+    keys: 3,
+    keyUsers: 2,
+    notifiedUsers: 1,
+    aiUsers: 0,
+  })
 })
 
 it('sends nothing while notifications are off, but tells about a problem that is left', () => {

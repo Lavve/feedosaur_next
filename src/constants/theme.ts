@@ -77,9 +77,8 @@ export const DARK_COLORS = {
   ON_COLOR: '#181818',
   ERROR: '#E3A095',
   ERROR_CONTAINER: '#B4483C',
-  WARNING: '#D3B57C',
-  NEWS: '#F2934A',
-  NEWS_TEXT: '#F2934A',
+  WARNING: '#F2934A',
+  INFO: '#86B4DE',
   SUCCESS: '#98AD8E',
 } as const
 
@@ -95,8 +94,7 @@ export const LIGHT_COLORS = {
   ON_COLOR: '#FFFFFF',
   ERROR: '#B3261E',
   ERROR_CONTAINER: '#B3261E',
-  WARNING: '#7A5610',
-  NEWS: '#D2600F',
-  NEWS_TEXT: '#964008',
+  WARNING: '#964008',
+  INFO: '#2A6099',
   SUCCESS: '#4A6343',
 } as const

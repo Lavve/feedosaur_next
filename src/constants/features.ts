@@ -5,6 +5,7 @@
 export const FEATURES = [
   'api',
   'notifications',
+  'ai',
   'podcasts',
   'pullToRefresh',
   'feedSuggestions',
@@ -15,6 +16,7 @@ export const FEATURE_GROUPS = {
   users: [
     'api',
     'notifications',
+    'ai',
     'podcasts',
     'pullToRefresh',
     'feedSuggestions',

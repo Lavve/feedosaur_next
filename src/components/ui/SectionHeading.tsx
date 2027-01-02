@@ -1,7 +1,11 @@
 import { Typography } from '@mui/material'
 import type { SectionHeadingProps } from '@/types/components'
 
-const SectionHeading = ({ icon, title }: SectionHeadingProps) => (
+const SectionHeading = ({
+  icon,
+  iconColor = 'primary',
+  title,
+}: SectionHeadingProps) => (
   <Typography
     component='h2'
     variant='subtitle1'
@@ -10,7 +14,7 @@ const SectionHeading = ({ icon, title }: SectionHeadingProps) => (
       alignItems: 'center',
       gap: 1,
       fontWeight: 600,
-      '& svg': { fontSize: 20, color: 'primary.main' },
+      '& svg': { fontSize: 20, color: `${iconColor}.main` },
     }}
   >
     {icon}

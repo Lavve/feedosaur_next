@@ -901,6 +901,61 @@
     "removeAfterHelp": "O que não foi lido ou resolvido é mantido.",
     "addTarget": "Os eventos também podem ser enviados para você. <link>Adicionar um serviço</link>"
   },
+  "ai": {
+    "title": "IA",
+    "notConnected": "Não conectada",
+    "service": "Conectar um serviço de IA",
+    "chooseService": "Serviço",
+    "services": {
+      "ollama": "Ollama",
+      "other": "Outro serviço ou um próprio"
+    },
+    "url": "Endereço",
+    "urlHelp": {
+      "ollama": "O endereço do seu servidor. Se ele estiver na sua própria rede, um administrador precisa antes adicioná-lo a ALLOWED_PRIVATE_HOSTS.",
+      "other": "Para um serviço que não está na lista ou que você mesmo hospeda. Ele precisa seguir o padrão da OpenAI. O endereço costuma terminar com /v1."
+    },
+    "key": "Chave",
+    "keySaved": "Há uma chave salva. Digite outra para substituí-la.",
+    "keyOptional": "Deixe vazio se o serviço não precisar de uma.",
+    "keyHelp": "Crie uma em <link>{name}</link>.",
+    "model": "Modelo",
+    "modelHelp": "Um modelo pequeno costuma bastar e custa menos.",
+    "modelsFound": "{count, plural, =0 {O serviço não tem modelos} one {# modelo para escolher} other {# modelos para escolher}}",
+    "findModels": "Buscar modelos",
+    "test": "Testar",
+    "testWorked": "Funciona. A resposta foi: {answer}",
+    "saved": "O serviço de IA foi salvo",
+    "serviceSays": "{reason}. O serviço responde: {answer}",
+    "delete": "Excluir",
+    "deleteTitle": "Excluir o serviço de IA",
+    "deleteText": "Confirme que você quer excluir o serviço e a chave. O que usa IA para de funcionar até você adicionar um serviço de novo. Isso não pode ser desfeito.",
+    "goodToKnow": "Bom saber",
+    "facts": {
+      "sent": "O texto dos artigos é enviado ao serviço, mas só quando você usa algo com IA. O teste não envia artigos.",
+      "cost": "A maioria dos serviços cobra pelo que é usado. Uma assinatura do app deles, como o ChatGPT Plus, geralmente não basta.",
+      "key": "A chave nunca é mostrada de novo. Ela é salva sem criptografia no banco de dados e pode ser lida por quem cuida do servidor.",
+      "own": "Com um modelo próprio, por exemplo no Ollama, o texto não precisa sair da sua rede."
+    },
+    "errors": {
+      "off": "A IA está desativada neste servidor",
+      "invalid": "Escolha um serviço e um modelo",
+      "url": "O endereço não é válido",
+      "key": "Verifique a chave",
+      "model": "Escolha um modelo"
+    },
+    "requestErrors": {
+      "unknown": "Não foi possível acessar o serviço de IA",
+      "not_ai": "O endereço não responde como um serviço de IA",
+      "no_answer": "O modelo não deu resposta. Tente outro",
+      "too_large": "A resposta era longa demais",
+      "http_400": "O serviço não aceitou a pergunta (400)",
+      "http_401": "A chave não foi aceita (401)",
+      "http_403": "A chave não permite fazer isso (403)",
+      "http_404": "O serviço não tem este endereço ou modelo (404)",
+      "http_429": "O serviço pede para esperar, ou o saldo da conta acabou (429)"
+    }
+  },
   "player": {
     "title": "Player",
     "play": "Reproduzir {title}",
@@ -1312,6 +1367,7 @@
     "names": {
       "api": "API",
       "notifications": "Notificações",
+      "ai": "IA",
       "podcasts": "Podcasts",
       "pullToRefresh": "Puxar para baixo para recarregar",
       "feedSuggestions": "Sugestões de feeds",
@@ -1325,6 +1381,10 @@
       "notifications": {
         "on": "Os usuários podem receber notificações no celular, no computador ou em um chat.",
         "off": "Nada é enviado, nem mesmo sobre problemas no servidor, e a página Notificações fica oculta."
+      },
+      "ai": {
+        "on": "Os usuários podem conectar um serviço de IA com uma chave própria.",
+        "off": "Nada é enviado a serviços de IA, e a página IA fica oculta."
       },
       "podcasts": {
         "on": "Reproduz o som no app e lembra onde você parou.",
@@ -1351,6 +1411,10 @@
       "notifications": {
         "title": "Desativar as notificações",
         "text": "Confirme que você quer desativar as notificações para todos neste servidor. {notifiedUsers, plural, =0 {Ninguém recebe notificações no momento.} one {Um usuário deixa de receber notificações, e as que aguardam envio são perdidas.} other {# usuários deixam de receber notificações, e as que aguardam envio são perdidas.}} Os problemas no servidor só aparecem em Eventos. A página Notificações fica oculta nos ajustes de todos."
+      },
+      "ai": {
+        "title": "Desativar a IA",
+        "text": "Confirme que você quer desativar a IA para todos neste servidor. {aiUsers, plural, =0 {Ninguém conectou um serviço no momento.} one {Um usuário conectou um serviço. Ele continua lá se você a ativar de novo.} other {# usuários conectaram um serviço. Eles continuam lá se você a ativar de novo.}} A página IA fica oculta nos ajustes de todos."
       },
       "podcasts": {
         "title": "Desativar os podcasts",

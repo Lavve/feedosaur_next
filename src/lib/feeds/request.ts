@@ -125,6 +125,41 @@ export const sendJson = (address: string, body: unknown, timeoutMs: number) =>
     timeoutMs
   )
 
+type Question = {
+  headers: Record<string, string>
+  /** Without it, it is a GET. */
+  body?: unknown
+  maxBytes: number
+  timeoutMs: number
+}
+
+/**
+ * Returns the answer also when it is an error, since it says what is wrong.
+ * Never follows a redirect: the headers have a key, which must stay with the
+ * service.
+ */
+export const askService = async (
+  address: string,
+  { headers, body, maxBytes, timeoutMs }: Question
+) => {
+  const url = new URL(address)
+  assertAllowedUrl(url)
+  const response = await fetch(url, {
+    method: body === undefined ? 'GET' : 'POST',
+    dispatcher: feedAgent,
+    redirect: 'manual',
+    headers: {
+      'user-agent': USER_AGENT,
+      ...(body !== undefined && { 'content-type': 'application/json' }),
+      ...headers,
+    },
+    body: body === undefined ? null : JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs),
+  })
+  const answer = await readBody(response, maxBytes)
+  return { status: response.status, text: answer.toString('utf8') }
+}
+
 /**
  * Everything that is fetched from other sites goes through here, so that the
  * server never opens an address that is not allowed. Returns null when nothing

@@ -25,11 +25,7 @@ const createPalette = (
     onContainer: '#FFFFFF',
   },
   warning: { main: colors.WARNING, contrastText: colors.ON_COLOR },
-  info: {
-    main: colors.NEWS,
-    dark: colors.NEWS_TEXT,
-    contrastText: colors.ON_COLOR,
-  },
+  info: { main: colors.INFO, contrastText: colors.ON_COLOR },
   success: { main: colors.SUCCESS, contrastText: colors.ON_COLOR },
   background: { default: colors.BACKGROUND, paper: colors.SURFACE },
   text: { primary: colors.TEXT, secondary: colors.TEXT_SECONDARY },
@@ -198,8 +194,7 @@ export const createAppTheme = (
             props: { variant: 'filled' as const, color },
             style: ({ theme }: { theme: Theme }) => ({
               backgroundColor: `color-mix(in srgb, ${theme.vars?.palette[color].main} 18%, transparent)`,
-              color:
-                theme.vars?.palette[color][color === 'info' ? 'dark' : 'main'],
+              color: theme.vars?.palette[color].main,
             }),
           })),
         ],

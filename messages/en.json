@@ -901,6 +901,61 @@
     "removeAfterHelp": "What is unread or not solved is kept.",
     "addTarget": "Events can also be sent to you. <link>Add a service</link>"
   },
+  "ai": {
+    "title": "AI",
+    "notConnected": "Not connected",
+    "service": "Connect an AI service",
+    "chooseService": "Service",
+    "services": {
+      "ollama": "Ollama",
+      "other": "Another or self-hosted service"
+    },
+    "url": "Address",
+    "urlHelp": {
+      "ollama": "The address of your server. If it is on your own network, an administrator must first add it to ALLOWED_PRIVATE_HOSTS.",
+      "other": "For a service that is not in the list, or one that you run yourself. It must follow the standard of OpenAI. The address often ends with /v1."
+    },
+    "key": "Key",
+    "keySaved": "A key is saved. Fill in a new one to replace it.",
+    "keyOptional": "Leave it empty if the service does not need one.",
+    "keyHelp": "Create one at <link>{name}</link>.",
+    "model": "Model",
+    "modelHelp": "A small model is often enough, and costs less.",
+    "modelsFound": "{count, plural, =0 {The service has no models} one {# model to choose from} other {# models to choose from}}",
+    "findModels": "Get models",
+    "test": "Test",
+    "testWorked": "It works. The answer was: {answer}",
+    "saved": "The AI service is saved",
+    "serviceSays": "{reason}. The service says: {answer}",
+    "delete": "Delete",
+    "deleteTitle": "Delete the AI service",
+    "deleteText": "Please confirm that the service and its key should be deleted. What uses AI stops working until you add a service again. This cannot be undone.",
+    "goodToKnow": "Good to know",
+    "facts": {
+      "sent": "The text of articles is sent to the service, but only when you use something with AI. The test sends no articles.",
+      "cost": "Most services charge for what is used. A subscription to their app, such as ChatGPT Plus, is usually not enough.",
+      "key": "The key is never shown again. It is saved without encryption in the database, and can be read by whoever runs the server.",
+      "own": "With a model of your own, such as in Ollama, the text does not have to leave your network."
+    },
+    "errors": {
+      "off": "AI is turned off on this server",
+      "invalid": "Choose a service and a model",
+      "url": "The address is not valid",
+      "key": "Check the key",
+      "model": "Choose a model"
+    },
+    "requestErrors": {
+      "unknown": "The AI service could not be reached",
+      "not_ai": "The address does not answer like an AI service",
+      "no_answer": "The model gave no answer. Try another one",
+      "too_large": "The answer was too long",
+      "http_400": "The service did not accept the question (400)",
+      "http_401": "The key is not accepted (401)",
+      "http_403": "The key may not do this (403)",
+      "http_404": "The service does not have this address or model (404)",
+      "http_429": "The service asks us to wait, or the money in the account is used up (429)"
+    }
+  },
   "player": {
     "title": "Player",
     "play": "Play {title}",
@@ -1312,6 +1367,7 @@
     "names": {
       "api": "API",
       "notifications": "Notifications",
+      "ai": "AI",
       "podcasts": "Podcasts",
       "pullToRefresh": "Pull down to reload",
       "feedSuggestions": "Feed suggestions",
@@ -1325,6 +1381,10 @@
       "notifications": {
         "on": "Users can get notifications on a phone, a computer or in a chat.",
         "off": "Nothing is sent, not even about problems on the server, and the page Notifications is hidden."
+      },
+      "ai": {
+        "on": "Users can connect an AI service with a key of their own.",
+        "off": "Nothing is sent to AI services, and the page AI is hidden."
       },
       "podcasts": {
         "on": "Plays sound in the app and remembers where you were.",
@@ -1351,6 +1411,10 @@
       "notifications": {
         "title": "Turn off notifications",
         "text": "Please confirm that notifications should be turned off for everyone on this server. {notifiedUsers, plural, =0 {Nobody gets notifications right now.} one {One user gets no more notifications, and those that wait are lost.} other {# users get no more notifications, and those that wait are lost.}} Problems on the server are only shown under Events. The page Notifications is hidden in everyone’s settings."
+      },
+      "ai": {
+        "title": "Turn off AI",
+        "text": "Please confirm that AI should be turned off for everyone on this server. {aiUsers, plural, =0 {Nobody has connected a service right now.} one {One user has connected a service. It is still there if you turn it on again.} other {# users have connected a service. They are still there if you turn it on again.}} The page AI is hidden in everyone’s settings."
       },
       "podcasts": {
         "title": "Turn off podcasts",

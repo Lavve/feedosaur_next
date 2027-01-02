@@ -901,6 +901,61 @@
     "removeAfterHelp": "Was ungelesen oder nicht gelöst ist, bleibt.",
     "addTarget": "Ereignisse können dir auch gesendet werden. <link>Dienst hinzufügen</link>"
   },
+  "ai": {
+    "title": "KI",
+    "notConnected": "Nicht verbunden",
+    "service": "KI-Dienst verbinden",
+    "chooseService": "Dienst",
+    "services": {
+      "ollama": "Ollama",
+      "other": "Anderer oder eigener Dienst"
+    },
+    "url": "Adresse",
+    "urlHelp": {
+      "ollama": "Die Adresse deines Servers. Liegt er in deinem eigenen Netzwerk, muss ein Administrator ihn zuerst zu ALLOWED_PRIVATE_HOSTS hinzufügen.",
+      "other": "Für einen Dienst, der nicht in der Liste steht, oder einen, den du selbst betreibst. Er muss dem Standard von OpenAI folgen. Die Adresse endet oft mit /v1."
+    },
+    "key": "Schlüssel",
+    "keySaved": "Ein Schlüssel ist gespeichert. Gib einen neuen ein, um ihn zu ersetzen.",
+    "keyOptional": "Leer lassen, wenn der Dienst keinen braucht.",
+    "keyHelp": "Erstelle einen bei <link>{name}</link>.",
+    "model": "Modell",
+    "modelHelp": "Ein kleines Modell reicht oft und kostet weniger.",
+    "modelsFound": "{count, plural, =0 {Der Dienst hat keine Modelle} one {# Modell zur Auswahl} other {# Modelle zur Auswahl}}",
+    "findModels": "Modelle abrufen",
+    "test": "Testen",
+    "testWorked": "Es funktioniert. Die Antwort war: {answer}",
+    "saved": "Der KI-Dienst ist gespeichert",
+    "serviceSays": "{reason}. Der Dienst antwortet: {answer}",
+    "delete": "Löschen",
+    "deleteTitle": "KI-Dienst löschen",
+    "deleteText": "Bitte bestätige, dass der Dienst und sein Schlüssel gelöscht werden sollen. Was KI verwendet, funktioniert erst wieder, wenn du einen Dienst hinzufügst. Das lässt sich nicht rückgängig machen.",
+    "goodToKnow": "Gut zu wissen",
+    "facts": {
+      "sent": "Der Text der Artikel wird an den Dienst gesendet, aber nur, wenn du etwas mit KI verwendest. Der Test sendet keine Artikel.",
+      "cost": "Die meisten Dienste berechnen, was verwendet wird. Ein Abo ihrer App, zum Beispiel ChatGPT Plus, reicht meistens nicht.",
+      "key": "Der Schlüssel wird nie wieder angezeigt. Er wird unverschlüsselt in der Datenbank gespeichert und kann von dem gelesen werden, der den Server betreibt.",
+      "own": "Mit einem eigenen Modell, zum Beispiel in Ollama, muss der Text dein Netzwerk nicht verlassen."
+    },
+    "errors": {
+      "off": "KI ist auf diesem Server ausgeschaltet",
+      "invalid": "Wähle einen Dienst und ein Modell",
+      "url": "Die Adresse ist ungültig",
+      "key": "Prüfe den Schlüssel",
+      "model": "Wähle ein Modell"
+    },
+    "requestErrors": {
+      "unknown": "Der KI-Dienst war nicht erreichbar",
+      "not_ai": "Die Adresse antwortet nicht wie ein KI-Dienst",
+      "no_answer": "Das Modell hat nicht geantwortet. Versuche ein anderes",
+      "too_large": "Die Antwort war zu lang",
+      "http_400": "Der Dienst hat die Frage nicht angenommen (400)",
+      "http_401": "Der Schlüssel wird nicht akzeptiert (401)",
+      "http_403": "Der Schlüssel darf das nicht (403)",
+      "http_404": "Der Dienst kennt diese Adresse oder dieses Modell nicht (404)",
+      "http_429": "Der Dienst bittet uns zu warten, oder das Guthaben ist aufgebraucht (429)"
+    }
+  },
   "player": {
     "title": "Player",
     "play": "{title} abspielen",
@@ -1312,6 +1367,7 @@
     "names": {
       "api": "API",
       "notifications": "Benachrichtigungen",
+      "ai": "KI",
       "podcasts": "Podcasts",
       "pullToRefresh": "Zum Neuladen herunterziehen",
       "feedSuggestions": "Feed-Vorschläge",
@@ -1325,6 +1381,10 @@
       "notifications": {
         "on": "Benutzer können Benachrichtigungen auf dem Handy, am Computer oder in einem Chat bekommen.",
         "off": "Es wird nichts gesendet, auch nicht bei Problemen auf dem Server, und die Seite Benachrichtigungen ist ausgeblendet."
+      },
+      "ai": {
+        "on": "Benutzer können einen KI-Dienst mit einem eigenen Schlüssel verbinden.",
+        "off": "Es wird nichts an KI-Dienste gesendet, und die Seite KI ist ausgeblendet."
       },
       "podcasts": {
         "on": "Spielt Ton in der App ab und merkt sich, wo du warst.",
@@ -1351,6 +1411,10 @@
       "notifications": {
         "title": "Benachrichtigungen ausschalten",
         "text": "Bitte bestätige, dass die Benachrichtigungen für alle auf diesem Server ausgeschaltet werden sollen. {notifiedUsers, plural, =0 {Zurzeit bekommt niemand Benachrichtigungen.} one {Ein Benutzer bekommt keine Benachrichtigungen mehr, und die noch wartenden gehen verloren.} other {# Benutzer bekommen keine Benachrichtigungen mehr, und die noch wartenden gehen verloren.}} Probleme auf dem Server stehen nur noch unter Ereignisse. Die Seite Benachrichtigungen wird in den Einstellungen aller ausgeblendet."
+      },
+      "ai": {
+        "title": "KI ausschalten",
+        "text": "Bitte bestätige, dass KI für alle auf diesem Server ausgeschaltet werden soll. {aiUsers, plural, =0 {Zurzeit hat niemand einen Dienst verbunden.} one {Ein Benutzer hat einen Dienst verbunden. Er ist noch da, wenn du sie wieder einschaltest.} other {# Benutzer haben einen Dienst verbunden. Sie sind noch da, wenn du sie wieder einschaltest.}} Die Seite KI wird in den Einstellungen aller ausgeblendet."
       },
       "podcasts": {
         "title": "Podcasts ausschalten",

@@ -8,4 +8,5 @@ export type FeatureUse = {
   keys: number
   keyUsers: number
   notifiedUsers: number
+  aiUsers: number
 }

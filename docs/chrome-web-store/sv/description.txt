@@ -13,6 +13,6 @@ SÅ KOMMER DU IGÅNG
 3. Fyll i adressen till din server och nyckeln.
 
 INTEGRITET
-Adressen till en sida skickas bara när du klickar på ikonen, och bara till din egen server. Det finns ingen reklam och ingen spårning. Nyckeln sparas okrypterad i webbläsaren, så skapa en som bara är till för tillägget. Du kan ta bort den när du vill.
+Adressen till en sida skickas bara när du klickar på ikonen, och bara till din egen server. Det finns ingen reklam och ingen spårning. Nyckeln sparas okrypterad i webbläsaren. Skapa därför en som bara är till för tillägget. Du kan ta bort den när du vill.
 
 Källkoden är öppen: https://github.com/Lavve/feedosaur_next

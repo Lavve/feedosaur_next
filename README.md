@@ -143,7 +143,7 @@ In development, copy `.env.example` to `.env.local` and change it there. On a se
 | Variable | Description |
 | --- | --- |
 | `DATA_DIR` | Folder for the database and its backups. Required in production, `./data` in development. |
-| `ALLOWED_PRIVATE_HOSTS` | Hosts on your own network that feeds may be fetched from and notifications sent to, separated by commas, such as `rss-bridge.lan,192.0.2.10`. All other private addresses are blocked. |
+| `ALLOWED_PRIVATE_HOSTS` | Hosts on your own network that feeds may be fetched from, notifications sent to and an AI service asked on, separated by commas, such as `rss-bridge.lan,192.0.2.10`. All other private addresses are blocked. |
 | `TZ` | Time zone that decides when a new day starts in the statistics, such as `Europe/Stockholm`. The one of the server if it is not set, which is UTC with Docker. |
 
 ## Filters
@@ -157,6 +157,16 @@ You can get a notification about new articles, either all of them or those that 
 What has happened is also listed under **Events**, without any service: feeds that stop working, sign-ins and, for administrators, what is about the server. What has been solved is marked as read by itself.
 
 [More about notifications](docs/notifications.md): devices, templates, what a webhook gets and Home Assistant.
+
+## AI
+
+Everyone can connect an AI service under **Settings → AI**: Anthropic, DeepSeek, Google, Groq, Mistral, OpenAI, OpenRouter, xAI, Ollama on your own server, or the address of another one that follows the standard of OpenAI. Nothing in the app uses it yet: a summary of new articles in a notification comes first.
+
+- The text of articles is sent to the service, but only by what uses AI.
+- Most services charge for what is used. A subscription to their app is usually not enough.
+- The key is saved without encryption in the database, and comes along in its backups.
+- A model on your own network must be added to `ALLOWED_PRIVATE_HOSTS`, such as `ollama`.
+- Administrators can turn it off for everyone under **Settings → Features**.
 
 ## Accounts
 

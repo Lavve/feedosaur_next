@@ -1,4 +1,5 @@
 import {
+  AutoAwesomeOutlined,
   AutoDeleteOutlined,
   CodeOutlined,
   ExtensionOutlined,
@@ -19,6 +20,7 @@ import { RELEASES_URL } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { FONTS } from '@/constants/theme'
 import { APP_VERSION } from '@/constants/version'
+import { getSavedAi } from '@/lib/db/aiSettings'
 import { countApiKeys } from '@/lib/db/apiKeys'
 import { getAvailableUpdate } from '@/lib/db/appUpdates'
 import { getCleanupSettings } from '@/lib/db/cleanup'
@@ -36,6 +38,7 @@ import type { SideNavContent, SideNavGroup } from '@/types/sideNav'
 export const getSettingsNav = cache(
   async (user: User): Promise<SideNavContent> => {
     const t = await getTranslations('settings')
+    const tAi = await getTranslations('ai')
     const tApiKeys = await getTranslations('apiKeys')
     const tEvents = await getTranslations('events')
     const tFeatures = await getTranslations('features')
@@ -85,6 +88,12 @@ export const getSettingsNav = cache(
             templates: countActiveTemplates(user.id, user.role),
           }),
           icon: <SendOutlined />,
+        },
+        features.ai && {
+          href: ROUTES.ai,
+          label: tAi('title'),
+          text: getSavedAi(user.id)?.model ?? tAi('notConnected'),
+          icon: <AutoAwesomeOutlined />,
         },
         features.api && {
           href: ROUTES.apiKeys,

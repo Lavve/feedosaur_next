@@ -901,6 +901,61 @@
     "removeAfterHelp": "Ce qui est non lu ou non résolu est conservé.",
     "addTarget": "Les événements peuvent aussi vous être envoyés. <link>Ajouter un service</link>"
   },
+  "ai": {
+    "title": "IA",
+    "notConnected": "Non connectée",
+    "service": "Connecter un service d’IA",
+    "chooseService": "Service",
+    "services": {
+      "ollama": "Ollama",
+      "other": "Autre service ou service auto-hébergé"
+    },
+    "url": "Adresse",
+    "urlHelp": {
+      "ollama": "L’adresse de votre serveur. S’il est sur votre propre réseau, un administrateur doit d’abord l’ajouter à ALLOWED_PRIVATE_HOSTS.",
+      "other": "Pour un service absent de la liste, ou que vous hébergez vous-même. Il doit suivre le standard d’OpenAI. L’adresse se termine souvent par /v1."
+    },
+    "key": "Clé",
+    "keySaved": "Une clé est enregistrée. Saisissez-en une nouvelle pour la remplacer.",
+    "keyOptional": "Laissez vide si le service n’en a pas besoin.",
+    "keyHelp": "Créez-en une chez <link>{name}</link>.",
+    "model": "Modèle",
+    "modelHelp": "Un petit modèle suffit souvent et coûte moins cher.",
+    "modelsFound": "{count, plural, =0 {Le service n’a aucun modèle} one {# modèle au choix} other {# modèles au choix}}",
+    "findModels": "Obtenir les modèles",
+    "test": "Tester",
+    "testWorked": "Cela fonctionne. Réponse : {answer}",
+    "saved": "Le service d’IA est enregistré",
+    "serviceSays": "{reason}. Le service répond : {answer}",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer le service d’IA",
+    "deleteText": "Veuillez confirmer la suppression du service et de sa clé. Ce qui utilise l’IA cesse de fonctionner jusqu’à ce que vous ajoutiez un service. Cette action est irréversible.",
+    "goodToKnow": "Bon à savoir",
+    "facts": {
+      "sent": "Le texte des articles est envoyé au service, mais seulement quand vous utilisez une fonction d’IA. Le test n’envoie aucun article.",
+      "cost": "La plupart des services facturent ce qui est utilisé. Un abonnement à leur application, comme ChatGPT Plus, ne suffit généralement pas.",
+      "key": "La clé n’est plus jamais affichée. Elle est enregistrée sans chiffrement dans la base de données : la personne qui gère le serveur peut la lire.",
+      "own": "Avec votre propre modèle, par exemple dans Ollama, le texte n’a pas besoin de quitter votre réseau."
+    },
+    "errors": {
+      "off": "L’IA est désactivée sur ce serveur",
+      "invalid": "Choisissez un service et un modèle",
+      "url": "L’adresse n’est pas valide",
+      "key": "Vérifiez la clé",
+      "model": "Choisissez un modèle"
+    },
+    "requestErrors": {
+      "unknown": "Le service d’IA est injoignable",
+      "not_ai": "L’adresse ne répond pas comme un service d’IA",
+      "no_answer": "Le modèle n’a pas répondu. Essayez-en un autre",
+      "too_large": "La réponse était trop longue",
+      "http_400": "Le service n’a pas accepté la question (400)",
+      "http_401": "La clé n’est pas acceptée (401)",
+      "http_403": "La clé n’autorise pas cette action (403)",
+      "http_404": "Le service ne connaît pas cette adresse ou ce modèle (404)",
+      "http_429": "Le service nous demande d’attendre, ou le crédit du compte est épuisé (429)"
+    }
+  },
   "player": {
     "title": "Lecteur",
     "play": "Lire {title}",
@@ -1312,6 +1367,7 @@
     "names": {
       "api": "API",
       "notifications": "Notifications",
+      "ai": "IA",
       "podcasts": "Podcasts",
       "pullToRefresh": "Tirer vers le bas pour recharger",
       "feedSuggestions": "Suggestions de flux",
@@ -1325,6 +1381,10 @@
       "notifications": {
         "on": "Les utilisateurs peuvent recevoir des notifications sur un téléphone, un ordinateur ou dans une messagerie.",
         "off": "Rien n’est envoyé, même en cas de problème sur le serveur, et la page Notifications est masquée."
+      },
+      "ai": {
+        "on": "Les utilisateurs peuvent connecter un service d’IA avec leur propre clé.",
+        "off": "Rien n’est envoyé aux services d’IA, et la page IA est masquée."
       },
       "podcasts": {
         "on": "Lit le son dans l’application et retient où vous en étiez.",
@@ -1351,6 +1411,10 @@
       "notifications": {
         "title": "Désactiver les notifications",
         "text": "Veuillez confirmer la désactivation des notifications pour tous les utilisateurs de ce serveur. {notifiedUsers, plural, =0 {Personne ne reçoit de notifications pour le moment.} one {Un utilisateur ne reçoit plus de notifications, et celles en attente sont perdues.} other {# utilisateurs ne reçoivent plus de notifications, et celles en attente sont perdues.}} Les problèmes du serveur ne sont plus affichés que dans Événements. La page Notifications est masquée dans les paramètres de tous."
+      },
+      "ai": {
+        "title": "Désactiver l’IA",
+        "text": "Veuillez confirmer la désactivation de l’IA pour tous les utilisateurs de ce serveur. {aiUsers, plural, =0 {Personne n’a connecté de service pour le moment.} one {Un utilisateur a connecté un service. Il est toujours là si vous la réactivez.} other {# utilisateurs ont connecté un service. Ils sont toujours là si vous la réactivez.}} La page IA est masquée dans les paramètres de tous."
       },
       "podcasts": {
         "title": "Désactiver les podcasts",

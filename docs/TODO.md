@@ -3,10 +3,12 @@
 ## Planned
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
-- [ ] A summary of the latest unread articles in a notification, at most 10, made by AI. It is a part of the app that an administrator can turn off, and not a plugin, since those have no settings for each user
-  - [ ] Each user has a key of their own, or the address of a model on their own server. It says clearly that the text of the articles is sent there
-  - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default, and the usual list of articles if the AI does not answer
-  - [ ] Maybe later: send it at a chosen time of the day, and a button that summarizes a long article
+- [ ] A summary of the latest unread articles in a notification, at most 10, made by the AI service of the user
+  - [ ] `%summary%` in the templates, and a template for it from the start that is turned off. Once a day by default. If the AI does not answer, the notification has the usual list of titles instead, and Events says why
+  - [ ] Explain it to the user where the template is edited: how it works, that it is only a few sentences since a browser shows at most 1000 bytes, and that articles from feeds with a password are never sent
+  - [ ] Send it at a chosen time of the day. Once a day is counted from the last one, so the time can slip
+- [ ] A button that summarizes an article with AI. It can be chosen under Settings → Articles → Buttons on articles, like the others
+- [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
 - [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
 - [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
 - [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
@@ -150,6 +152,7 @@
   - [x] Look for new versions: the server never asks GitHub by itself, only when an administrator presses the button
   - [x] Ask before a part is turned off
 - [x] The list of users is in a box, with the button that adds one at the top
+- [x] A page where each user connects an AI service with a key of their own: one of the well-known ones, Ollama, or the address of another one. An administrator can turn it off for everyone
 
 ## Plugins, API and browser extension
 

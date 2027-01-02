@@ -14,6 +14,7 @@ import type {
   Ref,
 } from 'react'
 import type { NARROW_NAV_COOKIES } from '@/constants/sideNav'
+import type { AiService, SavedAi } from '@/types/ai'
 import type {
   ApiDocsField,
   ApiDocsGroup,
@@ -145,8 +146,9 @@ export type PasswordFieldProps = {
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void
   autoComplete: 'current-password' | 'new-password'
   autoFocus?: boolean
+  isOptional?: boolean
   error?: string
-  helperText?: string
+  helperText?: ReactNode
 }
 
 export type ChoosePasswordFormProps = {
@@ -711,6 +713,7 @@ export type StepButtonsPositionSettingProps = {
 
 export type SectionHeadingProps = {
   icon: ReactNode
+  iconColor?: 'primary' | 'info'
   title: string
 }
 
@@ -1167,6 +1170,27 @@ export type TargetRowProps = {
   /** The browser that shows the page. */
   isThisDevice: boolean
   isAdmin: boolean
+}
+
+export type AiFormProps = {
+  saved: SavedAi | null
+}
+
+export type AiKeyFieldProps = {
+  service: AiService
+  value: string
+  hasSavedKey: boolean
+  onChange: (value: string) => void
+}
+
+export type AiModelFieldProps = {
+  value: string
+  /** What the service has, when the user has asked. */
+  models: string[] | null
+  isFinding: boolean
+  canFind: boolean
+  onChange: (value: string) => void
+  onFind: () => void
 }
 
 export type TargetFormProps = {

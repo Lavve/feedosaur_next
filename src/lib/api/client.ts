@@ -1,4 +1,5 @@
 import { API_ROUTES, ROUTES } from '@/constants/routes'
+import type { AiModelsResult, AiSettings, AiTestResult } from '@/types/ai'
 import type {
   Article,
   ArticleChange,
@@ -187,6 +188,14 @@ export const sendCleanupSettings = (changes: Partial<CleanupSettings>) =>
 
 export const sendFeatures = (changes: Partial<FeatureStates>) =>
   sendJson('PATCH', API_ROUTES.features, changes)
+
+export const fetchAiModels = async (
+  draft: AiSettings
+): Promise<AiModelsResult> =>
+  (await sendJson('POST', API_ROUTES.aiModels, draft)).json()
+
+export const testAi = async (draft: AiSettings): Promise<AiTestResult> =>
+  (await sendJson('POST', API_ROUTES.aiTest, draft)).json()
 
 export const sendUpdateSettings = (changes: Partial<UpdateSettings>) =>
   sendJson('PATCH', API_ROUTES.updateSettings, changes)

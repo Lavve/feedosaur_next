@@ -4,6 +4,7 @@ import type { PageSectionProps } from '@/types/components'
 
 const PageSection = ({
   icon,
+  iconColor,
   title,
   text,
   action,
@@ -18,7 +19,7 @@ const PageSection = ({
         gap: 1,
       }}
     >
-      <SectionHeading icon={icon} title={title} />
+      <SectionHeading icon={icon} iconColor={iconColor} title={title} />
       {action}
     </Box>
     {text && (

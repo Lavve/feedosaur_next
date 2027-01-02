@@ -21,7 +21,9 @@ export const getFeatureUse = (): FeatureUse => {
       `SELECT COUNT(k.id) AS keys, COUNT(DISTINCT k.user_id) AS key_users,
          (SELECT COUNT(DISTINCT t.user_id) FROM notification_targets t
           JOIN users u ON u.id = t.user_id
-          WHERE t.enabled = 1 AND u.disabled_at IS NULL) AS notified_users
+          WHERE t.enabled = 1 AND u.disabled_at IS NULL) AS notified_users,
+         (SELECT COUNT(*) FROM ai_settings s JOIN users u ON u.id = s.user_id
+          WHERE u.disabled_at IS NULL) AS ai_users
        FROM api_keys k JOIN users u ON u.id = k.user_id
        WHERE u.disabled_at IS NULL`
     )
@@ -30,6 +32,7 @@ export const getFeatureUse = (): FeatureUse => {
     keys: Number(row?.keys),
     keyUsers: Number(row?.key_users),
     notifiedUsers: Number(row?.notified_users),
+    aiUsers: Number(row?.ai_users),
   }
 }
 
