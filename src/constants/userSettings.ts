@@ -17,6 +17,8 @@ export const DEFAULT_READING_SETTINGS: ReadingSettings = {
   hasSaveButton: true,
   hasFilterButton: true,
   hasOpenButton: true,
+  hasSummaryButton: true,
+  asksBeforeSummary: true,
   stepButtons: 'off',
   stepButtonsPosition: 'right',
   hasSmoothScroll: false,

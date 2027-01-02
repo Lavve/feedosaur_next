@@ -5,6 +5,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import ReadingSettings from '@/components/settings/ReadingSettings'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getAiState } from '@/lib/db/aiSettings'
 import { isFeatureOn } from '@/lib/db/features'
 import { getUserSettings } from '@/lib/db/userSettings'
 
@@ -22,6 +23,7 @@ const ReadingSettingsPage = async () => {
       </Typography>
       <ReadingSettings
         settings={getUserSettings(user.id)}
+        canSummarize={getAiState(user.id) === 'on'}
         hasPodcasts={isFeatureOn('podcasts')}
         canPullToRefresh={isFeatureOn('pullToRefresh')}
       />

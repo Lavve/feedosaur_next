@@ -59,7 +59,17 @@ export type ArticleContent = {
   /** Seconds into each sound that has been started, by its address. */
   audioPositions: Record<string, number>
   youTubeId: string | null
+  /** Why it cannot be sent to AI. */
+  noSummary: 'short' | 'private' | null
 }
+
+export type ArticleSummary = { text: string; isPartial: boolean }
+
+/** Checking is before the user has confirmed, and is not shown in the article. */
+export type ShownSummary = ArticleSummary | 'checking' | 'loading' | null
+
+export type ArticleSummaryResult =
+  { error: string } | { error: null; summary: ArticleSummary | null }
 
 export type ArticleContents = Record<number, ArticleContent>
 

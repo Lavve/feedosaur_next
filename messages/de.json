@@ -144,7 +144,25 @@
       "save": "Der Artikel konnte nicht gemerkt werden",
       "readAll": "Es konnten nicht alle als gelesen markiert werden",
       "reload": "Die Liste konnte nicht neu geladen werden",
-      "undo": "Es konnte nicht rückgängig gemacht werden"
+      "undo": "Es konnte nicht rückgängig gemacht werden",
+      "summary": "Der Artikel konnte nicht zusammengefasst werden",
+      "summarySetting": "Es konnte nicht gespeichert werden, dass du nicht gefragt werden möchtest"
+    },
+    "summarize": "Mit KI zusammenfassen",
+    "hideSummary": "Zusammenfassung ausblenden",
+    "summary": "Zusammenfassung durch KI",
+    "summarizing": "Wird zusammengefasst …",
+    "summaryPartial": "Nur der Anfang wurde gelesen, weil der Artikel lang ist.",
+    "noSummary": {
+      "short": "Der Artikel ist zu kurz für eine Zusammenfassung",
+      "private": "Artikel aus einem Feed mit Passwort werden nie an KI gesendet"
+    },
+    "summaryDialog": {
+      "title": "Artikel zusammenfassen",
+      "text": "Bitte bestätige, dass der Text des Artikels an deinen KI-Dienst gesendet werden soll. Die meisten Dienste berechnen jede Frage. Die Zusammenfassung wird gespeichert und kann kostenlos wieder angezeigt werden.",
+      "confirm": "Zusammenfassen",
+      "stopAsking": "Nicht mehr fragen",
+      "stopAskingHelp": "Du kannst die Frage unter Einstellungen → Artikel wieder einschalten."
     }
   },
   "notFound": {
@@ -1326,7 +1344,8 @@
       "read": "Gelesen/ungelesen umschalten",
       "save": "Merken",
       "filter": "Filter erstellen",
-      "open": "Original öffnen"
+      "open": "Original öffnen",
+      "summarize": "Mit KI zusammenfassen"
     },
     "offline": "Gemerkte Artikel offline lesen",
     "offlineHelp": "Es wird nur der Text aufbewahrt, keine Bilder, kein Ton und keine Videos.",
@@ -1338,7 +1357,8 @@
       "read": "Gelesen/ungelesen umschalten",
       "save": "Merken",
       "open": "Original öffnen",
-      "nothing": "Nichts"
+      "nothing": "Nichts",
+      "summarize": "Mit KI zusammenfassen"
     },
     "dateFormat": "Datum",
     "clockFormat": "Uhrzeit",
@@ -1377,7 +1397,9 @@
     "never": "Nie",
     "numberHelp": "Zwischen {min, number} und {max, number}",
     "saved": "Einstellung gespeichert",
-    "saveFailed": "Die Einstellung konnte nicht gespeichert werden"
+    "saveFailed": "Die Einstellung konnte nicht gespeichert werden",
+    "asksBeforeSummary": "Fragen, bevor ein Artikel an KI gesendet wird",
+    "asksBeforeSummaryHelp": "Eine schon gespeicherte Zusammenfassung wird ohne Frage angezeigt."
   },
   "features": {
     "title": "Funktionen",

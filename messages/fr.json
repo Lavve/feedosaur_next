@@ -144,7 +144,25 @@
       "save": "Impossible d’enregistrer l’article",
       "readAll": "Impossible de tout marquer comme lu",
       "reload": "Impossible de recharger la liste",
-      "undo": "Impossible d’annuler"
+      "undo": "Impossible d’annuler",
+      "summary": "Impossible de résumer l’article",
+      "summarySetting": "Impossible d’enregistrer que vous ne voulez plus la question"
+    },
+    "summarize": "Résumer avec l’IA",
+    "hideSummary": "Masquer le résumé",
+    "summary": "Résumé par l’IA",
+    "summarizing": "Résumé en cours…",
+    "summaryPartial": "Seul le début a été lu, car l’article est long.",
+    "noSummary": {
+      "short": "L’article est trop court pour être résumé",
+      "private": "Les articles d’un flux avec mot de passe ne sont jamais envoyés à l’IA"
+    },
+    "summaryDialog": {
+      "title": "Résumer l’article",
+      "text": "Veuillez confirmer l’envoi du texte de l’article à votre service d’IA. La plupart des services facturent chaque question. Le résumé est enregistré et peut être affiché de nouveau sans frais.",
+      "confirm": "Résumer",
+      "stopAsking": "Ne plus demander",
+      "stopAskingHelp": "Vous pouvez réactiver la question sous Paramètres → Articles."
     }
   },
   "notFound": {
@@ -1326,7 +1344,8 @@
       "read": "Basculer lu/non lu",
       "save": "Enregistrer",
       "filter": "Créer un filtre",
-      "open": "Ouvrir l’original"
+      "open": "Ouvrir l’original",
+      "summarize": "Résumer avec l’IA"
     },
     "offline": "Lire les articles enregistrés hors ligne",
     "offlineHelp": "Seul le texte est conservé, pas les images, le son ni la vidéo.",
@@ -1338,7 +1357,8 @@
       "read": "Basculer lu/non lu",
       "save": "Enregistrer",
       "open": "Ouvrir l’original",
-      "nothing": "Rien"
+      "nothing": "Rien",
+      "summarize": "Résumer avec l’IA"
     },
     "dateFormat": "Date",
     "clockFormat": "Heure",
@@ -1377,7 +1397,9 @@
     "never": "Jamais",
     "numberHelp": "Entre {min, number} et {max, number}",
     "saved": "Paramètre enregistré",
-    "saveFailed": "Impossible d’enregistrer le paramètre"
+    "saveFailed": "Impossible d’enregistrer le paramètre",
+    "asksBeforeSummary": "Demander avant d’envoyer un article à l’IA",
+    "asksBeforeSummaryHelp": "Un résumé déjà enregistré est affiché sans question."
   },
   "features": {
     "title": "Fonctions",

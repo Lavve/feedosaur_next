@@ -78,6 +78,7 @@ export const API_ROUTES = {
   article: (id: number) => `/api/articles/${id}`,
   audioPosition: (articleId: number) => `/api/articles/${articleId}/position`,
   nextEpisode: (articleId: number) => `/api/articles/${articleId}/next-episode`,
+  articleSummary: (id: number) => `/api/articles/${id}/summary`,
   articleContents: '/api/articles/content',
   health: '/api/health',
   offlineArticles: '/api/articles/offline',

@@ -9,6 +9,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { APP_NAME } from '@/constants/app'
 import { ROUTES } from '@/constants/routes'
 import { requireUser } from '@/lib/auth/session'
+import { getAiState } from '@/lib/db/aiSettings'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { getSubscriptionSource, hasSubscriptions } from '@/lib/db/subscriptions'
 import { getUserSettings } from '@/lib/db/userSettings'
@@ -42,7 +43,8 @@ const ArticlesPage = async ({ searchParams }: SearchParamsProps) => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
-      buttons={getArticleButtons(settings)}
+      buttons={getArticleButtons(settings, getAiState(user.id) === 'on')}
+      asksBeforeSummary={settings.asksBeforeSummary}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       stepButtonsPosition={settings.stepButtonsPosition}

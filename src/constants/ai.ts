@@ -75,3 +75,7 @@ export const AI_SUMMARY_TIMEOUT_MS = 2 * MINUTE_MS
 /** Together they fit in a browser, see MESSAGE_MAX_BYTES. */
 export const AI_SUMMARY_ASKED_LENGTH = 500
 export const AI_SUMMARY_MAX_LENGTH = 800
+
+export const AI_ARTICLE_TEXT_MIN_LENGTH = 500
+export const AI_ARTICLE_TEXT_MAX_LENGTH = 20_000
+export const AI_ARTICLE_SUMMARY_MAX_LENGTH = 1500

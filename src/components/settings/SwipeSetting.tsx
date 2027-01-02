@@ -1,10 +1,15 @@
 import { MenuItem, TextField } from '@mui/material'
 import { useTranslations } from 'next-intl'
-import { SWIPE_ACTIONS } from '@/constants/swipe'
 import type { SwipeSettingProps } from '@/types/components'
-import type { SwipeAction } from '@/types/userSettings'
+import type { CornerAction } from '@/types/userSettings'
 
-const SwipeSetting = ({ label, help, value, onChange }: SwipeSettingProps) => {
+const SwipeSetting = <T extends CornerAction>({
+  label,
+  help,
+  actions,
+  value,
+  onChange,
+}: SwipeSettingProps<T>) => {
   const t = useTranslations('settings')
 
   return (
@@ -14,9 +19,9 @@ const SwipeSetting = ({ label, help, value, onChange }: SwipeSettingProps) => {
       label={label}
       helperText={help}
       value={value}
-      onChange={({ target }) => onChange(target.value as SwipeAction)}
+      onChange={({ target }) => onChange(target.value as T)}
     >
-      {SWIPE_ACTIONS.map(action => (
+      {actions.map((action: CornerAction) => (
         <MenuItem key={action} value={action}>
           {t(`swipeActions.${action}`)}
         </MenuItem>

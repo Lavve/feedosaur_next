@@ -160,10 +160,11 @@ What has happened is also listed under **Events**, without any service: feeds th
 
 ## AI
 
-Everyone can connect an AI service under **Settings → AI**: Anthropic, DeepSeek, Google, Groq, Mistral, OpenAI, OpenRouter, xAI, Ollama on your own server, or the address of another one that follows the standard of OpenAI. It is used for a [summary of new articles](docs/notifications.md#summary-by-ai) in a notification.
+Everyone can connect an AI service under **Settings → AI**: Anthropic, DeepSeek, Google, Groq, Mistral, OpenAI, OpenRouter, xAI, Ollama on your own server, or the address of another one that follows the standard of OpenAI. It is used for a [summary of new articles](docs/notifications.md#summary-by-ai) in a notification, and for the button that summarizes an article. The button is shown when a service is connected, and is chosen under **Settings → Articles**.
 
 - The text of articles is sent to the service, but only by what uses AI.
-- Most services charge for what is used. A subscription to their app is usually not enough.
+- Articles from feeds with a password in the address are never sent.
+- Most services charge for what is used. A subscription to their app is usually not enough. The summary of an article is saved for the one who asked for it, so that it is only paid for once.
 - The key is saved without encryption in the database, and comes along in its backups.
 - A model on your own network must be added to `ALLOWED_PRIVATE_HOSTS`, such as `ollama`.
 - Administrators can turn it off for everyone under **Settings → Features**.

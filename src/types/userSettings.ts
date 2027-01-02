@@ -1,4 +1,4 @@
-import type { SWIPE_ACTIONS } from '@/constants/swipe'
+import type { CORNER_ACTIONS, SWIPE_ACTIONS } from '@/constants/swipe'
 import type {
   CLOCK_FORMATS,
   DATE_FORMATS,
@@ -13,10 +13,12 @@ import type { Appearance } from '@/types/theme'
 
 export type SwipeAction = (typeof SWIPE_ACTIONS)[number]
 
-export type ArticleAction = Exclude<SwipeAction, 'nothing'> | 'filter'
+export type CornerAction = (typeof CORNER_ACTIONS)[number]
+
+export type ArticleAction = Exclude<CornerAction, 'nothing'> | 'filter'
 
 export type ArticleButtons = {
-  corner: SwipeAction
+  corner: CornerAction
   below: ArticleAction[]
 }
 
@@ -44,11 +46,13 @@ export type ReadingSettings = {
   newFeedUnreadDays: number
   swipeLeft: SwipeAction
   swipeRight: SwipeAction
-  cornerButton: SwipeAction
+  cornerButton: CornerAction
   hasReadButton: boolean
   hasSaveButton: boolean
   hasFilterButton: boolean
   hasOpenButton: boolean
+  hasSummaryButton: boolean
+  asksBeforeSummary: boolean
   stepButtons: StepButtons
   stepButtonsPosition: StepButtonsPosition
   hasSmoothScroll: boolean

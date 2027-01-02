@@ -1,6 +1,6 @@
 import { EVENT_DAYS } from '@/constants/events'
 import { PLAYBACK_SPEEDS } from '@/constants/player'
-import { SWIPE_ACTIONS } from '@/constants/swipe'
+import { CORNER_ACTIONS, SWIPE_ACTIONS } from '@/constants/swipe'
 import { CORNERS, FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
   CLOCK_FORMATS,
@@ -40,11 +40,13 @@ const CHECKS: Record<keyof UserSettings, Check> = {
   corners: value => CORNERS.some(corners => corners === value),
   swipeLeft: isSwipeAction,
   swipeRight: isSwipeAction,
-  cornerButton: isSwipeAction,
+  cornerButton: value => CORNER_ACTIONS.some(action => action === value),
   hasReadButton: isBoolean,
   hasSaveButton: isBoolean,
   hasFilterButton: isBoolean,
   hasOpenButton: isBoolean,
+  hasSummaryButton: isBoolean,
+  asksBeforeSummary: isBoolean,
   stepButtons: value => STEP_BUTTONS.some(choice => choice === value),
   stepButtonsPosition: value =>
     STEP_BUTTONS_POSITIONS.some(position => position === value),

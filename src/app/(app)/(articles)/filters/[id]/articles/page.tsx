@@ -5,6 +5,7 @@ import PageHeader from '@/components/layout/PageHeader'
 import { ROUTES } from '@/constants/routes'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getAiState } from '@/lib/db/aiSettings'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { getFilter } from '@/lib/db/filters'
 import { getUserSettings } from '@/lib/db/userSettings'
@@ -44,7 +45,8 @@ const FilterArticlesPage = async ({ params }: IdPageProps) => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
-      buttons={getArticleButtons(settings)}
+      buttons={getArticleButtons(settings, getAiState(user.id) === 'on')}
+      asksBeforeSummary={settings.asksBeforeSummary}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       stepButtonsPosition={settings.stepButtonsPosition}

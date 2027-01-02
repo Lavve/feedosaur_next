@@ -21,6 +21,7 @@ export const PUBLIC_SETTINGS = [
   'hasSaveButton',
   'hasFilterButton',
   'hasOpenButton',
+  'hasSummaryButton',
   'stepButtons',
   'stepButtonsPosition',
   'hasSmoothScroll',

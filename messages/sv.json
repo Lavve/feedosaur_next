@@ -144,7 +144,25 @@
       "save": "Det gick inte att spara artikeln",
       "readAll": "Det gick inte att markera alla som lästa",
       "reload": "Det gick inte att ladda om listan",
-      "undo": "Det gick inte att ångra"
+      "undo": "Det gick inte att ångra",
+      "summary": "Det gick inte att sammanfatta artikeln",
+      "summarySetting": "Det gick inte att spara att du inte vill få frågan"
+    },
+    "summarize": "Sammanfatta med AI",
+    "hideSummary": "Dölj sammanfattningen",
+    "summary": "Sammanfattning av AI",
+    "summarizing": "Sammanfattar…",
+    "summaryPartial": "Bara början är läst, eftersom artikeln är lång.",
+    "noSummary": {
+      "short": "Artikeln är för kort för att sammanfattas",
+      "private": "Artiklar från ett flöde med lösenord skickas aldrig till AI"
+    },
+    "summaryDialog": {
+      "title": "Sammanfatta artikeln",
+      "text": "Bekräfta att artikelns text ska skickas till din AI-tjänst. De flesta tjänster tar betalt för varje fråga. Sammanfattningen sparas och kan visas igen utan kostnad.",
+      "confirm": "Sammanfatta",
+      "stopAsking": "Fråga inte igen",
+      "stopAskingHelp": "Du kan slå på frågan igen under Inställningar → Artiklar."
     }
   },
   "notFound": {
@@ -1326,7 +1344,8 @@
       "read": "Växla läst/oläst",
       "save": "Spara",
       "filter": "Skapa filter",
-      "open": "Öppna originalartikeln"
+      "open": "Öppna originalartikeln",
+      "summarize": "Sammanfatta med AI"
     },
     "offline": "Läs sparade artiklar offline",
     "offlineHelp": "Detta sparar enbart text, inte bilder, ljud eller video.",
@@ -1338,7 +1357,8 @@
       "read": "Växla läst/oläst",
       "save": "Spara",
       "open": "Öppna originalartikeln",
-      "nothing": "Inget"
+      "nothing": "Inget",
+      "summarize": "Sammanfatta med AI"
     },
     "dateFormat": "Datum",
     "clockFormat": "Klocka",
@@ -1377,7 +1397,9 @@
     "never": "Aldrig",
     "numberHelp": "Mellan {min, number} och {max, number}",
     "saved": "Inställning sparad",
-    "saveFailed": "Kunde inte spara inställningen"
+    "saveFailed": "Kunde inte spara inställningen",
+    "asksBeforeSummary": "Fråga innan en artikel skickas till AI",
+    "asksBeforeSummaryHelp": "En sammanfattning som redan är sparad visas utan fråga."
   },
   "features": {
     "title": "Funktioner",

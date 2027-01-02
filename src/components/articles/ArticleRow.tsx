@@ -24,10 +24,12 @@ const ArticleRow = ({
   density,
   isOpen,
   content,
+  summary,
   showsCategory,
   onToggle,
   onToggleRead,
   onToggleSaved,
+  onToggleSummary,
 }: ArticleRowProps) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
@@ -204,9 +206,12 @@ const ArticleRow = ({
               <ArticleButton
                 action={corner}
                 article={article}
+                summary={summary}
+                noSummary={content?.noSummary ?? null}
                 iconSize='inherit'
                 onToggleRead={onToggleRead}
                 onToggleSaved={onToggleSaved}
+                onToggleSummary={onToggleSummary}
               />
             </Box>
           )}
@@ -216,9 +221,11 @@ const ArticleRow = ({
         <ArticleBody
           article={article}
           content={content}
+          summary={summary}
           buttons={buttons.below}
           onToggleRead={onToggleRead}
           onToggleSaved={onToggleSaved}
+          onToggleSummary={onToggleSummary}
         />
       )}
     </ListItem>

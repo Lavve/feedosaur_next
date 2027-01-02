@@ -1,5 +1,5 @@
 import { PLAYBACK_SPEEDS } from '@/constants/player'
-import { SWIPE_ACTIONS } from '@/constants/swipe'
+import { CORNER_ACTIONS, SWIPE_ACTIONS } from '@/constants/swipe'
 import { CORNERS, FONTS, PRIMARY_COLORS, THEME_MODES } from '@/constants/theme'
 import {
   CLOCK_FORMATS,
@@ -62,13 +62,17 @@ const SETTINGS: Record<(typeof PUBLIC_SETTINGS)[number], object> = {
   swipeLeft: describeChoice(SWIPE_ACTIONS),
   swipeRight: describeChoice(SWIPE_ACTIONS),
   cornerButton: describeChoice(
-    SWIPE_ACTIONS,
+    CORNER_ACTIONS,
     'In the corner of an article. It is not shown below the article as well'
   ),
   hasReadButton: BOOLEAN,
   hasSaveButton: BOOLEAN,
   hasFilterButton: BOOLEAN,
   hasOpenButton: BOOLEAN,
+  hasSummaryButton: {
+    ...BOOLEAN,
+    description: 'Only shown to those who have connected an AI service',
+  },
   stepButtons: describeChoice(STEP_BUTTONS),
   stepButtonsPosition: describeChoice(STEP_BUTTONS_POSITIONS),
   hasSmoothScroll: BOOLEAN,

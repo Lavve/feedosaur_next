@@ -19,6 +19,7 @@ import SwipeSetting from '@/components/settings/SwipeSetting'
 import SwitchSetting from '@/components/settings/SwitchSetting'
 import TimeStyleSetting from '@/components/settings/TimeStyleSetting'
 import UnreadDaysSetting from '@/components/settings/UnreadDaysSetting'
+import { SWIPE_ACTIONS } from '@/constants/swipe'
 import { DEFAULT_READING_SETTINGS } from '@/constants/userSettings'
 import { useIsPhoneOrTablet } from '@/hooks/settings/useIsPhoneOrTablet'
 import { useOfflineSetting } from '@/hooks/settings/useOfflineSetting'
@@ -36,12 +37,15 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
     keepsUnreadUntilHeard,
     playsNextEpisode,
     hasPullToRefresh,
+    hasSummaryButton,
+    asksBeforeSummary,
     ...others
   } = DEFAULT_READING_SETTINGS
   const defaults = {
     ...others,
     ...(props.hasPodcasts && { keepsUnreadUntilHeard, playsNextEpisode }),
     ...(props.canPullToRefresh && { hasPullToRefresh }),
+    ...(props.canSummarize && { hasSummaryButton, asksBeforeSummary }),
   }
   const canPullToRefresh = props.canPullToRefresh && isPhoneOrTablet
   const reasonOff = props.canPullToRefresh
@@ -71,11 +75,13 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
               >
                 <SwipeSetting
                   label={t('swipeLeft')}
+                  actions={SWIPE_ACTIONS}
                   value={settings.swipeLeft}
                   onChange={swipeLeft => changeSettings({ swipeLeft })}
                 />
                 <SwipeSetting
                   label={t('swipeRight')}
+                  actions={SWIPE_ACTIONS}
                   value={settings.swipeRight}
                   onChange={swipeRight => changeSettings({ swipeRight })}
                 />
@@ -156,6 +162,7 @@ const ReadingSettings = (props: ReadingSettingsProps) => {
           <>
             <ArticleButtonSettings
               settings={settings}
+              canSummarize={props.canSummarize}
               onChange={changeSettings}
             />
             {props.hasPodcasts && (

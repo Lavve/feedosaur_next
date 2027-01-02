@@ -2,6 +2,7 @@ import { Box, Skeleton, Stack, Typography } from '@mui/material'
 import { useTranslations } from 'next-intl'
 import ArticleButton from '@/components/articles/ArticleButton'
 import ArticleLeadImage from '@/components/articles/ArticleLeadImage'
+import SummaryBox from '@/components/articles/SummaryBox'
 import AttachmentList from '@/components/attachments/AttachmentList'
 import YouTubePlayer from '@/components/attachments/YouTubePlayer'
 import type { ArticleBodyProps } from '@/types/components'
@@ -11,9 +12,11 @@ const HAS_MEDIA = /<(?:iframe|img|video)\b/
 const ArticleBody = ({
   article,
   content,
+  summary,
   buttons,
   onToggleRead,
   onToggleSaved,
+  onToggleSummary,
 }: ArticleBodyProps) => {
   const t = useTranslations('articles')
   const { url, imageUrl } = article
@@ -22,6 +25,7 @@ const ArticleBody = ({
     attachments = [],
     audioPositions = {},
     youTubeId,
+    noSummary = null,
   } = content ?? {}
   const needsImage = content && !youTubeId && !HAS_MEDIA.test(html ?? '')
   const shown = buttons.filter(action => action !== 'open' || url)
@@ -30,6 +34,7 @@ const ArticleBody = ({
 
   return (
     <Box sx={{ px: 2, pb: shown.length > 0 ? 0 : 2, bgcolor: 'inherit' }}>
+      {summary && summary !== 'checking' && <SummaryBox summary={summary} />}
       {youTubeId && <YouTubePlayer videoId={youTubeId} title={article.title} />}
       {imageUrl && needsImage && <ArticleLeadImage src={imageUrl} />}
       {!content && <Skeleton variant='rounded' height={120} />}
@@ -74,9 +79,12 @@ const ArticleBody = ({
               key={action}
               action={action}
               article={article}
+              summary={summary}
+              noSummary={noSummary}
               iconSize='1.25rem'
               onToggleRead={onToggleRead}
               onToggleSaved={onToggleSaved}
+              onToggleSummary={onToggleSummary}
             />
           ))}
         </Stack>

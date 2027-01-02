@@ -144,7 +144,25 @@
       "save": "Could not save the article",
       "readAll": "Could not mark all as read",
       "reload": "Could not reload the list",
-      "undo": "Could not undo"
+      "undo": "Could not undo",
+      "summary": "Could not summarize the article",
+      "summarySetting": "Could not save that you do not want to be asked"
+    },
+    "summarize": "Summarize with AI",
+    "hideSummary": "Hide the summary",
+    "summary": "Summary by AI",
+    "summarizing": "Summarizing…",
+    "summaryPartial": "Only the beginning was read, since the article is long.",
+    "noSummary": {
+      "short": "The article is too short to summarize",
+      "private": "Articles from a feed with a password are never sent to AI"
+    },
+    "summaryDialog": {
+      "title": "Summarize the article",
+      "text": "Please confirm that the text of the article should be sent to your AI service. Most services charge for each question. The summary is saved, and can be shown again at no cost.",
+      "confirm": "Summarize",
+      "stopAsking": "Do not ask again",
+      "stopAskingHelp": "You can turn the question on again under Settings → Articles."
     }
   },
   "notFound": {
@@ -1326,7 +1344,8 @@
       "read": "Toggle read/unread",
       "save": "Save",
       "filter": "Create filter",
-      "open": "Open the original"
+      "open": "Open the original",
+      "summarize": "Summarize with AI"
     },
     "offline": "Read saved articles offline",
     "offlineHelp": "This keeps only the text, not images, sound or video.",
@@ -1338,7 +1357,8 @@
       "read": "Toggle read/unread",
       "save": "Save",
       "open": "Open the original",
-      "nothing": "Nothing"
+      "nothing": "Nothing",
+      "summarize": "Summarize with AI"
     },
     "dateFormat": "Date",
     "clockFormat": "Clock",
@@ -1377,7 +1397,9 @@
     "never": "Never",
     "numberHelp": "Between {min, number} and {max, number}",
     "saved": "Setting saved",
-    "saveFailed": "Could not save the setting"
+    "saveFailed": "Could not save the setting",
+    "asksBeforeSummary": "Ask before an article is sent to AI",
+    "asksBeforeSummaryHelp": "A summary that is already saved is shown without a question."
   },
   "features": {
     "title": "Features",

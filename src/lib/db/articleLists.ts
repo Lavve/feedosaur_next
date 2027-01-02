@@ -1,4 +1,5 @@
 import type { SQLInputValue, SQLOutputValue } from 'node:sqlite'
+import { AI_ARTICLE_TEXT_MIN_LENGTH } from '@/constants/ai'
 import {
   ARTICLES_PER_PAGE,
   EXCERPT_SOURCE_LENGTH,
@@ -27,10 +28,11 @@ import type {
   FoundArticles,
 } from '@/types/articles'
 import { createCursor, parseCursor } from '@/utils/articleCursor'
+import { toArticleText } from '@/utils/articleText'
 import { createExcerpt } from '@/utils/createExcerpt'
 import { removeEmptyBlocks } from '@/utils/removeEmptyBlocks'
 import { toSearchMatch } from '@/utils/searchText'
-import { hideCredentials } from '@/utils/urls'
+import { hasCredentials, hideCredentials } from '@/utils/urls'
 import { getYouTubeId } from '@/utils/youTube'
 
 type Condition = {
@@ -329,6 +331,18 @@ export const getSavedIds = (userId: number) =>
     .all(userId)
     .map(row => Number(row.article_id))
 
+const getNoSummary = (
+  feedUrl: string,
+  html: string | null
+): ArticleContent['noSummary'] => {
+  if (hasCredentials(feedUrl)) {
+    return 'private'
+  }
+  return toArticleText(html ?? '').length < AI_ARTICLE_TEXT_MIN_LENGTH
+    ? 'short'
+    : null
+}
+
 const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
   const url = toText(row.url)
   const html = removeEmptyBlocks(toText(row.html) ?? '') || null
@@ -344,6 +358,7 @@ const toContent = (row: Record<string, SQLOutputValue>): ArticleContent => {
       : [],
     audioPositions: JSON.parse(String(row.audio_positions)),
     youTubeId: html?.includes('<iframe') ? null : getYouTubeId(url),
+    noSummary: getNoSummary(String(row.feed_url), html),
   }
 }
 

@@ -8,15 +8,19 @@ import {
 } from '@mui/icons-material'
 import { IconButton } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import SummaryButton from '@/components/articles/SummaryButton'
 import { ROUTES } from '@/constants/routes'
 import type { ArticleButtonProps } from '@/types/components'
 
 const ArticleButton = ({
   action,
   article,
+  summary,
+  noSummary,
   iconSize,
   onToggleRead,
   onToggleSaved,
+  onToggleSummary,
 }: ArticleButtonProps) => {
   const t = useTranslations('articles')
   const tCommon = useTranslations('common')
@@ -61,6 +65,16 @@ const ArticleButton = ({
         >
           <FilterAltOutlined sx={icon} />
         </IconButton>
+      )
+    case 'summarize':
+      return (
+        <SummaryButton
+          article={article}
+          summary={summary}
+          noSummary={noSummary}
+          iconSize={iconSize}
+          onToggle={onToggleSummary}
+        />
       )
     case 'open':
       return (

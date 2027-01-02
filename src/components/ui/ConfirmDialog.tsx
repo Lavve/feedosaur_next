@@ -19,6 +19,7 @@ const ConfirmDialog = ({
   isPending = false,
   onCancel,
   onConfirm,
+  children,
 }: ConfirmDialogProps) => {
   const t = useTranslations('common')
   const titleId = useId()
@@ -28,6 +29,7 @@ const ConfirmDialog = ({
       <DialogTitle id={titleId}>{title}</DialogTitle>
       <DialogContent>
         <DialogContentText>{text}</DialogContentText>
+        {children}
       </DialogContent>
       <DialogActions>
         <Button onClick={onCancel}>{t('cancel')}</Button>

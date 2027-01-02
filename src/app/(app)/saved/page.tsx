@@ -3,6 +3,7 @@ import ArticleList from '@/components/articles/ArticleList'
 import PageHeader from '@/components/layout/PageHeader'
 import { createPageTitle } from '@/i18n/pageTitle'
 import { requireUser } from '@/lib/auth/session'
+import { getAiState } from '@/lib/db/aiSettings'
 import { getArticlePage } from '@/lib/db/articleLists'
 import { getUserSettings } from '@/lib/db/userSettings'
 import type { ArticleQuery } from '@/types/articles'
@@ -30,7 +31,8 @@ const SavedPage = async () => {
       initialPage={getArticlePage(user.id, query)}
       loadedAt={loadedAt}
       swipe={{ left: settings.swipeLeft, right: settings.swipeRight }}
-      buttons={getArticleButtons(settings)}
+      buttons={getArticleButtons(settings, getAiState(user.id) === 'on')}
+      asksBeforeSummary={settings.asksBeforeSummary}
       initialDensity={settings.listDensity}
       stepButtons={settings.stepButtons}
       stepButtonsPosition={settings.stepButtonsPosition}

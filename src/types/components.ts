@@ -27,7 +27,9 @@ import type {
   ArticleJump,
   ArticlePage,
   ArticleQuery,
+  ArticleSummary,
   Counts,
+  ShownSummary,
 } from '@/types/articles'
 import type { Attachment } from '@/types/attachments'
 import type {
@@ -119,6 +121,7 @@ import type {
 import type {
   ArticleAction,
   ArticleButtons,
+  CornerAction,
   DateStyle,
   ListDensity,
   StepButtons,
@@ -623,6 +626,7 @@ export type ArticleListProps = {
   loadedAt: number
   swipe: SwipeSettings
   buttons: ArticleButtons
+  asksBeforeSummary: boolean
   initialDensity: ListDensity
   stepButtons: StepButtons
   stepButtonsPosition: StepButtonsPosition
@@ -674,10 +678,12 @@ export type ArticleRowProps = {
   density: ListDensity
   isOpen: boolean
   content: ArticleContent | undefined
+  summary: ShownSummary
   showsCategory: boolean
   onToggle: (article: Article) => void
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
+  onToggleSummary: SummaryButtonProps['onToggle']
 }
 
 export type ArticleLineProps = {
@@ -719,30 +725,53 @@ export type SectionHeadingProps = {
 
 export type ArticleButtonSettingsProps = {
   settings: UserSettings
+  canSummarize: boolean
   onChange: (changes: Partial<UserSettings>) => void
 }
 
-export type SwipeSettingProps = {
+export type SwipeSettingProps<T extends CornerAction> = {
   label: string
   help?: string
-  value: SwipeAction
-  onChange: (action: SwipeAction) => void
+  actions: readonly T[]
+  value: T
+  onChange: (action: T) => void
 }
 
-export type ArticleButtonProps = {
-  action: ArticleAction
+export type SummaryButtonProps = {
   article: Article
+  summary: ShownSummary
+  noSummary: ArticleContent['noSummary']
   iconSize: string
+  onToggle: (
+    article: Article,
+    summary: ShownSummary,
+    noSummary: ArticleContent['noSummary']
+  ) => void
+}
+
+export type SummaryBoxProps = { summary: ArticleSummary | 'loading' }
+
+export type SummaryDialogProps = {
+  isOpen: boolean
+  onCancel: () => void
+  onConfirm: (stopsAsking: boolean) => void
+}
+
+export type ArticleButtonProps = Omit<SummaryButtonProps, 'onToggle'> & {
+  action: ArticleAction
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
+  onToggleSummary: SummaryButtonProps['onToggle']
 }
 
 export type ArticleBodyProps = {
   article: Article
   content: ArticleContent | undefined
+  summary: ShownSummary
   buttons: ArticleAction[]
   onToggleRead: (article: Article) => void
   onToggleSaved: (article: Article) => void
+  onToggleSummary: SummaryButtonProps['onToggle']
 }
 
 export type ArticleImageProps = {
@@ -1019,6 +1048,7 @@ export type UnreadDaysSettingProps = {
 
 export type ReadingSettingsProps = {
   settings: UserSettings
+  canSummarize: boolean
   hasPodcasts: boolean
   canPullToRefresh: boolean
 }
@@ -1091,6 +1121,7 @@ export type ConfirmDialogProps = {
   isPending?: boolean
   onCancel: () => void
   onConfirm: () => void
+  children?: ReactNode
 }
 
 export type FormActionsProps = ChildrenProps & {

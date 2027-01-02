@@ -144,7 +144,25 @@
       "save": "Não foi possível salvar o artigo",
       "readAll": "Não foi possível marcar tudo como lido",
       "reload": "Não foi possível recarregar a lista",
-      "undo": "Não foi possível desfazer"
+      "undo": "Não foi possível desfazer",
+      "summary": "Não foi possível resumir o artigo",
+      "summarySetting": "Não foi possível salvar que você não quer a pergunta"
+    },
+    "summarize": "Resumir com IA",
+    "hideSummary": "Ocultar o resumo",
+    "summary": "Resumo da IA",
+    "summarizing": "Resumindo…",
+    "summaryPartial": "Só o começo foi lido, porque o artigo é longo.",
+    "noSummary": {
+      "short": "O artigo é curto demais para resumir",
+      "private": "Artigos de um feed com senha nunca são enviados à IA"
+    },
+    "summaryDialog": {
+      "title": "Resumir o artigo",
+      "text": "Confirme que você quer enviar o texto do artigo ao seu serviço de IA. A maioria dos serviços cobra por cada pergunta. O resumo é salvo e pode ser mostrado de novo sem custo.",
+      "confirm": "Resumir",
+      "stopAsking": "Não perguntar de novo",
+      "stopAskingHelp": "Você pode ativar a pergunta de novo em Ajustes → Artigos."
     }
   },
   "notFound": {
@@ -1326,7 +1344,8 @@
       "read": "Alternar lido/não lido",
       "save": "Salvar",
       "filter": "Criar filtro",
-      "open": "Abrir o original"
+      "open": "Abrir o original",
+      "summarize": "Resumir com IA"
     },
     "offline": "Ler artigos salvos offline",
     "offlineHelp": "Só o texto é guardado, não as imagens, o som ou o vídeo.",
@@ -1338,7 +1357,8 @@
       "read": "Alternar lido/não lido",
       "save": "Salvar",
       "open": "Abrir o original",
-      "nothing": "Nada"
+      "nothing": "Nada",
+      "summarize": "Resumir com IA"
     },
     "dateFormat": "Data",
     "clockFormat": "Hora",
@@ -1377,7 +1397,9 @@
     "never": "Nunca",
     "numberHelp": "Entre {min, number} e {max, number}",
     "saved": "Ajuste salvo",
-    "saveFailed": "Não foi possível salvar o ajuste"
+    "saveFailed": "Não foi possível salvar o ajuste",
+    "asksBeforeSummary": "Perguntar antes de enviar um artigo à IA",
+    "asksBeforeSummaryHelp": "Um resumo já salvo é mostrado sem perguntar."
   },
   "features": {
     "title": "Recursos",

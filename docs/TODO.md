@@ -4,7 +4,6 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Send a notification about new articles at a chosen time of the day. Once a day is counted from the last one, so the time can slip
-- [ ] A button that summarizes an article with AI. It can be chosen under Settings → Articles → Buttons on articles, like the others
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
 - [ ] Let someone who speaks the language read the texts: German, French, Spanish and Brazilian Portuguese
 - [ ] Support articles in writing systems without spaces between words, also when the app is in another language: find words shorter than three characters in the search, count the length of a text for the reading time and for full articles, and match whole words in filters
@@ -23,6 +22,7 @@
 - [x] Order of articles: newest or oldest first
 - [x] Full text as a plugin: fetch the whole article from the site
 - [x] Choose the button in the corner of an article, and which ones are shown below it. A button is only shown in one of the places
+- [x] A button that summarizes an article with AI, below the article or in the corner. It asks first, unless the user has turned that off, and the summary is saved so that it is only paid for once. Only shown to those who have connected an AI service
 - [x] Read saved articles offline, as a choice for each device. Only the text of the last 200, and only reading. Signing out removes them from the device, and the pages of the app are not kept, so that an update never shows old ones
 - [x] Article search
   - [x] A dialog that shows matches while typing, also with Ctrl+K

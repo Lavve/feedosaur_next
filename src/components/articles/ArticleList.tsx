@@ -10,10 +10,12 @@ import EmptyArticles from '@/components/articles/EmptyArticles'
 import NewArticlesButton from '@/components/articles/NewArticlesButton'
 import ReadAllDialog from '@/components/articles/ReadAllDialog'
 import ShortcutsDialog from '@/components/articles/ShortcutsDialog'
+import SummaryDialog from '@/components/articles/SummaryDialog'
 import { useArticleActions } from '@/hooks/articles/useArticleActions'
 import { useArticleContents } from '@/hooks/articles/useArticleContents'
 import { useArticlePages } from '@/hooks/articles/useArticlePages'
 import { useArticleShortcuts } from '@/hooks/articles/useArticleShortcuts'
+import { useArticleSummaries } from '@/hooks/articles/useArticleSummaries'
 import { useCheckArticles } from '@/hooks/articles/useCheckArticles'
 import { useHeardArticle } from '@/hooks/articles/useHeardArticle'
 import { useKeepList, useKeptList } from '@/hooks/articles/useKeptList'
@@ -38,6 +40,7 @@ const ArticleList = ({
   loadedAt: pageLoadedAt,
   swipe,
   buttons,
+  asksBeforeSummary,
   initialDensity,
   stepButtons,
   stepButtonsPosition,
@@ -77,6 +80,7 @@ const ArticleList = ({
     jump,
     openArticle,
     open,
+    show,
     toggle,
     close,
     move,
@@ -89,6 +93,7 @@ const ArticleList = ({
     density,
     changeDensity,
   })
+  const summary = useArticleSummaries(asksBeforeSummary, show)
   // In an expanded list, texts that load later would push the article away
   const isSteady =
     density !== 'expanded' || articles.every(({ id }) => contents[id])
@@ -191,12 +196,14 @@ const ArticleList = ({
             density={density}
             isOpen={article.id === openId}
             content={contents[article.id]}
+            summary={summary.summaries[article.id] ?? null}
             showsCategory={
               query.category === null && query.subscriptionId === null
             }
             onToggle={toggle}
             onToggleRead={toggleRead}
             onToggleSaved={toggleSaved}
+            onToggleSummary={summary.toggleSummary}
           />
         ))}
       </List>
@@ -235,6 +242,11 @@ const ArticleList = ({
         isOpen={readAll.isAsking}
         onCancel={readAll.cancel}
         onConfirm={readAll.confirm}
+      />
+      <SummaryDialog
+        isOpen={summary.isAsking}
+        onCancel={summary.cancel}
+        onConfirm={summary.confirm}
       />
       <ShortcutsDialog open={isHelpOpen} onClose={closeHelp} />
     </>

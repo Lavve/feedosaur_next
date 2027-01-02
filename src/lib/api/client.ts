@@ -7,6 +7,7 @@ import type {
   ArticlePage,
   ArticlePosition,
   ArticleQuery,
+  ArticleSummaryResult,
   Counts,
   FoundArticles,
   ReadAllResult,
@@ -136,6 +137,14 @@ export const sendRefetchFeed = async (id: number): Promise<RefetchResult> =>
 
 export const sendArticleChange = (id: number, change: ArticleChange) =>
   sendJson('PATCH', API_ROUTES.article(id), change)
+
+export const fetchArticleSummary = async (
+  id: number,
+  isConfirmed: boolean
+): Promise<ArticleSummaryResult> =>
+  (
+    await sendJson('POST', API_ROUTES.articleSummary(id), { isConfirmed })
+  ).json()
 
 export const fetchAudioPosition = async (
   articleId: number,

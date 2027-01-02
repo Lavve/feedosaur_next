@@ -48,6 +48,18 @@ export const useOpenArticle = ({
     [markRead, rememberPlace]
   )
 
+  const show = useCallback(
+    (article: Article) => {
+      if (article.id === openId) {
+        rememberPlace(article.id)
+        setJump({ id: article.id })
+      } else {
+        open(article)
+      }
+    },
+    [openId, open, rememberPlace]
+  )
+
   const close = useCallback(() => {
     rememberTop()
     setOpenId(null)
@@ -96,6 +108,7 @@ export const useOpenArticle = ({
     jump,
     openArticle: articles.find(({ id }) => id === openId),
     open,
+    show,
     toggle,
     close: openId === null || isExpanded ? undefined : close,
     move,

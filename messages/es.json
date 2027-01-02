@@ -144,7 +144,25 @@
       "save": "No se pudo guardar el artículo",
       "readAll": "No se pudo marcar todo como leído",
       "reload": "No se pudo recargar la lista",
-      "undo": "No se pudo deshacer"
+      "undo": "No se pudo deshacer",
+      "summary": "No se pudo resumir el artículo",
+      "summarySetting": "No se pudo guardar que no quieres la pregunta"
+    },
+    "summarize": "Resumir con IA",
+    "hideSummary": "Ocultar el resumen",
+    "summary": "Resumen de la IA",
+    "summarizing": "Resumiendo…",
+    "summaryPartial": "Solo se ha leído el principio, porque el artículo es largo.",
+    "noSummary": {
+      "short": "El artículo es demasiado corto para resumirlo",
+      "private": "Los artículos de un feed con contraseña nunca se envían a la IA"
+    },
+    "summaryDialog": {
+      "title": "Resumir el artículo",
+      "text": "Confirma que quieres enviar el texto del artículo a tu servicio de IA. La mayoría de los servicios cobran por cada pregunta. El resumen se guarda y se puede volver a mostrar sin coste.",
+      "confirm": "Resumir",
+      "stopAsking": "No volver a preguntar",
+      "stopAskingHelp": "Puedes volver a activar la pregunta en Ajustes → Artículos."
     }
   },
   "notFound": {
@@ -1326,7 +1344,8 @@
       "read": "Alternar leído/no leído",
       "save": "Guardar",
       "filter": "Crear filtro",
-      "open": "Abrir el original"
+      "open": "Abrir el original",
+      "summarize": "Resumir con IA"
     },
     "offline": "Leer los artículos guardados sin conexión",
     "offlineHelp": "Solo se conserva el texto, no las imágenes, el sonido ni el vídeo.",
@@ -1338,7 +1357,8 @@
       "read": "Alternar leído/no leído",
       "save": "Guardar",
       "open": "Abrir el original",
-      "nothing": "Nada"
+      "nothing": "Nada",
+      "summarize": "Resumir con IA"
     },
     "dateFormat": "Fecha",
     "clockFormat": "Hora",
@@ -1377,7 +1397,9 @@
     "never": "Nunca",
     "numberHelp": "Entre {min, number} y {max, number}",
     "saved": "Ajuste guardado",
-    "saveFailed": "No se pudo guardar el ajuste"
+    "saveFailed": "No se pudo guardar el ajuste",
+    "asksBeforeSummary": "Preguntar antes de enviar un artículo a la IA",
+    "asksBeforeSummaryHelp": "Un resumen ya guardado se muestra sin preguntar."
   },
   "features": {
     "title": "Funciones",
