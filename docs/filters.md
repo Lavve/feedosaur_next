@@ -26,6 +26,8 @@ A condition looks in the title, the text, the author or the link of an article. 
 | **does not contain** | Finds what has no "car" in it, and so not "scar" either |
 | **is exactly** | The whole title, text, author or link must be "car" |
 
+In writing without spaces, such as Chinese, Japanese and Thai, **contains the word** uses a dictionary to see where words end. It can be wrong about names and new words. Use **contains** for those.
+
 ### And, or
 
 - **Several words in one condition** mean *or*: one of them is enough. Put a comma or Enter between them. With **does not contain**, none of them may be there.

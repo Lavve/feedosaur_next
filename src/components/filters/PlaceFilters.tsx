@@ -28,7 +28,7 @@ const PlaceFilters = ({ from, id, filters }: PlaceFiltersProps) => {
     >
       {filters.length > 0 && (
         <div>
-          <List disablePadding sx={{ mx: -1 }}>
+          <List disablePadding>
             {shown.map(filter => (
               <PlaceFilterRow
                 key={filter.id}

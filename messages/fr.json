@@ -449,7 +449,6 @@
       "category": "Ces filtres s’appliquent aux articles de la catégorie. Choisissez-en un pour le modifier."
     },
     "placeDetails": "{action} · {feed}",
-    "placeDetailsOff": "Désactivé · {action} · {feed}",
     "showAll": "Tout afficher ({count, number})",
     "showAllHelp": "Enregistrez le filtre et laissez-le activé pour tout afficher.",
     "matchesFor": "Résultats pour {filter}",

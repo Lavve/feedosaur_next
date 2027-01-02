@@ -1,3 +1,4 @@
+import { UNSPACED_LETTER, WORD_SEGMENTER } from '@/constants/writing'
 import type {
   FilterableArticle,
   FilterCondition,
@@ -25,12 +26,27 @@ const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** \b only knows English letters, so it would find "bil" in "bilå". */
+const ENDS_WITH_LETTER = /[\p{L}\p{M}\p{N}_]$/u
+const STARTS_WITH_LETTER = /^[\p{L}\p{M}\p{N}_]/u
+
+/** Words without spaces between them are told apart with a dictionary. */
+const isBetweenUnspacedWords = (text: string, index: number) =>
+  UNSPACED_LETTER.test(text.slice(Math.max(index - 2, 0), index + 2)) &&
+  WORD_SEGMENTER.segment(text).containing(index)?.index === index
+
 const hasWord = (value: string): Test => {
-  const pattern = new RegExp(
-    `(?<![\\p{L}\\p{N}_])${escapeRegExp(value)}(?![\\p{L}\\p{N}_])`,
-    'u'
-  )
-  return text => pattern.test(text)
+  // Looks ahead, so that matches that overlap are found too
+  const pattern = new RegExp(`(?=${escapeRegExp(value)})`, 'gu')
+  return text =>
+    Array.from(text.matchAll(pattern)).some(({ index: start }) => {
+      const end = start + value.length
+      return (
+        (!ENDS_WITH_LETTER.test(text.slice(Math.max(start - 2, 0), start)) ||
+          isBetweenUnspacedWords(text, start)) &&
+        (!STARTS_WITH_LETTER.test(text.slice(end, end + 2)) ||
+          isBetweenUnspacedWords(text, end))
+      )
+    })
 }
 
 const TESTS: Record<FilterOperator, (value: string) => Test> = {

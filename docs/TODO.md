@@ -4,8 +4,7 @@
 
 - [ ] Log in with an external service, such as Google or GitHub. Each server has to be registered with the service by its admin
 - [ ] Create a filter by describing it in your own words. AI fills in the form, and the user checks and saves it
-- [ ] Support articles in writing systems without spaces between words, also when the app is in another language: match whole words in filters
-- [ ] Maybe: translate the app to languages with other writing systems, after the support for such articles. Check the fonts, line breaks and the direction of the text
+- [ ] Maybe: translate the app to languages with other writing systems. Check the fonts, line breaks and the direction of the text
 - [ ] Maybe: show the number of unread in the icon of the browser tab, as a choice instead of the egg and the number in the title. At most 99+, which hides most of the logo and is hard to read on a screen with few pixels. Try it in Safari
 - [ ] Maybe: a setting for how numbers are written. They are in about 45 texts, and the library for translations has no choice of separators
 - [ ] Quick navigate with keyborad shortcut (Ctrl/Cmd+Q?), type/search for page/description and hit enter to navigate to that page
@@ -72,6 +71,9 @@
 
 - [x] Filters
 - [x] The page of a feed or a category shows the filters that apply to it, also those for all feeds
+  - [x] A switch to turn one off without opening it
+- [x] An icon for what a filter does, in every list of filters
+- [x] Filters find whole words in writing systems without spaces between words
 - [x] The page of a filter shows the matching articles beside the conditions on wide screens, and they stay in view
 - [x] Show all articles that a filter matches, also those it has hidden, and open them from there
 - [x] Several words in one condition of a filter, and it says if all conditions are needed or one is enough

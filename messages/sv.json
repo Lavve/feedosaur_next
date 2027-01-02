@@ -449,7 +449,6 @@
       "category": "Dessa filter gäller kategorins artiklar. Välj ett för att ändra det."
     },
     "placeDetails": "{action} · {feed}",
-    "placeDetailsOff": "Av · {action} · {feed}",
     "showAll": "Visa alla {count, number}",
     "showAllHelp": "Spara filtret och ha det aktiverat för att visa alla.",
     "matchesFor": "Träffar för {filter}",

@@ -1387,6 +1387,8 @@ export type FilterPreviewListProps = {
   canShowAll: boolean
 }
 
+export type FilterIconProps = Pick<Filter, 'action'>
+
 export type PlaceFilterRowProps = FilterRowProps & {
   from: PlaceFiltersProps['from']
   fromId: number

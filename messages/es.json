@@ -449,7 +449,6 @@
       "category": "Estos filtros se aplican a los artículos de la categoría. Elige uno para cambiarlo."
     },
     "placeDetails": "{action} · {feed}",
-    "placeDetailsOff": "Desactivado · {action} · {feed}",
     "showAll": "Mostrar todos ({count, number})",
     "showAllHelp": "Guarda el filtro y déjalo activado para mostrarlos todos.",
     "matchesFor": "Resultados de {filter}",

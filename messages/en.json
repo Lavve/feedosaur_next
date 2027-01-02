@@ -449,7 +449,6 @@
       "category": "These filters apply to the articles of the category. Choose one to change it."
     },
     "placeDetails": "{action} · {feed}",
-    "placeDetailsOff": "Off · {action} · {feed}",
     "showAll": "Show all {count, number}",
     "showAllHelp": "Save the filter and keep it enabled to show all.",
     "matchesFor": "Matches for {filter}",

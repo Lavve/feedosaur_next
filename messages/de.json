@@ -449,7 +449,6 @@
       "category": "Diese Filter gelten für die Artikel der Kategorie. Wähle einen, um ihn zu ändern."
     },
     "placeDetails": "{action} · {feed}",
-    "placeDetailsOff": "Aus · {action} · {feed}",
     "showAll": "Alle {count, number} anzeigen",
     "showAllHelp": "Speichere den Filter und lass ihn eingeschaltet, um alle anzuzeigen.",
     "matchesFor": "Treffer für {filter}",

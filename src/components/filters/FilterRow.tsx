@@ -2,6 +2,7 @@
 
 import { ListItem, ListItemButton, ListItemText, Switch } from '@mui/material'
 import { useTranslations } from 'next-intl'
+import FilterIcon from '@/components/filters/FilterIcon'
 import { ROUTES } from '@/constants/routes'
 import { useFilterText } from '@/hooks/filters/useFilterText'
 import { useFilterToggle } from '@/hooks/filters/useFilterToggle'
@@ -29,8 +30,9 @@ const FilterRow = ({ filter }: FilterRowProps) => {
     >
       <ListItemButton
         href={ROUTES.editFilter(filter.id)}
-        sx={{ px: 1, opacity: isEnabled ? 1 : 0.6 }}
+        sx={{ gap: 1.5, px: 1, opacity: isEnabled ? 1 : 0.6 }}
       >
+        <FilterIcon action={filter.action} />
         <ListItemText
           primary={summary}
           secondary={t('details', {

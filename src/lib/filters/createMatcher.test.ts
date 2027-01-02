@@ -35,6 +35,23 @@ it('knows where Swedish words end', () => {
   expect(matches('all', ['title', 'word', 'öppnar'])).toBe(true)
 })
 
+it.each([
+  ['東京都に住んでいます', ['東京', '東京都', '住んで'], ['京都', '京']],
+  ['我喜欢在东京吃寿司', ['东京', '喜欢'], ['欢在', '京']],
+  ['ฉันรักประเทศไทย', ['รัก', 'ประเทศไทย'], ['ประ', 'ัก']],
+  ['서울에서 삽니다', ['서울에서'], ['서울']],
+  ['新しいiPhone15が発売', ['iphone15', '発売'], ['iphone', '売']],
+  ['well-known c++ 𠮷', ['known', 'c++', '𠮷'], ['now']],
+])('knows where words end in %s', (title, words, parts) => {
+  const has = (word: string) =>
+    createMatcher({
+      match: 'all',
+      conditions: [{ field: 'title', op: 'word', values: [word] }],
+    })({ ...ARTICLE, title })
+  expect(words.filter(word => !has(word))).toEqual([])
+  expect(parts.filter(has)).toEqual([])
+})
+
 it('reads the text and not the HTML', () => {
   expect(matches('all', ['text', 'contains', 'skrot'])).toBe(true)
   expect(matches('all', ['text', 'contains', 'hemlig'])).toBe(false)
