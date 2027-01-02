@@ -6,6 +6,9 @@ export const LOCALES = ['en', 'sv', 'de', 'fr', 'es', 'pt-BR'] as const
 
 export type Locale = (typeof LOCALES)[number]
 
+/** Translated by AI, and not yet read by anyone who speaks the language. */
+export const UNREVIEWED_LOCALES: Locale[] = ['de', 'fr', 'es', 'pt-BR']
+
 export const DEFAULT_LOCALE: Locale = 'en'
 
 export const isLocale = (value: unknown): value is Locale =>

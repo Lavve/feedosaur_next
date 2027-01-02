@@ -1375,6 +1375,8 @@
     "dateFormat": "Data",
     "clockFormat": "Hora",
     "language": "Idioma",
+    "translatedByAi": "Traduzido por IA.",
+    "correctText": "Ajude a corrigir os textos",
     "cleanup": "Limpeza",
     "cleanupTime": "É feita uma vez por dia. Última vez: <time></time>",
     "cleanupNotYet": "É feita uma vez por dia. A primeira limpeza ainda não foi feita.",

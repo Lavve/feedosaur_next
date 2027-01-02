@@ -1375,6 +1375,8 @@
     "dateFormat": "Date",
     "clockFormat": "Clock",
     "language": "Language",
+    "translatedByAi": "Translated by AI.",
+    "correctText": "Help us correct the texts",
     "cleanup": "Clean-up",
     "cleanupTime": "Cleaned up once a day. Last time: <time></time>",
     "cleanupNotYet": "Cleaned up once a day. The first clean-up has not been done yet.",

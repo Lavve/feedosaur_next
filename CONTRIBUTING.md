@@ -12,9 +12,15 @@ You do not need to know how to code. The texts are in [`messages/`](messages), o
 
 ### Correct a text
 
+The easiest way is to [fill in a form](https://github.com/Lavve/feedosaur_next/issues/new?template=text.yml): the language, the text as it is now and a better one. All you need is an account on GitHub.
+
+You can also change the file yourself:
+
 1. Open the file of the language on GitHub, such as `messages/en.json`, and press the pencil.
 2. Change the text to the right of the colon.
 3. Choose **Propose changes** and create the pull request. Say why the new text is better if it is not obvious.
+
+Have you read all the texts of a language that was translated by AI? Say so, or remove the language from `UNREVIEWED_LOCALES` in [`src/i18n/locales.ts`](src/i18n/locales.ts). The settings then stop saying that it was translated by AI.
 
 ### Add a language
 

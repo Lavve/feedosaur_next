@@ -3,6 +3,9 @@ export const RELEASES_URL = 'https://github.com/Lavve/feedosaur_next/releases'
 export const UPDATE_GUIDE_URL =
   'https://github.com/Lavve/feedosaur_next#new-versions'
 
+export const CORRECT_TEXT_URL =
+  'https://github.com/Lavve/feedosaur_next/issues/new?template=text.yml'
+
 export const EXTENSION_URL =
   'https://chromewebstore.google.com/detail/feedosaur/hbpgodfnfgkedhbaodhcdmdfcpmmbojo'
 

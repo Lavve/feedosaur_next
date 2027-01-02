@@ -1,6 +1,7 @@
-import { MenuItem, TextField } from '@mui/material'
+import { Link, MenuItem, TextField } from '@mui/material'
 import { useLocale, useTranslations } from 'next-intl'
-import { LOCALES, type Locale } from '@/i18n/locales'
+import { CORRECT_TEXT_URL } from '@/constants/app'
+import { LOCALES, type Locale, UNREVIEWED_LOCALES } from '@/i18n/locales'
 import type { LanguageSettingProps } from '@/types/components'
 
 const HAS_CHOICE = LOCALES.length > 1
@@ -19,6 +20,7 @@ const LANGUAGES = LOCALES.map(locale => ({
 const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
   const t = useTranslations('settings')
   const locale = useLocale()
+  const selected = value ?? locale
 
   return (
     <TextField
@@ -26,8 +28,22 @@ const LanguageSetting = ({ value, onChange }: LanguageSettingProps) => {
       fullWidth
       disabled={!HAS_CHOICE}
       label={t('language')}
-      value={value ?? locale}
+      value={selected}
       onChange={({ target }) => onChange(target.value as Locale)}
+      helperText={
+        UNREVIEWED_LOCALES.some(unreviewed => unreviewed === selected) && (
+          <>
+            {t('translatedByAi')}{' '}
+            <Link
+              href={`${CORRECT_TEXT_URL}&language=${encodeURIComponent(getLanguageName(selected))}`}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              {t('correctText')}
+            </Link>
+          </>
+        )
+      }
     >
       {LANGUAGES.map(language => (
         <MenuItem

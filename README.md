@@ -176,7 +176,10 @@ Everyone can connect an AI service under **Settings → AI**: Anthropic, DeepSee
 
 ## Languages
 
-Feedosaur is in English, Swedish, German, French, Spanish and Brazilian Portuguese. The German, French, Spanish and Portuguese texts were translated by AI, and nobody who speaks the language has read them yet. If something sounds odd, please [correct it](CONTRIBUTING.md#correct-a-text). Even a single word helps.
+Feedosaur is in English, Swedish, German, French, Spanish and Brazilian Portuguese. The German, French, Spanish and Portuguese texts were translated by AI, and nobody who speaks the language has read them yet.
+
+- **Does something sound odd?** [Tell us what it should say](https://github.com/Lavve/feedosaur_next/issues/new?template=text.yml). Even a single word helps.
+- **Is your language missing?** [Add it](CONTRIBUTING.md#add-a-language). You do not have to know how to code.
 
 ## Contributing
 

@@ -1,0 +1,24 @@
+name: Correct a text
+description: A text in the app that is wrong or sounds odd. You do not have to know how to code
+title: "Text: "
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Deutsch
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The text as it is now
+      description: Copy it from the app, or add a screenshot. You can write about several texts at once.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: A better text
+    validations:
+      required: true

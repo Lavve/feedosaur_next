@@ -1375,6 +1375,8 @@
     "dateFormat": "Datum",
     "clockFormat": "Klocka",
     "language": "Språk",
+    "translatedByAi": "Översatt av AI.",
+    "correctText": "Hjälp oss att rätta texterna",
     "cleanup": "Städning",
     "cleanupTime": "Städas en gång per dag. Senast: <time></time>",
     "cleanupNotYet": "Städas en gång per dag. Den första städningen är inte gjord ännu.",
